@@ -1,0 +1,121 @@
+{
+ "note": "Expected values were computed by a throwaway reference implementation and must be reproduced exactly by the real code. Marked letter = Arabic letter (U+0621–U+063A, U+0641–U+064A, U+0671–U+06D3) immediately followed, after NFC, by one of U+064B–U+0652. Cut-offs: unvocalized < 0.05 <= partial < 0.30 <= full. Pooled shares are the mean over checkpoints; allocation is largest-remainder with ties in the order unvocalized, partial, full.",
+ "cases": [
+  {
+   "id": "shawqi_line_as_transcribed",
+   "text": "بِسَيفِكَ يَعلو الحَقُّ وَالحَقُّ أَغلَبُ",
+   "marked_letters": 13,
+   "letters": 22,
+   "share": 0.590909,
+   "condition": "full"
+  },
+  {
+   "id": "same_line_marks_removed",
+   "text": "بسيفك يعلو الحق والحق أغلب",
+   "marked_letters": 0,
+   "letters": 22,
+   "share": 0.0,
+   "condition": "unvocalized"
+  },
+  {
+   "id": "same_line_few_marks",
+   "text": "بِسيفك يعلو الحقُّ والحقُّ أغلبُ",
+   "marked_letters": 4,
+   "letters": 22,
+   "share": 0.181818,
+   "condition": "partial"
+  },
+  {
+   "id": "no_arabic_letters",
+   "text": "|| 123",
+   "marked_letters": 0,
+   "letters": 0,
+   "share": null,
+   "condition": null
+  },
+  {
+   "id": "fully_marked_reading",
+   "text": "بِسَيْفِكَ يَعْلُو الْحَقُّ وَالْحَقُّ أَغْلَبُ",
+   "marked_letters": 19,
+   "letters": 22,
+   "share": 0.863636,
+   "condition": "full"
+  }
+ ],
+ "shawqi_lines": {
+  "lines": 1414,
+  "median_share": 0.5,
+  "p1_nearest_rank": 0.2916666666666667,
+  "min": 0.2,
+  "lines_below_0.30": 17
+ },
+ "allocation_cases": [
+  {
+   "survey_shares": {
+    "base_0.6b": {
+     "unvocalized": 0.85,
+     "partial": 0.1,
+     "full": 0.05
+    },
+    "base_1.7b": {
+     "unvocalized": 0.7,
+     "partial": 0.26,
+     "full": 0.04
+    }
+   },
+   "pooled": {
+    "unvocalized": 0.7749999999999999,
+    "partial": 0.18,
+    "full": 0.045
+   },
+   "gated_conditions": [
+    "partial",
+    "unvocalized"
+   ],
+   "valid_displays_30_min3": {
+    "unvocalized": 19,
+    "partial": 7,
+    "full": 4
+   },
+   "invalid_displays_46": {
+    "unvocalized": 36,
+    "partial": 8,
+    "full": 2
+   }
+  },
+  {
+   "survey_shares": {
+    "base_0.6b": {
+     "unvocalized": 0.4,
+     "partial": 0.35,
+     "full": 0.25
+    },
+    "base_1.7b": {
+     "unvocalized": 0.5,
+     "partial": 0.3,
+     "full": 0.2
+    }
+   },
+   "pooled": {
+    "unvocalized": 0.45,
+    "partial": 0.32499999999999996,
+    "full": 0.225
+   },
+   "gated_conditions": [
+    "full",
+    "partial",
+    "unvocalized"
+   ],
+   "valid_displays_30_min3": {
+    "unvocalized": 12,
+    "partial": 10,
+    "full": 8
+   },
+   "invalid_displays_46": {
+    "unvocalized": 21,
+    "partial": 15,
+    "full": 10
+   }
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.arabic-poetry.invalid/v1/experiment-config.schema.json",
+  "title": "Experiment config (configs/experiments/*.yaml, authoring form)",
+  "description": "Paths are resolved into digests in resolved_config.json before work starts (08-cli-and-configs.md §3).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "purpose", "models", "generation", "selection", "budget_profile", "evidence_profile", "seeds"],
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "purpose": {"enum": ["readiness", "vocalization_survey", "feasibility", "fallback", "remedy", "benchmark", "bridge", "final", "count_control_diagnostic", "latency_profile"]},
+    "models": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["initial"],
+      "properties": {
+        "initial": {"type": "string"},
+        "fallback": {"type": "string"},
+        "adapted": {"type": "string"}
+      }
+    },
+    "generation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slots", "max_prompt_tokens", "max_new_tokens_per_slot", "max_new_tokens_total", "stop_policy", "prompt_profile", "sampling"],
+      "properties": {
+        "slots": {"type": "integer", "minimum": 1, "maximum": 8},
+        "max_prompt_tokens": {"type": "integer", "minimum": 1},
+        "max_new_tokens_per_slot": {"type": "integer", "minimum": 1},
+        "max_new_tokens_total": {"type": "integer", "minimum": 1},
+        "line_guard_offset": {"enum": [0, 1], "default": 0, "description": "1 only for the N+1 count-control diagnostic."},
+        "stop_policy": {"const": "requested_lines_blank_eos_v2"},
+        "prompt_profile": {"enum": ["arabic_zero_shot_v1", "arabic_one_example_v1"]},
+        "sampling": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "temperature", "top_p"],
+          "properties": {
+            "kind": {"const": "top_p"},
+            "temperature": {"type": "number", "exclusiveMinimum": 0},
+            "top_p": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+            "top_k": {"type": "integer", "minimum": 0, "default": 0},
+            "repetition_penalty": {"type": "number", "const": 1.0, "default": 1.0}
+          }
+        }
+      }
+    },
+    "selection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["arms"],
+      "properties": {
+        "arms": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/arm_id"}, "minItems": 1, "uniqueItems": true},
+        "verifier_profile": {"type": "string"},
+        "subject_ranker": {"type": "string"},
+        "copy_policy": {"type": ["string", "null"]}
+      }
+    },
+    "budget_profile": {"type": "string"},
+    "evidence_profile": {"type": "string"},
+    "seeds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["experiment_seed", "protocol_seed"],
+      "properties": {
+        "experiment_seed": {"$ref": "common.schema.json#/$defs/seed63"},
+        "protocol_seed": {"$ref": "common.schema.json#/$defs/seed63"}
+      }
+    }
+  }
+}

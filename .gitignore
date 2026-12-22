@@ -1,0 +1,23 @@
+# macOS, editors, Python
+.DS_Store
+._*
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# Kept out of Git on purpose (see README.md)
+# Ahmed Shawqi transcriptions: permission pending, copied by hand
+Poetry/
+# Original notebooks: contain the original author's Colab account details
+/NLP_GPT2_Text_Generation.ipynb
+/NLP_PretrainedAndFinetune.ipynb
+
+# Generated outputs, local data and model files
+runs/
+artifacts/
+store/
+models/
+*.safetensors
+docs/architecture/source/_preview/
+docs/architecture/source/fonts/

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.arabic-poetry.invalid/v1/split-assignment.schema.json",
+  "title": "Split assignment (split_assignments.jsonl)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "poem_id", "record_version", "cluster_id", "partition", "reason"],
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "poem_id": {"$ref": "common.schema.json#/$defs/poem_id"},
+    "record_version": {"type": "integer", "minimum": 1},
+    "cluster_id": {"$ref": "common.schema.json#/$defs/cluster_id"},
+    "partition": {"enum": ["train", "validation", "test", "poet_holdout", "excluded"]},
+    "reason": {"oneOf": [{"type": "null"}, {"enum": ["cross_poet_cluster", "unpermissioned", "unknown_poet_for_holdout", "quarantined_record", "takedown"]}]}
+  },
+  "allOf": [
+    {"if": {"properties": {"partition": {"const": "excluded"}}}, "then": {"properties": {"reason": {"type": "string"}}}, "else": {"properties": {"reason": {"type": "null"}}}}
+  ]
+}

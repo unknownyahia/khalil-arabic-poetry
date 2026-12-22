@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.arabic-poetry.invalid/v1/qualification-result.schema.json",
+  "title": "Qualification result row",
+  "description": "One row per requested meter × check, plus one per gated vocalization condition (stratum). Computed by the algorithm in 05-evaluation-and-statistics.md §6.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "meter", "check", "stratum", "valid_n", "valid_pass", "valid_explicit_fail", "valid_abstain", "invalid_n", "false_accepts", "invalid_explicit_fail", "invalid_abstain", "valid_pass_rate", "false_accept_rate", "cp_upper_95", "independent_clusters", "poets", "fixture_sha256", "labels_sha256", "gates", "decision"],
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "meter": {"$ref": "common.schema.json#/$defs/meter_id"},
+    "check": {"enum": ["meter", "rawi"]},
+    "stratum": {"enum": ["all", "unvocalized", "partial", "full"]},
+    "valid_n": {"$ref": "common.schema.json#/$defs/nonneg_int"},
+    "valid_pass": {"$ref": "common.schema.json#/$defs/nonneg_int"},
+    "valid_explicit_fail": {"$ref": "common.schema.json#/$defs/nonneg_int"},
+    "valid_abstain": {"$ref": "common.schema.json#/$defs/nonneg_int"},
+    "invalid_n": {"$ref": "common.schema.json#/$defs/nonneg_int"},
+    "false_accepts": {"$ref": "common.schema.json#/$defs/nonneg_int"},
+    "invalid_explicit_fail": {"$ref": "common.schema.json#/$defs/nonneg_int"},
+    "invalid_abstain": {"$ref": "common.schema.json#/$defs/nonneg_int"},
+    "valid_pass_rate": {"oneOf": [{"$ref": "common.schema.json#/$defs/probability"}, {"type": "null"}]},
+    "false_accept_rate": {"oneOf": [{"$ref": "common.schema.json#/$defs/probability"}, {"type": "null"}]},
+    "cp_upper_95": {"oneOf": [{"$ref": "common.schema.json#/$defs/probability"}, {"type": "null"}]},
+    "independent_clusters": {"$ref": "common.schema.json#/$defs/nonneg_int"},
+    "poets": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+    "fixture_sha256": {"$ref": "common.schema.json#/$defs/sha256"},
+    "labels_sha256": {"$ref": "common.schema.json#/$defs/sha256"},
+    "gates": {"type": "object", "additionalProperties": {"type": "boolean"}},
+    "decision": {"enum": ["qualified", "not_qualified", "not_applicable"]}
+  }
+}

@@ -1,0 +1,296 @@
+{
+ "note": "Expected values were computed by a throwaway reference implementation and must be reproduced exactly by the real code. Inputs are full readings (the stage after the reading provider). Prosodic writing rule IDs refer to 03-verifier.md §4 and are DRAFT pending prosodist sign-off. 1 = mutaḥarrik, 0 = sākin.",
+ "examples": [
+  {
+   "id": "ahmed02-bayt1",
+   "source": "Local Shawqi file Ahmed02, lines 1-2. Internal rule-author example: permission pending, not a qualification item.",
+   "requested_meter": "taweel",
+   "sadr": {
+    "segments": [
+     {
+      "reading": "بِسَيْفِكَ",
+      "prosodic": "بِسَيْفِكَ",
+      "pattern": "11011",
+      "rules": []
+     },
+     {
+      "reading": "يَعْلُو الْحَقُّ",
+      "prosodic": "يَعْلُلْحَقْقُ",
+      "pattern": "1010101",
+      "rules": [
+       "PW03",
+       "PW05",
+       "PW01"
+      ]
+     },
+     {
+      "reading": "وَالْحَقُّ",
+      "prosodic": "وَلْحَقْقُ",
+      "pattern": "10101",
+      "rules": [
+       "PW03",
+       "PW04",
+       "PW01"
+      ]
+     },
+     {
+      "reading": "أَغْلَبُ",
+      "prosodic": "أَغْلَبُو",
+      "pattern": "10110",
+      "rules": [
+       "PW09"
+      ]
+     }
+    ],
+    "pattern": "1101110101011010110110"
+   },
+   "ajuz": {
+    "segments": [
+     {
+      "reading": "وَيُنْصَرُ",
+      "prosodic": "وَيُنْصَرُ",
+      "pattern": "11011",
+      "rules": []
+     },
+     {
+      "reading": "دِينُ اللَّهِ",
+      "prosodic": "دِينُلْلَاهِ",
+      "pattern": "1010101",
+      "rules": [
+       "PW03",
+       "PW07",
+       "PW01"
+      ]
+     },
+     {
+      "reading": "أَيَّانَ",
+      "prosodic": "أَيْيَانَ",
+      "pattern": "10101",
+      "rules": [
+       "PW01"
+      ]
+     },
+     {
+      "reading": "تَضْرِبُ",
+      "prosodic": "تَضْرِبُو",
+      "pattern": "10110",
+      "rules": [
+       "PW09"
+      ]
+     }
+    ],
+    "pattern": "1101110101011010110110"
+   },
+   "expected": {
+    "meter": "pass",
+    "families": [
+     "TAW-A1D2"
+    ],
+    "feet": {
+     "sadr": [
+      "faulu",
+      "mafailun",
+      "faulun",
+      "mafailun_q"
+     ],
+     "ajuz": [
+      "faulu",
+      "mafailun",
+      "faulun",
+      "mafailun_q"
+     ]
+    },
+    "reason": null
+   }
+  },
+  {
+   "id": "antara-muallaqa-bayt1",
+   "source": "ʿAntara ibn Shaddād, muʿallaqa, opening bayt (public domain). Rule-author example: keep this poem out of qualification clusters.",
+   "requested_meter": "kamil",
+   "sadr": {
+    "segments": [
+     {
+      "reading": "هَلْ",
+      "prosodic": "هَلْ",
+      "pattern": "10",
+      "rules": []
+     },
+     {
+      "reading": "غَادَرَ الشُّعَرَاءُ",
+      "prosodic": "غَادَرَشْشُعَرَاءُ",
+      "pattern": "1011011101",
+      "rules": [
+       "PW03",
+       "PW04",
+       "PW01"
+      ]
+     },
+     {
+      "reading": "مِنْ",
+      "prosodic": "مِنْ",
+      "pattern": "10",
+      "rules": []
+     },
+     {
+      "reading": "مُتَرَدَّمِ",
+      "prosodic": "مُتَرَدْدَمِي",
+      "pattern": "1110110",
+      "rules": [
+       "PW01",
+       "PW09"
+      ]
+     }
+    ],
+    "pattern": "101011011101101110110"
+   },
+   "ajuz": {
+    "segments": [
+     {
+      "reading": "أَمْ",
+      "prosodic": "أَمْ",
+      "pattern": "10",
+      "rules": []
+     },
+     {
+      "reading": "هَلْ",
+      "prosodic": "هَلْ",
+      "pattern": "10",
+      "rules": []
+     },
+     {
+      "reading": "عَرَفْتَ الدَّارَ",
+      "prosodic": "عَرَفْتَدْدَارَ",
+      "pattern": "11010101",
+      "rules": [
+       "PW03",
+       "PW04",
+       "PW01"
+      ]
+     },
+     {
+      "reading": "بَعْدَ",
+      "prosodic": "بَعْدَ",
+      "pattern": "101",
+      "rules": []
+     },
+     {
+      "reading": "تَوَهُّمِ",
+      "prosodic": "تَوَهْهُمِي",
+      "pattern": "110110",
+      "rules": [
+       "PW01",
+       "PW09"
+      ]
+     }
+    ],
+    "pattern": "101011010101101110110"
+   },
+   "expected": {
+    "meter": "pass",
+    "families": [
+     "KAM-A1D1"
+    ],
+    "feet": {
+     "sadr": [
+      "mutfailun",
+      "mutafailun",
+      "mutafailun"
+     ],
+     "ajuz": [
+      "mutfailun",
+      "mutfailun",
+      "mutafailun"
+     ]
+    },
+    "reason": null
+   }
+  },
+  {
+   "id": "binding-mark-wrong-kasra",
+   "source": "Ahmed02 bayt 1 with one wrong emitted mark: kasra instead of sukūn on the yāʾ of بسيفك.",
+   "requested_meter": "taweel",
+   "sadr": {
+    "segments": [
+     {
+      "reading": "بِسَيِفِكَ",
+      "prosodic": "بِسَيِفِكَ",
+      "pattern": "11111",
+      "rules": []
+     },
+     {
+      "reading": "يَعْلُو الْحَقُّ",
+      "prosodic": "يَعْلُلْحَقْقُ",
+      "pattern": "1010101",
+      "rules": [
+       "PW03",
+       "PW05",
+       "PW01"
+      ]
+     },
+     {
+      "reading": "وَالْحَقُّ",
+      "prosodic": "وَلْحَقْقُ",
+      "pattern": "10101",
+      "rules": [
+       "PW03",
+       "PW04",
+       "PW01"
+      ]
+     },
+     {
+      "reading": "أَغْلَبُ",
+      "prosodic": "أَغْلَبُو",
+      "pattern": "10110",
+      "rules": [
+       "PW09"
+      ]
+     }
+    ],
+    "pattern": "1111110101011010110110"
+   },
+   "ajuz": {
+    "segments": [
+     {
+      "reading": "وَيُنْصَرُ",
+      "prosodic": "وَيُنْصَرُ",
+      "pattern": "11011",
+      "rules": []
+     },
+     {
+      "reading": "دِينُ اللَّهِ",
+      "prosodic": "دِينُلْلَاهِ",
+      "pattern": "1010101",
+      "rules": [
+       "PW03",
+       "PW07",
+       "PW01"
+      ]
+     },
+     {
+      "reading": "أَيَّانَ",
+      "prosodic": "أَيْيَانَ",
+      "pattern": "10101",
+      "rules": [
+       "PW01"
+      ]
+     },
+     {
+      "reading": "تَضْرِبُ",
+      "prosodic": "تَضْرِبُو",
+      "pattern": "10110",
+      "rules": [
+       "PW09"
+      ]
+     }
+    ],
+    "pattern": "1101110101011010110110"
+   },
+   "expected": {
+    "meter": "fail",
+    "families": [],
+    "feet": null,
+    "reason": "meter.no_allowed_pattern"
+   }
+  }
+ ]
+}

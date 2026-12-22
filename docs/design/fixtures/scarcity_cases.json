@@ -1,0 +1,85 @@
+{
+ "note": "A pool is present when at least one candidate is expert-confirmed valid for structure, meter and rawī; absent when every candidate is confirmed invalid or failed operationally; indeterminate otherwise. Trigger needs at most one present pool and no indeterminate pool.",
+ "cases": [
+  {
+   "id": "one_present",
+   "pools": [
+    "present",
+    "absent",
+    "absent",
+    "absent",
+    "absent",
+    "absent",
+    "absent",
+    "absent",
+    "absent",
+    "absent"
+   ],
+   "expected": "trigger"
+  },
+  {
+   "id": "none_present",
+   "pools": [
+    "absent",
+    "absent",
+    "absent",
+    "absent",
+    "absent",
+    "absent",
+    "absent",
+    "absent",
+    "absent",
+    "absent"
+   ],
+   "expected": "trigger"
+  },
+  {
+   "id": "two_present",
+   "pools": [
+    "present",
+    "present",
+    "absent",
+    "absent",
+    "absent",
+    "absent",
+    "absent",
+    "absent",
+    "absent",
+    "absent"
+   ],
+   "expected": "no_trigger"
+  },
+  {
+   "id": "one_present_one_open",
+   "pools": [
+    "present",
+    "indeterminate",
+    "absent",
+    "absent",
+    "absent",
+    "absent",
+    "absent",
+    "absent",
+    "absent",
+    "absent"
+   ],
+   "expected": "undetermined"
+  },
+  {
+   "id": "two_present_with_open",
+   "pools": [
+    "present",
+    "present",
+    "indeterminate",
+    "absent",
+    "absent",
+    "absent",
+    "absent",
+    "absent",
+    "absent",
+    "absent"
+   ],
+   "expected": "no_trigger"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.arabic-poetry.invalid/v1/terminal-summary.schema.json",
+  "title": "CLI terminal summary",
+  "description": "The last line every command writes to stdout: canonical JSON, then LF. Exit codes are in 01-contracts.md §9.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "command", "status", "exit_code", "run_id", "artifact", "messages"],
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "command": {"type": "string"},
+    "status": {"enum": ["completed", "refused", "failed"]},
+    "exit_code": {"enum": [0, 2, 3]},
+    "run_id": {"oneOf": [{"$ref": "common.schema.json#/$defs/run_id"}, {"type": "null"}]},
+    "artifact": {"oneOf": [{"$ref": "common.schema.json#/$defs/artifact_ref"}, {"type": "null"}]},
+    "criteria": {"type": "object", "additionalProperties": {"enum": ["met", "not_met", "inconclusive", "missing_evidence"]}},
+    "messages": {"type": "array", "items": {"type": "object", "required": ["code", "text"], "properties": {"code": {"type": "string"}, "text": {"type": "string"}}}}
+  },
+  "allOf": [
+    {"if": {"properties": {"status": {"const": "completed"}}}, "then": {"properties": {"exit_code": {"const": 0}}}},
+    {"if": {"properties": {"status": {"const": "refused"}}}, "then": {"properties": {"exit_code": {"const": 2}}}},
+    {"if": {"properties": {"status": {"const": "failed"}}}, "then": {"properties": {"exit_code": {"const": 3}}}}
+  ]
+}

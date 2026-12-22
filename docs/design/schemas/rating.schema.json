@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.arabic-poetry.invalid/v1/rating.schema.json",
+  "title": "Rating (ratings.jsonl, after import)",
+  "description": "One revision of one assessor's judgment of one blind item. At most one active revision per (blind_id, rater_id, role).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "blind_id", "rater_id", "role", "revision", "active", "rubric_version", "judgment_status", "submitted_at", "elapsed_s"],
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "blind_id": {"$ref": "common.schema.json#/$defs/blind_id"},
+    "rater_id": {"$ref": "common.schema.json#/$defs/rater_id"},
+    "role": {"enum": ["prosody_reader", "literary_rater"]},
+    "revision": {"type": "integer", "minimum": 1},
+    "active": {"type": "boolean"},
+    "supersedes_revision": {"type": "integer", "minimum": 1},
+    "rubric_version": {"type": "string"},
+    "judgment_status": {"enum": ["complete", "unable_to_judge", "skipped"]},
+    "submitted_at": {"$ref": "common.schema.json#/$defs/timestamp"},
+    "elapsed_s": {"oneOf": [{"type": "integer", "minimum": 0}, {"type": "null"}]},
+    "literary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["subject_fit", "fluency", "coherence", "craft"],
+      "properties": {
+        "subject_fit": {"type": "integer", "minimum": 1, "maximum": 5},
+        "fluency": {"type": "integer", "minimum": 1, "maximum": 5},
+        "coherence": {"type": "integer", "minimum": 1, "maximum": 5},
+        "craft": {"type": "integer", "minimum": 1, "maximum": 5},
+        "note": {"type": "string"}
+      }
+    },
+    "formal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["structure_ok", "bayts"],
+      "properties": {
+        "structure_ok": {"type": "boolean"},
+        "bayts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["bayt_index", "meter", "family", "rawi", "boundary_kind", "defects", "confidence"],
+            "properties": {
+              "bayt_index": {"type": "integer", "minimum": 0},
+              "meter": {"$ref": "common.schema.json#/$defs/meter_label"},
+              "family": {"oneOf": [{"$ref": "common.schema.json#/$defs/family_id"}, {"enum": ["other", "uncertain", "none"]}]},
+              "rawi": {"oneOf": [{"$ref": "common.schema.json#/$defs/arabic_letter"}, {"enum": ["none", "uncertain"]}]},
+              "boundary_kind": {"$ref": "common.schema.json#/$defs/boundary_kind"},
+              "scansion": {"type": "string", "pattern": "^[01 |]*$"},
+              "defects": {"type": "array", "items": {"enum": ["broken_foot", "mark_breaks_meter", "iqwa", "sinad", "ita", "other_rhyme_defect", "grammar", "other"]}, "uniqueItems": true},
+              "confidence": {"enum": ["high", "medium", "low"]}
+            }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {"if": {"properties": {"role": {"const": "literary_rater"}, "judgment_status": {"const": "complete"}}}, "then": {"required": ["literary"]}},
+    {"if": {"properties": {"role": {"const": "prosody_reader"}, "judgment_status": {"const": "complete"}}}, "then": {"required": ["formal"]}}
+  ]
+}

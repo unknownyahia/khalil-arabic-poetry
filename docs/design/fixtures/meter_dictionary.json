@@ -1,0 +1,93 @@
+{
+ "note": "Expected values were computed by a throwaway reference implementation and must be reproduced exactly by the real code. Generated from rules/meters.draft.yaml; regenerate after prosodist sign-off.",
+ "ruleset_revision": "draft-1",
+ "meters": {
+  "taweel": {
+   "sadr_patterns": 12,
+   "ajuz_patterns": 36,
+   "pairs_total": 720,
+   "pairs_without_tasri": 432,
+   "ajuz_patterns_with_two_darb_ids": [],
+   "sample_sadr": {
+    "11010110101011010110110": [
+     {
+      "feet": [
+       "faulun",
+       "mafailun",
+       "faulun",
+       "mafailun_q"
+      ],
+      "final": "A1"
+     }
+    ],
+    "1101011010101101110110": [
+     {
+      "feet": [
+       "faulun",
+       "mafailun",
+       "faulu",
+       "mafailun_q"
+      ],
+      "final": "A1"
+     }
+    ],
+    "1101011010111010110110": [
+     {
+      "feet": [
+       "faulun",
+       "mafailu_k",
+       "faulun",
+       "mafailun_q"
+      ],
+      "final": "A1"
+     }
+    ]
+   }
+  },
+  "kamil": {
+   "sadr_patterns": 12,
+   "ajuz_patterns": 24,
+   "pairs_total": 272,
+   "pairs_without_tasri": 192,
+   "ajuz_patterns_with_two_darb_ids": [
+    "101011010101101010",
+    "101011011101101010",
+    "111011010101101010",
+    "111011011101101010"
+   ],
+   "sample_sadr": {
+    "101011010101101010110": [
+     {
+      "feet": [
+       "mutfailun",
+       "mutfailun",
+       "mutfailun"
+      ],
+      "final": "A1"
+     }
+    ],
+    "101011010101101110": [
+     {
+      "feet": [
+       "mutfailun",
+       "mutfailun",
+       "mutafa"
+      ],
+      "final": "A2"
+     }
+    ],
+    "101011010101101110110": [
+     {
+      "feet": [
+       "mutfailun",
+       "mutfailun",
+       "mutafailun"
+      ],
+      "final": "A1"
+     }
+    ]
+   }
+  }
+ },
+ "kamil_note": "D3 and D5 share the foot متْفا (1010). In a taṣrīʿ first bayt both KAM-A1D3 and KAM-A2D5 are reachable; the other bayts' ʿarūḍ resolves the family."
+}

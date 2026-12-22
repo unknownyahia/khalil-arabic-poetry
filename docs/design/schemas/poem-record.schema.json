@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.arabic-poetry.invalid/v1/poem-record.schema.json",
+  "title": "Canonical poem record (poems.jsonl)",
+  "description": "One transcription of one poem. Text fields hold the canonical view (04-data-pipeline.md §3); raw spans point back to the original bytes. content_sha256 covers the canonical bytes of the record with content_sha256 and record_version removed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "poem_id", "record_version", "content_sha256", "source", "poet", "era_id", "source_theme", "subject", "subject_label", "meter", "rawi", "diacritization", "normalization_version", "bayts", "pairing_status", "cluster_id", "use_decision_ref"],
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "poem_id": {"$ref": "common.schema.json#/$defs/poem_id"},
+    "record_version": {"type": "integer", "minimum": 1},
+    "content_sha256": {"$ref": "common.schema.json#/$defs/sha256"},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_id", "revision", "record_locator", "file_sha256"],
+      "properties": {
+        "source_id": {"$ref": "common.schema.json#/$defs/source_id"},
+        "revision": {"type": "string"},
+        "record_locator": {"type": "string", "minLength": 1},
+        "file_sha256": {"$ref": "common.schema.json#/$defs/sha256"}
+      }
+    },
+    "poet": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/label"}]},
+    "era_id": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/label"}]},
+    "source_theme": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/label"}]},
+    "subject": {"oneOf": [{"type": "null"}, {"type": "string", "minLength": 1, "maxLength": 240}]},
+    "subject_label": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/subject_label"}]},
+    "meter": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/label"}]},
+    "rawi": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/label"}]},
+    "diacritization": {"$ref": "common.schema.json#/$defs/vocalization_condition"},
+    "normalization_version": {"type": "string", "examples": ["nfc-v1"]},
+    "bayts": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/bayt"}},
+    "pairing_status": {"enum": ["source_delimited", "pending_edition_check", "edition_verified", "quarantined"]},
+    "cluster_id": {"oneOf": [{"$ref": "common.schema.json#/$defs/cluster_id"}, {"type": "null"}]},
+    "use_decision_ref": {"$ref": "common.schema.json#/$defs/sha256"}
+  },
+  "$defs": {
+    "label": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["original", "canonical", "method", "actor", "confidence", "review_status"],
+      "properties": {
+        "original": {"type": ["string", "null"]},
+        "canonical": {"type": ["string", "null"]},
+        "method": {"enum": ["source_supplied", "expert_annotation", "rule_engine_prediction", "alias_table"]},
+        "actor": {"type": "string"},
+        "confidence": {"enum": ["reliable", "unreviewed", "questionable"]},
+        "review_status": {"enum": ["not_reviewed", "sampled_ok", "sampled_error", "expert_confirmed"]}
+      }
+    },
+    "subject_label": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "raw_proposal", "normalized_subject", "excerpt_bayt_range", "generator", "batch_id", "review_status", "rights_decision_ref"],
+      "properties": {
+        "method": {"enum": ["editorial_reviewed", "human_authored", "local_generated"]},
+        "raw_proposal": {"type": "string"},
+        "normalized_subject": {"type": "string", "minLength": 1, "maxLength": 240},
+        "excerpt_bayt_range": {"type": "array", "items": {"type": "integer", "minimum": 0}, "minItems": 2, "maxItems": 2},
+        "generator": {
+          "oneOf": [
+            {"type": "null"},
+            {"type": "object", "additionalProperties": false, "required": ["model", "model_sha256", "prompt_revision", "decoding"],
+             "properties": {"model": {"type": "string"}, "model_sha256": {"$ref": "common.schema.json#/$defs/sha256"}, "prompt_revision": {"type": "string"}, "decoding": {"type": "string"}}}
+          ]
+        },
+        "batch_id": {"oneOf": [{"type": "string"}, {"type": "null"}]},
+        "review_status": {"enum": ["not_sampled", "sampled_accepted", "sampled_rejected", "batch_approved", "batch_quarantined", "human_rewritten", "excluded"]},
+        "rights_decision_ref": {"$ref": "common.schema.json#/$defs/sha256"}
+      }
+    },
+    "bayt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sadr", "ajuz", "boundary_kind", "boundary_source", "source_lines", "source_bytes"],
+      "properties": {
+        "sadr": {"type": "string", "minLength": 1},
+        "ajuz": {"type": "string", "minLength": 1},
+        "boundary_kind": {"$ref": "common.schema.json#/$defs/boundary_kind"},
+        "boundary_source": {"enum": ["source_delimiter", "line_pairing", "expert_annotation", "source_split_marker"]},
+        "source_lines": {"type": "array", "items": {"type": "integer", "minimum": 1}, "minItems": 2, "maxItems": 2},
+        "source_bytes": {"type": "array", "items": {"type": "array", "items": {"type": "integer", "minimum": 0}, "minItems": 2, "maxItems": 2}, "minItems": 2, "maxItems": 2}
+      }
+    }
+  }
+}

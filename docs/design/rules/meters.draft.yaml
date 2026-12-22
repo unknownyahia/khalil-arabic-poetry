@@ -1,0 +1,84 @@
+# Two-meter prosody grammar for the initial profile.
+# STATUS: DRAFT. A prosodist who is not a qualification reader must review and sign off
+# every foot, variation, ʿarūḍ/ḍarb pair and taṣrīʿ rule before qualification (DES §5, §7).
+# Items marked `confirm:` need an explicit decision in the sign-off record.
+#
+# Notation: patterns use "1" for a mutaḥarrik (vowelled) letter and "0" for a sākin letter
+# in prosodic writing (الكتابة العروضية). Feet are written left to right in reading order.
+schema_version: 1
+ruleset_id: classical-two-meter
+ruleset_revision: draft-1
+status: draft_requires_prosodist_signoff
+supports_tadwir: false
+
+feet:
+  faulun:     {arabic: "فعولن",        pattern: "11010"}
+  faulu:      {arabic: "فعولُ",        pattern: "1101",    of: faulun,     variation: qabd}
+  mafailun:   {arabic: "مفاعيلن",      pattern: "1101010"}
+  mafailun_q: {arabic: "مفاعِلن",      pattern: "110110",  of: mafailun,   variation: qabd}
+  mafailu_k:  {arabic: "مفاعيلُ",      pattern: "110101",  of: mafailun,   variation: kaff}
+  faulun_h:   {arabic: "فعولن (مفاعي)", pattern: "11010",   of: mafailun,   variation: hadhf}
+  mutafailun: {arabic: "متَفاعلن",     pattern: "1110110"}
+  mutfailun:  {arabic: "متْفاعلن",     pattern: "1010110", of: mutafailun, variation: idmar}
+  mutafail:   {arabic: "متَفاعلْ (فعِلاتن)", pattern: "111010", of: mutafailun, variation: qat}
+  mutfail:    {arabic: "متْفاعلْ (مفعولن)",  pattern: "101010", of: mutafailun, variation: [idmar, qat]}
+  mutafa:     {arabic: "متَفا (فعِلن)", pattern: "1110",   of: mutafailun, variation: hadhadh}
+  mutfa:      {arabic: "متْفا (فعْلن)", pattern: "1010",   of: mutafailun, variation: [idmar, hadhadh]}
+
+meters:
+  taweel:
+    arabic: "الطويل"
+    form: full
+    # Positions 1-3 of each half (ḥashw). Position 4 is the ʿarūḍ (ṣadr) or ḍarb (ʿajuz).
+    hashw:
+      - [faulun, faulu]
+      - [mafailun, mafailun_q, mafailu_k]
+      - [faulun, faulu]
+    arud:
+      A1: {arabic: "مقبوضة", feet: [mafailun_q]}
+    darb:
+      D1: {arabic: "صحيح", feet: [mafailun]}
+      D2: {arabic: "مقبوض", feet: [mafailun_q]}
+      D3: {arabic: "محذوف", feet: [faulun_h]}
+    families:
+      TAW-A1D1: {arud: A1, darb: D1}
+      TAW-A1D2: {arud: A1, darb: D2}
+      TAW-A1D3: {arud: A1, darb: D3}
+    excluded_variations: [kharm, tharm, qabd_and_kaff_in_one_foot]
+    confirm:
+      - "kaff (مفاعيلُ) in the second ḥashw foot is allowed"
+      - "no extra constraint on the foot before ḍarb D3"
+
+  kamil:
+    arabic: "الكامل"
+    form: full
+    hashw:
+      - [mutafailun, mutfailun]
+      - [mutafailun, mutfailun]
+    arud:
+      A1: {arabic: "صحيحة", feet: [mutafailun, mutfailun]}
+      A2: {arabic: "حذّاء", feet: [mutafa], confirm: "whether iḍmār (متْفا) is also allowed in the ḥadhdhāʾ ʿarūḍ"}
+    darb:
+      D1: {arabic: "صحيح", feet: [mutafailun, mutfailun]}
+      D2: {arabic: "مقطوع", feet: [mutafail, mutfail]}
+      D3: {arabic: "أحذّ مضمر", feet: [mutfa]}
+      D4: {arabic: "أحذّ", feet: [mutafa]}
+      D5: {arabic: "أحذّ مضمر", feet: [mutfa]}
+    families:
+      KAM-A1D1: {arud: A1, darb: D1}
+      KAM-A1D2: {arud: A1, darb: D2}
+      KAM-A1D3: {arud: A1, darb: D3}
+      KAM-A2D4: {arud: A2, darb: D4}
+      KAM-A2D5: {arud: A2, darb: D5}
+    excluded_variations: [waqs, khazl, majzu_forms]
+
+# Opening convention (taṣrīʿ): in the first bayt only, the ṣadr's last foot may take any
+# foot allowed for the poem's ḍarb instead of the ʿarūḍ foot. The family is still fixed by
+# the (ʿarūḍ, ḍarb) pair of the remaining bayts.
+tasri:
+  first_bayt_arud_may_follow_darb: true
+  confirm: "taṣrīʿ handling for single-bayt poems (not requested in the pilot)"
+
+consistency:
+  # One family per poem: the reachable family sets of all bayts must intersect.
+  one_family_per_poem: true

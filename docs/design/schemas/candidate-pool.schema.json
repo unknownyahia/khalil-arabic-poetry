@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.arabic-poetry.invalid/v1/candidate-pool.schema.json",
+  "title": "Sealed candidate pool (pools/<pool_id>/pool.json)",
+  "description": "Written once, after every slot has a terminal row. slots_sha256 is the digest of the pool's candidates.jsonl, which holds exactly K candidate-slot records sorted by slot.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "pool_id", "pool_key", "attempt", "request_id", "replicate", "checkpoint", "generator_profile_sha256", "prompt_profile", "boundary_policy", "K", "budgets", "observed", "sealed_at", "slots_sha256"],
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "pool_id": {"$ref": "common.schema.json#/$defs/pool_id"},
+    "pool_key": {"type": "string", "pattern": "^pk-[0-9a-f]{16}$"},
+    "attempt": {"$ref": "common.schema.json#/$defs/attempt"},
+    "request_id": {"$ref": "common.schema.json#/$defs/request_id"},
+    "replicate": {"$ref": "common.schema.json#/$defs/nonneg_int"},
+    "checkpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model_sha256", "tokenizer_sha256", "adapter_sha256"],
+      "properties": {
+        "model_sha256": {"$ref": "common.schema.json#/$defs/sha256"},
+        "tokenizer_sha256": {"$ref": "common.schema.json#/$defs/sha256"},
+        "adapter_sha256": {"oneOf": [{"$ref": "common.schema.json#/$defs/sha256"}, {"type": "null"}]}
+      }
+    },
+    "generator_profile_sha256": {"$ref": "common.schema.json#/$defs/sha256"},
+    "prompt_profile": {"type": "string", "examples": ["arabic_zero_shot_v1"]},
+    "boundary_policy": {"const": "requested_lines_blank_eos_v2"},
+    "K": {"type": "integer", "minimum": 1, "maximum": 8},
+    "budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_new_tokens_per_slot", "max_new_tokens_total", "generator_time_ms", "end_to_end_deadline_ms"],
+      "properties": {
+        "max_new_tokens_per_slot": {"$ref": "common.schema.json#/$defs/nonneg_int"},
+        "max_new_tokens_total": {"$ref": "common.schema.json#/$defs/nonneg_int"},
+        "generator_time_ms": {"$ref": "common.schema.json#/$defs/duration_ms"},
+        "end_to_end_deadline_ms": {"$ref": "common.schema.json#/$defs/duration_ms"}
+      }
+    },
+    "observed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["generated_tokens_total", "generation_elapsed_ms"],
+      "properties": {
+        "generated_tokens_total": {"$ref": "common.schema.json#/$defs/nonneg_int"},
+        "generation_elapsed_ms": {"$ref": "common.schema.json#/$defs/duration_ms"}
+      }
+    },
+    "sealed_at": {"$ref": "common.schema.json#/$defs/timestamp"},
+    "slots_sha256": {"$ref": "common.schema.json#/$defs/sha256"}
+  }
+}

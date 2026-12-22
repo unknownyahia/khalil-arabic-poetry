@@ -1,0 +1,245 @@
+{
+ "note": "Expected values were computed by a throwaway reference implementation and must be reproduced exactly by the real code. Separator is exactly ' || '. Only ASCII spaces at half edges are trimmed. Payloads come from the boundary step, so they never start with blank lines.",
+ "cases": [
+  {
+   "id": "ok_two",
+   "payload": "طابَ الهَوى || بَدا القَمَرُ\nمَرَّ النَّسيمُ || صَفا الخَبَرُ\n",
+   "requested": 2,
+   "expected": {
+    "structure_ok": true,
+    "actual_bayt_count": 2,
+    "well_formed_lines": 2,
+    "length_ok": true,
+    "reasons": [],
+    "malformed_lines": []
+   }
+  },
+  {
+   "id": "ok_crlf_nfd",
+   "payload": "أَتى || أَبى\r\nسَرى || جَرى",
+   "requested": 2,
+   "expected": {
+    "structure_ok": true,
+    "actual_bayt_count": 2,
+    "well_formed_lines": 2,
+    "length_ok": true,
+    "reasons": [],
+    "malformed_lines": []
+   }
+  },
+  {
+   "id": "wrong_count",
+   "payload": "طابَ الهَوى || بَدا القَمَرُ",
+   "requested": 2,
+   "expected": {
+    "structure_ok": true,
+    "actual_bayt_count": 1,
+    "well_formed_lines": 1,
+    "length_ok": false,
+    "reasons": [
+     "length.mismatch"
+    ],
+    "malformed_lines": []
+   }
+  },
+  {
+   "id": "missing_separator",
+   "payload": "طاب الهوى بدا القمر\nمر النسيم || صفا الخبر",
+   "requested": 2,
+   "expected": {
+    "structure_ok": false,
+    "actual_bayt_count": null,
+    "well_formed_lines": 1,
+    "length_ok": false,
+    "reasons": [
+     "format.missing_separator"
+    ],
+    "malformed_lines": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "no_space_separator",
+   "payload": "طاب الهوى||بدا القمر\nمر النسيم || صفا الخبر",
+   "requested": 2,
+   "expected": {
+    "structure_ok": false,
+    "actual_bayt_count": null,
+    "well_formed_lines": 1,
+    "length_ok": false,
+    "reasons": [
+     "format.missing_separator",
+     "format.residual_pipe"
+    ],
+    "malformed_lines": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "extra_separator",
+   "payload": "طاب || الهوى || بدا\nمر النسيم || صفا الخبر",
+   "requested": 2,
+   "expected": {
+    "structure_ok": false,
+    "actual_bayt_count": null,
+    "well_formed_lines": 1,
+    "length_ok": false,
+    "reasons": [
+     "format.extra_separator"
+    ],
+    "malformed_lines": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "residual_pipe",
+   "payload": "طاب الهوى | || بدا القمر\nمر النسيم || صفا الخبر",
+   "requested": 2,
+   "expected": {
+    "structure_ok": false,
+    "actual_bayt_count": null,
+    "well_formed_lines": 1,
+    "length_ok": false,
+    "reasons": [
+     "format.residual_pipe"
+    ],
+    "malformed_lines": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "empty_half",
+   "payload": "طاب الهوى || \nمر النسيم || صفا الخبر",
+   "requested": 2,
+   "expected": {
+    "structure_ok": false,
+    "actual_bayt_count": null,
+    "well_formed_lines": 1,
+    "length_ok": false,
+    "reasons": [
+     "format.empty_half"
+    ],
+    "malformed_lines": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "latin_half",
+   "payload": "طاب الهوى || the moon\nمر النسيم || صفا الخبر",
+   "requested": 2,
+   "expected": {
+    "structure_ok": false,
+    "actual_bayt_count": null,
+    "well_formed_lines": 1,
+    "length_ok": false,
+    "reasons": [
+     "format.no_arabic_letter"
+    ],
+    "malformed_lines": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "header_line",
+   "payload": "القصيدة:\nطاب الهوى || بدا القمر\nمر النسيم || صفا الخبر",
+   "requested": 3,
+   "expected": {
+    "structure_ok": false,
+    "actual_bayt_count": null,
+    "well_formed_lines": 2,
+    "length_ok": false,
+    "reasons": [
+     "format.missing_separator"
+    ],
+    "malformed_lines": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "code_fence",
+   "payload": "```\nطاب الهوى || بدا القمر",
+   "requested": 2,
+   "expected": {
+    "structure_ok": false,
+    "actual_bayt_count": null,
+    "well_formed_lines": 1,
+    "length_ok": false,
+    "reasons": [
+     "format.missing_separator"
+    ],
+    "malformed_lines": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "control_char",
+   "payload": "طاب الهوى || بدا‏ القمر\nمر النسيم || صفا الخبر",
+   "requested": 2,
+   "expected": {
+    "structure_ok": false,
+    "actual_bayt_count": null,
+    "well_formed_lines": 1,
+    "length_ok": false,
+    "reasons": [
+     "format.invalid_control"
+    ],
+    "malformed_lines": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "replacement_char",
+   "payload": "طاب الهوى || بدا �\nمر النسيم || صفا الخبر",
+   "requested": 2,
+   "expected": {
+    "structure_ok": false,
+    "actual_bayt_count": null,
+    "well_formed_lines": 1,
+    "length_ok": false,
+    "reasons": [
+     "format.replacement_character"
+    ],
+    "malformed_lines": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "edge_spaces_trimmed",
+   "payload": "  طاب الهوى  ||  بدا القمر  \nمر النسيم || صفا الخبر",
+   "requested": 2,
+   "expected": {
+    "structure_ok": true,
+    "actual_bayt_count": 2,
+    "well_formed_lines": 2,
+    "length_ok": true,
+    "reasons": [],
+    "malformed_lines": []
+   }
+  },
+  {
+   "id": "empty_payload",
+   "payload": "",
+   "requested": 2,
+   "expected": {
+    "structure_ok": false,
+    "actual_bayt_count": null,
+    "well_formed_lines": 0,
+    "length_ok": false,
+    "reasons": [
+     "format.empty_payload"
+    ],
+    "malformed_lines": []
+   }
+  }
+ ]
+}

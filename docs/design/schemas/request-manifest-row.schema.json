@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.arabic-poetry.invalid/v1/request-manifest-row.schema.json",
+  "title": "Request manifest row (requests.jsonl)",
+  "description": "One authored request. The request_id prefix must equal split. Rows are sorted by request_id; the file digest is what the custodian commits to the protocol.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "request_id", "prompt_family_id", "split", "sampling_stratum", "scope_version", "permission_ref", "request"],
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "request_id": {"$ref": "common.schema.json#/$defs/request_id"},
+    "prompt_family_id": {"$ref": "common.schema.json#/$defs/prompt_family_id"},
+    "split": {"$ref": "common.schema.json#/$defs/request_split"},
+    "sampling_stratum": {"type": "string", "pattern": "^(taweel|kamil)\\.[a-z0-9_.]+$", "description": "Meter first, then the protocol's difficulty stratum, e.g. taweel.common_rawi.len2."},
+    "scope_version": {"type": "string", "minLength": 1},
+    "permission_ref": {"$ref": "common.schema.json#/$defs/sha256"},
+    "request": {"$ref": "request.schema.json"}
+  },
+  "examples": [
+    {
+      "schema_version": 1,
+      "request_id": "dev-0001",
+      "prompt_family_id": "fam-sea-dawn",
+      "split": "dev",
+      "sampling_stratum": "taweel.common_rawi.len2",
+      "scope_version": "two-meter-v1",
+      "permission_ref": "0000000000000000000000000000000000000000000000000000000000000000",
+      "request": {"subject": "هدوء البحر عند الفجر", "meter_id": "taweel", "rawi": "ر", "bayt_count": 2}
+    }
+  ]
+}

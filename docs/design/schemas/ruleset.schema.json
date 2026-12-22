@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.arabic-poetry.invalid/v1/ruleset.schema.json",
+  "title": "Meter grammar (rules/meters*.yaml)",
+  "type": "object",
+  "required": ["schema_version", "ruleset_id", "ruleset_revision", "status", "supports_tadwir", "feet", "meters", "tasri", "consistency"],
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "ruleset_id": {"type": "string"},
+    "ruleset_revision": {"type": "string"},
+    "status": {"enum": ["draft_requires_prosodist_signoff", "signed_off"]},
+    "supports_tadwir": {"const": false},
+    "feet": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["arabic", "pattern"],
+        "properties": {
+          "arabic": {"type": "string"},
+          "pattern": {"type": "string", "pattern": "^[01]+$"},
+          "of": {"type": "string"},
+          "variation": {"oneOf": [{"type": "string"}, {"type": "array", "items": {"type": "string"}}]}
+        }
+      }
+    },
+    "meters": {
+      "type": "object",
+      "propertyNames": {"$ref": "common.schema.json#/$defs/meter_id"},
+      "additionalProperties": {
+        "type": "object",
+        "required": ["arabic", "form", "hashw", "arud", "darb", "families"],
+        "properties": {
+          "arabic": {"type": "string"},
+          "form": {"const": "full"},
+          "hashw": {"type": "array", "items": {"type": "array", "items": {"type": "string"}, "minItems": 1}},
+          "arud": {"type": "object", "additionalProperties": {"type": "object", "required": ["feet"], "properties": {"feet": {"type": "array", "items": {"type": "string"}, "minItems": 1}}}},
+          "darb": {"type": "object", "additionalProperties": {"type": "object", "required": ["feet"], "properties": {"feet": {"type": "array", "items": {"type": "string"}, "minItems": 1}}}},
+          "families": {"type": "object", "propertyNames": {"$ref": "common.schema.json#/$defs/family_id"}, "additionalProperties": {"type": "object", "required": ["arud", "darb"]}}
+        }
+      }
+    },
+    "tasri": {"type": "object", "required": ["first_bayt_arud_may_follow_darb"]},
+    "consistency": {"type": "object", "required": ["one_family_per_poem"]}
+  }
+}

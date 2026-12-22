@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.arabic-poetry.invalid/v1/qualification-record.schema.json",
+  "title": "Qualification display record",
+  "description": "One display shown to prosody readers. adjudicated_truth is filled only after labels are sealed; checker outcomes live in the qualification run, never here.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "item_id", "set", "requested_meter", "requested_rawi", "checks", "cluster_id", "source_poem_ref", "poet_id", "display_text", "vocalization_condition", "perturbation", "intended_truth", "adjudicated_truth", "primary_for"],
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "item_id": {"$ref": "common.schema.json#/$defs/item_id"},
+    "set": {"enum": ["calibration", "qualification", "diagnostic"]},
+    "requested_meter": {"$ref": "common.schema.json#/$defs/meter_id"},
+    "requested_rawi": {"$ref": "common.schema.json#/$defs/rawi"},
+    "checks": {"type": "array", "items": {"enum": ["meter", "rawi"]}, "minItems": 1, "uniqueItems": true},
+    "cluster_id": {"$ref": "common.schema.json#/$defs/cluster_id"},
+    "source_poem_ref": {"type": "string"},
+    "poet_id": {"type": "string"},
+    "display_text": {"type": "string", "description": "Canonical display bytes: halves joined by ' || ', bayts by LF, no terminal LF."},
+    "vocalization_condition": {"$ref": "common.schema.json#/$defs/vocalization_condition"},
+    "perturbation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "description"],
+      "properties": {
+        "kind": {"enum": ["none", "broken_foot", "other_meter", "wrong_rawi", "malformed", "unsupported_boundary", "mark_change"]},
+        "description": {"type": "string"}
+      }
+    },
+    "intended_truth": {"type": "object", "additionalProperties": {"enum": ["valid", "invalid"]}, "propertyNames": {"enum": ["meter", "rawi"]}},
+    "adjudicated_truth": {"type": "object", "additionalProperties": {"enum": ["valid", "invalid", "unresolved"]}, "propertyNames": {"enum": ["meter", "rawi"]}},
+    "primary_for": {"type": "array", "items": {"type": "string", "pattern": "^(meter|rawi):(valid|invalid)$"}, "uniqueItems": true, "description": "Truth groups where this display is the cluster's single primary observation."}
+  }
+}

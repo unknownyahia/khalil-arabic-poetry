@@ -1,0 +1,154 @@
+# Parameter register. Every number or switch the code reads from configuration, with its status.
+#   fixed     design decision; changing it is a protocol amendment
+#   starting  starting value; calibrate on development data, then freeze at the named point
+#   measure   set from a measurement at the named freeze point
+#   decide    team or protocol decision at the named freeze point
+# `where` points to the spec section that uses it. Values in configs/ must match this file or cite an amendment.
+# `freeze` names a protocol state from 06 §4, or `split_frozen` (published split, 04 §6)
+# or `training_preflight` (the training attempt's preflight, 06 §8).
+schema_version: 1
+
+request:
+  meters:                    {value: [taweel, kamil], status: fixed, where: 08 §3}
+  rawi_inventory:            {value: [ب, د, ر, س, ع, ل, م, ن], status: fixed, where: 08 §3}
+  bayt_counts:               {value: [2, 4], status: fixed, where: 08 §3}
+  subject_max_code_points:   {value: 240, status: fixed, where: 08 §3}
+  subject_max_utf8_bytes:    {value: 960, status: fixed, where: 08 §3}
+  seed_max:                  {value: 9007199254740991, status: fixed, where: 08 §3}
+
+generation:
+  prompt_profile:            {value: arabic_zero_shot_v1, status: fixed, where: 02 §1}
+  stop_policy:               {value: requested_lines_blank_eos_v2, status: fixed, where: 02 §3}
+  k_pilot:                   {value: 4, status: fixed, where: 02 §2, note: "pilot and fallback"}
+  k_remedy:                  {value: 8, status: fixed, where: 06 §4, note: "first remedy, if funded"}
+  k_study:                   {value: null, status: decide, freeze: bridge_frozen, where: 06 §4}
+  max_prompt_tokens:         {value: 256, unit: tokens, status: starting, freeze: pilot_frozen, where: 02 §1}
+  max_new_tokens_per_slot:   {value: 256, unit: tokens, status: starting, freeze: pilot_frozen, where: 02 §2}
+  max_new_tokens_total:      {value: 1024, unit: tokens, status: starting, freeze: pilot_frozen, where: 02 §2, note: "2048 at K=8"}
+  temperature:               {value: 0.8, status: starting, freeze: pilot_frozen, where: 02 §2}
+  top_p:                     {value: 0.95, status: starting, freeze: pilot_frozen, where: 02 §2}
+  top_k:                     {value: 0, status: fixed, where: 02 §2}
+  repetition_penalty:        {value: 1.0, status: fixed, where: 02 §2}
+  line_guard_offset:         {value: 0, status: fixed, where: 02 §9, note: "1 only in the count-control diagnostic"}
+  generator_time_ms:         {value: null, unit: ms, status: measure, freeze: pilot_frozen, where: 02 §2}
+  arm_deadline_ms:           {value: null, unit: ms, status: measure, freeze: pilot_frozen, where: 02 §7, note: "reset from bridge evidence before final freeze"}
+  pre_seal_retries:          {value: 1, status: fixed, where: 02 §8}
+  selector_retries:          {value: 1, status: fixed, where: 02 §8}
+
+readiness:
+  prompts:                   {value: 8, status: fixed, where: DES §7, note: "4 per meter, both lengths"}
+  memory_max_share:          {value: 0.80, unit: fraction of capacity, status: fixed, where: DES §7}
+  deadline_s:                {value: null, unit: s, status: measure, freeze: pilot_frozen, where: DES §7}
+  device_capacity_bytes:     {value: null, unit: bytes, status: measure, freeze: pilot_frozen, where: DES §7}
+
+verifier:
+  ruleset:                   {value: classical-two-meter draft-1, status: decide, freeze: qualification_frozen, where: 03 §1, note: "prosodist sign-off"}
+  supports_tadwir:           {value: false, status: fixed, where: 03 §3}
+  provider:                  {value: null, status: decide, freeze: qualification_frozen, where: 03 §5, note: "camel_mle or camel_bert_msa, chosen on calibration data"}
+  window_per_token:          {value: 4, status: starting, freeze: qualification_frozen, where: 03 §5}
+  retrieval_bound:           {value: 32, status: starting, freeze: qualification_frozen, where: 03 §5}
+  paths_per_half:            {value: 16, status: starting, freeze: qualification_frozen, where: 03 §6}
+  spelling_map:              {value: spelling-map-v1, status: decide, freeze: qualification_frozen, where: 03 §5}
+  unvocalized_below:         {value: 0.05, status: starting, freeze: qualification_frozen, where: 03 §8}
+  full_from:                 {value: 0.30, status: starting, freeze: qualification_frozen, where: 03 §8}
+  subject_ranker:            {value: intfloat/multilingual-e5-small, status: fixed, where: 03 §10, note: "pinned revision; fixed cosine in the pilot"}
+  ranker_max_tokens:         {value: 512, unit: tokens, status: fixed, where: 03 §10}
+  verifier_deadline_ms:      {value: null, unit: ms, status: measure, freeze: pilot_frozen, where: 02 §7}
+
+copy_policy:                 # full profile only; absent in the pilot
+  long_span_min_bayts:       {value: 1, status: starting, freeze: bridge_frozen, where: 03 §11}
+  long_span_similarity:      {value: 0.90, status: starting, freeze: bridge_frozen, where: 03 §11}
+  near_duplicate_similarity: {value: 0.85, status: starting, freeze: bridge_frozen, where: 05 §7}
+  investigation_margin:      {value: null, unit: proportion points, status: decide, freeze: final_frozen, where: 05 §7}
+
+qualification:
+  valid_displays:            {value: 30, status: fixed, where: 05 §1, note: "per meter, shared by both checks"}
+  invalid_meter_displays:    {value: 46, status: fixed, where: 05 §1, note: "34 broken-foot + 12 other-meter"}
+  invalid_rawi_displays:     {value: 46, status: fixed, where: 05 §1}
+  calibration_clusters:      {value: 12, status: fixed, where: 05 §1, note: "per meter"}
+  valid_pass_min:            {value: 0.80, status: fixed, where: 05 §1}
+  false_accept_max:          {value: 0.05, status: fixed, where: 05 §1}
+  cp_upper_max:              {value: 0.10, status: fixed, where: 05 §1, note: "one-sided 95% Clopper-Pearson"}
+  min_valid_per_condition:   {value: 3, status: fixed, where: 05 §1}
+  gated_condition_share:     {value: 0.25, status: fixed, where: 05 §1}
+  survey_draws:              {value: "8 prompts x 4 draws per checkpoint", status: fixed, where: 05 §1}
+  poet_cap:                  {value: 0.5, unit: share of a meter's clusters, status: fixed, where: 05 §1}
+
+pilot:
+  requests:                  {value: 40, status: fixed, where: DES §7, note: "half per meter"}
+  audited_pools:             {value: 10, status: fixed, where: 05 §3, note: "5 per meter"}
+  verdict_sample_cap:        {value: 8, status: starting, freeze: pilot_frozen, where: 05 §3, note: "per disposition per run"}
+  literary_raters:           {value: 2, status: fixed, where: DES §7}
+  scarcity_max_present:      {value: 1, status: fixed, where: 05 §3}
+  min_eligible_pool_share:   {value: null, status: decide, freeze: pilot_frozen, where: DES §7}
+  lora_remedy_max_steps:     {value: 100, status: starting, freeze: remedy_frozen, where: 06 §4}
+  lora_remedy_max_tokens:    {value: 100000, status: starting, freeze: remedy_frozen, where: 06 §4}
+  feasibility_ceiling:       {value: null, status: decide, freeze: pilot_frozen, where: 06 §4, note: "new requests, reviewer-hours, compute"}
+
+data:
+  normalization:             {value: nfc-v1, status: fixed, where: 04 §3}
+  matching:                  {value: match-v1, status: starting, freeze: split_frozen, where: 04 §3}
+  shingle_length:            {value: 5, unit: code points, status: starting, freeze: split_frozen, where: 04 §6}
+  minhash_permutations:      {value: 128, status: starting, freeze: split_frozen, where: 04 §6}
+  minhash_bands:             {value: 32, status: starting, freeze: split_frozen, where: 04 §6}
+  minhash_rows:              {value: 4, status: starting, freeze: split_frozen, where: 04 §6}
+  rare_bayt_max_df:          {value: 5, status: starting, freeze: split_frozen, where: 04 §6}
+  max_candidates_per_record: {value: 200, status: starting, freeze: split_frozen, where: 04 §6}
+  accept_alternate_edition:  {value: 0.90, status: starting, freeze: split_frozen, where: 04 §6}
+  accept_excerpt_run:        {value: 3, unit: bayts, status: starting, freeze: split_frozen, where: 04 §6}
+  accept_excerpt_share:      {value: 0.5, status: starting, freeze: split_frozen, where: 04 §6}
+  bayt_match_similarity:     {value: 0.85, status: starting, freeze: split_frozen, where: 04 §6}
+  review_similarity_floor:   {value: 0.60, status: starting, freeze: split_frozen, where: 04 §6}
+  bridge_review_component:   {value: 50, unit: poems, status: starting, freeze: split_frozen, where: 04 §6}
+  split_targets:             {value: {train: 0.90, validation: 0.05, test: 0.05}, unit: share of bayts, status: decide, freeze: split_frozen, where: 04 §6}
+  holdout_poets:             {value: null, status: decide, freeze: split_frozen, where: 04 §6}
+  subject_review_sample:     {value: 100, status: fixed, where: 04 §5}
+  subject_double_read:       {value: 0.20, status: fixed, where: 04 §5}
+  subject_accept_score:      {value: 4, status: fixed, where: 04 §5}
+  subject_batch_approval:    {value: 0.90, status: fixed, where: 04 §5}
+
+training:
+  excerpt_policy:            {value: excerpt-v1, status: starting, freeze: training_preflight, where: 07 §1}
+  lora_rank:                 {value: 8, status: starting, freeze: training_preflight, where: 07 §4}
+  lora_alpha:                {value: 16, status: starting, freeze: training_preflight, where: 07 §4}
+  lora_dropout:              {value: 0.05, status: starting, freeze: training_preflight, where: 07 §4}
+  learning_rate:             {value: 0.0001, status: starting, freeze: training_preflight, where: 07 §4}
+  weight_decay:              {value: 0.0, status: starting, freeze: training_preflight, where: 07 §4}
+  warmup_share:              {value: 0.03, status: starting, freeze: training_preflight, where: 07 §4}
+  min_lr_share:              {value: 0.10, status: starting, freeze: training_preflight, where: 07 §4}
+  max_grad_norm:             {value: 1.0, status: starting, freeze: training_preflight, where: 07 §4}
+  microbatch_size:           {value: null, status: measure, freeze: training_preflight, where: 07 §3}
+  grad_accum:                {value: null, status: measure, freeze: training_preflight, where: 07 §3}
+  max_train_context:         {value: null, unit: tokens, status: measure, freeze: training_preflight, where: 07 §1}
+  validate_every:            {value: null, unit: updates, status: decide, freeze: training_preflight, where: 07 §5}
+  patience:                  {value: 3, unit: validations, status: starting, freeze: training_preflight, where: 07 §5}
+  checkpoint_every:          {value: null, unit: updates, status: decide, freeze: training_preflight, where: 07 §6}
+  training_seeds:            {value: 3, status: decide, freeze: training_preflight, where: 07 §4, note: "when resourced"}
+  resume_tolerance_cpu:      {value: 1.0e-6, status: fixed, where: 07 §7}
+
+evaluation:
+  literary_raters:           {value: 3, status: fixed, where: 05 §4, note: "plus 1 reserve"}
+  prosody_readers:           {value: 2, status: fixed, where: 05 §4, note: "plus 1 adjudicator"}
+  subject_threshold:         {value: 4.0, status: fixed, where: 05 §5}
+  bootstrap_replicates:      {value: 10000, status: fixed, where: 05 §6}
+  practical_gain:            {value: 0.10, unit: proportion points, status: fixed, where: 05 §6}
+  literary_noninferiority:   {value: -0.25, unit: score points, status: fixed, where: 05 §6}
+  min_usable_pairs:          {value: null, status: decide, freeze: final_frozen, where: 05 §6}
+  delivery_target:           {value: 0.80, status: starting, freeze: final_frozen, where: 05 §6, note: "draft; confirm on the bridge"}
+  latency_p95_ratio_max:     {value: 1.25, status: starting, freeze: final_frozen, where: 05 §6, note: "draft; confirm on the bridge"}
+  latency_p95_max_s:         {value: null, unit: s, status: measure, freeze: final_frozen, where: 05 §6}
+  cost_ceilings:             {value: null, status: decide, freeze: final_frozen, where: 05 §6, note: "tokens, memory, accelerator-hours, cost per 100 requests, study spend"}
+  panel_size:                {value: null, status: decide, freeze: final_frozen, where: 05 §4, note: "from the OC simulation; about 175-228 independent pairs at q=0.30"}
+  stratum_weights:           {value: null, status: decide, freeze: final_frozen, where: 05 §6}
+  oc_true_gains:             {value: [0.0, 0.10, 0.15], status: fixed, where: 05 §6}
+  reserve_cutoff:            {value: null, unit: days after dispatch, status: decide, freeze: final_frozen, where: 05 §4}
+  scoring_cutoff:            {value: null, unit: days after dispatch, status: decide, freeze: final_frozen, where: 05 §4}
+
+seeds:                       # recorded once, in the protocol state that freezes them
+  experiment_seed:           {status: decide, freeze: pilot_frozen, where: 01 §4}
+  protocol_seed:             {status: decide, freeze: pilot_frozen, where: 01 §4}
+  split_seed:                {status: decide, freeze: split_frozen, where: 01 §4}
+  review_seed:               {status: decide, freeze: pilot_frozen, where: 05 §4}
+  training_seed:             {status: decide, freeze: training_preflight, where: 07 §3}
+  analysis_seed:             {status: decide, freeze: final_frozen, where: 05 §6}
+  oc_simulation_seed:        {status: decide, freeze: final_frozen, where: 05 §6}

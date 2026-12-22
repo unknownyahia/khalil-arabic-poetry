@@ -1,0 +1,128 @@
+{
+ "note": "External causes: host_preempted, host_lost, storage_unavailable, operator_abort. At most one pre-seal retry per work item and one selector retry per arm. The supervisor records the cause before anyone reads the output.",
+ "cases": [
+  {
+   "id": "pre_seal_preemption_retried",
+   "events": [
+    {
+     "attempt": 1,
+     "stage": "generation",
+     "interruption_cause": "host_preempted"
+    },
+    {
+     "attempt": 2,
+     "stage": "generation",
+     "result": "sealed"
+    }
+   ],
+   "expected": {
+    "included_attempt": 2,
+    "retry_allowed": true,
+    "seeds": "identical to attempt 1"
+   }
+  },
+  {
+   "id": "pre_seal_retries_exhausted",
+   "events": [
+    {
+     "attempt": 1,
+     "stage": "generation",
+     "interruption_cause": "host_lost"
+    },
+    {
+     "attempt": 2,
+     "stage": "generation",
+     "interruption_cause": "host_preempted"
+    }
+   ],
+   "expected": {
+    "included_attempt": 2,
+    "retry_allowed": false,
+    "pool": "sealed with interrupted slots recorded as worker_error",
+    "arm_outcomes": "typed failures by selector rules"
+   }
+  },
+  {
+   "id": "code_error_not_retried",
+   "events": [
+    {
+     "attempt": 1,
+     "stage": "generation",
+     "interruption_cause": "code_error"
+    }
+   ],
+   "expected": {
+    "included_attempt": 1,
+    "retry_allowed": false
+   }
+  },
+  {
+   "id": "oom_is_model_outcome",
+   "events": [
+    {
+     "attempt": 1,
+     "stage": "generation",
+     "interruption_cause": "out_of_memory"
+    }
+   ],
+   "expected": {
+    "included_attempt": 1,
+    "retry_allowed": false
+   }
+  },
+  {
+   "id": "selector_abort_retried_on_sealed_pool",
+   "events": [
+    {
+     "attempt": 1,
+     "stage": "selection",
+     "arm": "verified",
+     "interruption_cause": "operator_abort"
+    },
+    {
+     "attempt": 2,
+     "stage": "selection",
+     "arm": "verified",
+     "result": "completed"
+    }
+   ],
+   "expected": {
+    "included_attempt": 2,
+    "retry_allowed": true,
+    "pool": "same sealed digest",
+    "generation_elapsed_ms": "taken from the sealed pool",
+    "deadline": "same per-arm budget"
+   }
+  },
+  {
+   "id": "measured_deadline_miss_kept",
+   "events": [
+    {
+     "attempt": 1,
+     "stage": "selection",
+     "arm": "verified",
+     "result": "deadline_exceeded"
+    }
+   ],
+   "expected": {
+    "included_attempt": 1,
+    "retry_allowed": false,
+    "outcome": "deadline_exceeded"
+   }
+  },
+  {
+   "id": "unknown_cause_not_retried",
+   "events": [
+    {
+     "attempt": 1,
+     "stage": "generation",
+     "interruption_cause": "unknown"
+    }
+   ],
+   "expected": {
+    "included_attempt": 1,
+    "retry_allowed": false
+   }
+  }
+ ]
+}

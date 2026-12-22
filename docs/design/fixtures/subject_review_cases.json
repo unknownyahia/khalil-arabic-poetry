@@ -1,0 +1,33 @@
+{
+ "note": "Review min(100, batch size) proposals drawn by ascending derive_seed('subject_review_sample', batch_id=..., proposal_id=...). A proposal is accepted when its reviewed score is at least 4 of 5 and it adds no unsupported specifics. Approve the batch when at least 90% of reviewed proposals are accepted.",
+ "cases": [
+  {
+   "id": "large_batch_approved",
+   "batch_size": 640,
+   "reviewed": 100,
+   "accepted": 92,
+   "expected": "batch_approved"
+  },
+  {
+   "id": "large_batch_quarantined",
+   "batch_size": 640,
+   "reviewed": 100,
+   "accepted": 88,
+   "expected": "batch_quarantined"
+  },
+  {
+   "id": "small_batch_all_reviewed",
+   "batch_size": 40,
+   "reviewed": 40,
+   "accepted": 36,
+   "expected": "batch_approved"
+  },
+  {
+   "id": "boundary_exactly_90",
+   "batch_size": 300,
+   "reviewed": 100,
+   "accepted": 90,
+   "expected": "batch_approved"
+  }
+ ]
+}

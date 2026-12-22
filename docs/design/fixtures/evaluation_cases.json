@@ -1,0 +1,143 @@
+{
+ "note": "Expected values were computed by a throwaway reference implementation and must be reproduced exactly by the real code. Aggregate: median of three, midpoint of exactly two (not rounded), missing below two. Joint outcome precedence: delivery, length, formal defect, formal indeterminate, annotation missing, subject below 4.",
+ "aggregation": [
+  {
+   "ratings": [
+    3,
+    4,
+    5
+   ],
+   "aggregate": 4.0
+  },
+  {
+   "ratings": [
+    4,
+    4,
+    2
+   ],
+   "aggregate": 4.0
+  },
+  {
+   "ratings": [
+    3,
+    4
+   ],
+   "aggregate": 3.5
+  },
+  {
+   "ratings": [
+    3,
+    5
+   ],
+   "aggregate": 4.0
+  },
+  {
+   "ratings": [
+    5
+   ],
+   "aggregate": null
+  },
+  {
+   "ratings": [],
+   "aggregate": null
+  }
+ ],
+ "joint_outcomes": [
+  {
+   "id": "success",
+   "served": true,
+   "length_ok": true,
+   "meter": "valid",
+   "rawi": "valid",
+   "subject_ratings": [
+    4,
+    5,
+    3
+   ],
+   "expected": "joint_success"
+  },
+  {
+   "id": "undelivered",
+   "served": false,
+   "length_ok": null,
+   "meter": "not_applicable",
+   "rawi": "not_applicable",
+   "subject_ratings": [],
+   "expected": "delivery_failure"
+  },
+  {
+   "id": "wrong_count",
+   "served": true,
+   "length_ok": false,
+   "meter": "valid",
+   "rawi": "valid",
+   "subject_ratings": [
+    5,
+    5,
+    5
+   ],
+   "expected": "length_failure"
+  },
+  {
+   "id": "meter_defect",
+   "served": true,
+   "length_ok": true,
+   "meter": "invalid",
+   "rawi": "valid",
+   "subject_ratings": [
+    5,
+    5,
+    5
+   ],
+   "expected": "formal_defect"
+  },
+  {
+   "id": "rawi_unresolved",
+   "served": true,
+   "length_ok": true,
+   "meter": "valid",
+   "rawi": "indeterminate",
+   "subject_ratings": [
+    5,
+    5,
+    5
+   ],
+   "expected": "formal_indeterminate"
+  },
+  {
+   "id": "subject_midpoint_fail",
+   "served": true,
+   "length_ok": true,
+   "meter": "valid",
+   "rawi": "valid",
+   "subject_ratings": [
+    3,
+    4
+   ],
+   "expected": "subject_below_threshold"
+  },
+  {
+   "id": "subject_midpoint_pass",
+   "served": true,
+   "length_ok": true,
+   "meter": "valid",
+   "rawi": "valid",
+   "subject_ratings": [
+    3,
+    5
+   ],
+   "expected": "joint_success"
+  },
+  {
+   "id": "subject_missing",
+   "served": true,
+   "length_ok": true,
+   "meter": "valid",
+   "rawi": "valid",
+   "subject_ratings": [
+    4
+   ],
+   "expected": "annotation_missing"
+  }
+ ]
+}

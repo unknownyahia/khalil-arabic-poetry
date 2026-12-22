@@ -1,0 +1,137 @@
+{
+ "note": "Expected values were computed by a throwaway reference implementation and must be reproduced exactly by the real code. Upper bound: scipy.stats.beta.ppf(0.95, x+1, n-x), or 1 when x = n. Abstentions on valid displays count as non-passes; abstentions on invalid displays are not false accepts.",
+ "clopper_pearson": [
+  {
+   "false_accepts": 0,
+   "n": 28,
+   "upper_95": 0.101466
+  },
+  {
+   "false_accepts": 0,
+   "n": 29,
+   "upper_95": 0.098145
+  },
+  {
+   "false_accepts": 1,
+   "n": 45,
+   "upper_95": 0.101134
+  },
+  {
+   "false_accepts": 1,
+   "n": 46,
+   "upper_95": 0.099024
+  },
+  {
+   "false_accepts": 2,
+   "n": 60,
+   "upper_95": 0.101236
+  },
+  {
+   "false_accepts": 2,
+   "n": 61,
+   "upper_95": 0.099635
+  },
+  {
+   "false_accepts": 3,
+   "n": 75,
+   "upper_95": 0.100146
+  },
+  {
+   "false_accepts": 3,
+   "n": 76,
+   "upper_95": 0.09887
+  }
+ ],
+ "cases": [
+  {
+   "id": "meets_all",
+   "input": {
+    "valid_n": 30,
+    "valid_pass": 25,
+    "valid_abstain": 3,
+    "valid_fail": 2,
+    "invalid_n": 46,
+    "false_accepts": 1
+   },
+   "expected": {
+    "valid_pass_rate": 0.833333,
+    "false_accept_rate": 0.021739,
+    "cp_upper_95": 0.099024,
+    "gates": {
+     "valid_pass_ge_0.80": true,
+     "false_accept_rate_le_0.05": true,
+     "cp_upper_le_0.10": true
+    },
+    "decision": "qualified"
+   }
+  },
+  {
+   "id": "one_fa_in_45_fails_bound",
+   "input": {
+    "valid_n": 30,
+    "valid_pass": 27,
+    "invalid_n": 45,
+    "false_accepts": 1
+   },
+   "expected": {
+    "valid_pass_rate": 0.9,
+    "false_accept_rate": 0.022222,
+    "cp_upper_95": 0.101134,
+    "gates": {
+     "valid_pass_ge_0.80": true,
+     "false_accept_rate_le_0.05": true,
+     "cp_upper_le_0.10": false
+    },
+    "decision": "not_qualified"
+   }
+  },
+  {
+   "id": "abstentions_sink_valid_rate",
+   "input": {
+    "valid_n": 30,
+    "valid_pass": 23,
+    "valid_abstain": 7,
+    "invalid_n": 46,
+    "false_accepts": 0
+   },
+   "expected": {
+    "valid_pass_rate": 0.766667,
+    "false_accept_rate": 0.0,
+    "cp_upper_95": 0.063049,
+    "gates": {
+     "valid_pass_ge_0.80": false,
+     "false_accept_rate_le_0.05": true,
+     "cp_upper_le_0.10": true
+    },
+    "decision": "not_qualified"
+   }
+  },
+  {
+   "id": "unvocalized_stratum_fails",
+   "input": {
+    "valid_n": 30,
+    "valid_pass": 25,
+    "invalid_n": 46,
+    "false_accepts": 0,
+    "gated_strata": {
+     "unvocalized": {
+      "valid_n": 18,
+      "valid_pass": 14
+     }
+    }
+   },
+   "expected": {
+    "valid_pass_rate": 0.833333,
+    "false_accept_rate": 0.0,
+    "cp_upper_95": 0.063049,
+    "gates": {
+     "valid_pass_ge_0.80": true,
+     "false_accept_rate_le_0.05": true,
+     "cp_upper_le_0.10": true,
+     "valid_pass_unvocalized_ge_0.80": false
+    },
+    "decision": "not_qualified"
+   }
+  }
+ ]
+}

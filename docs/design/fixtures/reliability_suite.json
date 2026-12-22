@@ -1,0 +1,100 @@
+{
+ "note": "Every case is rejected before any pool exists: CLI exit 2, API 422 with the code shown. Check order: JSON syntax and duplicates, unknown or missing fields, types (JSON integer tokens only), subject rules, meter, rawī, length, seed. A context overflow found after rendering returns input.context_overflow.",
+ "cases": [
+  {
+   "id": "invalid_json",
+   "body": "{\"subject\": \"بحر\"",
+   "expected_code": "input.invalid_json"
+  },
+  {
+   "id": "duplicate_key",
+   "body": "{\"subject\":\"بحر\",\"subject\":\"ليل\",\"meter_id\":\"taweel\",\"rawi\":\"ر\",\"bayt_count\":2}",
+   "expected_code": "input.invalid_json"
+  },
+  {
+   "id": "missing_subject",
+   "body": "{\"meter_id\":\"taweel\",\"rawi\":\"ر\",\"bayt_count\":2}",
+   "expected_code": "input.missing_field"
+  },
+  {
+   "id": "unknown_field",
+   "body": "{\"subject\":\"بحر\",\"meter_id\":\"taweel\",\"rawi\":\"ر\",\"bayt_count\":2,\"k\":8}",
+   "expected_code": "input.unknown_field"
+  },
+  {
+   "id": "latin_subject",
+   "body": "{\"subject\":\"sea\",\"meter_id\":\"taweel\",\"rawi\":\"ر\",\"bayt_count\":2}",
+   "expected_code": "input.invalid_subject"
+  },
+  {
+   "id": "subject_control",
+   "body": "{\"subject\":\"بحر\\u0007\",\"meter_id\":\"taweel\",\"rawi\":\"ر\",\"bayt_count\":2}",
+   "expected_code": "input.invalid_subject"
+  },
+  {
+   "id": "subject_bidi_control",
+   "body": "{\"subject\":\"بحر\\u202e\",\"meter_id\":\"taweel\",\"rawi\":\"ر\",\"bayt_count\":2}",
+   "expected_code": "input.invalid_subject"
+  },
+  {
+   "id": "subject_surrounding_space",
+   "body": "{\"subject\":\" بحر\",\"meter_id\":\"taweel\",\"rawi\":\"ر\",\"bayt_count\":2}",
+   "expected_code": "input.invalid_subject"
+  },
+  {
+   "id": "subject_not_nfc",
+   "body": "{\"subject\": \"أمل\", \"meter_id\": \"taweel\", \"rawi\": \"ر\", \"bayt_count\": 2}",
+   "expected_code": "input.not_nfc"
+  },
+  {
+   "id": "subject_241_code_points",
+   "body": "{\"subject\": \"ببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببببب\", \"meter_id\": \"taweel\", \"rawi\": \"ر\", \"bayt_count\": 2}",
+   "expected_code": "input.subject_too_long"
+  },
+  {
+   "id": "unsupported_meter",
+   "body": "{\"subject\":\"بحر\",\"meter_id\":\"basit\",\"rawi\":\"ر\",\"bayt_count\":2}",
+   "expected_code": "input.unsupported_meter"
+  },
+  {
+   "id": "disallowed_rawi",
+   "body": "{\"subject\":\"بحر\",\"meter_id\":\"taweel\",\"rawi\":\"ه\",\"bayt_count\":2}",
+   "expected_code": "input.unsupported_rawi"
+  },
+  {
+   "id": "multi_letter_rawi",
+   "body": "{\"subject\":\"بحر\",\"meter_id\":\"taweel\",\"rawi\":\"بر\",\"bayt_count\":2}",
+   "expected_code": "input.unsupported_rawi"
+  },
+  {
+   "id": "length_3",
+   "body": "{\"subject\":\"بحر\",\"meter_id\":\"taweel\",\"rawi\":\"ر\",\"bayt_count\":3}",
+   "expected_code": "input.unsupported_length"
+  },
+  {
+   "id": "length_string",
+   "body": "{\"subject\":\"بحر\",\"meter_id\":\"taweel\",\"rawi\":\"ر\",\"bayt_count\":\"2\"}",
+   "expected_code": "input.invalid_type"
+  },
+  {
+   "id": "length_boolean",
+   "body": "{\"subject\":\"بحر\",\"meter_id\":\"taweel\",\"rawi\":\"ر\",\"bayt_count\":true}",
+   "expected_code": "input.invalid_type"
+  },
+  {
+   "id": "length_float_token",
+   "body": "{\"subject\":\"بحر\",\"meter_id\":\"taweel\",\"rawi\":\"ر\",\"bayt_count\":2.0}",
+   "expected_code": "input.invalid_type"
+  },
+  {
+   "id": "seed_negative",
+   "body": "{\"subject\":\"بحر\",\"meter_id\":\"taweel\",\"rawi\":\"ر\",\"bayt_count\":2,\"seed\":-1}",
+   "expected_code": "input.invalid_seed"
+  },
+  {
+   "id": "seed_too_large",
+   "body": "{\"subject\":\"بحر\",\"meter_id\":\"taweel\",\"rawi\":\"ر\",\"bayt_count\":2,\"seed\":9007199254740992}",
+   "expected_code": "input.invalid_seed"
+  }
+ ]
+}
