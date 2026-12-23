@@ -104,20 +104,52 @@ def take_window(forms: list[Form], n: int) -> tuple[list[Form], bool]:
     return kept, False
 
 
+def fully_marked(word: str) -> bool:
+    """Every consonant carries a written vowel, tanwīn or sukūn. Long-vowel letters, a word-initial alif (hamzat
+    al-waṣl) and the article's lām are exempt, because their reading follows from the rest (D-0027)."""
+    us = units(word)
+    if not us:
+        return False
+    for i, u in enumerate(us):
+        if u.vowel or u.tanwin or u.sukun:
+            continue
+        prev = us[i - 1] if i else None
+        if i == 0 and u.ch in ("ا", "ٱ"):
+            continue
+        if u.ch == "ل" and prev is not None and prev.ch in ("ا", "ٱ") and (i == 1 or (i == 2 and us[0].vowel)):
+            continue
+        if u.ch in "اى" and i > 0:
+            continue
+        if u.ch == "و" and prev is not None and prev.vowel == "\u064f":
+            continue
+        if u.ch == "ي" and prev is not None and prev.vowel == "\u0650":
+            continue
+        return False
+    return True
+
+
 def propose_readings(half: str, provider: Provider, profile: Profile) -> list[WordCandidates]:
+    """Readings per word. A fully marked word is read as written: its marks are binding and fix every position,
+    so the provider is not needed for it (D-0027). Other words take the provider's agreeing analyses."""
     words = segment(unicodedata.normalize("NFC", half))
     ranked = provider.analyses([strip_marks(w) for w, _ in words], profile.retrieval_bound)
     out = []
     for (w, start), analyses in zip(words, ranked):
+        if fully_marked(w):
+            out.append(WordCandidates(w, start, [Form(unicodedata.normalize("NFC", w), 0, 1.0)], True))
+            continue
         forms, seen = [], set()
-        for rank, (diac, score) in enumerate(analyses):
+        # a provider may return (reading, score) or (reading, score, analysis index) when one analysis gives
+        # several readings; the bound is about analyses
+        n_analyses = len({a[2] for a in analyses}) if analyses and len(analyses[0]) == 3 else len(analyses)
+        for rank, (diac, score, *_) in enumerate(analyses):
             d = unicodedata.normalize("NFC", diac)
             if not same_letters(d, w) or not agrees_with_marks(d, w) or d in seen:
                 continue
             seen.add(d)
             forms.append(Form(d, rank, score))
         window, cut = take_window(forms, profile.window_per_token)
-        hit_bound = len(analyses) >= profile.retrieval_bound
+        hit_bound = n_analyses >= profile.retrieval_bound
         complete = not cut and not (hit_bound and (len(window) < profile.window_per_token
                                                    or (window and analyses[-1][1] == window[-1].score)))
         reason = None if window else ("vocalization.no_analysis" if not analyses else "vocalization.conflicting_marks")

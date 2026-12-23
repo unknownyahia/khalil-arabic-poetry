@@ -48,6 +48,7 @@ Status:
 | P-0026 | 04 §3 and 08 §2 gave a digest mismatch in `data prepare` different exit codes | guarded | Claude (reading 08 §2 while wiring the command) |
 | P-0027 | A half trimmed at both ends got one repair row whose spans covered the whole half | guarded | slice 2's prepare test |
 | P-0028 | Two fixtures said their values were computed, but the scansion segments and rawī answers were typed by hand, and two rule lists broke their own convention | guarded | building the prosodic writer (slice 3) |
+| P-0029 | The verifier was designed and tested only on full, hand-written readings; the real provider's readings leave positions unmarked | guarded | the first run with CAMeL Tools (slice 3b) |
 
 ## P-0001: A digest in the design package was typed by hand, not computed
 
@@ -96,6 +97,8 @@ Status:
 **Push through.** The statement was corrected before the first commit. Counted again on 23 December: the 5 files hold 707 bayts, and none has a source split marker (tatwīl or a hyphen at the edge of a half). Unmarked tadwīr cannot be counted mechanically and needs a reader.
 
 **Never again.** The evidence rule in `CLAUDE.md`.
+
+**Recurrence, 23 December 2026, 08:53.** In `docs/measurements/estimates.md`, the lesson for slice 3 said the estimate was close, while the same row's ratio was 0.43. The lesson was written in the same edit that computed the ratio, before the ratio was read. Corrected in place with a note. Design: write a conclusion about a measurement only after printing the measurement.
 
 ## P-0004: The improved design kept a stale stop-policy name
 
@@ -502,3 +505,19 @@ Correction, 23 December 2026, 07:20: the first fix had a Windows fallback that k
 **Push through.** The generator is corrected and both fixtures regenerated; only those two files changed, and the manifest is refreshed. All 13 segments, the 20 rule examples from 03 §4's table and all 10 rawī cases pass. Where else typed expectations live, from a read of the generators on 23 Dec: `attempt_inclusion_cases.json` (descriptive), `subject_review_cases.json` (two counts against a fixed rule), the negative cases of `canonical_json.json`, and `reliability_suite.json` (codes from 08 §3). Each is checked by its slice 1 or 2 tests.
 
 **Never again.** `tests/verification/test_prosody.py` (`test_fixture_segments`: writing, pattern and rule list of every segment) and `tests/verification/test_rawi.py` (every binding field of every rawī case), run by `check:unit-tests`. With the old rule list for `وَالْحَقُّ` restored in the fixture, the first fails (replayed 23 Dec).
+
+## P-0029: The verifier was designed and tested only on full, hand-written readings; the real provider's readings leave positions unmarked
+
+- Status: guarded
+- Found: 23 December 2026, between 08:48 and 08:51 (clock readings before and after the run), by the first run of the verifier with CAMeL Tools
+- Area: `docs/design/03-verifier.md` §5, `src/arabic_poetry/verification/`
+
+**Identify.** With CAMeL Tools 1.6.0 (calima-msa-r13, MLE), the worked example came out `uncertain` from its vocalized text and `fail` from its bare text, although 03 §13 scans it as الطويل. The provider's `diac` leaves the article's lām unmarked and the sun letter after it without shadda, drops the fatha before a long alif, and gives no case or mood ending where the analysis leaves them undefined. Unknown words come back with no marks at all. Its analyses also lack forms the poet wrote: only يَنْصُر and يُنَصِّر for ينصر, not the passive يُنْصَرُ, and only proper-noun readings for أيان. The binding-mark rule then refused every analysis of fully vocalized words, and the writer read unmarked letters as sākin. The first full run over the Shawqi files then showed two more writer gaps: a wāw or yāʾ before a long alif was read as a diphthong, and a waṣl alif whose vowel the provider wrote was not dropped.
+
+**Diagnose.** 03 §5 and 03 §6 were written from the provider's documentation, and every test used readings typed by hand in full (P-0028). Nothing ran the real provider before the design was relied on. The class: a component specified and tested against an imagined input instead of the real one, which rule 4 in `CLAUDE.md` exists to prevent.
+
+**Design.** Complete each provider reading from the analysis's own features before the binding-mark rule, and read a fully marked word as written (D-0027). Fix the two writer gaps. Measure on real verse and record the result, rather than tune rules that a prosodist must sign off. Rejected: keeping 03 §5 strict (abstains on correct verse) and expanding every unmarked position (too many readings).
+
+**Push through.** `camel.complete` and `readings.fully_marked` are in place, and 03 §5 describes both. The worked example passes with the real provider. Over the Shawqi files, Ahmed02 under الطويل went from 1 pass, 42 fails and 217 uncertain to 2, 28 and 230 (`docs/measurements/2026-12-23-verifier-shawqi-camel-mle.md`). The verifier is still far from the 0.80 gate; that is open calibration work, not part of this fix. Where else the class could strike: the model runner and the parser will meet real model output in slice 4; the Kaggle notebook already measures real training on the target GPUs.
+
+**Never again.** `tests/verification/test_camel_completion.py` (recorded CAMeL outputs, run on every push; and the worked example with the real provider wherever it is installed) and `tests/verification/test_prosody.py` (the two writer gaps), run by `check:unit-tests`. With the old diphthong rule restored, the prosody test fails (replayed 23 Dec).

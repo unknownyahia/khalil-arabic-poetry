@@ -86,6 +86,8 @@ def propose_readings(half_text, provider, profile) -> list[WordCandidates]:
 - `take_window`: keep the first `window_per_token` distinct forms, then any further forms whose score equals the last kept score. Sort equal scores by the NFC form string.
 - `window_closed` is false when the provider returned exactly `retrieval_bound` analyses and the window could still grow, or when ties were cut.
 - The requested meter and rawī never enter the provider call, filters or ranking.
+- **Completing provider readings.** A provider's reading is made explicit before the binding-mark rule (P-0029). For CAMeL Tools: the article's lām takes sukūn before a moon letter and the sun letter after it takes shadda; a consonant before a long alif takes fatha; where the analysis leaves case or mood undefined (`cas` or `mod` = `u`), every plausible ending becomes its own reading (nouns: the three vowels, and the three tanwīns when indefinite and without an enclitic; imperfect verbs: ḍamma, fatha, sukūn); an uninflected word's unmarked end is sākin; an analysis with no mark at all is a back-off guess and gives no reading.
+- **Fully marked words.** A word whose every consonant carries a written vowel, tanwīn or sukūn (long-vowel letters, a word-initial alif and the article's lām exempt) is read as written; the provider is consulted only for words with open positions (D-0027).
 - Choose between the two providers on the calibration set only (DES §16) and freeze the choice, `window_per_token`, `retrieval_bound` and `paths_per_half` before qualification.
 
 ## 6. From readings to patterns

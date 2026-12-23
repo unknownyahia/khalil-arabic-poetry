@@ -44,18 +44,28 @@ def test_wrong_rawi_and_wrong_meter_fail():
 
 
 def test_binding_mark_rule():
-    wrong = SADR.replace("بِسَيْفِكَ", "بِسَيِفِكَ")
+    partial = SADR.replace("بِسَيْفِكَ", "بِسَيِفك")                          # kasra written on the yāʾ, ending open
     table = dict(TABLE)
-    out = V.verify([(wrong, AJUZ)], "taweel", "ب", Fixed(table), PROFILE)     # no analysis carries the kasra
+    out = V.verify([(partial, AJUZ)], "taweel", "ب", Fixed(table), PROFILE)   # no analysis carries the kasra
     assert out["meter"] == {"outcome": "uncertain", "reasons": ["vocalization.conflicting_marks"]}
     table["بسيفك"] = [("بِسَيْفِكَ", 0.9), ("بِسَيِفِكَ", 0.1)]                 # one does: the scansion fails
-    out = V.verify([(wrong, AJUZ)], "taweel", "ب", Fixed(table), PROFILE)
+    out = V.verify([(partial, AJUZ)], "taweel", "ب", Fixed(table), PROFILE)
     assert out["meter"] == {"outcome": "fail", "reasons": ["meter.no_allowed_pattern"]}
+
+
+def test_a_fully_marked_word_is_read_as_written():
+    """D-0027: the written marks fix every position, so no provider analysis is needed, and a wrong mark fails."""
+    no_provider = Fixed({})
+    assert V.verify([(SADR, AJUZ)], "taweel", "ب", no_provider, PROFILE)["eligible"] == "yes"
+    wrong = SADR.replace("بِسَيْفِكَ", "بِسَيِفِكَ")
+    out = V.verify([(wrong, AJUZ)], "taweel", "ب", no_provider, PROFILE)
+    assert out["meter"] == {"outcome": "fail", "reasons": ["meter.no_allowed_pattern"]}
+    assert R.fully_marked("وَيُنْصَرُ") and R.fully_marked("الشُّعَرَاءُ") and not R.fully_marked("بِسَيْفكَ")
 
 
 def test_no_analysis_is_uncertain():
     table = {k: v for k, v in TABLE.items() if k != "أغلب"}
-    out = V.verify([(SADR, AJUZ)], "taweel", "ب", Fixed(table), PROFILE)
+    out = V.verify([(R.strip_marks(SADR), AJUZ)], "taweel", "ب", Fixed(table), PROFILE)
     assert out["meter"] == {"outcome": "uncertain", "reasons": ["vocalization.no_analysis"]} and out["eligible"] == "maybe"
 
 
@@ -73,9 +83,12 @@ def test_search_limit():
     table = dict(TABLE)
     table["أغلب"] = [("أَغْلَبُ", 0.9), ("أَغْلَبَ", 0.9), ("أَغْلُبُ", 0.8), ("أُغْلِبُ", 0.7), ("أَغْلَبٌ", 0.6)]
     small = R.Profile(window_per_token=4, retrieval_bound=5, paths_per_half=16)
-    words = R.propose_readings(SADR, Fixed(table), small)
-    assert not words[-1].complete                       # the provider hit its bound before the window filled up
-    out = V.verify([(SADR, AJUZ)], "taweel", "ب", Fixed(table), small)
+    plain = R.strip_marks(SADR)
+    assert R.propose_readings(plain, Fixed(table), small)[-1].complete      # window full, next score lower: closed
+    partial = plain.replace("أغلب", "أَغْلَب")          # the marks leave 3 agreeing forms of the 5 retrieved
+    words = R.propose_readings(partial, Fixed(table), small)
+    assert len(words[-1].forms) == 3 and not words[-1].complete   # bound reached before the window filled up
+    out = V.verify([(partial, AJUZ)], "taweel", "ب", Fixed(table), small)
     assert out["meter"]["reasons"] == ["vocalization.search_limit"]
 
 

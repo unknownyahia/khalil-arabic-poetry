@@ -118,11 +118,16 @@ def _wasl_index(us: list[Unit]) -> int | None:
             k += 1
             continue
         return None
-    if k + 1 < len(us) and us[k].ch in WASL_ALIFS and us[k].bare and not (us[k + 1].vowel or us[k + 1].tanwin):
+    # a word-initial alif without a hamza seat is hamzat al-waṣl, also when a provider wrote its vowel (اِسْتِواء)
+    if k + 1 < len(us) and us[k].ch in WASL_ALIFS and _waslish(us[k]) and not (us[k + 1].vowel or us[k + 1].tanwin):
         return k
-    if k + 1 < len(us) and us[k + 1].ch in WASL_ALIFS and us[k].ch in PROCLITICS and us[k].vowel and us[k + 1].bare:
+    if k + 1 < len(us) and us[k + 1].ch in WASL_ALIFS and us[k].ch in PROCLITICS and us[k].vowel and _waslish(us[k + 1]):
         return k + 1
     return None
+
+
+def _waslish(u: Unit) -> bool:
+    return not (u.tanwin or u.sukun or u.shadda or u.dagger)
 
 
 def _article_lam(us: list[Unit], wasl: int | None) -> int | None:
@@ -236,7 +241,10 @@ def write_word(reading: str, junction: Junction, final: str | None = None, writt
             if u.shadda:                                                         # PW01
                 w.letters.append((u.ch, SUKUN))
                 w.add("PW01")
-            if u.ch in "وي" and not vowel and not u.shadda and prev is not None and prev.vowel == FATHA:
+            before_long_alif = i + 1 < len(us) and us[i + 1].ch == "ا" and us[i + 1].bare
+            if u.ch in "وي" and not vowel and not u.shadda and before_long_alif:
+                w.letters.append((u.ch, FATHA))                                  # a consonant before ā has fatha
+            elif u.ch in "وي" and not vowel and not u.shadda and prev is not None and prev.vowel == FATHA:
                 w.letters.append((u.ch, SUKUN))                                  # diphthong
             else:
                 w.letters.append((u.ch, vowel or SUKUN))

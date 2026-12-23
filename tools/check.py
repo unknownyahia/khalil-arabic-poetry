@@ -244,7 +244,7 @@ def design_copies():
     return not differ, "identical" if not differ else f"differ from docs/design: {differ}"
 
 
-@check("unit-tests", guards=["P-0022", "P-0023", "P-0025", "P-0026", "P-0027", "P-0028"])
+@check("unit-tests", guards=["P-0022", "P-0023", "P-0025", "P-0026", "P-0027", "P-0028", "P-0029"])
 def unit_tests():
     """The package's tests (python -m pytest): contracts, generation, evaluation, states and CLI."""
     try:

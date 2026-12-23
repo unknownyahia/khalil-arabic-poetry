@@ -1,0 +1,179 @@
+{
+ "provider": "camel_mle_calima_msa_r13",
+ "profile": {
+  "window_per_token": 4,
+  "retrieval_bound": 32,
+  "paths_per_half": 16,
+  "provider_profile": "camel_mle_calima_msa_r13",
+  "spelling_map": "spelling-map-v1"
+ },
+ "files": {
+  "Ahmed 04 أنادي الرسم.txt": {
+   "bayts": 60,
+   "taweel": {
+    "outcomes": {
+     "fail": 14,
+     "uncertain": 46
+    },
+    "reasons": {
+     "meter.no_allowed_pattern": 14,
+     "vocalization.conflicting_marks": 25,
+     "vocalization.no_analysis": 15,
+     "vocalization.search_limit": 6
+    }
+   },
+   "kamil": {
+    "outcomes": {
+     "fail": 14,
+     "uncertain": 46
+    },
+    "reasons": {
+     "meter.no_allowed_pattern": 14,
+     "vocalization.conflicting_marks": 25,
+     "vocalization.no_analysis": 15,
+     "vocalization.search_limit": 6
+    }
+   },
+   "rawi_requested_ba": {
+    "pass": 25,
+    "uncertain": 35
+   }
+  },
+  "Ahmed 07 أعدت.txt": {
+   "bayts": 35,
+   "taweel": {
+    "outcomes": {
+     "fail": 2,
+     "uncertain": 33
+    },
+    "reasons": {
+     "meter.no_allowed_pattern": 2,
+     "vocalization.conflicting_marks": 21,
+     "vocalization.no_analysis": 10,
+     "vocalization.search_limit": 2
+    }
+   },
+   "kamil": {
+    "outcomes": {
+     "fail": 2,
+     "uncertain": 33
+    },
+    "reasons": {
+     "meter.no_allowed_pattern": 2,
+     "vocalization.conflicting_marks": 21,
+     "vocalization.no_analysis": 10,
+     "vocalization.search_limit": 2
+    }
+   },
+   "rawi_requested_ba": {
+    "pass": 13,
+    "uncertain": 22
+   }
+  },
+  "Ahmed01 همت الفلك.txt": {
+   "bayts": 264,
+   "taweel": {
+    "outcomes": {
+     "fail": 87,
+     "uncertain": 177
+    },
+    "reasons": {
+     "meter.boundary_uncertain": 1,
+     "meter.no_allowed_pattern": 87,
+     "vocalization.conflicting_marks": 97,
+     "vocalization.no_analysis": 45,
+     "vocalization.search_limit": 34
+    }
+   },
+   "kamil": {
+    "outcomes": {
+     "fail": 87,
+     "uncertain": 177
+    },
+    "reasons": {
+     "meter.boundary_uncertain": 1,
+     "meter.no_allowed_pattern": 87,
+     "vocalization.conflicting_marks": 97,
+     "vocalization.no_analysis": 45,
+     "vocalization.search_limit": 34
+    }
+   },
+   "rawi_requested_ba": {
+    "fail": 187,
+    "uncertain": 77
+   }
+  },
+  "Ahmed02 بسيفك يعلو.txt": {
+   "bayts": 260,
+   "taweel": {
+    "outcomes": {
+     "fail": 28,
+     "pass": 2,
+     "uncertain": 230
+    },
+    "reasons": {
+     "meter.no_allowed_pattern": 28,
+     "vocalization.conflicting_marks": 106,
+     "vocalization.conflicting_readings": 42,
+     "vocalization.no_analysis": 51,
+     "vocalization.search_limit": 31
+    }
+   },
+   "kamil": {
+    "outcomes": {
+     "fail": 72,
+     "uncertain": 188
+    },
+    "reasons": {
+     "meter.no_allowed_pattern": 72,
+     "vocalization.conflicting_marks": 106,
+     "vocalization.no_analysis": 51,
+     "vocalization.search_limit": 31
+    }
+   },
+   "rawi_requested_ba": {
+    "fail": 5,
+    "pass": 161,
+    "uncertain": 94
+   }
+  },
+  "Ahmed03 كم في الفتح.txt": {
+   "bayts": 88,
+   "taweel": {
+    "outcomes": {
+     "fail": 29,
+     "uncertain": 59
+    },
+    "reasons": {
+     "meter.no_allowed_pattern": 29,
+     "vocalization.conflicting_marks": 36,
+     "vocalization.no_analysis": 17,
+     "vocalization.search_limit": 6
+    }
+   },
+   "kamil": {
+    "outcomes": {
+     "fail": 29,
+     "uncertain": 59
+    },
+    "reasons": {
+     "meter.no_allowed_pattern": 29,
+     "vocalization.conflicting_marks": 36,
+     "vocalization.no_analysis": 17,
+     "vocalization.search_limit": 6
+    }
+   },
+   "rawi_requested_ba": {
+    "pass": 60,
+    "uncertain": 28
+   }
+  }
+ },
+ "words": {
+  "fully_marked": 905,
+  "provider_agrees": 5174,
+  "vocalization.conflicting_marks": 370,
+  "vocalization.no_analysis": 292
+ },
+ "seconds": 27.1
+}

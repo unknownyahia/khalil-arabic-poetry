@@ -46,6 +46,8 @@ def test_fixture_segments(eid, role, half):
     (["لِلشَّمْسِ"], MID, None, "لِشْشَمْسِ", "10101", ["PW04", "PW01"]),
     (["هَذَا"], MID, None, "هَاذَا", "1010", ["PW07"]),
     (["هٰذَا"], MID, None, "هَاذَا", "1010", ["PW07"]),
+    (["اللَّيالِي"], MID, None, "لْلَيَالِي", "011010", ["PW03", "PW04", "PW01"]),   # P-0029: yāʾ before ā has fatha
+    (["اِسْتِواءٍ"], MID, None, "سْتِوَاءِنْ", "011010", ["PW03", "PW02"]),          # P-0029: a provider wrote the waṣl vowel
 ])
 def test_rule_examples(words, junction, final, text, pattern, rules):
     w, _ = P.write_words(words, junction, final)
