@@ -391,7 +391,7 @@ def main(argv=None) -> int:
                           "text": "the live service serves only with a qualified verifier profile (06 §4, 08 §5)"}))
         return 2
     from . import runtime
-    from .verification.readings import Profile
+    from .verification.readings import profile_from
     hw = runtime.hardware(args.env)
     experiment = yaml.safe_load(Path(live["experiment"]).read_text(encoding="utf-8"))
     model_cfg = runtime.model_config(experiment["models"]["initial"])
@@ -407,7 +407,7 @@ def main(argv=None) -> int:
     config = {**experiment, "generator_time_ms": hw.generator_time_ms, "deadline_ms": int(live["deadline_s"] * 1000),
               "run_id": "run-" + time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()) + "-" + secrets.token_hex(4)}
     respond = live_respond(model, tokenizer, runtime.checkpoint_ref(model_cfg), provider,
-                           Profile(s["window_per_token"], s["retrieval_bound"], s["paths_per_half"], provider.profile),
+                           profile_from(vp, provider.profile),
                            ranker, config, Path(live["store"]).parent / "live-pools")
     profile = {"profile_id": live["profile_id"], "profile_revision": live["profile_revision"], "meters": ["taweel", "kamil"],
                "rawi": list("بدرسعلمن"), "bayt_counts": [2, 4], "audit_policy": live["audit"]["policy"],

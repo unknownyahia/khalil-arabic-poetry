@@ -156,7 +156,7 @@ def plan_qualify(args) -> Plan:
     def work(run):
         from ..verification import meter as M
         from ..verification.parser import parse_payload
-        from ..verification.readings import Profile
+        from ..verification.readings import profile_from
         from ..verification.verifier import verify
         if kind == "camel_mle":
             from ..verification.camel import CamelMLE
@@ -164,7 +164,7 @@ def plan_qualify(args) -> Plan:
         else:
             from ..generation.evaluate_cmds import _NoProvider
             provider = _NoProvider()
-        profile = Profile(s["window_per_token"], s["retrieval_bound"], s["paths_per_half"], provider.profile)
+        profile = profile_from(profile_cfg, provider.profile)
         grammar = M.load(profile_cfg["ruleset"]["path"])
         outcomes, rows_out = {}, []
         for r in displays:

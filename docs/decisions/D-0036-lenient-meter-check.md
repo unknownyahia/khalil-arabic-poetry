@@ -1,6 +1,6 @@
 # D-0036: For the personal project, pass a bayt when some reading consistent with the poet's marks scans, and keep the strict rule for a formal study
 
-- Status: accepted. The implementation follows as a verifier profile option, with tests, once the H-005 results are in.
+- Status: accepted. Implemented on 23 December 2026: the rule `existential_plausible_readings_v1` and the mark-led readings are in `arabic_poetry.verification`, switched on by `configs/verification/personal-two-meter.yaml` and tested in `tests/verification/test_lenient_rule.py`. The measurement tools now call the package's code, and on 384 generated bayts the package's meter verdicts equal the tool's, every one. The package also applies the mark-led readings to the rawī: 41 of those bayts' rawī verdicts move from uncertain to decided (29 fail, 12 pass). The verification-report schema still accepts only the strict rule, so the formal pipeline refuses this profile.
 - Date: 23 December 2026
 - Decided by: Claude, under D-0034 and Yahia's standing permission to choose (08:11), from the measurement below
 - Recorded: 23 December 2026

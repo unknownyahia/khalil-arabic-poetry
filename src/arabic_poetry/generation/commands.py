@@ -67,13 +67,13 @@ def plan_generate(args) -> Plan:
 
     def work(run):
         from ..verification.camel import CamelMLE
-        from ..verification.readings import Profile
+        from ..verification.readings import profile_from
         from . import pipeline
         model, tokenizer = runtime.load_causal_lm(model_cfg, hw)
         ck = pipeline.Checkpoint("base", model, tokenizer, runtime.checkpoint_ref(model_cfg))
         s = verifier_cfg["search"]
         provider = CamelMLE(top=s["retrieval_bound"])
-        profile = Profile(s["window_per_token"], s["retrieval_bound"], s["paths_per_half"], provider.profile)
+        profile = profile_from(verifier_cfg, provider.profile)
         ranker = runtime.E5Ranker(ranker_cfg, hw)
         staging = run.dir / "generate"
         config_run = {**config, "generator_time_ms": hw.generator_time_ms}

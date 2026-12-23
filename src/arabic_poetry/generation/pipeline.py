@@ -102,7 +102,7 @@ def _assess(pool: dict, pool_dir: Path, slot: dict, request: dict, ck: Checkpoin
         report = {"schema_version": 1, "pool_id": pool["pool_id"], "slot": slot["slot"],
                   "request_sha256": sha256_hex(canonical_bytes(request)), "parser_version": PARSER_VERSION,
                   "ruleset_id": g.rules["ruleset_id"], "ruleset_revision": g.rules["ruleset_revision"],
-                  "provider_profile": profile.provider_profile, "decision_rule": "unanimous_plausible_readings_v1",
+                  "provider_profile": profile.provider_profile, "decision_rule": profile.decision_rule,
                   "structure_ok": True, "length_ok": True, "meter": v["meter"], "rawi": v["rawi"], "copy": None,
                   "eligible": v["eligible"], "families_reachable": v["families_reachable"], "bayts": v["bayts"],
                   "elapsed_ms": {"parse": 0, **v["elapsed_ms"]}}

@@ -13,7 +13,6 @@ model output (0.856 of survey payloads). Prints counts only (D-0002, D-0034).
 Usage (an environment with camel_tools and its calima-msa-r13 data):
     PYTHONPATH=src python tools/measurements/try_reading_rules.py [corpus dir] [--bare] > report.json
 """
-import itertools
 import json
 import os
 import sys
@@ -25,7 +24,6 @@ from pathlib import Path
 from arabic_poetry.verification import camel
 from arabic_poetry.verification import meter as M
 from arabic_poetry.verification import readings as R
-from arabic_poetry.verification.prosody import DAMMA, FATHA, KASRA, SUKUN, is_arabic_letter, units
 
 REPO = Path(__file__).resolve().parents[2]
 BARE = "--bare" in sys.argv[1:]
@@ -35,7 +33,6 @@ ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
 CORPUS = Path(ARGS[0] if ARGS else os.environ.get("KHALIL_CORPUS", REPO / "Poetry" / "AhmedShawqi"))
 PROFILE = R.Profile(window_per_token=WINDOW[0], retrieval_bound=32, paths_per_half=PATHS[0],
                     provider_profile=camel.CamelMLE.profile)
-FILL = (FATHA, DAMMA, KASRA, SUKUN)
 
 
 def bayts(path: Path):
@@ -48,54 +45,13 @@ def bayts(path: Path):
     return list(zip(lines[0::2], lines[1::2]))
 
 
-def unmarked_slots(word: str) -> list[int]:
-    """String offsets just after each letter that fully_marked() would ask a mark for (same exemptions)."""
-    letters = [i for i, ch in enumerate(word) if is_arabic_letter(ch)]
-    us = units(word)
-    slots = []
-    for k, u in enumerate(us):
-        if u.vowel or u.tanwin or u.sukun:
-            continue
-        prev = us[k - 1] if k else None
-        if k == 0 and u.ch in ("ا", "ٱ"):
-            continue
-        if u.ch == "ل" and prev is not None and prev.ch in ("ا", "ٱ") and (k == 1 or (k == 2 and us[0].vowel)):
-            continue
-        if u.ch in "اى" and k > 0:
-            continue
-        if u.ch == "و" and prev is not None and prev.vowel == "\u064f":
-            continue
-        if u.ch == "ي" and prev is not None and prev.vowel == "\u0650":
-            continue
-        end = letters[k] + 1
-        while end < len(word) and not is_arabic_letter(word[end]) and unicodedata.combining(word[end]):
-            end += 1
-        slots.append(end)
-    return slots
-
-
-def expansions(word: str, limit: int) -> list[str]:
-    slots = unmarked_slots(word)
-    if not slots or len(slots) > limit:
-        return []
-    out = []
-    for marks in itertools.product(FILL, repeat=len(slots)):
-        chars, last = [], 0
-        for at, mark in zip(slots, marks):
-            chars.append(word[last:at] + mark)
-            last = at
-        chars.append(word[last:])
-        out.append(unicodedata.normalize("NFC", "".join(chars)))
-    return sorted(set(out))
-
-
 def propose(half: str, provider, limit: int):
     words = R.propose_readings(half, provider, PROFILE)
     if limit == 0:
         return words
     for w in words:
         if not w.forms:
-            forms = [R.Form(d, 0, 0.0) for d in expansions(unicodedata.normalize("NFC", w.text), limit)
+            forms = [R.Form(d, 0, 0.0) for d in R.expansions(unicodedata.normalize("NFC", w.text), limit)
                      if R.same_letters(d, w.text) and R.agrees_with_marks(d, w.text)]
             if forms:
                 w.forms, w.complete, w.reason = forms, True, None
@@ -112,16 +68,10 @@ def decide(g, meter, halves, rule):
         return M.UNCERTAIN
     if rule == "universal":
         return M.check_meter(g, meter, halves).outcome
-    reachable = {frozenset(g.families(meter))}
-    for i, (s, a) in enumerate(halves):
-        options = {M.bayt_families(g, meter, sp, ap, i == 0) for sp in s.patterns for ap in a.patterns}
-        reachable = {r & o for r in reachable for o in options}
-    if any(reachable):
-        return M.PASS
-    complete = all(s.coverage_complete and a.coverage_complete for s, a in halves)
-    if not complete:
+    result = M.check_meter_existential(g, meter, halves)        # the package's rule since 23 Dec (D-0036)
+    if result.outcome == M.UNCERTAIN:
         REASONS[f"{meter}: search cut, no fitting reading found"] += 1
-    return M.FAIL if complete else M.UNCERTAIN
+    return result.outcome
 
 
 def main():

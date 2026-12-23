@@ -81,6 +81,21 @@ def check_meter(g: Grammar, meter: str, bayts) -> CheckResult:
                        tuple(sorted(frozenset.union(*reachable))))
 
 
+def check_meter_existential(g: Grammar, meter: str, bayts) -> CheckResult:
+    """D-0036, the personal project's rule: pass when some global reading fits a family; fail when none does and
+    every half's search was complete; otherwise uncertain."""
+    reachable = {frozenset(g.families(meter))}
+    for i, (s, a) in enumerate(bayts):
+        options = {bayt_families(g, meter, sp, ap, i == 0) for sp in s.patterns for ap in a.patterns}
+        reachable = {r & o for r in reachable for o in options}
+    fitting = [r for r in reachable if r]
+    if fitting:
+        return CheckResult(PASS, None, tuple(sorted(frozenset.union(*fitting))))
+    if all(s.coverage_complete and a.coverage_complete for s, a in bayts):
+        return CheckResult(FAIL, reason_for(g, meter, bayts))
+    return CheckResult(UNCERTAIN, "vocalization.search_limit")
+
+
 def reason_for(g: Grammar, meter: str, bayts) -> str:
     """In order: a half pattern that matches no foot sequence; halves that match but pair into no family;
     bayts that fit alone but share no family (03 §7)."""

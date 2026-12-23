@@ -7,9 +7,11 @@ import time
 
 from . import meter as M
 from .rawi import check_rawi, rawi_of
-from .readings import HalfEvidence, Profile, Provider, half_patterns, propose_readings, segment, strip_marks
+from .readings import (EXISTENTIAL, UNANIMOUS, HalfEvidence, Profile, Provider, half_patterns, propose_readings,
+                       segment, strip_marks)
 
 SPLIT_CUES = {"\u0640", "-", "\u2010", "\u2011", "\u2012", "\u2013", "\u2014", "\u200d"}
+RULES = {UNANIMOUS: M.check_meter, EXISTENTIAL: M.check_meter_existential}   # 03 §7; D-0036
 
 
 def _ms(t0: float) -> int:
@@ -36,6 +38,7 @@ def verify(bayts: list[tuple[str, str]], meter: str, rawi: str, provider: Provid
     """bayts: the parser's canonical (ṣadr, ʿajuz) pairs. Returns meter and rawī outcomes, eligibility and the
     per-bayt evidence (schema verification-report, `bayts` and the checks)."""
     g = grammar or M.load()
+    rule = RULES[profile.decision_rule]
     t0 = time.perf_counter()
     halves, evidence, bounds = [], [], []
     for sadr, ajuz in bayts:
@@ -53,14 +56,14 @@ def verify(bayts: list[tuple[str, str]], meter: str, rawi: str, provider: Provid
         reason = sorted({r for pair in halves for h in pair for r in h.reasons})[0]
         meter_result = M.CheckResult(M.UNCERTAIN, reason)
     else:
-        meter_result = M.check_meter(g, meter, halves)
+        meter_result = rule(g, meter, halves)
     t_meter = _ms(t1)
     t2 = time.perf_counter()
     endings = [[rawi_of(e) for e in a.endings] for _, a in halves]
     rawi_outcome, rawi_reasons = check_rawi(rawi, endings)
     t_rawi = _ms(t2)
     for i, ((s, a), found) in enumerate(zip(halves, endings)):
-        alone = M.check_meter(g, meter, [(s, a)]) if s.patterns and a.patterns else M.CheckResult(M.UNCERTAIN, None)
+        alone = rule(g, meter, [(s, a)]) if s.patterns and a.patterns else M.CheckResult(M.UNCERTAIN, None)
         matches = []
         for sp in s.patterns:
             for ap in a.patterns:

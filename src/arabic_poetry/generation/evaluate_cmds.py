@@ -218,14 +218,14 @@ def plan_verify(args) -> Plan:
 
     def work(run):
         from ..verification import meter as M
-        from ..verification.readings import Profile
+        from ..verification.readings import profile_from
         from .pipeline import _assess
         if kind == "camel_mle":
             from ..verification.camel import CamelMLE
             provider = CamelMLE(top=s["retrieval_bound"])
         else:
             provider = _NoProvider()
-        profile = Profile(s["window_per_token"], s["retrieval_bound"], s["paths_per_half"], provider.profile)
+        profile = profile_from(profile_cfg, provider.profile)
         grammar = M.load()
         ranker = []
 

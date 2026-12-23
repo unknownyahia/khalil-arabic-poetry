@@ -1,0 +1,11 @@
+# The personal project's verifier profile (D-0034, D-0036): a bayt passes when some reading consistent with the
+# written marks scans, words with no usable reading and at most two unmarked letters get mark-led readings, and the
+# search is wider than two-meter.yaml's. Not for anything formal: two-meter.yaml keeps the strict rule, and the
+# verification-report schema accepts only that rule, so the formal pipeline refuses this profile.
+schema_version: 1
+ruleset: {path: src/arabic_poetry/rules/meters.draft.yaml}
+decision_rule: existential_plausible_readings_v1
+parser: bayt_lines_v1
+provider: {kind: camel_mle, model: calima-msa-r13, package_version: 1.6.0}
+search: {window_per_token: 8, retrieval_bound: 32, paths_per_half: 256, expand_unmarked: 2}
+spelling_map: spelling-map-v1

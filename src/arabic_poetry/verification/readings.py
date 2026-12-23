@@ -6,11 +6,13 @@ reach the provider, its filters or its ranking.
 """
 from __future__ import annotations
 
+import itertools
 import unicodedata
 from dataclasses import dataclass, field
 from typing import Protocol
 
-from .prosody import MARKS, START, TATWEEL, Junction, Written, units, write_word
+from .prosody import (DAMMA, FATHA, KASRA, MARKS, START, SUKUN, TATWEEL, Junction, Written, is_arabic_letter,
+                      units, write_word)
 
 SPELLING_MAP_V1 = {"ا": set("اأإآٱ"), "ى": set("ىي")}
 END_ONLY_V1 = {"ي": set("يى"), "ه": set("هة")}          # accepted only at the end of a word
@@ -21,6 +23,9 @@ class Provider(Protocol):
     def analyses(self, words: list[str], top: int) -> list[list[tuple[str, float]]]: ...
 
 
+UNANIMOUS, EXISTENTIAL = "unanimous_plausible_readings_v1", "existential_plausible_readings_v1"
+
+
 @dataclass(frozen=True)
 class Profile:
     window_per_token: int
@@ -28,6 +33,15 @@ class Profile:
     paths_per_half: int
     provider_profile: str = "fixture"
     spelling_map: str = "spelling-map-v1"
+    decision_rule: str = UNANIMOUS          # EXISTENTIAL: the personal project's lenient rule (D-0036)
+    expand_unmarked: int = 0                # mark-led readings for a word with none and at most this many unmarked letters
+
+
+def profile_from(config: dict, provider_profile: str) -> Profile:
+    """The Profile a verifier config describes (configs/verification/*.yaml): its search settings and its rule."""
+    s = config["search"]
+    return Profile(s["window_per_token"], s["retrieval_bound"], s["paths_per_half"], provider_profile,
+                   decision_rule=config.get("decision_rule", UNANIMOUS), expand_unmarked=s.get("expand_unmarked", 0))
 
 
 @dataclass(frozen=True)
@@ -128,6 +142,49 @@ def fully_marked(word: str) -> bool:
     return True
 
 
+def unmarked_slots(word: str) -> list[int]:
+    """String offsets just after each letter that fully_marked() would ask a mark for (the same exemptions)."""
+    letters = [i for i, ch in enumerate(word) if is_arabic_letter(ch)]
+    us = units(word)
+    slots = []
+    for k, u in enumerate(us):
+        if u.vowel or u.tanwin or u.sukun:
+            continue
+        prev = us[k - 1] if k else None
+        if k == 0 and u.ch in ("ا", "ٱ"):
+            continue
+        if u.ch == "ل" and prev is not None and prev.ch in ("ا", "ٱ") and (k == 1 or (k == 2 and us[0].vowel)):
+            continue
+        if u.ch in "اى" and k > 0:
+            continue
+        if u.ch == "و" and prev is not None and prev.vowel == DAMMA:
+            continue
+        if u.ch == "ي" and prev is not None and prev.vowel == KASRA:
+            continue
+        end = letters[k] + 1
+        while end < len(word) and not is_arabic_letter(word[end]) and unicodedata.combining(word[end]):
+            end += 1
+        slots.append(end)
+    return slots
+
+
+def expansions(word: str, limit: int) -> list[str]:
+    """Mark-led readings (D-0036): every way to give each unmarked letter a short vowel or sukūn, keeping the
+    written marks; none when more than limit letters are unmarked."""
+    slots = unmarked_slots(word)
+    if not slots or len(slots) > limit:
+        return []
+    out = []
+    for marks in itertools.product((FATHA, DAMMA, KASRA, SUKUN), repeat=len(slots)):
+        chars, last = [], 0
+        for at, mark in zip(slots, marks):
+            chars.append(word[last:at] + mark)
+            last = at
+        chars.append(word[last:])
+        out.append(unicodedata.normalize("NFC", "".join(chars)))
+    return sorted(set(out))
+
+
 def propose_readings(half: str, provider: Provider, profile: Profile) -> list[WordCandidates]:
     """Readings per word. A fully marked word is read as written: its marks are binding and fix every position,
     so the provider is not needed for it (D-0027). Other words take the provider's agreeing analyses."""
@@ -153,6 +210,12 @@ def propose_readings(half: str, provider: Provider, profile: Profile) -> list[Wo
         complete = not cut and not (hit_bound and (len(window) < profile.window_per_token
                                                    or (window and analyses[-1][1] == window[-1].score)))
         reason = None if window else ("vocalization.no_analysis" if not analyses else "vocalization.conflicting_marks")
+        if not window and profile.expand_unmarked:
+            nfc = unicodedata.normalize("NFC", w)
+            window = [Form(d, 0, 0.0) for d in expansions(nfc, profile.expand_unmarked)
+                      if same_letters(d, w) and agrees_with_marks(d, w)]
+            if window:
+                complete, reason = True, None
         out.append(WordCandidates(w, start, window, complete and bool(window), reason))
     return out
 
