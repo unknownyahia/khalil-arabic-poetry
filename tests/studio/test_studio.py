@@ -93,6 +93,22 @@ def test_the_chooser_prefers_the_poems_family_then_the_rawi_then_likelihood():
     assert choose(0, list(good), -1.0, [])["key"] > choose(0, list(good), -3.0, [])["key"]
 
 
+def test_each_bayt_is_shown_with_tashkil():
+    """The friend needs the marks to weigh a bayt (H-009): a bayt that scans is shown as the reading that scans; any
+    other bayt as the diacritizer reads it; without a diacritizer, as written."""
+    from arabic_poetry.verification.diacritizer import WithDiacritizer
+    bare = (R.strip_marks(SADR), R.strip_marks(AJUZ))
+    guesses = {bare[0]: "قراءة الصدر", bare[1]: "قراءة العجز"}
+    provider = WithDiacritizer(PROVIDER, lambda texts: [guesses.get(t, t) for t in texts], "fake")
+    studio = A.Studio(CFG, PROFILE, tiny, provider)
+    scans = studio.check([bare], "taweel", "ب")["bayts"][0]
+    assert scans["meter"] == "pass" and scans["shown"] == scans["reading"] == [SADR, AJUZ]
+    broken = studio.check([bare], "kamil", "ب")["bayts"][0]
+    assert broken["meter"] == "fail" and broken["shown"] == ["قراءة الصدر", "قراءة العجز"]
+    plain = A.Studio(CFG, PROFILE, tiny, PROVIDER).check([bare], "kamil", "ب")["bayts"][0]
+    assert "shown" not in plain
+
+
 @pytest.fixture()
 def server():
     studio = A.Studio(CFG, PROFILE, tiny, PROVIDER)

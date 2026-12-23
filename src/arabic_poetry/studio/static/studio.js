@@ -112,10 +112,10 @@
     bayts.forEach(function (b, i) {
       var li = el("li"), btn = el("button", "bayt"); btn.type = "button";
       btn.setAttribute("aria-pressed", String(i === state.sel));
-      var verse = el("span", "verse");
-      verse.appendChild(el("span", "sadr", b.sadr || "—"));
+      var verse = el("span", "verse"), shown = b.shown || [b.sadr, b.ajuz];   // with tashkīl when the server gives it
+      verse.appendChild(el("span", "sadr", shown[0] || "—"));
       verse.insertAdjacentHTML("beforeend", '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 6.4L21 4.9l-2.5 6.5L23 12l-6.4 2.6 2.5 6.5-6.5-2.5L12 23l-2.6-6.4-6.5 2.5 2.5-6.5L1 12l6.4-2.6L4.9 3 11.4 5.5z" fill="#D98E1F" opacity=".75"></path></svg>');
-      verse.appendChild(el("span", "ajuz", b.ajuz || "—"));
+      verse.appendChild(el("span", "ajuz", shown[1] || "—"));
       var chips = el("span", "chips");
       chips.appendChild(chip("الوزن", b.meter)); chips.appendChild(chip("الرويّ", b.rawi));
       btn.appendChild(verse); btn.appendChild(chips);

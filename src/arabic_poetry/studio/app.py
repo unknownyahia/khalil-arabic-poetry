@@ -179,7 +179,10 @@ class Studio:
             self._busy.release()
 
     def check(self, lines: list, meter_id: str, rawi: str) -> dict:
-        """Every bayt alone, then the poem as a whole, under the studio's profile."""
+        """Every bayt alone, then the poem as a whole, under the studio's profile. Each bayt also gets `shown`: the
+        halves with tashkīl, from the reading that scans when there is one, else from the diacritizer (D-0040),
+        since a reader, like Yahia's friend (H-009), needs the marks to weigh a bayt."""
+        diacritize = getattr(self.provider, "diacritize", None)
         bayts = []
         for s, a in lines:
             if not s or not a:
@@ -202,6 +205,10 @@ class Studio:
                 words = [w for h in (s, a) for w in R.propose_readings(h, self.provider, self.profile)]
                 b["unread"] = [w.text for w in words if w.reason]
                 b["guessed"] = [w.text for w in words if w.only_diacritizer]     # read only by the diacritizer
+            if "reading" in b:
+                b["shown"] = list(b["reading"])
+            elif diacritize is not None:
+                b["shown"] = [diacritize([R.strip_marks(h)])[0] for h in (s, a)]
             bayts.append(b)
         full = [(b["sadr"], b["ajuz"]) for b in bayts if b["sadr"] and b["ajuz"]]
         whole = V.verify(full, meter_id, rawi, self.provider, self.profile, self.grammar) if len(full) == len(bayts) \

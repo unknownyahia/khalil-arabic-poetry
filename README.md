@@ -15,7 +15,7 @@ Khalīl is Yahia's personal project (D-0034). It runs end to end without a GPU, 
 
 ![The Khalīl studio with a kāmil poem on the rawī م: each bayt's verdicts, and the scansion of the bayt that scans](docs/images/studio-2026-12-23-tries.png)
 
-Under each bayt's scansion, the studio says how many times the bayt was written and which attempt it kept (D-0041). This poem of three bayts took 68 seconds to write and half a second to check, on two CPU cores.
+Every bayt is shown with tashkīl: the reading that scans when there is one, otherwise CATT's. Under each bayt's scansion, the studio says how many times the bayt was written and which attempt it kept (D-0041). This poem of three bayts took 68 seconds to write and half a second to check, on two CPU cores.
 
 The same 32 requests and seeds (96 bayts), each bayt checked as the studio checks it (`docs/measurements/2026-12-23-fanar-trials-2.md`):
 
