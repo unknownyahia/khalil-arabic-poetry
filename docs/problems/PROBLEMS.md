@@ -552,6 +552,6 @@ Correction, 23 December 2026, 07:20: the first fix had a Windows fallback that k
 
 **Design.** Store the files uncompressed, mark them as made on Unix, and sort them by their POSIX path, so the zip depends only on the package's bytes. The notebook grows from 166 to 398 kB, which Kaggle accepts. Rejected: pinning one zlib (CI and Kaggle cannot be made to share it) and dropping the check (it found the problem).
 
-**Push through.** The builder is changed and the notebook rebuilt.
+**Push through.** The builder is changed and the notebook rebuilt. Confirmed at 09:31: with only this change, `check:notebook-build` passed on all three CI machines for `c104f9a`, so the zip was the difference.
 
 **Never again.** `tests/test_survey_notebook.py` checks that every entry of the embedded zip is stored, Unix-made and fixed in time, and that the zip holds exactly the package's files; with the DEFLATE builder restored, it fails (replayed 23 Dec). `check:notebook-build` compares the committed notebook with a fresh build on every CI machine.
