@@ -1,6 +1,6 @@
 # Prior art: what already exists, and what Khalīl uses
 
-The research plan (§2, "Research review and contribution") reviews the research literature: Shaer, Instruction-Guided Poetry Generation in Arabic, Ashaar, Fanar-2-Diwan, Qawafi, Fann or Flop and others. It is refreshed at protocol freeze. This file covers the engineering side: code, data and practices that can save time. Each item has a decision and its reason. Searched 23 December 2026. Licences are as the project pages show them; confirm them again before anything is distributed.
+The research plan (§2, "Research review and contribution") reviews the research literature: Shaer, Instruction-Guided Poetry Generation in Arabic, Ashaar, Fanar-2-Diwan, Qawafi, Fann or Flop and others. It is refreshed at protocol freeze. This file covers the engineering side: code, data and practices that can save time. Each item has a decision and its reason. Searched 23 December 2026. Licences are as the project pages show them; confirm them again before anything is distributed. The literature on generating Arabic verse, read on 23 December 2026 at Yahia's request, is in `docs/reviews/2026-12-23-literature-review.md`; its decisions that touch code, data or models are repeated below.
 
 ## Arabic prosody code
 
@@ -10,6 +10,7 @@ The research plan (§2, "Research review and contribution") reviews the research
 | [pyarud](https://github.com/cnemri/pyarud) | Python. All 16 meters with subforms, per-foot status (`ok`, `broken`, `missing`, `extra_bits`), deterministic | MIT | **Cross-check** candidate (D-0021). It reports a confidence score rather than abstaining, so it can point at cases but not decide them |
 | [aruudy](https://pypi.org/project/aruudy/) | Python ʿarūḍ library. Needs fully vocalized input | Apache 2.0 | **Cross-check** candidate (D-0021) |
 | [al-faraheedy-python](https://pypi.org/project/al-faraheedy-python/) | Python. Meter identification, including الطويل and الكامل and their forms. Version 1.0.0 (May 2025) | MIT | **Cross-check** candidate. Its input requirements are not documented, so test them first |
+| [poem-rhythm-arabic](https://github.com/melzohbi/poem-rhythm-arabic) (Elzohbi and Zhao, ArabicNLP 2025) | Rule-based rhythm of fully marked text (grapheme to beat), a special-word dictionary, and a ByT5 phrase-insertion model | not stated | **Compare** its rules and dictionary with PW01–PW12 and the PW06/PW07 lists before adding words. Use nothing until a licence is found |
 | [arabic-prosody](https://packagist.org/packages/helturkey/arabic-prosody) | PHP, rule-based, with foot-by-foot explanations | MIT | **Skip**: PHP. Worth reading as a model of how to explain a scansion to a reader |
 | [CAMeL Tools](https://github.com/CAMeL-Lab/camel_tools) | Arabic morphology and analysis | MIT | **Adopted** already as the reading-provider candidate (03 §5). Its README says it was tested on Windows 10 and that only dialect identification is unavailable there, which matters for D-0004 |
 
@@ -21,6 +22,7 @@ Why cross-checks and not adoption: the plan's verifier must accept a meter only 
 | --- | --- | --- | --- |
 | [MetRec](https://huggingface.co/datasets/metrec) | 55,440 verses (47,124 train and 8,316 test), 14 meter classes, from aldiwan.net | "unknown" on its card | **Local triage only**: run the verifier on الطويل and الكامل verses and send disagreements to the rule author. Never use it as evidence, and never redistribute it |
 | [Ashaar](https://huggingface.co/datasets/arbml/Ashaar_dataset) | 212,499 rows with meter (17 classes), theme, era and poet; appears diacritized | not stated | **Local triage only**, the same as MetRec. Without a licence, treat it as all rights reserved |
+| [Shaer's Fanar-Diwan generations](https://huggingface.co/datasets/Shaer-AI/fanar-eval-native-prompt) | 3,481 Fanar-Diwan poems written by Shaer's authors, one per Shaer test prompt, with classifier meter scores and LLM-judge ratings; each prompt began with the real test poem's first bayt | Shaer releases its annotations under Apache 2.0; the poem text stays under Ashaar's research-use terms | **Later, local only**: run Khalīl's verifier on the ṭawīl and kāmil rows to compare classifier labels with scansion verdicts. Commit counts only |
 | Instruction-Guided Poetry Generation in Arabic data ([mbzuai-nlp/instructpoet-ar](https://github.com/mbzuai-nlp/instructpoet-ar)) | Instruction data with meter and rhyme controls | per the repository | **As the plan says**: review prompt design, source overlap and licence before adopting anything |
 
 Website labels are not expert labels. Neither dataset can replace the plan's qualification samples.
@@ -31,7 +33,17 @@ Website labels are not expert labels. Neither dataset can replace the plan's qua
 | --- | --- | --- | --- |
 | [QCRI/Fanar-2-Diwan](https://huggingface.co/QCRI/Fanar-2-Diwan) (revision `7b00a702`) | AraGPT2-based poetry model fine-tuned on 118K AlDiwan poems; every line carries meter, topic, era, poet and rawī tags as single tokens. The card reports expert ratings (poeticness 4.81/10) but no meter accuracy | Apache 2.0 | **Adopted** as the personal project's poem writer (D-0037), with the request's tags forced and its output checked by Khalīl's verifier |
 | [aubmindlab/aragpt2-large](https://huggingface.co/aubmindlab/aragpt2-large) (revision `b870598`) | Supplies the remote modeling code that Fanar-2-Diwan's config points to | "other" on its card | **Used through Fanar-2-Diwan** only: the two code files were reviewed and are pinned by digest |
+| [Shaer-AI/Shaer-adapters](https://huggingface.co/Shaer-AI/Shaer-adapters) on Yehia-7B | QLoRA adapters for meter-, subform- and length-controlled verse; 95.17% classifier meter accuracy in its paper | code Apache 2.0 | **Skipped**: a 7B model needs a GPU for every poem, and it has no rawī control |
 | Qwen3-0.6B-Base and 1.7B-Base (D-0013) | General base models | Apache 2.0 | **Set aside** for generation: with one example in the prompt, 0 of 37 new bayts passed the requested meter (`docs/measurements/2026-12-23-kaggle-one-example-check.md`) |
+
+## Reading bare text
+
+| Diacritizer | What it is | Licence | Decision |
+| --- | --- | --- | --- |
+| [CATT](https://github.com/abjadai/catt) (`catt-tashkeel` on PyPI) | Character-based transformer diacritizer; the encoder-only model is fast on a CPU | Apache 2.0 (was CC BY-NC) | **Try** as one more reading of bare words, guarded by the wrong-meter checks (review §3) |
+| [Sadeed](https://arxiv.org/abs/2504.21635) | 1.5B decoder diacritizer | per its card | **Skipped**: too heavy beside the generator on two CPU cores |
+| [Tashkeel-v3](https://huggingface.co/gyoom-sa/Tashkeel-v3) | MARBERTv2 with a CRF | per its card | **Skipped** for now: the original's weights were replaced, so only a third-party copy matches its reported numbers |
+| Ashaar's poetry diacritizer | CBHG trained on poetry | not stated | **Skipped**: no licence, and 47.97% WER on its own test set |
 
 ## Training and statistics
 
