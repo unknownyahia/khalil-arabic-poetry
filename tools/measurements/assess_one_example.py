@@ -54,13 +54,14 @@ def main():
                     continue
                 kinds["well formed: only the example" if len(copied) == len(halves) else
                       "well formed: the example plus new lines" if copied else "well formed: all new"] += 1
-                new = [(s, a) for s, a in p.halves if bare(s) not in EXAMPLE and bare(a) not in EXAMPLE]
+                new = [(i, s, a) for i, (s, a) in enumerate(p.halves) if bare(s) not in EXAMPLE and bare(a) not in EXAMPLE]
                 results = []
-                for s, a in new:
+                for i, s, a in new:
                     h = (R.half_patterns(s, T.propose(s, provider, 2), "sadr", T.PROFILE),
                          R.half_patterns(a, T.propose(a, provider, 2), "ajuz", T.PROFILE))
-                    results.append(T.decide(g, rq["meter_id"], [h], "existential"))
+                    results.append(T.decide(g, rq["meter_id"], [h], "existential", starts_poem=i == 0))   # P-0056
                 bayts.update(results)
+                new = [(s, a) for _, s, a in new]
                 if new and len(new) == len(p.halves):
                     poems["pass" if all(r == "pass" for r in results) else "fail" if "fail" in results else "uncertain"] += 1
                     rawi[V.verify(new, rq["meter_id"], rq["rawi"], provider, T.PROFILE)["rawi"]["outcome"]] += 1

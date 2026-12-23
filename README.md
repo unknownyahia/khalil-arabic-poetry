@@ -7,9 +7,9 @@ Khalīl is a research platform for controllable classical Arabic poetry. A reque
 Khalīl is Yahia's personal project (D-0034). It runs end to end without a GPU, tested on two CPU cores:
 
 1. **Write.** QCRI's [Fanar-2-Diwan](https://huggingface.co/QCRI/Fanar-2-Diwan) (Apache-2.0) writes short poems for each request. Its meter, era, topic, poet and rawī tags are forced after every half line (`arabic_poetry.generation.fanar`, D-0037). The decoding was chosen by measured trials: no repetition penalty, the first ʿajuz resampled until it can end on the rawī (D-0038), and temperature 0.55 (D-0042). In the studio, each bayt is written up to four times and the attempt the verifier rates best is kept (D-0041).
-2. **Check.** Khalīl's own rule-based verifier checks every bayt's meter (الطويل, الكامل) and rawī. It reads words through CAMeL Tools, adds the reading of CATT's diacritizer beside them (D-0040), and scans them against an ʿarūḍ grammar.
-   - **A pass is strong evidence:** on Shawqi's verse it passed 1 bayt in the wrong meter in 1,154 checks, and 0 of 96 generated bayts checked against the other meter.
-   - **A fail is weak evidence:** on his ṭawīl poem without vowel marks it fails 60 of 260 bayts that do scan, and abstains on 49 more (P-0040, D-0040).
+2. **Check.** Khalīl's own rule-based verifier checks every bayt's meter (الطويل, الكامل) and rawī. It reads words through CAMeL Tools, adds the reading of CATT's diacritizer beside them (D-0040), and scans them against an ʿarūḍ grammar. It has been measured on 451 classical poems by 16 poets from Arabic Wikisource, with their marks removed as Fanar writes none (`docs/measurements/2026-12-23-wikisource-verifier.md`):
+   - **A pass is strong evidence:** 2 of 1,770 ṭawīl and kāmil bayts passed the other meter; on Shawqi's verse, 1 bayt in 1,154 checks; and 0 of 96 generated bayts checked against the other meter.
+   - **A fail is weak evidence:** of 1,357 ṭawīl bayts it passes 825, fails 176 and abstains on 356; on Shawqi's ṭawīl poem it passes 193 of 260. Fixing words it misread in every poem (P-0045 to P-0056) raised ṭawīl passes on the same Wikisource poems from 517 to 748 of 1,195 without adding a pass in the wrong meter.
 3. **Use.** The studio (`python -m arabic_poetry.studio`, D-0039) puts both behind the poem-studio page: pick a meter, a rawī, a topic and a number of bayts, and read the poem with each bayt's verdicts, the reading that scans and its feet.
 4. **Mark.** A friend who knows ʿarūḍ marks the poems on a page made for him (H-006, H-010). He asked for tashkīl, so the second page has CATT's.
 
@@ -17,15 +17,15 @@ Khalīl is Yahia's personal project (D-0034). It runs end to end without a GPU, 
 
 Every bayt is shown with tashkīl: the reading that scans when there is one, otherwise CATT's. Under each bayt's scansion, the studio says how many times the bayt was written and which attempt it kept (D-0041). This poem of three bayts took 68 seconds to write and half a second to check, on two CPU cores.
 
-The same 32 requests and seeds (96 bayts), each bayt checked as the studio checks it (`docs/measurements/2026-12-23-fanar-trials-2.md`):
+The same 32 requests and seeds (96 bayts), each bayt checked as the studio checks it, by the checker with tonight's fixes (`docs/measurements/2026-12-23-fanar-trials-2-after-fixes.md`; the four-attempt run chose its bayts with the checker before the fixes):
 
 | Run | Meter pass | fail | Verifier abstains | Rawī pass | fail | abstains | Time on two CPU cores |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Final run of D-0038 (temperature 1.0, one attempt) | 10 | 49 | 37 | 36 | 51 | 9 | 677 s |
-| Temperature 0.55 (D-0042) | 17 | 44 | 35 | 52 | 41 | 3 | 733 s |
-| Temperature 0.55, up to four attempts per bayt (D-0041) | 41 | 12 | 43 | 66 | 25 | 5 | 2,600 s |
+| Final run of D-0038 (temperature 1.0, one attempt) | 19 | 45 | 32 | 36 | 51 | 9 | 677 s |
+| Temperature 0.55 (D-0042) | 22 | 42 | 32 | 52 | 41 | 3 | 733 s |
+| Temperature 0.55, up to four attempts per bayt (D-0041) | 45 | 14 | 37 | 66 | 25 | 5 | 2,600 s |
 
-Yahia's friend, who knows ʿarūḍ, marked 47 bayts of the final run for meter: 11 scan (some only in their first half) and 36 are broken. With CATT's readings the verifier passes 3 of the 11 he scans and 1 of the 36 he calls broken (`docs/measurements/2026-12-23-friend-vs-verifier-catt.md`). His marks on the new poems (H-010) will say how many of the chosen passes really scan. The meter passes are a lower bound: the model writes no vowel marks, and the verifier abstains when no reading it has scans and its search was incomplete. The literature behind these changes is in `docs/reviews/2026-12-23-literature-review.md`.
+Yahia's friend, who knows ʿarūḍ, marked 47 bayts of the final run for meter: 11 scan (some only in their first half) and 36 are broken. After tonight's fixes the verifier passes 6 of the 11 he scans (3 before) and 3 of the 36 he calls broken (1 before); two of those three scan only when a word is read in a way no reader would choose, such as «قَدُّ» for «قَدْ» (`docs/measurements/2026-12-23-friend-vs-verifier-after-fixes.md`). His marks on the new poems (H-010) will say how many of the chosen passes really scan. The meter passes are a lower bound: the model writes no vowel marks, and the verifier abstains when no reading it has scans and its search was incomplete. The literature behind these changes is in `docs/reviews/2026-12-23-literature-review.md`.
 
 ## Where things are
 

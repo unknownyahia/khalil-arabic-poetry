@@ -11,8 +11,13 @@ import unicodedata
 from dataclasses import dataclass, field
 from typing import Protocol
 
-from .prosody import (DAMMA, FATHA, KASRA, MARKS, START, SUKUN, TATWEEL, Junction, Written, is_arabic_letter,
-                      units, write_word)
+from .prosody import (DAMMA, FATHA, KASRA, MARKS, START, SUKUN, TATWEEL, Junction, Written, _starts_sakin,
+                      is_arabic_letter, units, write_word)
+
+# Words whose classical reading the analyzer lacks, read instead of its analyses. «بن» between two names is «ابن»
+# without its alif, its bāʾ sākin (يَزِيدُ بْنُ الْمُهَلَّبِ); CAMeL Tools reads it «بِن», as in Modern Standard Arabic
+# (P-0054)
+CLASSICAL = {"بن": ("بْنُ", "بْنَ", "بْنِ")}
 
 SPELLING_MAP_V1 = {"ا": set("اأإآٱ"), "ى": set("ىي")}
 END_ONLY_V1 = {"ي": set("يى"), "ه": set("هة")}          # accepted only at the end of a word
@@ -123,62 +128,66 @@ def fully_marked(word: str) -> bool:
     """Every consonant carries a written vowel, tanwīn or sukūn. Long-vowel letters, a word-initial alif (hamzat
     al-waṣl) and the article's lām are exempt, because their reading follows from the rest (D-0027)."""
     us = units(word)
-    if not us:
+    return bool(us) and not any(_needs_mark(us, k) for k in range(len(us)))
+
+
+def _needs_mark(us: list, k: int) -> bool:
+    u, prev = us[k], (us[k - 1] if k else None)
+    if u.vowel or u.tanwin or u.sukun:
         return False
-    for i, u in enumerate(us):
-        if u.vowel or u.tanwin or u.sukun:
-            continue
-        prev = us[i - 1] if i else None
-        if i == 0 and u.ch in ("ا", "ٱ"):
-            continue
-        if u.ch == "ل" and prev is not None and prev.ch in ("ا", "ٱ") and (i == 1 or (i == 2 and us[0].vowel)):
-            continue
-        if u.ch in "اى" and i > 0:
-            continue
-        if u.ch == "و" and prev is not None and prev.vowel == "\u064f":
-            continue
-        if u.ch == "ي" and prev is not None and prev.vowel == "\u0650":
-            continue
+    if k == 0 and u.ch in ("ا", "ٱ"):
+        return False
+    if u.ch == "ل" and prev is not None and prev.ch in ("ا", "ٱ") and (k == 1 or (k == 2 and us[0].vowel)):
+        return False
+    if u.ch in "اى" and k > 0:
+        return False
+    # a long ū or ī needs no mark; a doubled wāw or yāʾ is a consonant and does (العَدُوّ، قُضَاعِيّة), P-0051
+    if u.ch == "و" and prev is not None and prev.vowel == DAMMA and not u.shadda:
+        return False
+    if u.ch == "ي" and prev is not None and prev.vowel == KASRA and not u.shadda:
         return False
     return True
 
 
-def unmarked_slots(word: str) -> list[int]:
-    """String offsets just after each letter that fully_marked() would ask a mark for (the same exemptions)."""
+def _slots(word: str) -> list[tuple[int, tuple]]:
+    """For each letter fully_marked() would ask a mark for: the string offset just after it, and the marks it may
+    take. The word's first letter is never sākin, and a doubled letter inside the word is followed by its vowel, so
+    neither takes sukūn (P-0052)."""
     letters = [i for i, ch in enumerate(word) if is_arabic_letter(ch)]
     us = units(word)
-    slots = []
+    out = []
     for k, u in enumerate(us):
-        if u.vowel or u.tanwin or u.sukun:
-            continue
-        prev = us[k - 1] if k else None
-        if k == 0 and u.ch in ("ا", "ٱ"):
-            continue
-        if u.ch == "ل" and prev is not None and prev.ch in ("ا", "ٱ") and (k == 1 or (k == 2 and us[0].vowel)):
-            continue
-        if u.ch in "اى" and k > 0:
-            continue
-        if u.ch == "و" and prev is not None and prev.vowel == DAMMA:
-            continue
-        if u.ch == "ي" and prev is not None and prev.vowel == KASRA:
+        if not _needs_mark(us, k):
             continue
         end = letters[k] + 1
         while end < len(word) and not is_arabic_letter(word[end]) and unicodedata.combining(word[end]):
             end += 1
-        slots.append(end)
-    return slots
+        sukun = k > 0 and not (u.shadda and k < len(us) - 1)
+        marks = (FATHA, DAMMA, KASRA, SUKUN) if sukun else (FATHA, DAMMA, KASRA)
+        # before an alif that is a long ā (the word's last letter, or before a vowelled letter), a consonant has
+        # fatha: «فَتُخاءٌ» is never فَتُخْاءٌ. Before a letter that may start sākin the alif may be hamzat al-waṣl
+        # (بِاسْمِ), so nothing is fixed (P-0055)
+        if k + 1 < len(us) and us[k + 1].ch == "ا" and (k + 2 == len(us) or not _starts_sakin(us[k + 2])):
+            marks = (FATHA,)
+        out.append((end, marks))
+    return out
+
+
+def unmarked_slots(word: str) -> list[int]:
+    """String offsets just after each letter that fully_marked() would ask a mark for (the same exemptions)."""
+    return [at for at, _ in _slots(word)]
 
 
 def expansions(word: str, limit: int) -> list[str]:
     """Mark-led readings (D-0036): every way to give each unmarked letter a short vowel or sukūn, keeping the
     written marks; none when more than limit letters are unmarked."""
-    slots = unmarked_slots(word)
+    slots = _slots(word)
     if not slots or len(slots) > limit:
         return []
     out = []
-    for marks in itertools.product((FATHA, DAMMA, KASRA, SUKUN), repeat=len(slots)):
+    for marks in itertools.product(*(m for _, m in slots)):
         chars, last = [], 0
-        for at, mark in zip(slots, marks):
+        for (at, _), mark in zip(slots, marks):
             chars.append(word[last:at] + mark)
             last = at
         chars.append(word[last:])
@@ -198,6 +207,8 @@ def propose_readings(half: str, provider: Provider, profile: Profile) -> list[Wo
     extra = context([w for w, _ in words]) if context else [None] * len(words)
     out = []
     for (w, start), analyses, beside in zip(words, ranked, extra):
+        if strip_marks(w) in CLASSICAL:
+            analyses = [(d, 0.0) for d in CLASSICAL[strip_marks(w)]]
         if fully_marked(w):
             out.append(WordCandidates(w, start, [Form(unicodedata.normalize("NFC", w), 0, 1.0)], True))
             continue
@@ -260,7 +271,9 @@ def half_patterns(text: str, words: list[WordCandidates], role: str, profile: Pr
             for form in wc.forms:
                 for alt in write_word(form.diac, junction, final, wc.text):
                     base_pat, base_letters = (pat[:-1], letters[:-1]) if alt.shorten_prev and pat else (pat, letters)
-                    key = (base_pat + alt.pattern, Junction(True, alt.end))
+                    if alt.vocalize_prev and pat.endswith("0") and letters and letters[-1][1] == SUKUN:   # PW13
+                        base_pat, base_letters = pat[:-1] + "1", letters[:-1] + ((letters[-1][0], alt.vocalize_prev),)
+                    key = (base_pat + alt.pattern, Junction(True, alt.end, alt.tail))
                     value = (readings + (form.diac,), base_letters + tuple(alt.letters), max(rank, form.rank))
                     if key not in nxt or value[2] < nxt[key][2]:
                         nxt[key] = value

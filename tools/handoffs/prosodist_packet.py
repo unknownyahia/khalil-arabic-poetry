@@ -33,7 +33,7 @@ OUT = REPO / "docs" / "handoffs" / "prosodist-review-packet.html"
 # (key, file, section number, heading shown in the packet)
 SECTIONS = (
     ("03§1", VERIFIER, "1", "What the sign-off covers", "ما الذي يُعتمد", "03 §1"),
-    ("03§4", VERIFIER, "4", "Prosodic writing, PW01–PW12", "الكتابة العروضية", "03 §4"),
+    ("03§4", VERIFIER, "4", "Prosodic writing, PW01–PW13", "الكتابة العروضية", "03 §4"),
     ("03§9", VERIFIER, "9", "Rawī, RW01–RW09", "حرف الرويّ", "03 §9"),
     ("05§2", EVALUATION, "2", "Prosody reader instructions", "تعليمات القرّاء", "05 §2"),
 )
@@ -144,7 +144,7 @@ ARABIC = "\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF"
 # (→ + / =) between them. It is shown right to left as one unit, its arrows turned to point the way it is read,
 # and its digit groups kept left to right, so «الْحَقُّ → حَقْقُ» reads from source to result for an Arabic reader.
 ARABIC_RUN = re.compile(rf"[{ARABIC}](?:[{ARABIC}\s→+/=0-9]*[{ARABIC}0-9])?")
-# A Latin, digit or code run inside right-to-left text, kept left to right: «(03 §1)», «PW01–PW12», «signed_off».
+# A Latin, digit or code run inside right-to-left text, kept left to right: «(03 §1)», «PW01–PW13», «signed_off».
 LATIN_RUN = re.compile(r"[A-Za-z0-9§_](?:[A-Za-z0-9§_.:/–\- ]*[A-Za-z0-9§_])?")
 
 

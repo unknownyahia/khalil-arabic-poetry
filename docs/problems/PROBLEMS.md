@@ -64,6 +64,18 @@ Status:
 | P-0042 | Reported a half the friend quoted as a half he had corrected | guarded | Claude, reading the whole poem |
 | P-0043 | A notebook builder wrote a notebook over an experiment config | guarded | Claude, `git status` before a commit |
 | P-0044 | Quoted a UTC time as Qatar time in a history line | guarded | Claude, rereading before a commit |
+| P-0045 | Two sākins left together before hamzat al-waṣl, so such halves could never scan | guarded | Claude, measuring real verse |
+| P-0046 | The plural wāw after fatha read as a consonant before ā | guarded | Claude, checking PW13 |
+| P-0047 | Words like «كَانَ» and «لَا» read as a proclitic plus hamzat al-waṣl, dropping their ā | guarded | Claude, tracing verdict changes |
+| P-0048 | «لاَ» typed with its fatha on the alif read as لْاَ | guarded | Claude, tracing verdict changes |
+| P-0049 | The long ā of «الله» lost after a proclitic and waṣl | guarded | Claude, checking P-0047's fix |
+| P-0050 | An alif before a doubled letter not taken for hamzat al-waṣl, so «الَّذِي» never scanned | guarded | Claude, counting words in real verse |
+| P-0051 | A doubled wāw or yāʾ taken for a long vowel, so «العَدُوّ» was read without its vowel | guarded | Claude, reading a poem bayt by bayt |
+| P-0052 | The mark-led expansion gave sukūn to a word's first letter and to a doubled letter inside it | guarded | Claude, listing readings |
+| P-0053 | PW07 missed the unwritten long ā of «لَكِنَّهُ», «إِلَهِي», «هَكَذَا» and others | guarded | Claude, reading failing halves |
+| P-0054 | «بن» between two names read «بِن», and a word-initial sukūn written as it stands | guarded | Claude, reading a poem bayt by bayt |
+| P-0055 | The mark-led expansion gave a consonant before a long ā a mark other than fatha | guarded | Claude, reading a poem bayt by bayt |
+| P-0056 | Every bayt checked alone was taken for the poem's first bayt, so taṣrīʿ was allowed in every bayt | guarded | Claude, asking why wāfir bayts passed ṭawīl |
 
 ## P-0001: A digest in the design package was typed by hand, not computed
 
@@ -784,3 +796,195 @@ Correction, 23 December 2026, 07:20: the first fix had a Windows fallback that k
 **Push through.** `tools/stamp.py` has `now` and `qatar()`. Converting 18:04:40Z gives 21:04 under UTC, Los Angeles and Qatar machine zones. Rule 15 in `CLAUDE.md` says to quote times through it.
 
 **Never again.** `tests/test_stamp.py` (`test_a_utc_time_is_quoted_as_qatar_time_whatever_the_machines_zone`, run by `check:unit-tests`) converts the original 18:04:40Z under three machine zones and refuses a time given without its zone.
+
+## P-0045: Two sākins left together before hamzat al-waṣl, so such halves could never scan
+
+- Status: guarded
+- Found: 23 December 2026, by Claude, by 21:47 (its estimate's time; this entry at 21:59), testing the prosodic writer while measuring real verse from the Wikisource pages
+- Area: prosodic writing (03 §4, PW03)
+
+**Identify.** After a word ending in a sākin, PW03 dropped the next word's hamzat al-waṣl and left the two sākins together: «مِنْ + الْبَيْتِ» was written مِنْلْبَيْتِ (100101), «قَدْ + انْتَهَى» قَدْنْتَهَى, «رَجُلٌ + الْيَوْمَ» with tanwīn's nūn sākin before the lām. No foot has two sākins in a row, so any reading with such a junction failed. CAMeL Tools gives «مِنْ» with its sukūn, and poets often leave the sukūn unwritten, so this struck bare and marked text alike.
+
+**Diagnose.** The rule table had PW05 for a long vowel before waṣl but nothing for a final sākin consonant: the design's table missed the rule that Arabic never lets two sākins meet across words, and the code followed the table.
+
+**Design.** PW13: the final sākin takes a short vowel, kasra by default, fatha for مِنْ before the article, ḍamma for mīm al-jamʿ and a plural wāw after fatha. Only that letter's 0 becomes 1. The vowel shown in the prosodic writing follows the same choice.
+
+**Push through.** `prosody.write_word` sets `vocalize_prev` and the junction carries the word's `tail`; `readings.half_patterns` and `write_words` apply it. The design table (03 §4) has PW13, with its Arabic rendering in the review packet.
+
+**Never again.** `tests/verification/test_prosody.py` (`test_a_final_sakin_takes_a_vowel_before_hamzat_al_wasl`, run by `check:unit-tests`) replays the six original junctions and checks that no pattern has two sākins in a row.
+
+## P-0046: The plural wāw after fatha read as a consonant before ā
+
+- Status: guarded
+- Found: 23 December 2026, by Claude, between 21:47 and 21:59 (this entry), checking PW13 on «اشْتَرَوْا»
+- Area: prosodic writing (PW06, PW10)
+
+**Identify.** A consonant before a long ā takes fatha, and the alif fāriqa after a plural wāw was taken for that ā: «رَمَوْا» was written رَمَوَ (111) instead of the diphthong رَمَوْ (110), even with the sukūn written on the wāw.
+
+**Diagnose.** The "consonant before ā" branch ignored both a written sukūn and the fact that a final alif after wāw is PW06's silent alif.
+
+**Design.** The branch skips a wāw or yāʾ with a written sukūn, and a wāw whose following alif is the word's final alif after it (PW06 drops it). A wāw with its own written fatha before a dual alif («دَعَوَا») is unchanged.
+
+**Push through.** `prosody.write_word`; «رَمَوْا» is 110, «اشْتَرَوْا الضَّلَالَةَ» takes ḍamma on the wāw by PW13.
+
+**Never again.** `tests/verification/test_prosody.py` (`test_the_plural_waw_after_fatha_is_a_diphthong_and_takes_damma_before_wasl`, run by `check:unit-tests`) replays «رَمَوْا» and «اشْتَرَوْا».
+
+## P-0047: Words like «كَانَ» and «لَا» read as a proclitic plus hamzat al-waṣl, dropping their ā
+
+- Status: guarded
+- Found: 23 December 2026, by Claude, between 21:53 (the run after PW13) and 21:57 (the run with its fix); this entry at 21:59, tracing why PW13 changed verdicts on real verse
+- Area: prosodic writing (PW03), every meter verdict before this fix
+
+**Identify.** A word starting with و ف ب ك ل and a fatha before an alif was read as a proclitic followed by hamzat al-waṣl, and PW03 dropped the alif: «كَانَ» was written كَنَ (11 instead of 101), «بَابُ» بَبُ, «فَازَ» فَزَ, «لَا» لَ. These are among the commonest words in verse. Some bayts passed through readings this misreading made fit, which is how it was noticed: PW13 changed 47 of 120 poems' even-bayt verdicts from pass, and the passes it removed were built on such readings.
+
+**Diagnose.** `_wasl_index` checked, for a word-initial alif, that the next letter has no vowel (the mark of hamzat al-waṣl), but not for an alif after a proclitic.
+
+**Design.** After a proclitic, the alif is hamzat al-waṣl only when another letter follows it and that letter has no vowel (بِاسْمِ، كَالْبَدْرِ، فَاسْتَقِمْ). Before a vowelled letter, or at the end of the word, it is a long ā.
+
+**Push through.** `prosody._wasl_index`. The earlier verdicts and measurements were made with the misreading; the measurements after this fix say so.
+
+**Never again.** `tests/verification/test_prosody.py` (`test_a_long_a_after_a_proclitic_letter_is_not_hamzat_al_wasl` and `test_hamzat_al_wasl_after_a_proclitic_is_still_dropped`, run by `check:unit-tests`) replays «كَانَ», «بَابُ», «لَا» and «وَادٍ», and keeps the true waṣl cases.
+
+## P-0048: «لاَ» typed with its fatha on the alif read as لْاَ
+
+- Status: guarded
+- Found: 23 December 2026, by Claude, between 21:53 and 21:57, as P-0047 (this entry at 21:59), tracing the same verdict changes as P-0047
+- Area: reading the written marks (prosody.units)
+
+**Identify.** Poets' and editors' text types the lām-alif ligature's fatha after the alif («لاَ», 333 times in the Wikisource bayts). It was read as a bare lām and an alif with a vowel, لْاَ (01), so the word never scanned, and the written fatha conflicted with every provider reading «لَا».
+
+**Diagnose.** `units()` attached each mark to the letter before it in the text, and a plain alif cannot carry a vowel of its own except at the start of a word.
+
+**Design.** A fatha on a plain alif after a bare letter moves to that letter. A word-initial alif keeps what was written (PW03 and hamza handling decide it).
+
+**Push through.** `prosody.units`; «لاَ» is لَا (10), «وَلاَ» وَلَا.
+
+**Never again.** `tests/verification/test_prosody.py` (`test_a_fatha_typed_on_the_alif_of_la_belongs_to_the_lam`, run by `check:unit-tests`) replays «لاَ» and «وَلاَ».
+
+## P-0049: The long ā of «الله» lost after a proclitic and waṣl
+
+- Status: guarded
+- Found: 23 December 2026, by Claude, at 21:59, checking P-0047's fix on «وَاللَّهِ»
+- Area: prosodic writing (PW07)
+
+**Identify.** PW07 adds the unwritten long ā of «الله», «الرحمن», «هذا» and others. It matched the word list only at the start of the word or after a proclitic without waṣl, so «وَاللَّهِ», «بِاللَّهِ» and «فَاللَّهُ» lost the ā: وَلْلَهِي (10110) instead of وَلْلَاهِ (10101).
+
+**Diagnose.** The match did not start at the waṣl alif when a proclitic came before it.
+
+**Design.** The list is also matched from the waṣl alif.
+
+**Push through.** `prosody.write_word`; the three words now carry PW07.
+
+**Never again.** `tests/verification/test_prosody.py` (`test_the_long_a_of_allah_after_a_proclitic`, run by `check:unit-tests`) replays «وَاللَّهِ» and «بِاللَّهِ».
+
+## P-0050: An alif before a doubled letter not taken for hamzat al-waṣl, so «الَّذِي» never scanned
+
+- Status: guarded
+- Found: 23 December 2026, by Claude, at 22:03, counting in the Wikisource bayts which words P-0047's first fix changed
+- Area: prosodic writing (PW03), every bayt with «الَّذِي»، «الَّتِي»، «اتَّقَى» and similar words
+
+**Identify.** The writer took a word-initial alif for hamzat al-waṣl only when the next letter has no vowel. A doubled letter carries one, so «الَّذِي» was written اْلْلَذِي (00110), and «اتَّقَى»، «اتِّقَاءُ»، «ادِّكَارٌ» the same way: two sākins at the start of the word, which no foot allows. The relative pronouns are among the commonest words in verse: 299 word-initial occurrences in the marked Wikisource bayts, 290 of them «الَّذِي»، «الَّتِي»، «الَّذِينَ» and their spellings (counted 23 Dec). P-0047's first fix, not yet committed, carried the same test to the alif after a proclitic, so «وَالَّذِي» and «وَاتَّقُوا» lost the waṣl reading they had.
+
+**Diagnose.** The first half of a doubled letter is sākin, which is exactly what follows hamzat al-waṣl. The test looked only at the written vowel.
+
+**Design.** The letter after a waṣl alif starts sākin when it has no vowel or has a shadda. After a proclitic with fatha (وَ، فَ، كَ) an alif before a doubled letter is therefore waṣl: 37 of the 38 such words in the marked bayts are (the other is «وَانّا», with an unwritten hamza). Rarer root words with a long ā before a doubled letter after the same letters, such as «كَافَّة», are now misread; the proclitic بِ always has kasra, so ب with fatha («بَارٌّ») keeps its ā. The merged lām of «الَّذِي» counts as the article for the vowel of a pronounced waṣl (أَلْلَذِي) and for PW13 after «مِنْ» (مِنَلْلَذِي).
+
+**Push through.** `prosody._wasl_index` and `prosody._starts_sakin`, and the `article` test in `prosody.write_word`.
+
+**Never again.** `tests/verification/test_prosody.py` (`test_hamzat_al_wasl_before_a_doubled_letter` and `test_min_takes_fatha_before_the_merged_article_lam`, run by `check:unit-tests`) replays «الَّذِي» in the middle and at the start of a half, «اتَّقَى», «وَالَّذِي», «وَاتَّقُوا» and «بَارٌّ»; each failed with the fix removed.
+
+## P-0051: A doubled wāw or yāʾ taken for a long vowel, so «العَدُوّ» was read without its vowel
+
+- Status: guarded
+- Found: 23 December 2026, by Claude, at 22:21, reading bayt by bayt a ṭawīl poem of al-Aʿshā that the checker labelled "neither"
+- Area: reading the written marks (readings.fully_marked, the mark-led expansion)
+
+**Identify.** A word whose every consonant carries a mark is read as written, without the provider (D-0027). A wāw after ḍamma and a yāʾ after kasra need no mark, as long vowels, and the test let them go unmarked also when they carry a shadda. A doubled wāw or yāʾ is a consonant, and editors often write its shadda without the vowel, so «العَدُوّ» and «قُضَاعِيّةً» counted as fully marked and the doubled letter was written with no vowel: وْوْ، يْيْ, two sākins that never scan.
+
+**Diagnose.** The long-vowel exemption did not look at the shadda.
+
+**Design.** The exemption holds only without a shadda. Such a word now takes the provider's agreeing readings, or the mark-led expansion when it has none.
+
+**Push through.** `readings._needs_mark`, used by `fully_marked` and the expansion's slots.
+
+**Never again.** `tests/verification/test_lenient_rule.py` (`test_a_doubled_waw_or_ya_needs_its_vowel`, run by `check:unit-tests`) replays «العَدُوّ» and «قُضَاعِيّةً» and keeps a long ū and ī exempt; it failed with the fix removed.
+
+## P-0052: The mark-led expansion gave sukūn to a word's first letter and to a doubled letter inside it
+
+- Status: guarded
+- Found: 23 December 2026, by Claude, at 22:21, listing the readings of the words in P-0051's poem
+- Area: readings (the mark-led expansion, D-0036)
+
+**Identify.** For a word with no agreeing analysis, the expansion gives each unmarked letter every short vowel and sukūn. It gave sukūn also to the word's first letter («أْبَكْرَ») and to a doubled letter inside the word («النّْاكُو»). No Arabic word starts with a sākin, and the second half of a doubled letter always has a vowel. The first kind adds a pattern that a wrong reading can make fit (a lone 0 after a word ending in a vowel), so it can let a wrong half pass.
+
+**Diagnose.** The expansion treated all unmarked letters alike.
+
+**Design.** Those two positions take a short vowel only. A doubled letter at the end of a word still may take sukūn (the pause at the end of a half).
+
+**Push through.** `readings._slots` gives each slot its allowed marks; `expansions` uses them.
+
+**Never again.** `tests/verification/test_lenient_rule.py` (`test_the_expansion_never_makes_the_first_letter_or_an_inner_doubled_letter_sakin`, run by `check:unit-tests`) replays «أبَكْرَ» and «النّاكُو»; it failed with the fix removed.
+
+## P-0053: PW07 missed the unwritten long ā of «لَكِنَّهُ», «إِلَهِي», «هَكَذَا» and others
+
+- Status: guarded
+- Found: 23 December 2026, by Claude, at 22:21, reading the failing halves of the same poem («وَلكِنّهُمْ»)
+- Area: prosodic writing (PW07)
+
+**Identify.** PW07 adds the long ā that is pronounced but not written. Its word list matched only a whole word, so a pronoun suffix lost the ā: «لَكِنَّهُ» was written لَكِنْنَهُو (110110) instead of لَاكِنْنَهُو. Two proclitics hid the word (وَلَكِنَّهُمْ). هذي، هكذا، هؤلاء، أولئك، إله and اللهم were not on the list. Counted in the Wikisource bayts (23 Dec): 79 suffixed لكنّ, 71 forms of إله, 31 هذي, 11 هكذا, 10 أولئك, 8 ذلكم, 2 اللهم.
+
+**Diagnose.** The list was written from the design's examples and never counted against real verse.
+
+**Design.** The missing words, and لكنّ، ذلك and إله with their pronoun suffixes, as exact forms (so «إِلْهَامٌ» and «لُكْنَةٌ» are untouched); the list is also matched after one of two proclitics.
+
+**Push through.** `prosody.PW07_WORDS` and its match in `prosody.write_word`. The design's PW07 row names the words.
+
+**Never again.** `tests/verification/test_prosody.py` (`test_unwritten_long_a_in_words_the_list_missed` and `test_words_that_only_start_like_the_list_keep_their_letters`, run by `check:unit-tests`) replays ten forms; each failed with the fix removed.
+
+## P-0054: «بن» between two names read «بِن», and a word-initial sukūn written as it stands
+
+- Status: guarded
+- Found: 23 December 2026, by Claude, at 22:24, reading bayt by bayt a ṭawīl poem of al-Farazdaq that the checker labelled "neither" («يَزِيدُ بنُ المُهَلّبِ»)
+- Area: readings (the analyzer's readings of «بن») and prosodic writing (PW03)
+
+**Identify.** Between two names «ابن» is written without its alif and read with its bāʾ sākin: «يَزِيدُ بْنُ الْمُهَلَّبِ». CAMeL Tools reads «بن» as Modern Standard Arabic does, «بِنُ», or «بُنّ», so every half with it failed. When a poet wrote the sukūn («بْنِ»), the writer kept the word-initial sākin as it stands, so after a long vowel or a sākin the half still could not scan. Counted in the Wikisource bayts (23 Dec): «بن» 249 times.
+
+**Diagnose.** The analyzer follows modern usage, and the writer assumed every word starts with a vowelled letter or a written alif.
+
+**Design.** «بن» takes the readings «بْنُ، بْنَ، بْنِ» in place of the analyzer's. No word starts with a sākin, so a written sukūn on a word's first letter means an unwritten hamzat al-waṣl, and the writer treats it as one: dropped after a word (with PW05 and PW13), pronounced with kasra at the start of a half (إِبْنُ).
+
+**Push through.** `readings.CLASSICAL` in `readings.propose_readings`, and `prosody.write_word`.
+
+**Never again.** `tests/verification/test_lenient_rule.py` (`test_ibn_between_two_names_has_a_sakin_ba`, run by `check:unit-tests`) replays «بنُ» with a provider that reads it as CAMeL Tools does, and «يَزِيدُ بْنُ الْمُهَلَّبِ», «عِيسَى بْنُ مَرْيَمَ» and «بْنُ» at a half's start; it failed with the fix removed.
+
+## P-0055: The mark-led expansion gave a consonant before a long ā a mark other than fatha
+
+- Status: guarded
+- Found: 23 December 2026, by Claude, at 22:24, reading the same poem («فَتُخاءٌ» read فَتُخْاءُنْ)
+- Area: readings (the mark-led expansion, D-0036)
+
+**Identify.** A consonant before a long ā always has fatha, but the expansion offered every mark, so «فَتُخاءٌ» gave فَتُخْاءٌ with a sākin before the ā, and kasra and ḍamma readings that no word has.
+
+**Diagnose.** The same gap as P-0052: the expansion did not use what the letters around a slot fix.
+
+**Design.** Before an alif that is surely a long ā (the word's last letter, or before a vowelled letter) the slot takes fatha only. Before a letter that may start sākin the alif may be hamzat al-waṣl (بِاسْمِ), so the slot keeps every mark.
+
+**Push through.** `readings._slots`.
+
+**Never again.** `tests/verification/test_lenient_rule.py` (`test_a_consonant_before_a_long_a_takes_fatha_in_the_expansion`, run by `check:unit-tests`) replays «فَتُخاءٌ» and keeps «بِاسْمِ»; it failed with the fix removed.
+
+## P-0056: Every bayt checked alone was taken for the poem's first bayt, so taṣrīʿ was allowed in every bayt
+
+- Status: guarded
+- Found: 23 December 2026, by Claude, at 22:34, asking why bare wāfir bayts of al-Mutanabbī and Jarīr passed ṭawīl in the Wikisource measurement
+- Area: the studio's per-bayt verdicts and its choice among attempts (D-0041), the Fanar assessment, and the Shawqi and Wikisource measurements
+
+**Identify.** Only the first bayt of a poem may have taṣrīʿ, its ṣadr ending like the ḍarb (03 §7), and the meter checks allow it for the first bayt of the list they are given. The studio, `assess_fanar.py`, `try_diacritizer.py`, `verify_shawqi.py`, `try_reading_rules.py`, `assess_one_example.py` and `verify_wikisource.py` checked each bayt alone, as a list of one, so every bayt was a first bayt. A wāfir bayt read with a stray tanwīn and «بلا» as «بِلًّا» then passed ṭawīl through its maḥdhūf ḍarb, which the ṣadr may copy only in a first bayt. The precision and recall figures in the README (1 wrong-meter pass in 1,154 checks on Shawqi; 151 of 260 ṭawīl bayts passing) were measured this way.
+
+**Diagnose.** A one-bayt list cannot say where the bayt stands in its poem, and the checks had no way to be told.
+
+**Design.** `meter.check_meter`, `meter.check_meter_existential` and `verifier.verify` take `starts_poem`: False checks the given bayts as later bayts. Every caller that checks one bayt passes it from the bayt's place. The studio's chooser and the measurements are rerun.
+
+**Push through.** `meter.py`, `verifier.py`, `studio/app.py` and the seven tools.
+
+**Never again.** `tests/verification/test_meter.py` (`test_tasri_counts_only_in_the_poems_first_bayt` and, for the class of the mistake, `test_every_single_bayt_check_says_whether_the_bayt_starts_the_poem`, which fails on any call in `src/` or `tools/` that checks a one-bayt list without `starts_poem`; both run by `check:unit-tests`). Each failed with the fix removed.

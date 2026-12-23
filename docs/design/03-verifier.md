@@ -7,7 +7,7 @@ Implements DES §5, §7 and §16. Rule data: `rules/meters.draft.yaml`. Fixtures
 Everything marked **DRAFT** here encodes classical prosody as commonly taught, so that code and tests can be written now. Before qualification a prosodist who is **not** a qualification reader or adjudicator signs off, in one dated record:
 
 1. every foot, variation and (ʿarūḍ, ḍarb) family in `rules/meters.draft.yaml`, including its `confirm:` items;
-2. prosodic-writing rules PW01–PW12 (§4), especially PW03 at the start of the ʿajuz, PW08 and PW09 at the end of the ṣadr;
+2. prosodic-writing rules PW01–PW13 (§4), especially PW03 at the start of the ʿajuz, PW08 and PW09 at the end of the ṣadr;
 3. rawī rules RW01–RW09 (§9), especially RW07 and RW08;
 4. the expert labeling instructions (05 §2), so readers and checker share one construct.
 
@@ -39,16 +39,17 @@ Patterns use `1` for a mutaḥarrik letter and `0` for a sākin letter in prosod
 | --- | --- | --- |
 | PW01 | Shadda: write the letter twice, the first sākin and the second with the vowel. | الْحَقُّ → حَقْقُ |
 | PW02 | Tanwīn inside the bayt and at the end of the ṣadr: write as a sākin nūn after the vowel. | عَجَبٍ → عَجَبِنْ |
-| PW03 | Hamzat al-waṣl (including the article's alif) is dropped after a preceding word. At the start of a hemistich it is pronounced with its vowel. **Confirm** for the start of the ʿajuz. | يَعْلُو الْحَقُّ → يَعْلُلْحَقْقُ |
+| PW03 | Hamzat al-waṣl (including the article's alif) is dropped after a preceding word. At the start of a hemistich it is pronounced with its vowel. An alif written without a hamza is hamzat al-waṣl when the letter after it starts sākin, with no vowel or with a shadda (اسْمٌ، الَّذِي، اتَّقَى), at the start of a word or after a proclitic (بِاسْمِ، وَاتَّقُوا). After a proclitic, an alif before a vowelled letter or at the end of the word is a long ā (كَانَ، لَا) (P-0047, P-0050). A written sukūn on a word's first letter marks an unwritten hamzat al-waṣl: «ابن» between two names is written بْنُ (P-0054). **Confirm** for the start of the ʿajuz. | يَعْلُو الْحَقُّ → يَعْلُلْحَقْقُ |
 | PW04 | Article: lām before a moon letter is a sākin lām; before a sun letter it is dropped and the sun letter gets PW01. | الشُّعَرَاءُ → شْشُعَرَاءُ |
 | PW05 | A long vowel followed by a sākin across a word boundary (after PW03) is shortened: the long-vowel letter is dropped. | يَعْلُو + لْ → يَعْلُلْ |
-| PW06 | Letters written but not pronounced are dropped: alif after plural wāw, wāw of عمرو, alif of مائة. | كَتَبُوا → كَتَبُو |
-| PW07 | Long vowels pronounced but not written are added: dagger alif (هذا، لكن، الله، الرحمن), the second wāw of داود. | اللَّهِ → لْلَاهِ |
+| PW06 | Letters written but not pronounced are dropped: alif after plural wāw, wāw of عمرو, alif of مائة. The plural wāw keeps its own reading: after fatha it is a diphthong, not a consonant before ā (P-0046). | كَتَبُوا → كَتَبُو ; رَمَوْا → رَمَوْ |
+| PW07 | Long vowels pronounced but not written are added: dagger alif (هذا، هذي، هكذا، هؤلاء، ذلك، أولئك، لكن، إله، الله، اللهم، الرحمن), also with a pronoun suffix (لكنّه، ذلكم، إلهي), and the second wāw of داود (P-0053). | اللَّهِ → لْلَاهِ |
 | PW08 | Ṣila: the pronoun هُ/هِ after a mutaḥarrik is read long (هُو، هِي) unless a sākin follows. Mīm al-jamʿ may be read with or without ṣila; both readings are plausible. **Confirm.** | عَهْدُهُ → عَهْدُهُو |
 | PW09 | Hemistich-final lengthening: a final short vowel at the end of either half becomes long (ـُ→ـُو، ـَ→ـَا، ـِ→ـِي). At the end of the ʿajuz, tanwīn is not pronounced; its vowel is lengthened. **Confirm** for the end of the ṣadr. | أَغْلَبُ → أَغْلَبُو |
 | PW10 | ا، و، ي as long-vowel letters after their matching short vowel are sākin. Alif maqṣūra read as ā is a sākin alif. | غَادَرَ → غَا = 1 0 |
 | PW11 | Tāʾ marbūṭa: tāʾ with its vowel inside the bayt; a sākin hāʾ at the end of the ʿajuz. | |
 | PW12 | Hamza on any seat (أ إ ؤ ئ ء) is one consonant; آ is hamza followed by ā. | آمَنَ → ءَا مَنَ |
+| PW13 | Two sākins never meet across words: a word-final sākin (a consonant, or tanwīn's nūn) before hamzat al-waṣl takes a short vowel, after PW03. Kasra by default; fatha for مِنْ before the article; ḍamma for mīm al-jamʿ and a plural wāw after fatha. Only that letter's 0 becomes 1 (P-0045). | مِنْ + الْبَيْتِ → مِنَلْبَيْتِ ; قَدْ + انْتَهَى → قَدِنْتَهَى |
 
 ## 5. Reading provider and plausible readings
 
@@ -99,7 +100,7 @@ def half_patterns(word_cands, role, profile) -> HalfEvidence:
         nxt = set()
         for pat, junction in states:
             for form in wc.forms:
-                p, j, shorten_prev = write_word(form.diac, junction, role)   # PW01–PW08, PW10–PW12
+                p, j, shorten_prev = write_word(form.diac, junction, role)   # PW01–PW08, PW10–PW13
                 base = pat[:-1] if shorten_prev else pat   # PW05: previous long vowel dropped before a sākin
                 nxt.add((base + p, j))
         states = nxt

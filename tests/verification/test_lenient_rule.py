@@ -1,11 +1,13 @@
 """The personal project's lenient meter check (D-0036): the existential rule, mark-led readings for words with none,
 the profile that switches them on, and the formal report's refusal of it. A fixed provider stands in for CAMeL Tools."""
+import unicodedata
 from pathlib import Path
 
 import pytest
 import yaml
 
 from arabic_poetry import records
+from arabic_poetry.verification import prosody as P
 from arabic_poetry.verification import readings as R
 from arabic_poetry.verification import verifier as V
 
@@ -79,3 +81,46 @@ def test_the_formal_report_refuses_the_lenient_rule():
     with pytest.raises(Exception):
         records.validate(report, "verification-report")
     records.validate({**report, "decision_rule": R.UNANIMOUS}, "verification-report")
+
+
+def test_a_doubled_waw_or_ya_needs_its_vowel():
+    """P-0051 replay: fully_marked() let a wāw after ḍamma or a yāʾ after kasra go unmarked as a long vowel even with
+    a shadda, so «العَدُوّ» and «قُضَاعِيّةً» were read as written, the doubled letter without its vowel (وْوْ، يْيْ),
+    two sākins that never scan."""
+    assert not R.fully_marked("العَدُوّ") and not R.fully_marked("قُضَاعِيّةً")
+    assert R.fully_marked("العَدُوُّ") and R.fully_marked("يَدْعُو") and R.fully_marked("فِيهِ")
+    assert all(P.write_word(d, P.Junction(True, "short"))[0].pattern == "11010110" for d in R.expansions("قُضَاعِيّةً", 2))
+
+
+def test_the_expansion_never_makes_the_first_letter_or_an_inner_doubled_letter_sakin():
+    """P-0052 replay: the mark-led expansion gave every unmarked letter sukūn as one choice, also the word's first
+    letter («أْبَكْرَ») and a doubled letter inside the word («النّْاكُو»), readings no Arabic word has; the first
+    can make a wrong half scan."""
+    assert "أْبَكْرَ" not in R.expansions("أبَكْرَ", 2) and len(R.expansions("أبَكْرَ", 2)) == 3
+    assert not any("\u0651\u0652" in unicodedata.normalize("NFD", d) for d in R.expansions("النّاكُو", 2))
+    assert "قَدْ" in R.expansions("قَد", 2)                               # a final letter still may be sākin
+
+
+class MSA:
+    """Reads «بن» as Modern Standard Arabic does, like CAMeL Tools."""
+    profile = "msa"
+
+    def analyses(self, words, top):
+        return [[("بِنُ", 0.0), ("بِنَ", -0.1), ("بُنُّ", -1.0)] if w == "بن" else [] for w in words]
+
+
+def test_ibn_between_two_names_has_a_sakin_ba():
+    """P-0054 replay: «بن» between two names is «ابن» without its alif, its bāʾ sākin, but CAMeL Tools reads it
+    «بِن», and a word-initial sukūn was written as it stands, so «يَزِيدُ بْنُ الْمُهَلَّبِ» could not scan."""
+    words = R.propose_readings("بنُ", MSA(), R.Profile(8, 32, 256, expand_unmarked=2))
+    assert [f.diac for f in words[0].forms] == ["بْنُ"]
+    assert P.write_words(["يَزِيدُ", "بْنُ", "الْمُهَلَّبِ"])[0].pattern == "110101011011"
+    assert P.write_words(["عِيسَى", "بْنُ", "مَرْيَمَ"])[0].text == "عِيسَبْنُمَرْيَمَ"      # PW05 before its sākin
+    assert P.write_word("بْنُ", P.Junction(False, "short"))[0].text == "إِبْنُ"            # at the start of a half
+
+
+def test_a_consonant_before_a_long_a_takes_fatha_in_the_expansion():
+    """P-0055 replay: the expansion gave a consonant before a long ā any mark, also sukūn («فَتُخْاءٌ»), which no word
+    has; before a letter that may start sākin the alif may be hamzat al-waṣl, so «باسْمِ» keeps its kasra."""
+    assert R.expansions("فَتُخاءٌ", 2) == ["فَتُخَاءٌ"]
+    assert "بِاسْمِ" in R.expansions("باسْمِ", 2)

@@ -77,16 +77,18 @@ def main():
                 counts["bayts"]["an empty half"] += 1
                 continue
             if studio_profile:
-                v = V.verify([(s, a)], rq["meter_id"], rq["rawi"], provider, studio_profile, g)
+                # only the first bayt may have taṣrīʿ (P-0056)
+                v = V.verify([(s, a)], rq["meter_id"], rq["rawi"], provider, studio_profile, g, starts_poem=i == 0)
                 r = {"meter": v["meter"]["outcome"], "rawi": v["rawi"]["outcome"]}
                 other = {"taweel": "kamil", "kamil": "taweel"}[rq["meter_id"]]      # a pass here is a false pass
                 counts["bayt meter, checked against the other meter"][
-                    V.verify([(s, a)], other, rq["rawi"], provider, studio_profile, g)["meter"]["outcome"]] += 1
+                    V.verify([(s, a)], other, rq["rawi"], provider, studio_profile, g, starts_poem=i == 0)["meter"]["outcome"]] += 1
             else:
                 h = (R.half_patterns(s, T.propose(s, provider, 2), "sadr", T.PROFILE),
                      R.half_patterns(a, T.propose(a, provider, 2), "ajuz", T.PROFILE))
-                r = {"meter": T.decide(g, rq["meter_id"], [h], "existential"),
-                     "rawi": V.verify([(s, a)], rq["meter_id"], rq["rawi"], provider, T.PROFILE)["rawi"]["outcome"]}
+                r = {"meter": T.decide(g, rq["meter_id"], [h], "existential", starts_poem=i == 0),
+                     "rawi": V.verify([(s, a)], rq["meter_id"], rq["rawi"], provider, T.PROFILE,
+                                      starts_poem=i == 0)["rawi"]["outcome"]}
             r.update({"split": s.split()[-1] in ARTICLES, "copied": [bare(x) in known for x in (s, a)]})
             results.append(r)
             if i == 0:

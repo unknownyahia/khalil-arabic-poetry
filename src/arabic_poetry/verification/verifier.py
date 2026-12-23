@@ -34,9 +34,10 @@ def boundary(sadr: str, ajuz: str, provider: Provider, profile: Profile) -> str 
 
 
 def verify(bayts: list[tuple[str, str]], meter: str, rawi: str, provider: Provider, profile: Profile,
-           grammar: M.Grammar | None = None) -> dict:
+           grammar: M.Grammar | None = None, starts_poem: bool = True) -> dict:
     """bayts: the parser's canonical (ṣadr, ʿajuz) pairs. Returns meter and rawī outcomes, eligibility and the
-    per-bayt evidence (schema verification-report, `bayts` and the checks)."""
+    per-bayt evidence (schema verification-report, `bayts` and the checks). starts_poem: the first pair is the
+    poem's first bayt, the only one allowed taṣrīʿ; pass False when checking a later bayt alone (P-0056)."""
     g = grammar or M.load()
     rule = RULES[profile.decision_rule]
     t0 = time.perf_counter()
@@ -56,21 +57,22 @@ def verify(bayts: list[tuple[str, str]], meter: str, rawi: str, provider: Provid
         reason = sorted({r for pair in halves for h in pair for r in h.reasons})[0]
         meter_result = M.CheckResult(M.UNCERTAIN, reason)
     else:
-        meter_result = rule(g, meter, halves)
+        meter_result = rule(g, meter, halves, starts_poem=starts_poem)
     t_meter = _ms(t1)
     t2 = time.perf_counter()
     endings = [[rawi_of(e) for e in a.endings] for _, a in halves]
     rawi_outcome, rawi_reasons = check_rawi(rawi, endings)
     t_rawi = _ms(t2)
     for i, ((s, a), found) in enumerate(zip(halves, endings)):
-        alone = rule(g, meter, [(s, a)]) if s.patterns and a.patterns else M.CheckResult(M.UNCERTAIN, None)
+        first = i == 0 and starts_poem
+        alone = rule(g, meter, [(s, a)], starts_poem=first) if s.patterns and a.patterns else M.CheckResult(M.UNCERTAIN, None)
         matches = []
         for sp in s.patterns:
             for ap in a.patterns:
-                fams = M.bayt_families(g, meter, sp, ap, i == 0)
+                fams = M.bayt_families(g, meter, sp, ap, first)
                 if fams:
                     plain = M.bayt_families(g, meter, sp, ap, False)
-                    sf, af = M.feet_of(g, meter, sp, "sadr", i == 0), M.feet_of(g, meter, ap, "ajuz")
+                    sf, af = M.feet_of(g, meter, sp, "sadr", first), M.feet_of(g, meter, ap, "ajuz")
                     matches.append({"sadr_pattern": sp, "ajuz_pattern": ap, "families": sorted(fams),
                                     "tasri": fams != plain, "sadr_feet": sf[0][0], "ajuz_feet": af[0][0]})
         evidence.append({"bayt_index": i, "boundary_kind": "tadwir" if bounds[i] == "meter.tadwir_unsupported" else "unknown",

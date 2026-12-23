@@ -84,3 +84,38 @@ def test_conflicting_readings_and_search_limit():
 
 def test_a_half_with_no_pattern_fails():
     assert M.check_meter(G, "taweel", [(HalfEvidence("", [], True), _half("1"))]).outcome == "fail"
+
+
+@pytest.mark.parametrize("meter", ["taweel", "kamil"])
+def test_tasri_counts_only_in_the_poems_first_bayt(meter):
+    """P-0056 replay: a bayt checked alone was taken for the poem's first bayt, so every bayt's ṣadr could end like
+    the ḍarb (taṣrīʿ). The studio, the Fanar assessment and the Shawqi and Wikisource measurements checked later
+    bayts that way."""
+    sp = next(p for p in sorted(G.tasri[meter]) if p not in G.sadr[meter])
+    ap = next(p for p in sorted(G.ajuz[meter]) if M.bayt_families(G, meter, sp, p, True))
+    pair = (_half(sp), _half(ap))
+    assert M.check_meter_existential(G, meter, [pair]).outcome == "pass"
+    assert M.check_meter_existential(G, meter, [pair], starts_poem=False).outcome == "fail"
+    assert M.check_meter(G, meter, [pair], starts_poem=False).outcome == "fail"
+    assert M.check_meter_existential(G, meter, [pair, pair]).outcome == "fail"      # the second bayt of a poem
+
+
+def test_every_single_bayt_check_says_whether_the_bayt_starts_the_poem():
+    """P-0056's class guard: in the package and the tools, a check of one bayt (a one-element list) passes
+    starts_poem, so that no later bayt is checked as a first bayt."""
+    import ast
+    from pathlib import Path
+    repo = Path(__file__).resolve().parents[2]
+    names = {"verify", "check_meter", "check_meter_existential", "decide", "rule"}
+    found = []
+    for root in ("src", "tools"):
+        for path in sorted((repo / root).rglob("*.py")):
+            for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+                if not isinstance(node, ast.Call):
+                    continue
+                f = node.func
+                name = f.attr if isinstance(f, ast.Attribute) else getattr(f, "id", None)
+                if (name in names and any(isinstance(a, ast.List) and len(a.elts) == 1 for a in node.args)
+                        and not any(k.arg == "starts_poem" for k in node.keywords)):
+                    found.append(f"{path.relative_to(repo)}:{node.lineno}")
+    assert found == []

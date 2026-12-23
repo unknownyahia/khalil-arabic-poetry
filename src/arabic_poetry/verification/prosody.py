@@ -1,5 +1,5 @@
 """Prosodic writing (الكتابة العروضية) and half patterns (03 §4, §6). DRAFT until a prosodist signs off
-PW01–PW12 (03 §1).
+PW01–PW13 (03 §1).
 
 A reading is written letter by letter. Each output letter carries a short vowel (mutaḥarrik, "1") or a sukūn
 (sākin, "0"); a long-vowel letter carries no mark and is sākin ("0"). The rule trace lists, in the order they
@@ -25,7 +25,14 @@ PROCLITICS = set("وفبكل")
 # PW07 and PW06 word lists (DRAFT; the prosodist confirms them with the rules). Keys are base letters after
 # proclitics. PW07: (index of the letter after which a long vowel is pronounced, the long vowel).
 PW07_WORDS = {"هذا": (0, "ا"), "هذه": (0, "ا"), "هذان": (0, "ا"), "هذين": (0, "ا"), "ذلك": (0, "ا"),
-              "لكن": (0, "ا"), "الله": (2, "ا"), "لله": (1, "ا"), "الرحمن": (4, "ا"), "داود": (2, "و")}
+              "لكن": (0, "ا"), "الله": (2, "ا"), "لله": (1, "ا"), "الرحمن": (4, "ا"), "داود": (2, "و"),
+              # P-0053: words the list missed, and the suffixed forms of لكنّ، ذلك، إله، الله
+              "هذي": (0, "ا"), "هكذا": (0, "ا"), "هؤلاء": (0, "ا"), "أولئك": (2, "ا"), "اللهم": (2, "ا"),
+              "ذلكم": (0, "ا"), "ذلكما": (0, "ا"), "ذلكن": (0, "ا")}
+PRONOUN_SUFFIXES = ("ه", "ها", "هم", "هما", "هن", "ك", "كم", "كما", "كن", "ي", "ني", "نا")
+PW07_WORDS.update({"لكن" + x: (0, "ا") for x in PRONOUN_SUFFIXES + ("ما", "نني", "ننا")})
+PW07_WORDS.update({"إله" + x: (1, "ا") for x in ("",) + PRONOUN_SUFFIXES + ("ا", "ين", "ان")})
+PW07_WORDS.update({"الإله": (3, "ا")})
 PW06_WORDS = {"عمرو": 3, "مائة": 1, "أولو": 1, "أولي": 1, "أولات": 1, "أولئك": 1}       # index of the silent letter
 
 
@@ -66,6 +73,12 @@ def units(word: str) -> list[Unit]:
         elif out and ch == DAGGER:
             out[-1].dagger = True
             out[-1].vowel = out[-1].vowel or FATHA        # a dagger alif is read ā: its letter has fatha
+    # a fatha written on a plain alif after a bare letter belongs to that letter: «لاَ» is لَا, as the lām-alif
+    # ligature is typed (P-0048). A plain alif cannot carry a vowel of its own except at the start of a word
+    for i in range(1, len(out)):
+        a, b = out[i - 1], out[i]
+        if b.ch == "ا" and b.vowel == FATHA and not (b.tanwin or b.sukun or b.shadda or b.dagger) and a.bare:
+            a.vowel, b.vowel = FATHA, None
     return out
 
 
@@ -77,9 +90,11 @@ def base_letters(word: str) -> str:
 class Junction:
     started: bool          # False at the start of a hemistich: hamzat al-waṣl is pronounced (PW03)
     end: str               # how the previous word ended: long | sakin | short | none
+    tail: str = ""         # PW13: what a final sākin is, for its vowel before hamzat al-waṣl: min | jam | ""
 
 
 START = Junction(False, "none")
+JAM_PRONOUNS = ("هم", "كم", "تم")                  # mīm al-jamʿ: هُمْ كُمْ تُمْ (and هِمْ)
 
 
 @dataclass
@@ -87,6 +102,8 @@ class Written:
     letters: list = field(default_factory=list)      # (letter, mark or None)
     shorten_prev: bool = False                        # PW05: drop the previous word's final long vowel
     rules: list = field(default_factory=list)
+    vocalize_prev: str | None = None                  # PW13: the vowel the previous word's final sākin takes
+    tail: str = ""                                    # PW13: this word's final sākin, for the next word's junction
 
     def add(self, rule: str) -> None:
         if rule not in self.rules:
@@ -119,11 +136,21 @@ def _wasl_index(us: list[Unit]) -> int | None:
             continue
         return None
     # a word-initial alif without a hamza seat is hamzat al-waṣl, also when a provider wrote its vowel (اِسْتِواء)
-    if k + 1 < len(us) and us[k].ch in WASL_ALIFS and _waslish(us[k]) and not (us[k + 1].vowel or us[k + 1].tanwin):
+    if k + 1 < len(us) and us[k].ch in WASL_ALIFS and _waslish(us[k]) and _starts_sakin(us[k + 1]):
         return k
-    if k + 1 < len(us) and us[k + 1].ch in WASL_ALIFS and us[k].ch in PROCLITICS and us[k].vowel and _waslish(us[k + 1]):
+    # after a proclitic, the alif is hamzat al-waṣl only before a letter that starts sākin (بِاسْمِ، كَالْبَدْرِ،
+    # وَالَّذِي); before a vowelled letter, or at the end of the word, it is a long ā (كَانَ، بَابُ، لَا), P-0047. The
+    # proclitic بِ has kasra, so ب with fatha is a root letter (بَارٌّ)
+    if (k + 2 < len(us) and us[k + 1].ch in WASL_ALIFS and us[k].ch in PROCLITICS and us[k].vowel
+            and not (us[k].ch == "ب" and us[k].vowel != KASRA) and _waslish(us[k + 1]) and _starts_sakin(us[k + 2])):
         return k + 1
     return None
+
+
+def _starts_sakin(u: Unit) -> bool:
+    """A letter after hamzat al-waṣl starts sākin: no vowel written, or a shadda, whose first half is sākin (الَّذِي،
+    اتَّقَى), P-0050."""
+    return u.shadda or not (u.vowel or u.tanwin)
 
 
 def _waslish(u: Unit) -> bool:
@@ -156,8 +183,14 @@ def write_word(reading: str, junction: Junction, final: str | None = None, writt
     w = Written()
     if not us:
         return [w]
+    if us[0].sukun and us[0].ch not in WASL_ALIFS:
+        # no word starts with a sākin: a written sukūn on the first letter means its hamzat al-waṣl was left
+        # unwritten, as «ابن» between two names is written «بْنُ» (P-0054)
+        us = [Unit("ا")] + us
     wasl = _wasl_index(us)
     lam = _article_lam(us, wasl)
+    # the article also when its lām is merged into the word's doubled lām (الَّذِي، الَّتِي), P-0050
+    article = lam is not None or (wasl is not None and us[wasl + 1].ch == "ل" and us[wasl + 1].shadda)
     skip = set()
     # proclitics before a waṣl alif are written as they are
     if wasl is not None:
@@ -168,7 +201,7 @@ def write_word(reading: str, junction: Junction, final: str | None = None, writt
             # (اُكْتُبْ), except the nouns ابن، ابنة، اسم، امرؤ، امرأة، اثنان (always kasra)
             noun = base_letters(reading).startswith(("ابن", "اسم", "امر", "اثن"))
             third_damma = len(us) > 3 and us[2].vowel == DAMMA and not noun
-            vowel = FATHA if lam == 1 else (DAMMA if third_damma else KASRA)
+            vowel = FATHA if article else (DAMMA if third_damma else KASRA)
             w.letters.append(("إ" if vowel == KASRA else "أ", vowel))
         w.add("PW03")
         skip |= set(range(wasl + 1))
@@ -186,6 +219,10 @@ def write_word(reading: str, junction: Junction, final: str | None = None, writt
             for u in us[:lam]:
                 w.letters.append((u.ch, u.vowel))
             skip |= set(range(lam))
+    if wasl is not None and junction.started and junction.end == "sakin":       # PW13: two sākins never meet
+        w.vocalize_prev = FATHA if (junction.tail == "min" and article) else \
+            (DAMMA if junction.tail == "jam" else KASRA)
+        w.add("PW13")
     if wasl is not None and junction.started and junction.end == "long":
         first = us[max(skip) + 1] if max(skip) + 1 < len(us) else None
         lam_first = w.letters and w.letters[-1] == ("ل", SUKUN) and wasl + 1 == lam
@@ -197,7 +234,8 @@ def write_word(reading: str, junction: Junction, final: str | None = None, writt
     stem = "".join(u.ch for u in us[pro:])
     long_after, silent = {}, set()
     for key, (idx, letter) in PW07_WORDS.items():
-        for start in {pro, 0}:
+        # after none, one or two proclitics (وَلَكِنَّهُمْ, P-0053), and after a proclitic and waṣl (وَاللَّهِ, P-0049)
+        for start in set(range(pro + 1)) | {wasl or 0}:
             if "".join(u.ch for u in us[start:]) == key:
                 j = start + idx
                 if not us[j].dagger and not (j + 1 < len(us) and us[j + 1].ch == letter and us[j + 1].bare):
@@ -242,7 +280,8 @@ def write_word(reading: str, junction: Junction, final: str | None = None, writt
                 w.letters.append((u.ch, SUKUN))
                 w.add("PW01")
             before_long_alif = i + 1 < len(us) and us[i + 1].ch == "ا" and us[i + 1].bare
-            if u.ch in "وي" and not vowel and not u.shadda and before_long_alif:
+            fariqa = u.ch == "و" and i + 1 == last and before_long_alif          # PW06's alif after plural wāw
+            if u.ch in "وي" and not vowel and not u.shadda and not u.sukun and before_long_alif and not fariqa:
                 w.letters.append((u.ch, FATHA))                                  # a consonant before ā has fatha
             elif u.ch in "وي" and not vowel and not u.shadda and prev is not None and prev.vowel == FATHA:
                 w.letters.append((u.ch, SUKUN))                                  # diphthong
@@ -260,7 +299,26 @@ def write_word(reading: str, junction: Junction, final: str | None = None, writt
         alternatives = _sila(w, us, written)                                     # PW08
     else:
         _final(w, final)                                                         # PW09
+    for alt in alternatives:
+        alt.tail = _tail(alt, reading)
     return alternatives
+
+
+def _tail(w: Written, reading: str) -> str:
+    """PW13: what the word's final sākin is, which decides the vowel it takes before hamzat al-waṣl: "min" for the
+    preposition مِنْ (fatha before the article), "jam" for mīm al-jamʿ and a wāw after fatha that is not لو or أو
+    (ḍamma, as in هُمُ الْ and اشْتَرَوُا الْ), "" otherwise (kasra)."""
+    if w.end != "sakin" or len(w.letters) < 2:
+        return ""
+    base = base_letters(reading)
+    (c1, m1), (c2, _) = w.letters[-2], w.letters[-1]
+    if c2 == "ن" and base in ("من", "ومن", "فمن"):
+        return "min"
+    if c2 == "م" and c1 + c2 in JAM_PRONOUNS and m1 in (DAMMA, KASRA):
+        return "jam"
+    if c2 == "و" and m1 == FATHA and base not in ("لو", "أو", "ولو", "فلو", "أولو"):
+        return "jam"
+    return ""
 
 
 def _is_long(u: Unit, prev: Unit | None, i: int) -> bool:
@@ -300,7 +358,8 @@ def _sila(w: Written, us: list[Unit], written: str | None) -> list[Written]:
             bound = units(written)[-1] if written and units(written) else None
             if bound is not None and bound.sukun:
                 return [w]
-            sila = Written(list(w.letters[:-1]) + [("م", DAMMA), ("و", None)], w.shorten_prev, list(w.rules))
+            sila = Written(list(w.letters[:-1]) + [("م", DAMMA), ("و", None)], w.shorten_prev, list(w.rules),
+                           w.vocalize_prev)
             sila.add("PW08")
             if bound is not None and bound.vowel == DAMMA:
                 return [sila]
@@ -316,8 +375,10 @@ def write_words(readings: list[str], junction: Junction = START, final: str | No
         word = write_word(r, junction, final if k == len(readings) - 1 else None)[0]
         if word.shorten_prev and out.letters:
             out.letters.pop()
+        elif word.vocalize_prev and out.letters and out.letters[-1][1] == SUKUN:     # PW13
+            out.letters[-1] = (out.letters[-1][0], word.vocalize_prev)
         out.letters += word.letters
         for rule in word.rules:
             out.add(rule)
-        junction = Junction(True, word.end)
+        junction = Junction(True, word.end, word.tail)
     return out, junction

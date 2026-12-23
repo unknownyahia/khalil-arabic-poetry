@@ -122,13 +122,13 @@ def with_endings(words: list, tanwin: bool) -> list:
     return words
 
 
-def attribution(g, meter_id, pair, words_pair) -> dict:
+def attribution(g, meter_id, pair, words_pair, first: bool) -> dict:
     """For a pass: how the diacritizer took part. Words with no other reading (it let the half be read at all), and
     its readings inside the passing reading (it supplied the pattern). Evidence for naming a cause (P-0041)."""
     hs, ha = pair
     for sp in hs.patterns:
         for ap in ha.patterns:
-            if M.bayt_families(g, meter_id, sp, ap, True):
+            if M.bayt_families(g, meter_id, sp, ap, first):
                 used = 0
                 for h, p, words in ((hs, sp, words_pair[0]), (ha, ap, words_pair[1])):
                     for wc, d in zip(words, h.evidence[p][0].split(" ")):
@@ -138,10 +138,10 @@ def attribution(g, meter_id, pair, words_pair) -> dict:
     return {}
 
 
-def decide(g, meter_id, pair):
+def decide(g, meter_id, pair, first: bool):
     if any(h.reasons and not h.patterns for h in pair):
         return M.UNCERTAIN
-    return M.check_meter_existential(g, meter_id, [pair]).outcome
+    return M.check_meter_existential(g, meter_id, [pair], starts_poem=first).outcome      # P-0056
 
 
 def main():
@@ -196,14 +196,14 @@ def main():
         wrong = Counter()
         for name, bs in poems.items():
             for meter_id in ("taweel", "kamil"):
-                verdicts = [decide(g, meter_id, cache[b]) for b in bs]
+                verdicts = [decide(g, meter_id, cache[b], i == 0) for i, b in enumerate(bs)]
                 out = Counter(verdicts)
                 if name.startswith(TAWEEL_POEM) and meter_id == "taweel":
                     rows["Ahmed02 taweel"] = {k: out.get(k, 0) for k in ("pass", "fail", "uncertain")}
                 else:
                     wrong.update(out)
                     wrong_passes += [{"file": name.split(" ")[0] if name.startswith("Ahmed0") else name[:8], "bayt": i,
-                                      "meter": meter_id, **attribution(g, meter_id, cache[b], words_of[b])}
+                                      "meter": meter_id, **attribution(g, meter_id, cache[b], words_of[b], i == 0)}
                                      for i, (b, v) in enumerate(zip(bs, verdicts)) if v == "pass"]
         rows["wrong-meter checks"] = sum(wrong.values())
         rows["wrong-meter passes"] = wrong.get("pass", 0)

@@ -65,46 +65,49 @@ def bayt_families(g: Grammar, meter: str, sp: str, ap: str, first: bool) -> froz
     return frozenset(fams)
 
 
-def check_meter(g: Grammar, meter: str, bayts) -> CheckResult:
-    """bayts: sequence of (sadr HalfEvidence, ajuz HalfEvidence), each with .patterns and .coverage_complete."""
+def check_meter(g: Grammar, meter: str, bayts, starts_poem: bool = True) -> CheckResult:
+    """bayts: sequence of (sadr HalfEvidence, ajuz HalfEvidence), each with .patterns and .coverage_complete.
+    starts_poem: the first of them is the poem's first bayt, the only one whose ṣadr may end like the ḍarb (taṣrīʿ);
+    False for bayts checked apart from the poem's start (P-0056)."""
     if any(not s.coverage_complete or not a.coverage_complete for s, a in bayts):
         return CheckResult(UNCERTAIN, "vocalization.search_limit")
     reachable = {frozenset(g.families(meter))}
     for i, (s, a) in enumerate(bayts):
-        options = {bayt_families(g, meter, sp, ap, i == 0) for sp in s.patterns for ap in a.patterns}
+        options = {bayt_families(g, meter, sp, ap, i == 0 and starts_poem) for sp in s.patterns for ap in a.patterns}
         reachable = {r & o for r in reachable for o in options}
     if reachable and all(reachable):               # every global reading fits some family
         return CheckResult(PASS, None, tuple(sorted(frozenset.union(*reachable))))
     if not any(reachable):
-        return CheckResult(FAIL, reason_for(g, meter, bayts))
+        return CheckResult(FAIL, reason_for(g, meter, bayts, starts_poem))
     return CheckResult(UNCERTAIN, "vocalization.conflicting_readings",
                        tuple(sorted(frozenset.union(*reachable))))
 
 
-def check_meter_existential(g: Grammar, meter: str, bayts) -> CheckResult:
+def check_meter_existential(g: Grammar, meter: str, bayts, starts_poem: bool = True) -> CheckResult:
     """D-0036, the personal project's rule: pass when some global reading fits a family; fail when none does and
-    every half's search was complete; otherwise uncertain."""
+    every half's search was complete; otherwise uncertain. starts_poem as in check_meter (P-0056)."""
     reachable = {frozenset(g.families(meter))}
     for i, (s, a) in enumerate(bayts):
-        options = {bayt_families(g, meter, sp, ap, i == 0) for sp in s.patterns for ap in a.patterns}
+        options = {bayt_families(g, meter, sp, ap, i == 0 and starts_poem) for sp in s.patterns for ap in a.patterns}
         reachable = {r & o for r in reachable for o in options}
     fitting = [r for r in reachable if r]
     if fitting:
         return CheckResult(PASS, None, tuple(sorted(frozenset.union(*fitting))))
     if all(s.coverage_complete and a.coverage_complete for s, a in bayts):
-        return CheckResult(FAIL, reason_for(g, meter, bayts))
+        return CheckResult(FAIL, reason_for(g, meter, bayts, starts_poem))
     return CheckResult(UNCERTAIN, "vocalization.search_limit")
 
 
-def reason_for(g: Grammar, meter: str, bayts) -> str:
+def reason_for(g: Grammar, meter: str, bayts, starts_poem: bool = True) -> str:
     """In order: a half pattern that matches no foot sequence; halves that match but pair into no family;
     bayts that fit alone but share no family (03 §7)."""
     for i, (s, a) in enumerate(bayts):
-        sadr_ok = any(p in g.sadr[meter] or (i == 0 and p in g.tasri[meter]) for p in s.patterns)
+        first = i == 0 and starts_poem
+        sadr_ok = any(p in g.sadr[meter] or (first and p in g.tasri[meter]) for p in s.patterns)
         if not sadr_ok or not any(p in g.ajuz[meter] for p in a.patterns):
             return "meter.no_allowed_pattern"
     for i, (s, a) in enumerate(bayts):
-        if not any(bayt_families(g, meter, sp, ap, i == 0) for sp in s.patterns for ap in a.patterns):
+        if not any(bayt_families(g, meter, sp, ap, i == 0 and starts_poem) for sp in s.patterns for ap in a.patterns):
             return "meter.ending_pair"
     return "meter.inconsistent_family"
 

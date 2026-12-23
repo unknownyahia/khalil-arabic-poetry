@@ -61,14 +61,14 @@ def propose(half: str, provider, limit: int):
 REASONS = Counter()
 
 
-def decide(g, meter, halves, rule):
+def decide(g, meter, halves, rule, starts_poem=True):
     if any(h.reasons and not h.patterns for pair in halves for h in pair):
         if rule == "existential":
             REASONS[f"{meter}: " + sorted({r for pair in halves for h in pair for r in h.reasons})[0]] += 1
         return M.UNCERTAIN
     if rule == "universal":
-        return M.check_meter(g, meter, halves).outcome
-    result = M.check_meter_existential(g, meter, halves)        # the package's rule since 23 Dec (D-0036)
+        return M.check_meter(g, meter, halves, starts_poem=starts_poem).outcome
+    result = M.check_meter_existential(g, meter, halves, starts_poem=starts_poem)   # the package's rule (D-0036)
     if result.outcome == M.UNCERTAIN:
         REASONS[f"{meter}: search cut, no fitting reading found"] += 1
     return result.outcome
@@ -89,7 +89,8 @@ def main():
                                        R.half_patterns(ajuz, propose(ajuz, provider, limit), "ajuz", PROFILE))
             for meter_id in ("taweel", "kamil"):
                 for rule in ("universal", "existential"):
-                    outcomes = Counter(decide(g, meter_id, [cache[b]], rule) for b in bayts(path))
+                    outcomes = Counter(decide(g, meter_id, [cache[b]], rule, starts_poem=i == 0)   # P-0056
+                                       for i, b in enumerate(bayts(path)))
                     rows[f"E{limit} {rule} {meter_id}"] = {k: outcomes.get(k, 0) for k in ("pass", "fail", "uncertain")}
         report["files"][name] = rows
     report["existential_uncertain_reasons"] = dict(sorted(REASONS.items()))

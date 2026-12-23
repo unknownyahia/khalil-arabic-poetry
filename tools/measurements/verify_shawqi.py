@@ -39,19 +39,19 @@ def main():
         rows = {"bayts": 0}
         for meter in ("taweel", "kamil"):
             outcomes, reasons = Counter(), Counter()
-            for sadr, ajuz in bayts(path):
-                out = V.verify([(sadr, ajuz)], meter, "ب", provider, PROFILE)
+            for i, (sadr, ajuz) in enumerate(bayts(path)):
+                out = V.verify([(sadr, ajuz)], meter, "ب", provider, PROFILE, starts_poem=i == 0)     # P-0056
                 outcomes[out["meter"]["outcome"]] += 1
                 reasons.update(out["meter"]["reasons"])
             rows[meter] = {"outcomes": dict(sorted(outcomes.items())), "reasons": dict(sorted(reasons.items()))}
         rawi = Counter()
-        for sadr, ajuz in bayts(path):
+        for i, (sadr, ajuz) in enumerate(bayts(path)):
             rows["bayts"] += 1
             for half in (sadr, ajuz):
                 for w in R.propose_readings(half, provider, PROFILE):
                     words["fully_marked" if R.fully_marked(w.text) else
                           ("provider_agrees" if w.forms else (w.reason or "none"))] += 1
-            rawi[V.verify([(sadr, ajuz)], "taweel", "ب", provider, PROFILE)["rawi"]["outcome"]] += 1
+            rawi[V.verify([(sadr, ajuz)], "taweel", "ب", provider, PROFILE, starts_poem=i == 0)["rawi"]["outcome"]] += 1
         rows["rawi_requested_ba"] = dict(sorted(rawi.items()))
         report["files"][name] = rows
     report["words"] = dict(sorted(words.items()))

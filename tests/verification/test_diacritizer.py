@@ -177,8 +177,8 @@ def test_a_wrong_meter_pass_is_blamed_on_the_reading_that_scans():
         words = tuple(R.propose_readings(R.strip_marks(h), provider, LENIENT) for h in (SADR, AJUZ))
         halves = tuple(R.half_patterns(R.strip_marks(h), w, role, LENIENT)
                        for h, w, role in zip((SADR, AJUZ), words, ("sadr", "ajuz")))
-        assert T.decide(g, "taweel", halves) == "pass"
-        return T.attribution(g, "taweel", halves, words)
+        assert T.decide(g, "taweel", halves, True) == "pass"                 # as the poem's first bayt
+        return T.attribution(g, "taweel", halves, words, True)
 
     unused = attributed(TABLE, {R.strip_marks(SADR): SADR.replace("أَغْلَبُ", "أُغَلِّبُ")})
     assert unused == {"words read only by the diacritizer": 0, "diacritizer readings in the passing reading": 0}

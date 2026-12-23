@@ -131,9 +131,10 @@ class Studio:
         def judged(i: int, pair) -> tuple:
             k = (i == 0, tuple(pair))
             if k not in cache:
-                v = V.verify([tuple(pair)], meter_id, rawi, self.provider, self.profile, self.grammar)
+                # the bayt's place decides whether taṣrīʿ counts (P-0056)
+                v = V.verify([tuple(pair)], meter_id, rawi, self.provider, self.profile, self.grammar, starts_poem=i == 0)
                 fams = set()
-                for m in v["bayts"][0]["matches"]:               # the bayt's place decides whether taṣrīʿ counts
+                for m in v["bayts"][0]["matches"]:
                     fams |= M.bayt_families(self.grammar, meter_id, m["sadr_pattern"], m["ajuz_pattern"], i == 0)
                 meter = "pass" if fams else ("fail" if v["meter"]["outcome"] == "fail" else "uncertain")
                 cache[k] = (meter, v["rawi"]["outcome"], frozenset(fams))
@@ -184,12 +185,13 @@ class Studio:
         since a reader, like Yahia's friend (H-009), needs the marks to weigh a bayt."""
         diacritize = getattr(self.provider, "diacritize", None)
         bayts = []
-        for s, a in lines:
+        for i, (s, a) in enumerate(lines):
             if not s or not a:
                 bayts.append({"sadr": s, "ajuz": a, "meter": "uncertain", "meter_reasons": ["parse.empty_half"],
                               "rawi": "uncertain", "rawi_reasons": ["parse.empty_half"]})
                 continue
-            v = V.verify([(s, a)], meter_id, rawi, self.provider, self.profile, self.grammar)
+            # a later bayt is not the poem's first, so its ṣadr may not end like the ḍarb (P-0056)
+            v = V.verify([(s, a)], meter_id, rawi, self.provider, self.profile, self.grammar, starts_poem=i == 0)
             ev = v["bayts"][0]
             b = {"sadr": s, "ajuz": a, "meter": v["meter"]["outcome"], "meter_reasons": v["meter"]["reasons"],
                  "rawi": v["rawi"]["outcome"], "rawi_reasons": v["rawi"]["reasons"],

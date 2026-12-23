@@ -79,7 +79,7 @@ def test_a_changed_rule_cannot_keep_its_old_rendering():
     with pytest.raises(SystemExit, match="changed"):
         packet.rendering("03§4.PW01", english.replace("twice", "three times"))
     with pytest.raises(SystemExit, match="no Arabic rendering"):
-        packet.rendering("03§4.PW13", "A new rule.")
+        packet.rendering("03§4.PW99", "A new rule.")
 
 
 def test_every_item_to_confirm_becomes_a_question():

@@ -1,0 +1,82 @@
+{
+ "what": "The meter of each poem that the verifier labelled 'neither' but in which a measured bayt passed ṭawīl or kāmil (2026-12-23-wikisource-verifier-own-labels.json), read by Claude from the poem's first bayts, scanned by hand. Not a prosodist's reading; Yahia's friend can confirm it. Page ids only; the text stays out of Git.",
+ "read at": "23 December 2026, Claude",
+ "poems": {
+  "64058": {
+   "poet": "أبو فراس الحمداني",
+   "meter": "rajaz"
+  },
+  "64226": {
+   "poet": "الأعشى",
+   "meter": "rajaz or kamil"
+  },
+  "64243": {
+   "poet": "الأعشى",
+   "meter": "taweel"
+  },
+  "64635": {
+   "poet": "طرفة بن العبد",
+   "meter": "taweel"
+  },
+  "64890": {
+   "poet": "عنترة بن شداد",
+   "meter": "wafir"
+  },
+  "64896": {
+   "poet": "عنترة بن شداد",
+   "meter": "taweel"
+  },
+  "65533": {
+   "poet": "الفرزدق",
+   "meter": "taweel"
+  },
+  "65576": {
+   "poet": "الفرزدق",
+   "meter": "taweel"
+  },
+  "65630": {
+   "poet": "الفرزدق",
+   "meter": "taweel"
+  },
+  "65658": {
+   "poet": "الفرزدق",
+   "meter": "taweel"
+  },
+  "65681": {
+   "poet": "الفرزدق",
+   "meter": "taweel"
+  },
+  "65757": {
+   "poet": "الفرزدق",
+   "meter": "taweel"
+  },
+  "65842": {
+   "poet": "الفرزدق",
+   "meter": "taweel"
+  },
+  "65848": {
+   "poet": "الفرزدق",
+   "meter": "taweel"
+  },
+  "65852": {
+   "poet": "الفرزدق",
+   "meter": "taweel"
+  },
+  "65905": {
+   "poet": "الفرزدق",
+   "meter": "taweel"
+  },
+  "65912": {
+   "poet": "الفرزدق",
+   "meter": "taweel"
+  },
+  "65937": {
+   "poet": "الفرزدق",
+   "meter": "taweel"
+  },
+  "65938": {
+   "poet": "الفرزدق",
+   "meter": "taweel"
+  }
+ }
+}
