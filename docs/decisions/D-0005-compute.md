@@ -40,3 +40,5 @@ See the table. In short: the other free options are smaller or less predictable 
 ## Revisit when
 
 A run will not fit in a 12-hour Kaggle session even with resume. Also revisit when the weekly quota blocks the schedule, when QU grants GPU access, or when prices change.
+
+Update, 23 December 2026: Yahia confirmed this plan, and added that no B200 time may be wasted and nothing may cost extra. How that is enforced is in D-0022.
