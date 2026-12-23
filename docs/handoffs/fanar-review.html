@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خليل · قصائد فنار ديوان للمراجعة</title>
+<style>
+  :root { --ink: #1f2328; --muted: #5d6670; --line: #d9dee3; --paper: #fbfaf7; --accent: #8a5a19; --ok: #1d7a46; --no: #a33a2c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+         font: 17px/1.7 "Amiri", "Noto Naskh Arabic", "Geeza Pro", "Traditional Arabic", serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 16px 120px; }
+  h1 { font-size: 1.6em; margin: 0 0 8px; color: var(--accent); }
+  h2 { font-size: 1.15em; margin: 0 0 4px; }
+  .intro p { margin: 0 0 10px; }
+  .poem { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 18px 0; }
+  .request { margin: 0 0 12px; color: var(--muted); }
+  .request b { color: var(--ink); }
+  .aside { font-size: .85em; }
+  .bayt { border-top: 1px dashed var(--line); padding: 12px 0; }
+  .verse { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 32px; font-size: 1.15em; }
+  .half:first-child { text-align: right; } .half:last-child { text-align: left; }
+  @media (max-width: 560px) { .verse { grid-template-columns: 1fr; } .half:last-child { text-align: right; padding-right: 2em; } }
+  .marks { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 8px; align-items: center; }
+  .group { display: flex; gap: 6px; align-items: center; }
+  .label { color: var(--muted); font-size: .9em; margin-left: 4px; }
+  button { font: inherit; font-size: .9em; padding: 2px 12px; border: 1px solid var(--line); border-radius: 999px;
+           background: #fff; color: var(--ink); cursor: pointer; }
+  button.on[data-value="ok"] { background: var(--ok); border-color: var(--ok); color: #fff; }
+  button.on[data-value="broken"], button.on[data-value="wrong"] { background: var(--no); border-color: var(--no); color: #fff; }
+  button.on[data-value="unsure"] { background: var(--muted); border-color: var(--muted); color: #fff; }
+  .machine { width: 100%; color: var(--muted); font-size: .9em; }
+  textarea { width: 100%; min-height: 3em; margin-top: 10px; font: inherit; font-size: .95em; padding: 6px 8px;
+             border: 1px solid var(--line); border-radius: 8px; }
+  footer { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--line);
+           padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; }
+  footer button { padding: 6px 16px; }
+  #copy { background: var(--accent); border-color: var(--accent); color: #fff; }
+  #out { width: 100%; max-width: 860px; min-height: 6em; direction: ltr; font: 13px/1.4 monospace; display: none; }
+  .provenance { color: var(--muted); font-size: .8em; }
+</style>
+</head>
+<body>
+<main>
+  <div class="intro">
+    <h1>خليل · قصائد «فنار ديوان» للمراجعة</h1>
+    <p>هذه ١٦ قصيدة قصيرة كتبها نموذج <b>فنار ديوان</b> من معهد قطر لبحوث الحوسبة. طلبنا منه لكل قصيدة بحرًا ورويًّا، والنص بلا تشكيل كما كتبه.</p>
+    <p>نريد رأيك أنت في كل بيت: هل هو <b>موزون على البحر المطلوب</b>؟ وهل ينتهي على <b>الرويّ المطلوب</b>؟ إن كان البيت مكسورًا فاختر «مكسور» ولا داعي للتفصيل، وإن أحببت فاكتب ملاحظة تحت القصيدة.</p>
+    <p>المدقّق الآلي فحص الأبيات أيضًا، وأخفينا حكمه حتى لا يؤثر في رأيك. إجاباتك تُحفظ في هذا المتصفح، وفي الأسفل زرّ لنسخها وإرسالها ليحيى.</p>
+  </div>
+  
+    <section class="poem" data-poem="01.0">
+      <h2>القصيدة ١</h2>
+      <p class="request">البحر: <b>الطويل</b> · الرويّ: <b>ب</b> · الموضوع المطلوب: رحلة القافلة عبر الصحراء
+        <span class="aside">(النموذج لا يقرأ الموضوع، أعطيناه تصنيفه «عام»)</span></p>
+      
+      <div class="bayt" data-key="01.0.1">
+        <div class="verse"><span class="half">المصر لا تسأل</span><span class="half">أين مصطفى أين ذاك الأدب</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ✗ لا يوافق · الرويّ ✓ يوافق</div>
+        </div>
+      </div>
+      <div class="bayt" data-key="01.0.2">
+        <div class="verse"><span class="half">قلبي  الرئيس المفدى فما</span><span class="half">أراه يجيب الا الوطن العربي</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ✗ لا يوافق · الرويّ ✗ لا يوافق</div>
+        </div>
+      </div>
+      <textarea placeholder="ملاحظة على القصيدة (اختياري)" data-note="01.0"></textarea>
+    </section>
+    <section class="poem" data-poem="01.1">
+      <h2>القصيدة ٢</h2>
+      <p class="request">البحر: <b>الطويل</b> · الرويّ: <b>ب</b> · الموضوع المطلوب: رحلة القافلة عبر الصحراء
+        <span class="aside">(النموذج لا يقرأ الموضوع، أعطيناه تصنيفه «عام»)</span></p>
+      
+      <div class="bayt" data-key="01.1.1">
+        <div class="verse"><span class="half">اورق وسجع من حمامه</span><span class="half">وكاد يرف غصنا من حمامه</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ؟ لم يقطع · الرويّ ؟ لم يقطع</div>
+        </div>
+      </div>
+      <div class="bayt" data-key="01.1.2">
+        <div class="verse"><span class="half">كأن خفوق الطير في وكره</span><span class="half">تشير إليه بالدموع البسامه</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ؟ لم يقطع · الرويّ ؟ لم يقطع</div>
+        </div>
+      </div>
+      <textarea placeholder="ملاحظة على القصيدة (اختياري)" data-note="01.1"></textarea>
+    </section>
+    <section class="poem" data-poem="02.0">
+      <h2>القصيدة ٣</h2>
+      <p class="request">البحر: <b>الطويل</b> · الرويّ: <b>ر</b> · الموضوع المطلوب: حنين الغريب إلى بيته
+        <span class="aside">(النموذج لا يقرأ الموضوع، أعطيناه تصنيفه «شوق»)</span></p>
+      
+      <div class="bayt" data-key="02.0.1">
+        <div class="verse"><span class="half">تكفل بالآباء الصالحين</span><span class="half">وصن ماء شؤون بعد ما كدرا</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ✗ لا يوافق · الرويّ ؟ لم يقطع</div>
+        </div>
+      </div>
+      <div class="bayt" data-key="02.0.2">
+        <div class="verse"><span class="half">وما كان هذا الدمع يطفي حر واله</span><span class="half">ولكنه يحيي الأسى ويكلأ الأورا</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ؟ لم يقطع · الرويّ ؟ لم يقطع</div>
+        </div>
+      </div>
+      <textarea placeholder="ملاحظة على القصيدة (اختياري)" data-note="02.0"></textarea>
+    </section>
+    <section class="poem" data-poem="02.1">
+      <h2>القصيدة ٤</h2>
+      <p class="request">البحر: <b>الطويل</b> · الرويّ: <b>ر</b> · الموضوع المطلوب: حنين الغريب إلى بيته
+        <span class="aside">(النموذج لا يقرأ الموضوع، أعطيناه تصنيفه «شوق»)</span></p>
+      
+      <div class="bayt" data-key="02.1.1">
+        <div class="verse"><span class="half">نيح وقل يا خليلي واسلا</span><span class="half">فأنت من وجدي بها متطول</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ؟ لم يقطع · الرويّ ؟ لم يقطع</div>
+        </div>
+      </div>
+      <div class="bayt" data-key="02.1.2">
+        <div class="verse"><span class="half">ولي برهة شوق الشباب كأنني</span><span class="half">جعلت سلامي طاب واسألا</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ✗ لا يوافق · الرويّ ✗ لا يوافق</div>
+        </div>
+      </div>
+      <textarea placeholder="ملاحظة على القصيدة (اختياري)" data-note="02.1"></textarea>
+    </section>
+    <section class="poem" data-poem="03.0">
+      <h2>القصيدة ٥</h2>
+      <p class="request">البحر: <b>الطويل</b> · الرويّ: <b>د</b> · الموضوع المطلوب: ذكرى الطفولة في القرية
+        <span class="aside">(النموذج لا يقرأ الموضوع، أعطيناه تصنيفه «شوق»)</span></p>
+      
+      <div class="bayt" data-key="03.0.1">
+        <div class="verse"><span class="half">تهم بغضاء ما يأتي به الرقى</span><span class="half">وأكبر ما فيه ولو تكلموا أظمأوا</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ✗ لا يوافق · الرويّ ؟ لم يقطع</div>
+        </div>
+      </div>
+      <div class="bayt" data-key="03.0.2">
+        <div class="verse"><span class="half">وما أمهلتهم لو استطاعوا تكلما</span><span class="half">وهل ينطق الحجر الذي هو أصمعوا</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ؟ لم يقطع · الرويّ ؟ لم يقطع</div>
+        </div>
+      </div>
+      <div class="bayt" data-key="03.0.3">
+        <div class="verse"><span class="half">ولو خلقوا بشرا على الدهر شملهم</span><span class="half">لما مال به عنهم الأقوام أو شدوا</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ✗ لا يوافق · الرويّ ؟ لم يقطع</div>
+        </div>
+      </div>
+      <div class="bayt" data-key="03.0.4">
+        <div class="verse"><span class="half">وهل عيب في صحف الشفاء تطالع</span><span class="half">وفيها عن البلسم الشافي المذمم</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ؟ لم يقطع · الرويّ ؟ لم يقطع</div>
+        </div>
+      </div>
+      <textarea placeholder="ملاحظة على القصيدة (اختياري)" data-note="03.0"></textarea>
+    </section>
+    <section class="poem" data-poem="03.1">
+      <h2>القصيدة ٦</h2>
+      <p class="request">البحر: <b>الطويل</b> · الرويّ: <b>د</b> · الموضوع المطلوب: ذكرى الطفولة في القرية
+        <span class="aside">(النموذج لا يقرأ الموضوع، أعطيناه تصنيفه «شوق»)</span></p>
+      
+      <div class="bayt" data-key="03.1.1">
+        <div class="verse"><span class="half">ذهبت شرتي وافتضحت بكم</span><span class="half">وأصبحت في الأرض الشقية وحدي</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ✗ لا يوافق · الرويّ ✗ لا يوافق</div>
+        </div>
+      </div>
+      <div class="bayt" data-key="03.1.2">
+        <div class="verse"><span class="half">ولم يك لي غير الإله وسيلة</span><span class="half">فأنجدني بالصدق في السر والجهر</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ✗ لا يوافق · الرويّ ✗ لا يوافق</div>
+        </div>
+      </div>
+      <div class="bayt" data-key="03.1.3">
+        <div class="verse"><span class="half">لي الله مولى قد تدبرت أمره</span><span class="half">وعلمت أن الغيب في قلب عبد الصمد</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ؟ لم يقطع · الرويّ ✓ يوافق</div>
+        </div>
+      </div>
+      <div class="bayt" data-key="03.1.4">
+        <div class="verse"><span class="half">فراقبني واختاره دون غيره</span><span class="half">وولي عليه دون آخر الأبد</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ✗ لا يوافق · الرويّ ✓ يوافق</div>
+        </div>
+      </div>
+      <textarea placeholder="ملاحظة على القصيدة (اختياري)" data-note="03.1"></textarea>
+    </section>
+    <section class="poem" data-poem="04.0">
+      <h2>القصيدة ٧</h2>
+      <p class="request">البحر: <b>الطويل</b> · الرويّ: <b>ل</b> · الموضوع المطلوب: صبر النخلة على العطش
+        <span class="aside">(النموذج لا يقرأ الموضوع، أعطيناه تصنيفه «صبر»)</span></p>
+      
+      <div class="bayt" data-key="04.0.1">
+        <div class="verse"><span class="half">استقبل الدهر بين احتمالك</span><span class="half">وهات فاستزفر للضحى وتمهل</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ✗ لا يوافق · الرويّ ✓ يوافق</div>
+        </div>
+      </div>
+      <div class="bayt" data-key="04.0.2">
+        <div class="verse"><span class="half">فما الردى والموت المحقق وحده</span><span class="half">إذا لم تصادف في العناء الأول</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ✗ لا يوافق · الرويّ ✓ يوافق</div>
+        </div>
+      </div>
+      <div class="bayt" data-key="04.0.3">
+        <div class="verse"><span class="half">لقد ضرم البركان بينك نارها</span><span class="half">وروى حواشيها دفاع من الشم</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ✗ لا يوافق · الرويّ ✗ لا يوافق</div>
+        </div>
+      </div>
+      <div class="bayt" data-key="04.0.4">
+        <div class="verse"><span class="half">وذاع حديث في البرية ذاعه</span><span class="half">إليك قوي السبك لا يتفل</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ؟ لم يقطع · الرويّ ؟ لم يقطع</div>
+        </div>
+      </div>
+      <textarea placeholder="ملاحظة على القصيدة (اختياري)" data-note="04.0"></textarea>
+    </section>
+    <section class="poem" data-poem="04.1">
+      <h2>القصيدة ٨</h2>
+      <p class="request">البحر: <b>الطويل</b> · الرويّ: <b>ل</b> · الموضوع المطلوب: صبر النخلة على العطش
+        <span class="aside">(النموذج لا يقرأ الموضوع، أعطيناه تصنيفه «صبر»)</span></p>
+      
+      <div class="bayt" data-key="04.1.1">
+        <div class="verse"><span class="half">بازل فطأ إلى التناهي</span><span class="half">فإما شهيد أو قتيل</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ؟ لم يقطع · الرويّ ✓ يوافق</div>
+        </div>
+      </div>
+      <div class="bayt" data-key="04.1.2">
+        <div class="verse"><span class="half">ولا تخش يا بنت المثاك جريرة</span><span class="half">فما من قتيل في النضال قتيل</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ؟ لم يقطع · الرويّ ✓ يوافق</div>
+        </div>
+      </div>
+      <div class="bayt" data-key="04.1.3">
+        <div class="verse"><span class="half">وما كان أول الشهداء مصرعه</span><span class="half">إذا كان مثواه في المجد جميل</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ✗ لا يوافق · الرويّ ✓ يوافق</div>
+        </div>
+      </div>
+      <div class="bayt" data-key="04.1.4">
+        <div class="verse"><span class="half">وما مات إلا سيد قل حيله</span><span class="half">ويطويه من أخرى قرير جميل</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ✗ لا يوافق · الرويّ ✓ يوافق</div>
+        </div>
+      </div>
+      <textarea placeholder="ملاحظة على القصيدة (اختياري)" data-note="04.1"></textarea>
+    </section>
+    <section class="poem" data-poem="05.0">
+      <h2>القصيدة ٩</h2>
+      <p class="request">البحر: <b>الكامل</b> · الرويّ: <b>م</b> · الموضوع المطلوب: نور القمر فوق المدينة
+        <span class="aside">(النموذج لا يقرأ الموضوع، أعطيناه تصنيفه «عام»)</span></p>
+      
+      <div class="bayt" data-key="05.0.1">
+        <div class="verse"><span class="half">الأرض ظهرها فاهتدت به</span><span class="half">من عاصفات الريح أوتزانا</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ؟ لم يقطع · الرويّ ؟ لم يقطع</div>
+        </div>
+      </div>
+      <div class="bayt" data-key="05.0.2">
+        <div class="verse"><span class="half">كففت لهتك أستارها مبطئا</span><span class="half">ألقت لغمته الأرض إكراما</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ؟ لم يقطع · الرويّ ✓ يوافق</div>
+        </div>
+      </div>
+      <textarea placeholder="ملاحظة على القصيدة (اختياري)" data-note="05.0"></textarea>
+    </section>
+    <section class="poem" data-poem="05.1">
+      <h2>القصيدة ١٠</h2>
+      <p class="request">البحر: <b>الكامل</b> · الرويّ: <b>م</b> · الموضوع المطلوب: نور القمر فوق المدينة
+        <span class="aside">(النموذج لا يقرأ الموضوع، أعطيناه تصنيفه «عام»)</span></p>
+      
+      <div class="bayt" data-key="05.1.1">
+        <div class="verse"><span class="half">عيد لأعتاب الحبيب وليد</span><span class="half">أختال تحت ظلاله ويجيد</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✗ لا يوافق</div>
+        </div>
+      </div>
+      <div class="bayt" data-key="05.1.2">
+        <div class="verse"><span class="half">يا زهرة بشراها تكامل وجهها</span><span class="half">والشمس يستحيى من الإثمد الأديم</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ✗ لا يوافق · الرويّ ✓ يوافق</div>
+        </div>
+      </div>
+      <textarea placeholder="ملاحظة على القصيدة (اختياري)" data-note="05.1"></textarea>
+    </section>
+    <section class="poem" data-poem="06.0">
+      <h2>القصيدة ١١</h2>
+      <p class="request">البحر: <b>الكامل</b> · الرويّ: <b>ن</b> · الموضوع المطلوب: شكر المعلم الأول
+        <span class="aside">(النموذج لا يقرأ الموضوع، أعطيناه تصنيفه «مدح»)</span></p>
+      
+      <div class="bayt" data-key="06.0.1">
+        <div class="verse"><span class="half">ما مثله إن كان حظي نافعي</span><span class="half">نفسي وأغلى ما لدي وما عندي</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ؟ لم يقطع · الرويّ ؟ لم يقطع</div>
+        </div>
+      </div>
+      <div class="bayt" data-key="06.0.2">
+        <div class="verse"><span class="half">بل ما أقل منه عند كرامة</span><span class="half">وأظنه إن لم يكن عندي</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ✗ لا يوافق · الرويّ ✗ لا يوافق</div>
+        </div>
+      </div>
+      <textarea placeholder="ملاحظة على القصيدة (اختياري)" data-note="06.0"></textarea>
+    </section>
+    <section class="poem" data-poem="06.1">
+      <h2>القصيدة ١٢</h2>
+      <p class="request">البحر: <b>الكامل</b> · الرويّ: <b>ن</b> · الموضوع المطلوب: شكر المعلم الأول
+        <span class="aside">(النموذج لا يقرأ الموضوع، أعطيناه تصنيفه «مدح»)</span></p>
+      
+      <div class="bayt" data-key="06.1.1">
+        <div class="verse"><span class="half">نيطت بيسرى حول مجنه</span><span class="half">وفضت ختانة حوذانه</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ؟ لم يقطع · الرويّ ؟ لم يقطع</div>
+        </div>
+      </div>
+      <div class="bayt" data-key="06.1.2">
+        <div class="verse"><span class="half">فتحت له فرجة ورونق خبئها</span><span class="half">ثم اتقدت بشناعه</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ؟ لم يقطع · الرويّ ؟ لم يقطع</div>
+        </div>
+      </div>
+      <textarea placeholder="ملاحظة على القصيدة (اختياري)" data-note="06.1"></textarea>
+    </section>
+    <section class="poem" data-poem="07.0">
+      <h2>القصيدة ١٣</h2>
+      <p class="request">البحر: <b>الكامل</b> · الرويّ: <b>ع</b> · الموضوع المطلوب: مطر الربيع على الحقول
+        <span class="aside">(النموذج لا يقرأ الموضوع، أعطيناه تصنيفه «عام»)</span></p>
+      
+      <div class="bayt" data-key="07.0.1">
+        <div class="verse"><span class="half">ما كذا عهد المحبين الأقدمينا</span><span class="half">وودادهم فإذا تمنوا فدينا</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ؟ لم يقطع · الرويّ ✗ لا يوافق</div>
+        </div>
+      </div>
+      <div class="bayt" data-key="07.0.2">
+        <div class="verse"><span class="half">خير القلوب مواثق نسوانها</span><span class="half">ما كان أطيبها وأملحها فينا</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ؟ لم يقطع · الرويّ ؟ لم يقطع</div>
+        </div>
+      </div>
+      <div class="bayt" data-key="07.0.3">
+        <div class="verse"><span class="half">أنبل بهن على النساء وإنها</span><span class="half">لعلى الفضائل من سقام ملينا</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ✗ لا يوافق · الرويّ ✗ لا يوافق</div>
+        </div>
+      </div>
+      <div class="bayt" data-key="07.0.4">
+        <div class="verse"><span class="half">أخذنني عنكن شطر أهلة</span><span class="half">وعرفنني حيا ولا عرفن مصونا</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ✗ لا يوافق · الرويّ ✗ لا يوافق</div>
+        </div>
+      </div>
+      <textarea placeholder="ملاحظة على القصيدة (اختياري)" data-note="07.0"></textarea>
+    </section>
+    <section class="poem" data-poem="07.1">
+      <h2>القصيدة ١٤</h2>
+      <p class="request">البحر: <b>الكامل</b> · الرويّ: <b>ع</b> · الموضوع المطلوب: مطر الربيع على الحقول
+        <span class="aside">(النموذج لا يقرأ الموضوع، أعطيناه تصنيفه «عام»)</span></p>
+      
+      <div class="bayt" data-key="07.1.1">
+        <div class="verse"><span class="half">اء الندى هذا الندى فسمى</span><span class="half">كافا وخيم روضة مخصوصة</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ؟ لم يقطع · الرويّ ؟ لم يقطع</div>
+        </div>
+      </div>
+      <div class="bayt" data-key="07.1.2">
+        <div class="verse"><span class="half">هذى المدارس نبتها فالأولياء</span><span class="half">في ظلهن عصبة المقتنى</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ✗ لا يوافق · الرويّ ✗ لا يوافق</div>
+        </div>
+      </div>
+      <div class="bayt" data-key="07.1.3">
+        <div class="verse"><span class="half">أهدت إليه ملأها إلاهها</span><span class="half">لما تقاضاه حقها وأخته</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ؟ لم يقطع · الرويّ ✗ لا يوافق</div>
+        </div>
+      </div>
+      <div class="bayt" data-key="07.1.4">
+        <div class="verse"><span class="half">وسرى النور في جوانبها فشمل</span><span class="half">الغبراء مرتعها والأغبر قيعه</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ؟ لم يقطع · الرويّ ؟ لم يقطع</div>
+        </div>
+      </div>
+      <textarea placeholder="ملاحظة على القصيدة (اختياري)" data-note="07.1"></textarea>
+    </section>
+    <section class="poem" data-poem="08.0">
+      <h2>القصيدة ١٥</h2>
+      <p class="request">البحر: <b>الكامل</b> · الرويّ: <b>س</b> · الموضوع المطلوب: فرحة العيد في الحي
+        <span class="aside">(النموذج لا يقرأ الموضوع، أعطيناه تصنيفه «عام»)</span></p>
+      
+      <div class="bayt" data-key="08.0.1">
+        <div class="verse"><span class="half">أيها المصر</span><span class="half">إني عهدتك منهل خيرك</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ✗ لا يوافق · الرويّ ✗ لا يوافق</div>
+        </div>
+      </div>
+      <div class="bayt" data-key="08.0.2">
+        <div class="verse"><span class="half">لا تخلفن لمصر عهدا</span><span class="half">إن الوفاء هو أول عهدك</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ✗ لا يوافق · الرويّ ✗ لا يوافق</div>
+        </div>
+      </div>
+      <div class="bayt" data-key="08.0.3">
+        <div class="verse"><span class="half">وستلقى كل العالم نورا</span><span class="half">إن الذي يكبت نورك خلك</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ✗ لا يوافق · الرويّ ✗ لا يوافق</div>
+        </div>
+      </div>
+      <div class="bayt" data-key="08.0.4">
+        <div class="verse"><span class="half">سيبث كل الخير في ظل</span><span class="half">الزهر ثم سيجمع كل شدك</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ✗ لا يوافق · الرويّ ✗ لا يوافق</div>
+        </div>
+      </div>
+      <textarea placeholder="ملاحظة على القصيدة (اختياري)" data-note="08.0"></textarea>
+    </section>
+    <section class="poem" data-poem="08.1">
+      <h2>القصيدة ١٦</h2>
+      <p class="request">البحر: <b>الكامل</b> · الرويّ: <b>س</b> · الموضوع المطلوب: فرحة العيد في الحي
+        <span class="aside">(النموذج لا يقرأ الموضوع، أعطيناه تصنيفه «عام»)</span></p>
+      
+      <div class="bayt" data-key="08.1.1">
+        <div class="verse"><span class="half">اني وإن كنت لا أغدو جليسا</span><span class="half">متقطع الأسباب للفظ واحد</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ؟ لم يقطع · الرويّ ✗ لا يوافق</div>
+        </div>
+      </div>
+      <div class="bayt" data-key="08.1.2">
+        <div class="verse"><span class="half">ما كنت بواعثه على ظمإ ولا</span><span class="half">في حاجة الى الجليس الأحلس</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ؟ لم يقطع · الرويّ ✓ يوافق</div>
+        </div>
+      </div>
+      <div class="bayt" data-key="08.1.3">
+        <div class="verse"><span class="half">أكذاك الحبيب يهم بالإنصات أو</span><span class="half">يبدي لعاذل منه صدفا مؤنس</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ؟ لم يقطع · الرويّ ✓ يوافق</div>
+        </div>
+      </div>
+      <div class="bayt" data-key="08.1.4">
+        <div class="verse"><span class="half">هيهات قد رثى الصديق لفقده</span><span class="half">ومشى الجليس بلا رفيق مؤنس</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن ✗ لا يوافق · الرويّ ✓ يوافق</div>
+        </div>
+      </div>
+      <textarea placeholder="ملاحظة على القصيدة (اختياري)" data-note="08.1"></textarea>
+    </section>
+  <p class="provenance">Fanar-2-Diwan (QCRI, Apache-2.0) · Khalīl · poems file b6729a39af18</p>
+</main>
+<footer>
+  <span id="count">٠ من ٤٨</span>
+  <button id="copy">انسخ إجاباتي</button>
+  <button id="reveal">أظهر حكم المدقّق</button>
+  <textarea id="out" readonly></textarea>
+</footer>
+<script>
+(function () {
+  var KEY = "khalil-fanar-review-b6729a39af18", TOTAL = 48;
+  var state = { marks: {}, notes: {} };
+  try { var saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved && saved.marks) state = saved; } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function digits(n) { return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); }
+  function count() {
+    var n = 0;
+    Object.keys(state.marks).forEach(function (k) { if (state.marks[k].meter) n++; });
+    document.getElementById("count").textContent = digits(n) + " من " + digits(TOTAL);
+  }
+  document.querySelectorAll(".bayt").forEach(function (b) {
+    var key = b.dataset.key;
+    b.querySelectorAll(".group").forEach(function (g) {
+      var field = g.dataset.field;
+      function paint() {
+        var v = (state.marks[key] || {})[field];
+        g.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x.dataset.value === v); });
+      }
+      g.querySelectorAll("button").forEach(function (x) {
+        x.addEventListener("click", function () {
+          state.marks[key] = state.marks[key] || {};
+          state.marks[key][field] = state.marks[key][field] === x.dataset.value ? undefined : x.dataset.value;
+          save(); paint(); count();
+        });
+      });
+      paint();
+    });
+  });
+  document.querySelectorAll("textarea[data-note]").forEach(function (t) {
+    t.value = state.notes[t.dataset.note] || "";
+    t.addEventListener("input", function () { state.notes[t.dataset.note] = t.value; save(); });
+  });
+  document.getElementById("copy").addEventListener("click", function () {
+    var text = JSON.stringify({ page: KEY, marks: state.marks, notes: state.notes });
+    var out = document.getElementById("out"), btn = this;
+    out.style.display = "block"; out.value = text; out.select();
+    function manual() { btn.textContent = "انسخ النص الظاهر يدويًّا"; }
+    try { navigator.clipboard.writeText(text).then(function () { btn.textContent = "نُسخت ✓"; }, manual); } catch (e) { manual(); }
+  });
+  document.getElementById("reveal").addEventListener("click", function () {
+    var show = this.dataset.on !== "1";
+    this.dataset.on = show ? "1" : "0";
+    this.textContent = show ? "أخفِ حكم المدقّق" : "أظهر حكم المدقّق";
+    document.querySelectorAll(".machine").forEach(function (m) { m.hidden = !show; });
+  });
+  count();
+})();
+</script>
+</body>
+</html>

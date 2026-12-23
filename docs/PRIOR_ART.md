@@ -25,6 +25,14 @@ Why cross-checks and not adoption: the plan's verifier must accept a meter only 
 
 Website labels are not expert labels. Neither dataset can replace the plan's qualification samples.
 
+## Generation models
+
+| Model | What it is | Licence | Decision |
+| --- | --- | --- | --- |
+| [QCRI/Fanar-2-Diwan](https://huggingface.co/QCRI/Fanar-2-Diwan) (revision `7b00a702`) | AraGPT2-based poetry model fine-tuned on 118K AlDiwan poems; every line carries meter, topic, era, poet and rawī tags as single tokens. The card reports expert ratings (poeticness 4.81/10) but no meter accuracy | Apache 2.0 | **Adopted** as the personal project's poem writer (D-0037), with the request's tags forced and its output checked by Khalīl's verifier |
+| [aubmindlab/aragpt2-large](https://huggingface.co/aubmindlab/aragpt2-large) (revision `b870598`) | Supplies the remote modeling code that Fanar-2-Diwan's config points to | "other" on its card | **Used through Fanar-2-Diwan** only: the two code files were reviewed and are pinned by digest |
+| Qwen3-0.6B-Base and 1.7B-Base (D-0013) | General base models | Apache 2.0 | **Set aside** for generation: with one example in the prompt, 0 of 37 new bayts passed the requested meter (`docs/measurements/2026-12-23-kaggle-one-example-check.md`) |
+
 ## Training and statistics
 
 | Item | Lesson or use | Decision |

@@ -1,0 +1,448 @@
+{
+ "card": {
+  "what": "the card's settings (repetition penalty 3.0 on every token), sampled; the notebook's first run",
+  "poems": 32,
+  "rule": "D-0036 lenient: existential, E2, paths 256, window 8",
+  "counts": {
+   "bayt meter": {
+    "fail": 41,
+    "pass": 1,
+    "uncertain": 54
+   },
+   "bayt rawi": {
+    "fail": 39,
+    "pass": 12,
+    "uncertain": 45
+   },
+   "first bayt meter": {
+    "fail": 20,
+    "pass": 1,
+    "uncertain": 11
+   },
+   "first bayt rawi": {
+    "fail": 20,
+    "pass": 2,
+    "uncertain": 10
+   },
+   "later bayt meter": {
+    "fail": 21,
+    "uncertain": 43
+   },
+   "later bayt rawi": {
+    "fail": 19,
+    "pass": 10,
+    "uncertain": 35
+   },
+   "poem meter": {
+    "fail": 27,
+    "uncertain": 5
+   },
+   "poem rawi": {
+    "fail": 24,
+    "pass": 1,
+    "uncertain": 7
+   },
+   "bayts": {
+    "a half found in the Shawqi files": 0,
+    "first half ends in a bare article (a word split across the halves)": 19,
+    "halves cut at the token limit": 4,
+    "poems whose first word has a reading": 23,
+    "total": 96
+   }
+  },
+  "shawqi_halves_compared": 1414,
+  "bayt meter by requested meter": {
+   "kamil": {
+    "fail": 21,
+    "pass": 1,
+    "uncertain": 26
+   },
+   "taweel": {
+    "fail": 20,
+    "uncertain": 28
+   }
+  }
+ },
+ "spare": {
+  "what": "the same, with the tags, line breaks and end of text spared from the penalty",
+  "poems": 32,
+  "rule": "D-0036 lenient: existential, E2, paths 256, window 8",
+  "counts": {
+   "bayt meter": {
+    "fail": 61,
+    "pass": 2,
+    "uncertain": 33
+   },
+   "bayt rawi": {
+    "fail": 42,
+    "pass": 18,
+    "uncertain": 36
+   },
+   "first bayt meter": {
+    "fail": 20,
+    "pass": 1,
+    "uncertain": 11
+   },
+   "first bayt rawi": {
+    "fail": 20,
+    "pass": 2,
+    "uncertain": 10
+   },
+   "later bayt meter": {
+    "fail": 41,
+    "pass": 1,
+    "uncertain": 22
+   },
+   "later bayt rawi": {
+    "fail": 22,
+    "pass": 16,
+    "uncertain": 26
+   },
+   "poem meter": {
+    "fail": 31,
+    "uncertain": 1
+   },
+   "poem rawi": {
+    "fail": 26,
+    "uncertain": 6
+   },
+   "bayts": {
+    "a half found in the Shawqi files": 0,
+    "first half ends in a bare article (a word split across the halves)": 1,
+    "halves cut at the token limit": 0,
+    "poems whose first word has a reading": 23,
+    "total": 96
+   }
+  },
+  "shawqi_halves_compared": 1414,
+  "bayt meter by requested meter": {
+   "kamil": {
+    "fail": 32,
+    "pass": 2,
+    "uncertain": 14
+   },
+   "taweel": {
+    "fail": 29,
+    "uncertain": 19
+   }
+  }
+ },
+ "spare-newline": {
+  "what": "spare, with a line break before the first line in place of the end-of-text token",
+  "poems": 32,
+  "rule": "D-0036 lenient: existential, E2, paths 256, window 8",
+  "counts": {
+   "bayt meter": {
+    "fail": 6,
+    "uncertain": 72
+   },
+   "bayt rawi": {
+    "fail": 12,
+    "pass": 2,
+    "uncertain": 64
+   },
+   "first bayt meter": {
+    "fail": 2,
+    "uncertain": 25
+   },
+   "first bayt rawi": {
+    "fail": 4,
+    "uncertain": 23
+   },
+   "later bayt meter": {
+    "fail": 4,
+    "uncertain": 47
+   },
+   "later bayt rawi": {
+    "fail": 8,
+    "pass": 2,
+    "uncertain": 41
+   },
+   "poem meter": {
+    "fail": 6,
+    "uncertain": 26
+   },
+   "poem rawi": {
+    "fail": 6,
+    "uncertain": 26
+   },
+   "bayts": {
+    "a half found in the Shawqi files": 0,
+    "an empty half": 18,
+    "first half ends in a bare article (a word split across the halves)": 0,
+    "halves cut at the token limit": 3,
+    "poems whose first word has a reading": 17,
+    "total": 78
+   }
+  },
+  "shawqi_halves_compared": 1414,
+  "bayt meter by requested meter": {
+   "kamil": {
+    "fail": 3,
+    "uncertain": 37
+   },
+   "taweel": {
+    "fail": 3,
+    "uncertain": 35
+   }
+  }
+ },
+ "spare-1.2": {
+  "what": "spare, repetition penalty 1.2",
+  "poems": 32,
+  "rule": "D-0036 lenient: existential, E2, paths 256, window 8",
+  "counts": {
+   "bayt meter": {
+    "fail": 59,
+    "pass": 2,
+    "uncertain": 35
+   },
+   "bayt rawi": {
+    "fail": 42,
+    "pass": 16,
+    "uncertain": 38
+   },
+   "first bayt meter": {
+    "fail": 20,
+    "pass": 1,
+    "uncertain": 11
+   },
+   "first bayt rawi": {
+    "fail": 20,
+    "pass": 2,
+    "uncertain": 10
+   },
+   "later bayt meter": {
+    "fail": 39,
+    "pass": 1,
+    "uncertain": 24
+   },
+   "later bayt rawi": {
+    "fail": 22,
+    "pass": 14,
+    "uncertain": 28
+   },
+   "poem meter": {
+    "fail": 30,
+    "uncertain": 2
+   },
+   "poem rawi": {
+    "fail": 24,
+    "pass": 1,
+    "uncertain": 7
+   },
+   "bayts": {
+    "a half found in the Shawqi files": 0,
+    "first half ends in a bare article (a word split across the halves)": 1,
+    "halves cut at the token limit": 0,
+    "poems whose first word has a reading": 23,
+    "total": 96
+   }
+  },
+  "shawqi_halves_compared": 1414,
+  "bayt meter by requested meter": {
+   "kamil": {
+    "fail": 28,
+    "pass": 1,
+    "uncertain": 19
+   },
+   "taweel": {
+    "fail": 31,
+    "pass": 1,
+    "uncertain": 16
+   }
+  }
+ },
+ "spare-1.0": {
+  "what": "spare, no repetition penalty",
+  "poems": 32,
+  "rule": "D-0036 lenient: existential, E2, paths 256, window 8",
+  "counts": {
+   "bayt meter": {
+    "fail": 54,
+    "pass": 6,
+    "uncertain": 36
+   },
+   "bayt rawi": {
+    "fail": 53,
+    "pass": 16,
+    "uncertain": 27
+   },
+   "first bayt meter": {
+    "fail": 20,
+    "pass": 1,
+    "uncertain": 11
+   },
+   "first bayt rawi": {
+    "fail": 23,
+    "pass": 1,
+    "uncertain": 8
+   },
+   "later bayt meter": {
+    "fail": 34,
+    "pass": 5,
+    "uncertain": 25
+   },
+   "later bayt rawi": {
+    "fail": 30,
+    "pass": 15,
+    "uncertain": 19
+   },
+   "poem meter": {
+    "fail": 30,
+    "uncertain": 2
+   },
+   "poem rawi": {
+    "fail": 26,
+    "uncertain": 6
+   },
+   "bayts": {
+    "a half found in the Shawqi files": 0,
+    "first half ends in a bare article (a word split across the halves)": 1,
+    "halves cut at the token limit": 0,
+    "poems whose first word has a reading": 23,
+    "total": 96
+   }
+  },
+  "shawqi_halves_compared": 1414,
+  "bayt meter by requested meter": {
+   "kamil": {
+    "fail": 28,
+    "pass": 3,
+    "uncertain": 17
+   },
+   "taweel": {
+    "fail": 26,
+    "pass": 3,
+    "uncertain": 19
+   }
+  }
+ },
+ "final": {
+  "what": "spare-1.0, with the first ajuz resampled up to 8 times until it can end on the rawī (D-0038)",
+  "poems": 32,
+  "rule": "D-0036 lenient: existential, E2, paths 256, window 8",
+  "counts": {
+   "bayt meter": {
+    "fail": 53,
+    "pass": 7,
+    "uncertain": 36
+   },
+   "bayt rawi": {
+    "fail": 38,
+    "pass": 28,
+    "uncertain": 30
+   },
+   "first bayt meter": {
+    "fail": 16,
+    "pass": 1,
+    "uncertain": 15
+   },
+   "first bayt rawi": {
+    "fail": 13,
+    "pass": 5,
+    "uncertain": 14
+   },
+   "later bayt meter": {
+    "fail": 37,
+    "pass": 6,
+    "uncertain": 21
+   },
+   "later bayt rawi": {
+    "fail": 25,
+    "pass": 23,
+    "uncertain": 16
+   },
+   "poem meter": {
+    "fail": 28,
+    "uncertain": 4
+   },
+   "poem rawi": {
+    "fail": 22,
+    "pass": 1,
+    "uncertain": 9
+   },
+   "bayts": {
+    "a half found in the Shawqi files": 0,
+    "first half ends in a bare article (a word split across the halves)": 1,
+    "halves cut at the token limit": 0,
+    "poems whose first word has a reading": 23,
+    "total": 96
+   }
+  },
+  "shawqi_halves_compared": 1414,
+  "bayt meter by requested meter": {
+   "kamil": {
+    "fail": 26,
+    "pass": 3,
+    "uncertain": 19
+   },
+   "taweel": {
+    "fail": 27,
+    "pass": 4,
+    "uncertain": 17
+   }
+  }
+ },
+ "card-samples": {
+  "what": "the model card's own two sample poems (beam search; the first bayt given by a person), 21 bayts",
+  "poems": 2,
+  "rule": "D-0036 lenient: existential, E2, paths 256, window 8",
+  "counts": {
+   "bayt meter": {
+    "fail": 4,
+    "pass": 3,
+    "uncertain": 14
+   },
+   "bayt rawi": {
+    "fail": 1,
+    "pass": 11,
+    "uncertain": 9
+   },
+   "first bayt meter": {
+    "uncertain": 2
+   },
+   "first bayt rawi": {
+    "pass": 1,
+    "uncertain": 1
+   },
+   "later bayt meter": {
+    "fail": 4,
+    "pass": 3,
+    "uncertain": 12
+   },
+   "later bayt rawi": {
+    "fail": 1,
+    "pass": 10,
+    "uncertain": 8
+   },
+   "poem meter": {
+    "fail": 1,
+    "uncertain": 1
+   },
+   "poem rawi": {
+    "fail": 1,
+    "uncertain": 1
+   },
+   "bayts": {
+    "a half found in the Shawqi files": 0,
+    "first half ends in a bare article (a word split across the halves)": 0,
+    "halves cut at the token limit": 0,
+    "poems whose first word has a reading": 1,
+    "total": 21
+   }
+  },
+  "shawqi_halves_compared": 1414,
+  "bayt meter by requested meter": {
+   "kamil": {
+    "pass": 1,
+    "uncertain": 9
+   },
+   "taweel": {
+    "fail": 4,
+    "pass": 2,
+    "uncertain": 5
+   }
+  }
+ }
+}

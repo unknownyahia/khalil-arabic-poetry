@@ -1,0 +1,231 @@
+"""Write poems with QCRI's Fanar-2-Diwan, with the request's tags forced (D-0037).
+
+The model writes each line as `first half[meter][era][topic][poet]second half[rawī]` and a line break, and every tag
+is one token. A Writer holds one poem's tokens and key-value cache and samples one token at a time with the model
+card's settings: top-p, a repetition penalty and no repeated n-grams. write_poem() samples each half until the model
+chooses a tag, a line break or the end of text, drops that token, and forces the request's own tags in its place.
+
+Needs torch and transformers: 4.51.3 for the model's remote code, any recent version for a stand-in model in tests.
+"""
+from __future__ import annotations
+
+import copy
+import re
+import time
+from collections import Counter
+from dataclasses import dataclass, fields
+
+import torch
+from transformers import LogitsProcessorList, NoRepeatNGramLogitsProcessor, TopPLogitsWarper
+
+KINDS = ("meter", "era", "topic", "poet")
+
+
+@dataclass(frozen=True)
+class Settings:
+    top_p: float = 0.92
+    repetition_penalty: float = 3.0
+    no_repeat_ngram_size: int = 6
+    max_half_tokens: int = 40
+    start: str = "eos"                   # before the first line: "eos" (the end-of-text token) or "newline"
+    penalize_structure: bool = True      # the card's penalty also lowers the tags and line breaks every line repeats
+    first_rawi_tries: int = 1            # second halves sampled for the first bayt until one ends on the rawī
+
+    @classmethod
+    def from_dict(cls, d: dict) -> "Settings":
+        return cls(**{f.name: d[f.name] for f in fields(cls) if f.name in d})
+
+
+@dataclass(frozen=True)
+class Structure:
+    """The tokenizer's structural tokens: the bracketed tags, the line break and the end of text."""
+    tags: dict[str, int]
+    newline: tuple[int, ...]
+    eos: int
+
+    @classmethod
+    def of(cls, tok) -> "Structure":
+        tags = {t: i for t, i in tok.get_added_vocab().items() if t.startswith("[") and t.endswith("]")}
+        return cls(tags, tuple(tok("\n", add_special_tokens=False)["input_ids"]), tok.eos_token_id)
+
+    @property
+    def tag_ids(self) -> frozenset[int]:
+        return frozenset(self.tags.values())
+
+    @property
+    def stop(self) -> frozenset[int]:
+        return self.tag_ids | set(self.newline) | {self.eos}
+
+    def id(self, tag: str) -> int:
+        if tag not in self.tags:
+            raise KeyError(f"{tag} is not one of the model's tags")
+        return self.tags[tag]
+
+    def kind(self, token: int) -> str:
+        return "limit" if token is None else "tag" if token in self.tag_ids else "line" if token in self.newline else "end"
+
+
+class RepetitionPenalty:
+    """The card's repetition penalty (transformers' rule: a seen token's logit is divided by the penalty when positive
+    and multiplied by it when negative), sparing the given tokens."""
+
+    def __init__(self, penalty: float, spare=()):
+        self.penalty = penalty
+        self.spare = torch.tensor(sorted(spare), dtype=torch.long)
+
+    def __call__(self, input_ids: torch.LongTensor, scores: torch.FloatTensor) -> torch.FloatTensor:
+        ids = input_ids
+        if self.spare.numel():
+            ids = input_ids[:, ~torch.isin(input_ids[0], self.spare.to(input_ids.device))]
+        if ids.shape[1] == 0:
+            return scores
+        seen = torch.gather(scores, 1, ids)
+        seen = torch.where(seen < 0, seen * self.penalty, seen / self.penalty)
+        return scores.scatter(1, ids, seen)
+
+
+class Writer:
+    """One poem's tokens and key-value cache. feed() adds tokens; next_token() samples one without adding it."""
+
+    def __init__(self, model, structure: Structure, settings: Settings, ids, device="cpu"):
+        self.model, self.structure, self.settings, self.device = model, structure, settings, device
+        steps = []
+        if settings.repetition_penalty != 1.0:
+            steps.append(RepetitionPenalty(settings.repetition_penalty,
+                                           () if settings.penalize_structure else structure.stop))
+        if settings.no_repeat_ngram_size:
+            steps.append(NoRepeatNGramLogitsProcessor(settings.no_repeat_ngram_size))
+        steps.append(TopPLogitsWarper(settings.top_p))
+        self.process = LogitsProcessorList(steps)
+        self.ids, self.past, self.logits = [], None, None
+        self.feed(ids)
+
+    @torch.no_grad()
+    def feed(self, new) -> None:
+        new = list(new)
+        out = self.model(input_ids=torch.tensor([new], device=self.device), past_key_values=self.past, use_cache=True)
+        self.past, self.logits = out.past_key_values, out.logits[0, -1].float()
+        self.ids += new
+
+    @torch.no_grad()
+    def next_token(self) -> int:
+        scores = self.process(torch.tensor([self.ids], device=self.device), self.logits[None].clone())
+        return int(torch.multinomial(torch.softmax(scores, -1)[0], 1))
+
+    def fork(self) -> "Writer":
+        """An independent copy of this poem so far, to try a continuation without losing the current state."""
+        twin = copy.copy(self)
+        twin.ids, twin.past, twin.logits = list(self.ids), copy.deepcopy(self.past), self.logits.clone()
+        return twin
+
+    def write(self, limit: int) -> tuple[list[int], int | None]:
+        """Sample until the model chooses a structural token, which is returned and not added (None at the limit)."""
+        new = []
+        while len(new) < limit:
+            token = self.next_token()
+            if token in self.structure.stop:
+                return new, token
+            self.feed([token])
+            new.append(token)
+        return new, None
+
+
+def write_poem(model, tok, structure: Structure, settings: Settings, head: list[int], rawi: int, bayt_count: int,
+               seed: int, device="cpu") -> dict:
+    """head: the tag ids forced after each first half, in the model's order; rawi: the rawī tag id."""
+    torch.manual_seed(seed)
+    start = [structure.eos] if settings.start == "eos" else list(structure.newline)
+    t0 = time.time()
+    w = Writer(model, structure, settings, start, device)
+    letter = rawi_letter(structure, rawi)
+    lines, stops, tries = [], [], []
+    for i in range(bayt_count):
+        pair, kinds = [], []
+        for half, forced in enumerate((head, [rawi, *structure.newline])):
+            n = settings.first_rawi_tries if (i == 0 and half == 1) else 1
+            base = w.fork() if n > 1 else None
+            for attempt in range(n):
+                if base is not None:
+                    w = base.fork()
+                new, stop = w.write(settings.max_half_tokens)
+                text = tok.decode(new, skip_special_tokens=True).strip()
+                if base is None or letter in rawi_candidates(text):
+                    break
+            if base is not None:
+                tries.append(attempt + 1)
+            pair.append(text)
+            kinds.append(structure.kind(stop))
+            w.feed(forced)
+        lines.append(pair)
+        stops.append(kinds)
+    out = {"lines": lines, "stops": stops, "raw": tok.decode(w.ids[len(start):], skip_special_tokens=False),
+           "tokens": len(w.ids) - len(start), "seconds": round(time.time() - t0, 2)}
+    if tries:
+        out["first_rawi_tries"] = tries[0]
+    return out
+
+
+def rawi_letter(structure: Structure, tag_id: int) -> str:
+    return next(t for t, i in structure.tags.items() if i == tag_id)[1:-1]
+
+
+WASL = "اوي"
+
+
+def rawi_candidates(half: str) -> set[str]:
+    """Letters that could be the rawī of a bare second half: its last letter, or the one before a final alif, wāw or
+    yāʾ of prolongation, or before a final hāʾ or hāʾ-alif. A cheap filter while writing; the verifier decides."""
+    words = re.sub(r"[\u064B-\u0652\u0670\u0640]", "", half).split()
+    if not words:
+        return set()
+    w = words[-1]
+    out = {w[-1]}
+    if len(w) > 1 and w[-1] in WASL:
+        out.add(w[-2])
+    if w.endswith("ها") and len(w) > 2:
+        out.add(w[-3])
+    elif w.endswith("ه") and len(w) > 1:
+        out.add(w[-2])
+    return {"ء" if c in "أإؤئءآ" else c for c in out}
+
+
+def continue_freely(model, structure: Structure, settings: Settings, ids, limit: int, seed: int, device="cpu") -> list[int]:
+    """The model's own continuation of ids, nothing forced, up to limit tokens or the end of text."""
+    torch.manual_seed(seed)
+    w = Writer(model, structure, settings, ids, device)
+    new = []
+    for _ in range(limit):
+        token = w.next_token()
+        new.append(token)
+        if token == structure.eos:
+            break
+        w.feed([token])
+    return new
+
+
+def tag_kind(tag: str, vocabulary: dict) -> str | None:
+    """meter, era, topic or poet from the tag's name, by the model's own lists; None for any other tag."""
+    name = tag[1:-1]
+    if name.startswith("poet_"):
+        return "poet"
+    if name in vocabulary["eras"]:
+        return "era"
+    if name in vocabulary["topics"]:
+        return "topic"
+    if any(m in name for m in vocabulary["meters"]):
+        return "meter"
+    return None
+
+
+def tag_orders(ids, structure: Structure, vocabulary: dict) -> Counter:
+    """For each run of four tags that are one meter, era, topic and poet, the order the kinds come in."""
+    names = {i: t for t, i in structure.tags.items()}
+    orders, run = Counter(), []
+    for token in [*ids, None]:
+        if token is not None and token in names:
+            run.append(tag_kind(names[token], vocabulary))
+            continue
+        if len(run) == 4 and sorted(k or "" for k in run) == sorted(KINDS):
+            orders[",".join(run)] += 1
+        run = []
+    return orders

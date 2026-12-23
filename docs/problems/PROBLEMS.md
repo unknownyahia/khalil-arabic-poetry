@@ -57,6 +57,8 @@ Status:
 | P-0035 | A commit went through with `check:problem-log` failing, because the command piped the checks' output into `grep` and `tail`, whose exit status hid the failure | guarded | Claude, reading the output after the commit, 23 Dec |
 | P-0036 | 08 §2 had `evaluate qualify` refuse a protocol that is not `qualification_frozen` while giving it no protocol option, and left `verify`'s `--fixture` out of the options; nothing compared the table with the CLI | guarded | Claude, implementing `evaluate qualify`, 23 Dec |
 | P-0037 | The training code imported PEFT with Kaggle's torchao 0.10.0 installed, which PEFT 0.21.2 refuses; the local copy of CI's environment had lost torchao to an earlier notebook test, so the run before pushing passed | guarded | CI's notebook job for `4863e22`, 23 Dec |
+| P-0038 | Stopping a run by a process pattern matched the shell that ran the stop command | guarded | Claude (the stop command's exit status 143) |
+| P-0039 | The tag-order probe read kinds only from the example line's own tags, so it could not find an order | guarded | Claude (the first CPU run's report) |
 
 ## P-0001: A digest in the design package was typed by hand, not computed
 
@@ -665,3 +667,35 @@ Correction, 23 December 2026, 07:20: the first fix had a Windows fallback that k
 **Push through.** With torchao 0.10.0 reinstalled locally, the training tests fail without the fix and pass with it; `check.py --notebook` passes on the pinned copy, and a second run right after reports `torchao missing` from `check:environment-pins` (replayed 23 Dec).
 
 **Never again.** The training tests run in CI's notebook job with torchao 0.10.0 installed, which is the original failure; `check:environment-pins` refuses a drifted copy of that environment (P-0037).
+
+## P-0038: Stopping a run by a process pattern matched the shell that ran the stop command
+
+- Status: guarded
+- Found: 23 December 2026, just after Yahia's message of 15:22 asking to stop, by Claude, from the stop command's exit status 143
+- Area: stopping background runs (here the Wikisource fetch on Yahia's Mac workspace), `tools/corpus/fetch_wikisource.py`
+
+**Identify.** To stop the detached fetch, Claude ran `pids=$(pgrep -f "fetch_wikisource.py --out"); kill $pids` through `bash -c`. The pattern was also in that shell's own command line, so pgrep returned the shell's PIDs (1 and 2 in the workspace's process namespace) and the kill ended the stop command itself (exit 143). The fetch was not running any more, and the workspace answered the next command, so nothing else was hit. On a machine with other processes, the same command could have killed the wrong one.
+
+**Diagnose.** A process was chosen by a text pattern instead of by the identity recorded when it started. `pgrep -f` searches every command line, including the one of the shell that runs it whenever the pattern is written there. The fetcher recorded no PID, so a pattern was the only handle left.
+
+**Design.** A program that may run in the background writes its PID to a file while it runs, and a stop uses that PID. Rule 16 in `CLAUDE.md`: never stop a process by a `pgrep`/`pkill` pattern. Rejected: the `[f]oo` bracket trick, which avoids the self-match but still picks processes by text.
+
+**Push through.** `tools/corpus/fetch_wikisource.py` writes `fetch.pid` with its own PID for the length of a run and removes it at the end. The test reproduces the original command's form, `bash -c 'pids=$(pgrep -f "<pattern>"); ...'`, and shows that it lists the searching shell even when nothing else matches.
+
+**Never again.** `tests/test_fetch_wikisource.py` (the PID file, and the replay of the self-matching pattern), run by `check:unit-tests`, and rule 16 in `CLAUDE.md`.
+
+## P-0039: The tag-order probe read kinds only from the example line's own tags, so it could not find an order
+
+- Status: guarded
+- Found: 23 December 2026, by Claude, reading the first CPU run's report (written 12:48 UTC, 15:48 in Qatar)
+- Area: the Fanar-2-Diwan notebook's probe (D-0037), now `src/arabic_poetry/generation/fanar.py`
+
+**Identify.** The probe continues the model card's two example lines and counts the order in which the model writes the meter, era, topic and poet tags. The report said `"orders": {}` and `"order_from": "default"`: no order found, and the notebook fell back to the configured order without saying why. The samples in the same report show 15 complete four-tag runs, every one in the order meter, era, topic, poet.
+
+**Diagnose.** The probe knew a tag's kind only if the tag appeared in the example line. Continuing freely, with the card's repetition penalty, the model writes new tags on every line (another meter, era, topic and poet each time), so no run matched. The check had never been seen to succeed before it was relied on: the class of P-0018.
+
+**Design.** Read each tag's kind from the model's own lists (`poem_generation_metadata.py`: meters, topics, and the eras of `era_map`), copied by script into `configs/external/fanar-2-diwan.yaml`, and count every run of four tags that are one of each kind. Rejected: dropping the probe and keeping only the configured order, because each run's report would then carry no evidence of the order.
+
+**Push through.** `fanar.tag_kind` and `fanar.tag_orders` read the run's four samples as 15 runs of meter, era, topic, poet. The configured order is unchanged, since it was already that one.
+
+**Never again.** `tests/generation/test_fanar.py::test_order_is_read_even_when_every_line_changes_its_tags` replays the case: a continuation whose lines change their tags. It shows that the first probe's reading finds nothing there and that `tag_orders` finds both runs. It runs in `check:unit-tests` where torch is installed, and in CI's notebook job.

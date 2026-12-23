@@ -1,0 +1,183 @@
+"""Build the page Yahia's friend uses to mark the Fanar-2-Diwan poems (D-0034, D-0037): for each bayt, whether it
+is in the requested meter and ends on the requested rawī, in his own judgement. The verifier's verdicts are on the
+page but hidden until he chooses to see them, so they do not lead his marks. His marks stay in his browser and are
+copied out as one block of text to send back. One self-contained file; it works offline on a phone.
+
+Usage: python tools/handoffs/fanar_review_page.py <poems.jsonl> <assessment.json> <out.html> [draws per request]
+(assessment.json: the output of tools/measurements/assess_fanar.py --poems for the same poems.)
+"""
+import hashlib
+import html
+import json
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+POEMS, ASSESSMENT, OUT = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
+DRAWS = int(sys.argv[4]) if len(sys.argv) > 4 else 2
+METER = {"taweel": "الطويل", "kamil": "الكامل"}
+SIGN = {"pass": ("✓", "يوافق"), "fail": ("✗", "لا يوافق"), "uncertain": ("؟", "لم يقطع")}
+AR_DIGITS = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
+
+
+def ar(n) -> str:
+    return str(n).translate(AR_DIGITS)
+
+
+def main():
+    raw = POEMS.read_bytes()
+    poems = [json.loads(x) for x in raw.decode("utf-8").splitlines()]
+    verdicts = {(p["request_id"], p["draw"]): p for p in json.loads(ASSESSMENT.read_text(encoding="utf-8"))["poems_detail"]}
+    import yaml
+    topics = yaml.safe_load((REPO / "configs" / "external" / "fanar-2-diwan.yaml").read_text(encoding="utf-8"))["tags"]["topics"]
+    chosen = [p for p in poems if p["draw"] < DRAWS]
+    cards, total = [], 0
+    for n, p in enumerate(chosen, 1):
+        rq, v = p["request"], verdicts[(p["request_id"], p["draw"])]
+        assert v["lines"] == p["lines"], "the assessment is of other poems"
+        rows = []
+        for i, ((s, a), b) in enumerate(zip(p["lines"], v["bayts"]), 1):
+            key = f"{p['request_id'][-2:]}.{p['draw']}.{i}"
+            total += 1
+            ms, rs = SIGN[b["meter"]], SIGN[b["rawi"]]
+            rows.append(f"""
+      <div class="bayt" data-key="{key}">
+        <div class="verse"><span class="half">{html.escape(s) or '—'}</span><span class="half">{html.escape(a) or '—'}</span></div>
+        <div class="marks">
+          <div class="group" data-field="meter"><span class="label">الوزن</span>
+            <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+          <div class="group" data-field="rawi"><span class="label">الرويّ</span>
+            <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
+          <div class="machine" hidden>المدقّق: الوزن {ms[0]} {ms[1]} · الرويّ {rs[0]} {rs[1]}</div>
+        </div>
+      </div>""")
+        cards.append(f"""
+    <section class="poem" data-poem="{p['request_id'][-2:]}.{p['draw']}">
+      <h2>القصيدة {ar(n)}</h2>
+      <p class="request">البحر: <b>{METER[rq['meter_id']]}</b> · الرويّ: <b>{rq['rawi']}</b> · الموضوع المطلوب: {html.escape(rq['subject'])}
+        <span class="aside">(النموذج لا يقرأ الموضوع، أعطيناه تصنيفه «{topics[p['request_id']]}»)</span></p>
+      {''.join(rows)}
+      <textarea placeholder="ملاحظة على القصيدة (اختياري)" data-note="{p['request_id'][-2:]}.{p['draw']}"></textarea>
+    </section>""")
+    digest = hashlib.sha256(raw).hexdigest()
+    page = TEMPLATE.replace("{{CARDS}}", "".join(cards)).replace("{{TOTAL}}", str(total)).replace("{{TOTAL_AR}}", ar(total)) \
+        .replace("{{POEMS_AR}}", ar(len(chosen))).replace("{{DIGEST}}", digest[:12])
+    OUT.write_text(page, encoding="utf-8", newline="\n")
+    print(OUT, len(chosen), "poems,", total, "bayts; poems file", digest[:12])
+
+
+TEMPLATE = """<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خليل · قصائد فنار ديوان للمراجعة</title>
+<style>
+  :root { --ink: #1f2328; --muted: #5d6670; --line: #d9dee3; --paper: #fbfaf7; --accent: #8a5a19; --ok: #1d7a46; --no: #a33a2c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+         font: 17px/1.7 "Amiri", "Noto Naskh Arabic", "Geeza Pro", "Traditional Arabic", serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 16px 120px; }
+  h1 { font-size: 1.6em; margin: 0 0 8px; color: var(--accent); }
+  h2 { font-size: 1.15em; margin: 0 0 4px; }
+  .intro p { margin: 0 0 10px; }
+  .poem { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 18px 0; }
+  .request { margin: 0 0 12px; color: var(--muted); }
+  .request b { color: var(--ink); }
+  .aside { font-size: .85em; }
+  .bayt { border-top: 1px dashed var(--line); padding: 12px 0; }
+  .verse { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 32px; font-size: 1.15em; }
+  .half:first-child { text-align: right; } .half:last-child { text-align: left; }
+  @media (max-width: 560px) { .verse { grid-template-columns: 1fr; } .half:last-child { text-align: right; padding-right: 2em; } }
+  .marks { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 8px; align-items: center; }
+  .group { display: flex; gap: 6px; align-items: center; }
+  .label { color: var(--muted); font-size: .9em; margin-left: 4px; }
+  button { font: inherit; font-size: .9em; padding: 2px 12px; border: 1px solid var(--line); border-radius: 999px;
+           background: #fff; color: var(--ink); cursor: pointer; }
+  button.on[data-value="ok"] { background: var(--ok); border-color: var(--ok); color: #fff; }
+  button.on[data-value="broken"], button.on[data-value="wrong"] { background: var(--no); border-color: var(--no); color: #fff; }
+  button.on[data-value="unsure"] { background: var(--muted); border-color: var(--muted); color: #fff; }
+  .machine { width: 100%; color: var(--muted); font-size: .9em; }
+  textarea { width: 100%; min-height: 3em; margin-top: 10px; font: inherit; font-size: .95em; padding: 6px 8px;
+             border: 1px solid var(--line); border-radius: 8px; }
+  footer { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--line);
+           padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; }
+  footer button { padding: 6px 16px; }
+  #copy { background: var(--accent); border-color: var(--accent); color: #fff; }
+  #out { width: 100%; max-width: 860px; min-height: 6em; direction: ltr; font: 13px/1.4 monospace; display: none; }
+  .provenance { color: var(--muted); font-size: .8em; }
+</style>
+</head>
+<body>
+<main>
+  <div class="intro">
+    <h1>خليل · قصائد «فنار ديوان» للمراجعة</h1>
+    <p>هذه {{POEMS_AR}} قصيدة قصيرة كتبها نموذج <b>فنار ديوان</b> من معهد قطر لبحوث الحوسبة. طلبنا منه لكل قصيدة بحرًا ورويًّا، والنص بلا تشكيل كما كتبه.</p>
+    <p>نريد رأيك أنت في كل بيت: هل هو <b>موزون على البحر المطلوب</b>؟ وهل ينتهي على <b>الرويّ المطلوب</b>؟ إن كان البيت مكسورًا فاختر «مكسور» ولا داعي للتفصيل، وإن أحببت فاكتب ملاحظة تحت القصيدة.</p>
+    <p>المدقّق الآلي فحص الأبيات أيضًا، وأخفينا حكمه حتى لا يؤثر في رأيك. إجاباتك تُحفظ في هذا المتصفح، وفي الأسفل زرّ لنسخها وإرسالها ليحيى.</p>
+  </div>
+  {{CARDS}}
+  <p class="provenance">Fanar-2-Diwan (QCRI, Apache-2.0) · Khalīl · poems file {{DIGEST}}</p>
+</main>
+<footer>
+  <span id="count">٠ من {{TOTAL_AR}}</span>
+  <button id="copy">انسخ إجاباتي</button>
+  <button id="reveal">أظهر حكم المدقّق</button>
+  <textarea id="out" readonly></textarea>
+</footer>
+<script>
+(function () {
+  var KEY = "khalil-fanar-review-{{DIGEST}}", TOTAL = {{TOTAL}};
+  var state = { marks: {}, notes: {} };
+  try { var saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved && saved.marks) state = saved; } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function digits(n) { return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); }
+  function count() {
+    var n = 0;
+    Object.keys(state.marks).forEach(function (k) { if (state.marks[k].meter) n++; });
+    document.getElementById("count").textContent = digits(n) + " من " + digits(TOTAL);
+  }
+  document.querySelectorAll(".bayt").forEach(function (b) {
+    var key = b.dataset.key;
+    b.querySelectorAll(".group").forEach(function (g) {
+      var field = g.dataset.field;
+      function paint() {
+        var v = (state.marks[key] || {})[field];
+        g.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x.dataset.value === v); });
+      }
+      g.querySelectorAll("button").forEach(function (x) {
+        x.addEventListener("click", function () {
+          state.marks[key] = state.marks[key] || {};
+          state.marks[key][field] = state.marks[key][field] === x.dataset.value ? undefined : x.dataset.value;
+          save(); paint(); count();
+        });
+      });
+      paint();
+    });
+  });
+  document.querySelectorAll("textarea[data-note]").forEach(function (t) {
+    t.value = state.notes[t.dataset.note] || "";
+    t.addEventListener("input", function () { state.notes[t.dataset.note] = t.value; save(); });
+  });
+  document.getElementById("copy").addEventListener("click", function () {
+    var text = JSON.stringify({ page: KEY, marks: state.marks, notes: state.notes });
+    var out = document.getElementById("out"), btn = this;
+    out.style.display = "block"; out.value = text; out.select();
+    function manual() { btn.textContent = "انسخ النص الظاهر يدويًّا"; }
+    try { navigator.clipboard.writeText(text).then(function () { btn.textContent = "نُسخت ✓"; }, manual); } catch (e) { manual(); }
+  });
+  document.getElementById("reveal").addEventListener("click", function () {
+    var show = this.dataset.on !== "1";
+    this.dataset.on = show ? "1" : "0";
+    this.textContent = show ? "أخفِ حكم المدقّق" : "أظهر حكم المدقّق";
+    document.querySelectorAll(".machine").forEach(function (m) { m.hidden = !show; });
+  });
+  count();
+})();
+</script>
+</body>
+</html>
+"""
+
+if __name__ == "__main__":
+    main()

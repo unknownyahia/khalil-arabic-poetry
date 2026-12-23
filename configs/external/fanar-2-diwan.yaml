@@ -1,0 +1,74 @@
+# QCRI/Fanar-2-Diwan as the poem generator of the personal project (D-0037). Not a model-config record of 01/08:
+# the model needs remote code and metadata tags, which those schemas do not describe. Pins read from the Hugging Face
+# API on 23 Dec 2026; small-file digests computed from the downloaded bytes.
+schema_version: 1
+model:
+  hf_repo: QCRI/Fanar-2-Diwan
+  revision: 7b00a702fa240aa62282c07aa0ca23b18c513af9
+  license: apache-2.0
+  files:
+    - {path: config.json, sha256: a37a5a179c6b016807f859204476af56cfdfad388be25a41cd6f9829d225e4c9}
+    - {path: generation_config.json, sha256: 905851713535f73fdf4b34ba22243b928c9f0c886efae267e53eb433739be11a}
+    - {path: added_tokens.json, sha256: 66548b0038e2ba769b2a96a2b57e1278976b1550389bd7b1bf03eecfcadb714d}
+    - {path: special_tokens_map.json, sha256: ea9be9d2c6b57b1c0f9be0d9852548ffb7cb58a1b7b623f69d0709a4d994e9dd}
+    - {path: tokenizer_config.json, sha256: 340ae23714c5e2af5e4f36b02855248824d9c0576afd530c8beb6cbd26da64e5}
+    - {path: pytorch_model.bin, sha256: 8eb7c965d2d443c9f0580a5b7fb4330caed4db6be1b240ef20c861adc954ca1e}
+    - {path: poem_generation_metadata.py, sha256: 86b5c9efc206833d4114255685b1a0062e7bf2988b740f7323c78d20a067fec9}   # data only; never imported
+  unhashed: [vocab.json, merges.txt]          # not stored with LFS: the API gives no sha256; hashed at download time
+remote_code:                                  # config.json's auto_map points here; reviewed 23 Dec (no network, no exec)
+  hf_repo: aubmindlab/aragpt2-large
+  revision: b870598f32c15f993567a09c977cc0e5431d28f0
+  license: other
+  files:
+    - {path: configuration_aragpt2.py, sha256: 14774d7372e22af8e158bd59c9ac69d949cb674ad8be8f37e9adc892c9c64742}
+    - {path: modeling_aragpt2.py, sha256: c4fdbad1576461269d6eff62cea883125aa63cdc3ff64141deffbacecd57481a}
+runtime:                                      # the remote code imports modules that transformers 5 removed
+  pinned:                                     # installed with --no-deps into a folder of their own, first on the path
+    transformers: 4.51.3                      # the version the model card tested
+    tokenizers: 0.21.1                        # transformers 4.51.3 needs >=0.21,<0.22
+    huggingface_hub: 0.30.2                   # transformers 4.51.3 needs >=0.30.0,<1.0
+  if_missing:                                 # installed the same way only when the module cannot be imported
+    requests: 2.32.3                          # (transformers 4.51.3 and huggingface_hub 0.30 need requests; the
+    urllib3: 2.3.0                            # Kaggle copy of 22 Dec has httpx in its place)
+    charset_normalizer: 3.4.1
+    idna: "3.10"
+    certifi: 2025.1.31
+  dtype: float32
+decoding:                                     # D-0038, from the trials of 23 Dec (docs/measurements/2026-12-23-fanar-trials.md)
+  do_sample: true                             # sampling one token at a time; the card adds beam search (num_beams 5)
+  top_p: 0.92                                 # the card's
+  repetition_penalty: 1.0                     # off: the card's 3.0 gave fewer passes (2 against 6 of 96 bayts)
+  penalize_structure: false                   # if a penalty is set, it spares the tags and line breaks
+  no_repeat_ngram_size: 6                     # the card's
+  max_half_tokens: 40
+  start: eos                                  # the end-of-text token; a line break gave word soup
+  first_rawi_tries: 8                         # the first ajuz is resampled until it can end on the rawī
+  draws: 4
+  seed: 2026
+vocabulary:                                   # tag names by kind, copied by script from poem_generation_metadata.py
+                                              # (EXPECTED_METERS, EXPECTED_TOPICS, era_map keys and values)
+  meters: ["المنسرح", "الرجز", "السريع", "المتقارب", "المقتضب", "الطويل", "الكامل", "المضارع", "البسيط", "المتدارك", "المجتث", "المديد", "الوافر", "الرمل", "الخفيف", "الهزج"]
+  eras: ["الأموي", "الأندلسي", "الأيوبي", "الإسلامي", "الاسلامي", "الجاهلي", "الحديث", "الدول", "العباسي", "العثماني", "الفاطمي", "المخضرمون", "المملوكي", "ما قبل الإسلام"]
+  topics: ["عام", "مدح", "رومانسية", "هجاء", "حزن", "عتاب", "غزل", "دين", "شوق", "حكمة", "فراق", "وطن", "ذم", "نصيحة", "ابتهال", "صبر", "سياسة", "رحمة", "كرم", "عدل", "اعتذار"]
+probe:                                        # which tag order the model writes: the card shows two
+  tokens: 120                                 # (README.md lines 128 and 185 at the pinned revision,
+  repeats: 2                                  # copied by script, not typed)
+  seeds:
+    - line: "على أي حال لليالي أعاتب[الطويل][الدول][حزن][poet_1196]وأي صروف للزمان أغالب[ب]"
+      kinds: {"[الطويل]": meter, "[الدول]": era, "[حزن]": topic, "[poet_1196]": poet, "[ب]": rawi}
+    - line: "فيا ليت الشباب يعود يوما [الوافر][دين][العباسي][poet_273] فأخبره بما صنع المشيب [ب]"
+      kinds: {"[الوافر]": meter, "[دين]": topic, "[العباسي]": era, "[poet_273]": poet, "[ب]": rawi}
+tags:
+  era: الحديث                                  # Ahmed Shawqi's era in the card's era map
+  poet: poet_1154                              # Ahmed Shawqi in poem_generation_metadata.py
+  meters: {taweel: الطويل, kamil: الكامل}
+  topics:                                      # each readiness request's subject mapped to one of the card's topics
+    dev-readiness-01: عام                      # رحلة القافلة عبر الصحراء
+    dev-readiness-02: شوق                      # حنين الغريب إلى بيته
+    dev-readiness-03: شوق                      # ذكرى الطفولة في القرية
+    dev-readiness-04: صبر                      # صبر النخلة على العطش
+    dev-readiness-05: عام                      # نور القمر فوق المدينة
+    dev-readiness-06: مدح                      # شكر المعلم الأول
+    dev-readiness-07: عام                      # مطر الربيع على الحقول
+    dev-readiness-08: عام                      # فرحة العيد في الحي
+  default_order: [meter, era, topic, poet]     # the card's runnable example; the notebook probes the model first

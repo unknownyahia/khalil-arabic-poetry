@@ -24,6 +24,7 @@ These rules are for any agent (Claude, Codex or another) and any person working 
 13. **Hand over the exact thing.** When you ask Yahia to do something, give him the exact file (send it) and the exact steps. Never just name the task (P-0020). Every request lives in `docs/handoffs/README.md` with its file, commands or question and numbered steps: list what you need from Yahia only from its open entries, and send their files with the request.
 14. **Bound every wait.** Anything that waits (a subprocess, a download, a lock) has a time limit in proportion to its normal duration. Reaching the limit stops everything it started and says so (P-0021).
 15. **Read times and numbers, never type them.** Take every time from the clock or from the evidence (a report, a commit, a log) and every number from its source, and say where it came from. Write an end time with the same command that reads the clock, never ahead of the event; `python tools/stamp.py` writes history lines, estimates and problem entries with `{now}` and refuses a typed time later than the clock (P-0001, P-0024).
+16. **Stop a process by the PID it recorded.** A program that may run in the background writes its PID to a file while it runs; stop it with that PID. Never stop by a `pgrep -f`/`pkill -f` pattern: the pattern also matches the shell running the command (P-0038).
 
 ## Repository facts
 

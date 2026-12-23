@@ -42,5 +42,7 @@ A decision is never edited away. To change one, write a new record and set the o
 | [D-0034](D-0034-personal-project.md) | Run Khalīl as a personal project: no formal sign-off, independent panels or consent workflow; Yahia's friend checks the results informally | accepted |
 | [D-0035](D-0035-one-example-format-check.md) | Check the format now with the one-example prompt on the survey's requests, using two bayts of Shawqi's «دمشق» as the example | accepted |
 | [D-0036](D-0036-lenient-meter-check.md) | For the personal project, pass a bayt when some reading consistent with the poet's marks scans; keep the strict rule for a formal study | accepted |
+| [D-0037](D-0037-fanar-diwan-generator.md) | Write the personal project's poems with QCRI's Fanar-2-Diwan, with the request's tags forced, instead of fine-tuning Qwen | accepted |
+| [D-0038](D-0038-fanar-decoding.md) | Decoding for Fanar-2-Diwan: start at the end-of-text token, sample with top-p 0.92 and no repetition penalty, and resample the first ʿajuz until it can end on the rawī | accepted |
 
 Decisions recorded before this folder existed live in the research plan and the improved design: the study's arms, gates, freeze points and statistics. Those documents give their reasons, and this folder does not repeat them.

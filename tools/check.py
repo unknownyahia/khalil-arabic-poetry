@@ -303,7 +303,7 @@ def no_ignored_sources():
     return not hidden, "none hidden" if not hidden else f"ignored by .gitignore: {hidden[:8]}"
 
 
-@check("unit-tests", guards=["P-0022", "P-0023", "P-0025", "P-0026", "P-0027", "P-0028", "P-0029", "P-0031", "P-0032", "P-0033", "P-0034", "P-0024", "P-0036"])
+@check("unit-tests", guards=["P-0022", "P-0023", "P-0025", "P-0026", "P-0027", "P-0028", "P-0029", "P-0031", "P-0032", "P-0033", "P-0034", "P-0024", "P-0036", "P-0038", "P-0039"])
 def unit_tests():
     """The package's tests (python -m pytest): contracts, generation, evaluation, states and CLI."""
     try:
@@ -387,17 +387,20 @@ def figure_icons():
 
 NOTEBOOKS = [("build_kaggle_smoke.py", "kaggle_t4x2_smoke_test.ipynb", ()),
              ("build_kaggle_survey.py", "kaggle_vocalization_survey.ipynb", ()),
-             ("build_kaggle_survey.py", "kaggle_one_example_survey.ipynb", ("configs/experiments/one-example-survey.yaml",))]
+             ("build_kaggle_survey.py", "kaggle_one_example_survey.ipynb", ("configs/experiments/one-example-survey.yaml",)),
+             ("build_kaggle_fanar.py", "kaggle_fanar_poems.ipynb", ())]
 NOTEBOOK_TESTS = [(t, "kaggle_t4x2_smoke_test.ipynb", ()) for t in
                   ["run_local.py", "test_fp16_path_cpu.py", "test_resume_detects_broken_restore.py",
                    "test_failure_is_reported.py", "test_kaggle_versions.py"]] + \
                  [("run_survey_local.py", "kaggle_vocalization_survey.ipynb", ()),
-                  ("run_survey_local.py", "kaggle_one_example_survey.ipynb", ("one_example_report.json", "one_example_pools.zip"))]
+                  ("run_survey_local.py", "kaggle_one_example_survey.ipynb", ("one_example_report.json", "one_example_pools.zip")),
+                  ("run_fanar_local.py", "kaggle_fanar_poems.ipynb", ())]
 
 
 @check("notebook-tests", guards=["P-0008", "P-0009", "P-0013", "P-0017"])
 def notebook_tests():
-    """The smoke notebook on CPU with a tiny random Qwen3, five ways, and each survey notebook once. Slow (a few
+    """The smoke notebook on CPU with a tiny random Qwen3, five ways, each survey notebook once, and the Fanar notebook
+    with a tiny random GPT-2 (it installs the pinned transformers 4.51.3 stack, so it needs PyPI). Slow (a few
     minutes): only with --notebook.
     test_kaggle_versions.py runs only in an environment made from requirements-kaggle-2026-12-22.txt."""
     if not ARGS.notebook:

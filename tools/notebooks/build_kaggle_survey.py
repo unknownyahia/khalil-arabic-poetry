@@ -9,7 +9,7 @@ Usage: python build_kaggle_survey.py [output.ipynb] [experiment config]
     configs/experiments/one-example-survey.yaml builds notebooks/kaggle_one_example_survey.ipynb: the same requests
     and draws with the one-example prompt (D-0035), whose example comes from its frozen record, never from code
 """
-import base64, hashlib, io, sys, textwrap, zipfile
+import base64, hashlib, sys, textwrap
 from pathlib import Path
 
 import nbformat
@@ -17,21 +17,8 @@ import yaml
 from nbformat.v4 import new_code_cell, new_markdown_cell, new_notebook
 
 REPO = Path(__file__).resolve().parents[2]
-PKG = REPO / "src" / "arabic_poetry"
-
-
-def package_zip() -> bytes:
-    """The package's files in sorted order with fixed timestamps, stored uncompressed and marked as made on Unix:
-    identical bytes on every machine. DEFLATE's output depends on the zlib build, and zipfile marks a file made on
-    Windows differently, so either would differ between machines (P-0031)."""
-    buf = io.BytesIO()
-    with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_STORED) as z:
-        for p in sorted(PKG.rglob("*"), key=lambda q: q.relative_to(PKG).as_posix()):   # one order on every OS
-            if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc":
-                info = zipfile.ZipInfo("arabic_poetry/" + p.relative_to(PKG).as_posix(), date_time=(2026, 1, 1, 0, 0, 0))
-                info.compress_type, info.external_attr, info.create_system = zipfile.ZIP_STORED, 0o644 << 16, 3
-                z.writestr(info, p.read_bytes())
-    return buf.getvalue()
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from package_zip import package_zip  # noqa: E402  (the same zip for every notebook that embeds the package)
 
 
 ZIP = package_zip()
