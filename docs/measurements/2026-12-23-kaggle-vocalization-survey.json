@@ -1,0 +1,206 @@
+{
+ "notebook": "kaggle_vocalization_survey",
+ "local_test": false,
+ "started_utc": "2026-12-23T06:42:21Z",
+ "sections": {
+  "environment": "ok",
+  "dependencies": "ok",
+  "package": "ok",
+  "requests": "ok",
+  "checkpoint qwen3-06b-base": "ok",
+  "checkpoint qwen3-17b-base": "ok",
+  "mix": "ok",
+  "save": "ok"
+ },
+ "errors": {},
+ "checkpoints": {
+  "qwen3-06b-base": {
+   "readiness": {
+    "pools": 8,
+    "worker_errors": 0,
+    "out_of_memory": 0,
+    "terminal_status": {
+     "line_guard": 7,
+     "eos": 1
+    },
+    "vocalization": {
+     "unvocalized": 8
+    },
+    "no_arabic_letters": 0,
+    "format": {
+     "structure_ok": 0,
+     "length_ok": 0,
+     "payloads": 8
+    },
+    "generated_tokens": 222,
+    "seconds": 11.2,
+    "tokens_per_second": 19.8,
+    "valid_terminal_attempts": 8,
+    "deadline_events": 0,
+    "peak_memory_bytes": 1270142976,
+    "memory_share": 0.0789,
+    "gate": {
+     "eight_valid_attempts": true,
+     "no_worker_errors": true,
+     "no_out_of_memory": true,
+     "no_deadline_events": true,
+     "memory_at_most_0.80": true
+    }
+   },
+   "survey": {
+    "pools": 8,
+    "worker_errors": 0,
+    "out_of_memory": 0,
+    "terminal_status": {
+     "line_guard": 26,
+     "token_limit": 4,
+     "eos": 2
+    },
+    "vocalization": {
+     "unvocalized": 27,
+     "full": 1,
+     "partial": 1
+    },
+    "no_arabic_letters": 3,
+    "format": {
+     "structure_ok": 0,
+     "length_ok": 0,
+     "payloads": 32
+    },
+    "generated_tokens": 2493,
+    "seconds": 121.8,
+    "tokens_per_second": 20.5
+   }
+  },
+  "qwen3-17b-base": {
+   "readiness": {
+    "pools": 8,
+    "worker_errors": 0,
+    "out_of_memory": 0,
+    "terminal_status": {
+     "eos": 1,
+     "line_guard": 7
+    },
+    "vocalization": {
+     "unvocalized": 6,
+     "full": 1,
+     "partial": 1
+    },
+    "no_arabic_letters": 0,
+    "format": {
+     "structure_ok": 0,
+     "length_ok": 0,
+     "payloads": 8
+    },
+    "generated_tokens": 592,
+    "seconds": 29.1,
+    "tokens_per_second": 20.3,
+    "valid_terminal_attempts": 8,
+    "deadline_events": 0,
+    "peak_memory_bytes": 3516857344,
+    "memory_share": 0.2184,
+    "gate": {
+     "eight_valid_attempts": true,
+     "no_worker_errors": true,
+     "no_out_of_memory": true,
+     "no_deadline_events": true,
+     "memory_at_most_0.80": true
+    }
+   },
+   "survey": {
+    "pools": 8,
+    "worker_errors": 0,
+    "out_of_memory": 0,
+    "terminal_status": {
+     "eos": 5,
+     "line_guard": 26,
+     "blank_line": 1
+    },
+    "vocalization": {
+     "unvocalized": 25,
+     "full": 4,
+     "partial": 3
+    },
+    "no_arabic_letters": 0,
+    "format": {
+     "structure_ok": 0,
+     "length_ok": 0,
+     "payloads": 32
+    },
+    "generated_tokens": 1896,
+    "seconds": 92.2,
+    "tokens_per_second": 20.6
+   }
+  }
+ },
+ "environment": {
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "cuda": "13.0",
+  "gpus": [
+   "Tesla T4",
+   "Tesla T4"
+  ],
+  "uptime_s": 257.75
+ },
+ "timing_s": {
+  "environment": 23.5,
+  "dependencies": 5.4,
+  "package": 0.0,
+  "requests": 0.0,
+  "checkpoint qwen3-06b-base": 161.3,
+  "checkpoint qwen3-17b-base": 158.3,
+  "mix": 0.0,
+  "save": 0.0
+ },
+ "dependencies": {
+  "jsonschema": "4.26.0",
+  "target": "/kaggle/working/deps"
+ },
+ "package": {
+  "zip_sha256": "4ec98ec992bde6f4d8e6f7260556589852eb0241c2ed999dfc3b242b4e0553b0",
+  "version": "0.1.0"
+ },
+ "run_id": "run-20261223T064250Z-55b90741",
+ "requests": {
+  "count": 8,
+  "meters": [
+   "kamil",
+   "taweel"
+  ]
+ },
+ "mix": {
+  "shares": {
+   "qwen3-06b-base": {
+    "unvocalized": 0.9310344827586207,
+    "partial": 0.034482758620689655,
+    "full": 0.034482758620689655
+   },
+   "qwen3-17b-base": {
+    "unvocalized": 0.78125,
+    "partial": 0.09375,
+    "full": 0.125
+   }
+  },
+  "pooled": {
+   "unvocalized": 0.8561422413793103,
+   "partial": 0.06411637931034483,
+   "full": 0.07974137931034483
+  },
+  "gated_conditions": [
+   "unvocalized"
+  ],
+  "valid_displays_30_min3": {
+   "unvocalized": 21,
+   "partial": 4,
+   "full": 5
+  },
+  "invalid_displays_46": {
+   "unvocalized": 39,
+   "partial": 3,
+   "full": 4
+  }
+ },
+ "finished_utc": "2026-12-23T06:48:10Z"
+}
