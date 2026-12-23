@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.arabic-poetry.invalid/v1/clearance-record.schema.json",
+  "title": "Originality clearance record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "display_sha256", "subject_context_sha256", "index_versions", "audit_policy", "disposition", "hits", "review", "release_scope", "state", "updated_at"],
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "display_sha256": {"$ref": "common.schema.json#/$defs/sha256"},
+    "subject_context_sha256": {"$ref": "common.schema.json#/$defs/sha256"},
+    "index_versions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["training", "external_reference"],
+      "properties": {
+        "training": {"$ref": "common.schema.json#/$defs/sha256"},
+        "external_reference": {"$ref": "common.schema.json#/$defs/sha256"}
+      }
+    },
+    "audit_policy": {"type": "string"},
+    "disposition": {"$ref": "common.schema.json#/$defs/originality_disposition"},
+    "hits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["index_role", "kind", "source_ref", "span", "score", "threshold_version"],
+        "properties": {
+          "index_role": {"enum": ["training", "external_reference"]},
+          "kind": {"enum": ["exact_poem", "exact_bayt", "long_span", "near_duplicate"]},
+          "source_ref": {"type": "string", "description": "Opaque reference; restricted text never appears here."},
+          "span": {"type": "array", "items": {"type": "integer", "minimum": 0}, "minItems": 2, "maxItems": 2},
+          "score": {"type": "number"},
+          "threshold_version": {"type": "string"}
+        }
+      }
+    },
+    "review": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["reviewer_id", "decision", "rationale", "at"],
+        "properties": {
+          "reviewer_id": {"$ref": "common.schema.json#/$defs/rater_id"},
+          "decision": {"enum": ["non_substantive", "substantive", "unresolved"]},
+          "rationale": {"type": "string"},
+          "at": {"$ref": "common.schema.json#/$defs/timestamp"}
+        }
+      }
+    },
+    "release_scope": {"enum": ["none", "controlled_demo", "public_demo", "report_excerpt"]},
+    "state": {"enum": ["scanned", "pending_review", "cleared", "withheld", "revoked"]},
+    "updated_at": {"$ref": "common.schema.json#/$defs/timestamp"}
+  }
+}

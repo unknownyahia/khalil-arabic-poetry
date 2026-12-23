@@ -1,0 +1,52 @@
+"""The CLI's conventions (08 §1–2). Also guards P-0022: two meanings of --role made the parser fail to build."""
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+from arabic_poetry import cli, records
+
+SRC = str(Path(__file__).resolve().parents[1] / "src")
+HEAVY = ("torch", "transformers", "camel_tools")
+ENV = {**os.environ, "PYTHONPATH": SRC, "PYTHONUTF8": "1"}
+
+
+def run_cli(*args):
+    r = subprocess.run([sys.executable, "-m", "arabic_poetry", *args], capture_output=True, text=True,
+                       encoding="utf-8", env=ENV, timeout=60)
+    return r.returncode, r.stdout, r.stderr
+
+
+def test_help_imports_nothing_heavy():
+    code = ("import sys\nfrom arabic_poetry import cli\n"
+            "try:\n    cli.build_parser().parse_args(['--help'])\nexcept SystemExit:\n    pass\n"
+            f"print([m for m in {HEAVY!r} if m in sys.modules])")
+    r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=60, env=ENV)
+    assert r.stdout.strip().splitlines()[-1] == "[]"
+
+
+def test_parser_builds_with_every_command():
+    parser = cli.build_parser()                     # option conflicts raise here (P-0022)
+    assert parser.prog == "arabic-poetry"
+
+
+@pytest.mark.parametrize("group,command", sorted(cli.COMMANDS, key=str))
+def test_unimplemented_command_refuses_with_a_summary(group, command):
+    required, _ = cli.COMMANDS[(group, command)]
+    args = [group] + ([command] if command else [])
+    for opt in required:
+        args += [opt, "training" if opt == "--role" else "x"]
+    code, out, _ = run_cli(*args)
+    summary = json.loads(out.splitlines()[-1])
+    records.validate(summary, "terminal-summary")
+    assert code == 2 and summary["status"] == "refused" and summary["messages"][0]["code"] == "command.unavailable"
+
+
+def test_bad_arguments_refuse_with_a_summary():
+    code, out, _ = run_cli("select", "--requests", "x")
+    summary = json.loads(out.splitlines()[-1])
+    assert code == 2 and summary["messages"][0]["code"] == "cli.bad_arguments"
+    assert out.endswith("\n") and not out.endswith("\n\n")

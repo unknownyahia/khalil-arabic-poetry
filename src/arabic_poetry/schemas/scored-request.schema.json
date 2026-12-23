@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.arabic-poetry.invalid/v1/scored-request.schema.json",
+  "title": "Scored request (scores.jsonl)",
+  "description": "One row per scheduled observation. joint_outcome follows the precedence in 05-evaluation-and-statistics.md §3.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "schedule_id", "analysis_revision", "request_id", "prompt_family_id", "sampling_stratum", "arm_id", "checkpoint_role", "replicate", "served", "selector_outcome", "length_ok", "expert_meter", "expert_rawi", "subject_ratings_n", "subject_aggregate", "literary", "joint_outcome", "joint_success", "flags", "evidence"],
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "schedule_id": {"$ref": "common.schema.json#/$defs/schedule_id"},
+    "analysis_revision": {"type": "string"},
+    "request_id": {"$ref": "common.schema.json#/$defs/request_id"},
+    "prompt_family_id": {"$ref": "common.schema.json#/$defs/prompt_family_id"},
+    "sampling_stratum": {"type": "string"},
+    "arm_id": {"$ref": "common.schema.json#/$defs/arm_id"},
+    "checkpoint_role": {"$ref": "common.schema.json#/$defs/checkpoint_role"},
+    "replicate": {"$ref": "common.schema.json#/$defs/nonneg_int"},
+    "served": {"type": "boolean"},
+    "selector_outcome": {"$ref": "common.schema.json#/$defs/selector_outcome"},
+    "length_ok": {"type": ["boolean", "null"]},
+    "expert_meter": {"enum": ["valid", "invalid", "indeterminate", "not_applicable"]},
+    "expert_rawi": {"enum": ["valid", "invalid", "indeterminate", "not_applicable"]},
+    "subject_ratings_n": {"type": "integer", "minimum": 0, "maximum": 3},
+    "subject_aggregate": {"type": ["number", "null"], "minimum": 1, "maximum": 5},
+    "literary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fluency", "coherence", "craft", "composite"],
+      "properties": {
+        "fluency": {"type": ["number", "null"]},
+        "coherence": {"type": ["number", "null"]},
+        "craft": {"type": ["number", "null"]},
+        "composite": {"type": ["number", "null"]}
+      }
+    },
+    "joint_outcome": {"$ref": "common.schema.json#/$defs/joint_outcome"},
+    "joint_success": {"type": "boolean"},
+    "flags": {"type": "array", "items": {"enum": ["two_subject_ratings", "reserve_rater_used", "formal_unresolved", "panel_member", "late_rating_excluded"]}, "uniqueItems": true},
+    "evidence": {"type": "array", "items": {"type": "string"}}
+  },
+  "allOf": [
+    {"if": {"properties": {"joint_outcome": {"const": "joint_success"}}}, "then": {"properties": {"joint_success": {"const": true}}}, "else": {"properties": {"joint_success": {"const": false}}}}
+  ]
+}

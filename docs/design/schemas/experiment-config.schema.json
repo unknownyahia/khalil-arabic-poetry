@@ -28,7 +28,7 @@
         "max_prompt_tokens": {"type": "integer", "minimum": 1},
         "max_new_tokens_per_slot": {"type": "integer", "minimum": 1},
         "max_new_tokens_total": {"type": "integer", "minimum": 1},
-        "line_guard_offset": {"enum": [0, 1], "default": 0, "description": "1 only for the N+1 count-control diagnostic."},
+        "line_guard_offset": {"type": "integer", "enum": [0, 1], "default": 0, "description": "1 only for the N+1 count-control diagnostic."},
         "stop_policy": {"const": "requested_lines_blank_eos_v2"},
         "prompt_profile": {"enum": ["arabic_zero_shot_v1", "arabic_one_example_v1"]},
         "sampling": {

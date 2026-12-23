@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.arabic-poetry.invalid/v1/candidate-assessment.schema.json",
+  "title": "Candidate assessment (assessments.jsonl)",
+  "description": "One immutable row per (pool, slot, assessor). Each assessor fills only its own section. Primary key: pool_id, slot, assessor, assessor_version.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "pool_id", "slot", "assessor", "assessor_version"],
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "pool_id": {"$ref": "common.schema.json#/$defs/pool_id"},
+    "slot": {"type": "integer", "minimum": 0, "maximum": 7},
+    "assessor": {"enum": ["parser", "verifier", "likelihood", "subject_ranker", "copy_policy"]},
+    "assessor_version": {"type": "string", "minLength": 1},
+    "parse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["structure_ok", "actual_bayt_count", "well_formed_lines", "length_ok", "reasons", "malformed_lines"],
+      "properties": {
+        "structure_ok": {"type": "boolean"},
+        "actual_bayt_count": {"oneOf": [{"$ref": "common.schema.json#/$defs/nonneg_int"}, {"type": "null"}]},
+        "well_formed_lines": {"$ref": "common.schema.json#/$defs/nonneg_int"},
+        "length_ok": {"type": "boolean"},
+        "reasons": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/reason_code"}, "uniqueItems": true},
+        "malformed_lines": {"type": "array", "items": {"type": "integer", "minimum": 1}}
+      }
+    },
+    "verification_report": {"$ref": "common.schema.json#/$defs/artifact_ref"},
+    "eligible": {"oneOf": [{"enum": ["yes", "no", "maybe"]}, {"type": "null"}], "description": "Verifier only: yes = all enabled gates pass; maybe = no gate fails and at least one is uncertain."},
+    "likelihood": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["logprob_sum", "token_count", "mean", "permissive_only"],
+      "properties": {
+        "logprob_sum": {"type": "number", "maximum": 0},
+        "token_count": {"type": "integer", "minimum": 1},
+        "mean": {"type": "number", "maximum": 0},
+        "permissive_only": {"type": "boolean", "description": "True for token-capped slots scored only for the sensitivity arm."}
+      }
+    },
+    "subject_score": {"type": "number", "minimum": -1, "maximum": 1},
+    "copy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["outcome", "reasons"],
+      "properties": {
+        "outcome": {"$ref": "common.schema.json#/$defs/check_outcome"},
+        "reasons": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/reason_code"}}
+      }
+    },
+    "elapsed_ms": {"$ref": "common.schema.json#/$defs/duration_ms"}
+  }
+}

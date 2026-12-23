@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.arabic-poetry.invalid/v1/schedule-row.schema.json",
+  "title": "Schedule row (schedule.jsonl)",
+  "description": "The backbone of every denominator. One immutable row per request, replicate, checkpoint role and arm. Pool-based arms that share pool_key share one sealed pool; single_draw rows have their own one-slot pool.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "schedule_id", "protocol_sha256", "request_id", "prompt_family_id", "sampling_stratum", "checkpoint_role", "checkpoint_sha256", "adaptation_seed", "replicate", "arm_id", "pool_key", "deadline_profile", "panel_member"],
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "schedule_id": {"$ref": "common.schema.json#/$defs/schedule_id"},
+    "protocol_sha256": {"$ref": "common.schema.json#/$defs/sha256"},
+    "request_id": {"$ref": "common.schema.json#/$defs/request_id"},
+    "prompt_family_id": {"$ref": "common.schema.json#/$defs/prompt_family_id"},
+    "sampling_stratum": {"type": "string"},
+    "checkpoint_role": {"$ref": "common.schema.json#/$defs/checkpoint_role"},
+    "checkpoint_sha256": {"$ref": "common.schema.json#/$defs/sha256"},
+    "adaptation_seed": {"oneOf": [{"$ref": "common.schema.json#/$defs/seed63"}, {"type": "null"}]},
+    "replicate": {"$ref": "common.schema.json#/$defs/nonneg_int"},
+    "arm_id": {"$ref": "common.schema.json#/$defs/arm_id"},
+    "pool_key": {"type": "string", "pattern": "^pk-[0-9a-f]{16}$", "description": "hex16 of canonical {checkpoint_sha256, generator_profile_sha256, replicate, request_id}."},
+    "deadline_profile": {"type": "string"},
+    "panel_member": {"type": "boolean"}
+  }
+}

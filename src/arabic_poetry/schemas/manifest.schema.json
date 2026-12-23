@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.arabic-poetry.invalid/v1/manifest.schema.json",
+  "title": "Shared manifest envelope (manifest.json)",
+  "description": "Every stage publishes one. Stored as canonical bytes with no terminal LF. Its own digest is recorded by the caller or a pointer file, never inside it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "artifact_type", "artifact_id", "producer", "run_id", "protocol_ref", "inputs", "files", "access_scope", "permissions_ref", "summary"],
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "artifact_type": {"enum": [
+      "source_snapshot", "corpus", "split_manifest", "matching_index", "request_manifest",
+      "qualification_evidence", "qualified_profile", "candidate_pool", "selection_set", "review_packet",
+      "rating_import", "score_set", "audit_set", "checkpoint_package", "training_run", "report",
+      "release_bundle", "protocol", "notebook_archive", "subject_label_batch"]},
+    "artifact_id": {"type": "string", "minLength": 1},
+    "producer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["command", "code_revision", "package_version"],
+      "properties": {
+        "command": {"type": "string"},
+        "code_revision": {"type": "string"},
+        "package_version": {"type": "string"}
+      }
+    },
+    "run_id": {"oneOf": [{"$ref": "common.schema.json#/$defs/run_id"}, {"type": "null"}]},
+    "protocol_ref": {
+      "oneOf": [
+        {"type": "null"},
+        {"type": "object", "additionalProperties": false, "required": ["protocol_id", "sha256"],
+         "properties": {"protocol_id": {"type": "string"}, "sha256": {"$ref": "common.schema.json#/$defs/sha256"}}}
+      ]
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "artifact_id", "sha256"],
+        "properties": {
+          "role": {"type": "string", "pattern": "^[a-z_]+$"},
+          "artifact_id": {"type": "string"},
+          "sha256": {"$ref": "common.schema.json#/$defs/sha256"}
+        }
+      }
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "bytes", "sha256", "media_type"],
+        "properties": {
+          "path": {"type": "string", "pattern": "^(?!/)(?!.*(^|/)\\.\\.(/|$)).+$"},
+          "bytes": {"$ref": "common.schema.json#/$defs/nonneg_int"},
+          "sha256": {"$ref": "common.schema.json#/$defs/sha256"},
+          "media_type": {"type": "string"},
+          "records": {"$ref": "common.schema.json#/$defs/nonneg_int"}
+        }
+      }
+    },
+    "access_scope": {"enum": ["public", "project", "controlled", "restricted"]},
+    "permissions_ref": {"$ref": "common.schema.json#/$defs/sha256"},
+    "summary": {"type": "object"}
+  }
+}

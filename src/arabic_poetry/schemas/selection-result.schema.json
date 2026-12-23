@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.arabic-poetry.invalid/v1/selection-result.schema.json",
+  "title": "Selection result (selections/<arm>.jsonl)",
+  "description": "Exactly one included row per schedule_id. Excluded attempts stay listed under attempt_history.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "schedule_id", "request_id", "replicate", "arm_id", "pool_id", "selector_version", "selected_slot", "served", "outcome", "display_sha256", "timing", "attempt", "attempt_history"],
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "schedule_id": {"$ref": "common.schema.json#/$defs/schedule_id"},
+    "request_id": {"$ref": "common.schema.json#/$defs/request_id"},
+    "replicate": {"$ref": "common.schema.json#/$defs/nonneg_int"},
+    "arm_id": {"$ref": "common.schema.json#/$defs/arm_id"},
+    "pool_id": {"oneOf": [{"$ref": "common.schema.json#/$defs/pool_id"}, {"type": "null"}]},
+    "selector_version": {"type": "string"},
+    "selected_slot": {"oneOf": [{"type": "integer", "minimum": 0, "maximum": 7}, {"type": "null"}]},
+    "served": {"type": "boolean"},
+    "outcome": {"$ref": "common.schema.json#/$defs/selector_outcome"},
+    "display_sha256": {"oneOf": [{"$ref": "common.schema.json#/$defs/sha256"}, {"type": "null"}], "description": "Digest of the canonical display bytes when served."},
+    "timing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["generation_elapsed_ms", "selector_elapsed_ms", "end_to_end_ms", "deadline_ms", "source"],
+      "properties": {
+        "generation_elapsed_ms": {"$ref": "common.schema.json#/$defs/duration_ms"},
+        "selector_elapsed_ms": {"$ref": "common.schema.json#/$defs/duration_ms"},
+        "end_to_end_ms": {"$ref": "common.schema.json#/$defs/duration_ms"},
+        "deadline_ms": {"$ref": "common.schema.json#/$defs/duration_ms"},
+        "source": {"enum": ["scheduled_run", "recorded_replay", "content_diagnostic"]}
+      }
+    },
+    "attempt": {"$ref": "common.schema.json#/$defs/attempt"},
+    "attempt_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["run_id", "included", "reason"],
+        "properties": {
+          "run_id": {"$ref": "common.schema.json#/$defs/run_id"},
+          "included": {"type": "boolean"},
+          "reason": {"type": "string"}
+        }
+      }
+    }
+  },
+  "allOf": [
+    {"if": {"properties": {"served": {"const": true}}}, "then": {"properties": {"outcome": {"const": "served"}, "selected_slot": {"type": "integer"}, "display_sha256": {"$ref": "common.schema.json#/$defs/sha256"}}}},
+    {"if": {"properties": {"served": {"const": false}}}, "then": {"properties": {"outcome": {"not": {"const": "served"}}}}}
+  ]
+}

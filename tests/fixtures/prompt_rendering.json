@@ -1,0 +1,29 @@
+{
+ "note": "Expected values were computed by a throwaway reference implementation and must be reproduced exactly by the real code. The first case equals the template printed in DES §4 byte for byte.",
+ "profile": "arabic_zero_shot_v1",
+ "cases": [
+  {
+   "request": {
+    "subject": "هدوء البحر عند الفجر",
+    "meter_id": "taweel",
+    "rawi": "ر",
+    "bayt_count": 2,
+    "seed": 1729
+   },
+   "prompt": "اكتب شعرًا عربيًا عموديًا وفق الشروط التالية.\nالموضوع: هدوء البحر عند الفجر\nالبحر: الطويل\nالروي: ر\nعدد الأبيات: ٢\nاكتب كل بيت في سطر واحد وضع || بين الصدر والعجز.\nالأبيات:\n",
+   "utf8_sha256": "26263b8bd588245196a84dce3e66c7fe1d21e6573f071f050581122f557183d7",
+   "ends_with_lf": true
+  },
+  {
+   "request": {
+    "subject": "رثاء صديق قديم",
+    "meter_id": "kamil",
+    "rawi": "م",
+    "bayt_count": 4
+   },
+   "prompt": "اكتب شعرًا عربيًا عموديًا وفق الشروط التالية.\nالموضوع: رثاء صديق قديم\nالبحر: الكامل\nالروي: م\nعدد الأبيات: ٤\nاكتب كل بيت في سطر واحد وضع || بين الصدر والعجز.\nالأبيات:\n",
+   "utf8_sha256": "c1a95a9d17b68e7e172f1c0cd96b21a8639e1ad661715e7abc92a589107f8355",
+   "ends_with_lf": true
+  }
+ ]
+}

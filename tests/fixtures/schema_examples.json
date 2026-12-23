@@ -1,0 +1,1119 @@
+{
+ "note": "One valid instance per schema and negative cases that must be rejected. Built and validated with jsonschema (draft 2020-12) and a registry of all schemas. Digests are placeholders computed from labels, not real artifacts.",
+ "valid": {
+  "request": {
+   "subject": "هدوء البحر عند الفجر",
+   "meter_id": "taweel",
+   "rawi": "ب",
+   "bayt_count": 2
+  },
+  "request-manifest-row": {
+   "schema_version": 1,
+   "request_id": "pilot-0001",
+   "prompt_family_id": "fam-sea-dawn",
+   "split": "pilot",
+   "sampling_stratum": "taweel.common_rawi.len2",
+   "scope_version": "two-meter-v1",
+   "permission_ref": "fdeb33892d1867626d6d2b06b5596653202e6a3ed9962cc4f542d86ba06837b1",
+   "request": {
+    "subject": "هدوء البحر عند الفجر",
+    "meter_id": "taweel",
+    "rawi": "ب",
+    "bayt_count": 2
+   }
+  },
+  "schedule-row": {
+   "schema_version": 1,
+   "schedule_id": "sch-3f522ad5b09e1a0c",
+   "protocol_sha256": "2ea88c7a30351b12a4dcfc06cdce2af6eab18416176466c2500cb6ef74f745bf",
+   "request_id": "pilot-0001",
+   "prompt_family_id": "fam-sea-dawn",
+   "sampling_stratum": "taweel.common_rawi.len2",
+   "checkpoint_role": "base",
+   "checkpoint_sha256": "9372c470eeadd5ecd9c3c74c2b3cb633f8e2f2fad799250a0f70d652b6b825e4",
+   "adaptation_seed": null,
+   "replicate": 0,
+   "arm_id": "verified",
+   "pool_key": "pk-165097830abc2c1d",
+   "deadline_profile": "pilot-reference",
+   "panel_member": true
+  },
+  "candidate-pool": {
+   "schema_version": 1,
+   "pool_id": "pool-dff24d1a3ad95280",
+   "pool_key": "pk-165097830abc2c1d",
+   "attempt": {
+    "run_id": "run-20261221T093000Z-0a1b2c3d",
+    "parent_run_id": null
+   },
+   "request_id": "pilot-0001",
+   "replicate": 0,
+   "checkpoint": {
+    "model_sha256": "9372c470eeadd5ecd9c3c74c2b3cb633f8e2f2fad799250a0f70d652b6b825e4",
+    "tokenizer_sha256": "5f97e3774c51edd1d63706c2ec3826c564a067794770cdab0f8c4797971cacf9",
+    "adapter_sha256": null
+   },
+   "generator_profile_sha256": "76471e10f368cd447759d31deee90ac5a8f7a69580ba9c7690a16aea540f4a78",
+   "prompt_profile": "arabic_zero_shot_v1",
+   "boundary_policy": "requested_lines_blank_eos_v2",
+   "K": 4,
+   "budgets": {
+    "max_new_tokens_per_slot": 256,
+    "max_new_tokens_total": 1024,
+    "generator_time_ms": 60000,
+    "end_to_end_deadline_ms": 90000
+   },
+   "observed": {
+    "generated_tokens_total": 412,
+    "generation_elapsed_ms": 18250
+   },
+   "sealed_at": "2026-12-21T09:30:00.000Z",
+   "slots_sha256": "3b478a0a3fc655df9df052728812851b6b22ddf49daa1130ff37eafed057414f"
+  },
+  "candidate-slot": {
+   "schema_version": 1,
+   "pool_id": "pool-dff24d1a3ad95280",
+   "slot": 0,
+   "slot_seed": 3246516210162288099,
+   "terminal_status": "line_guard",
+   "interruption_cause": null,
+   "started_at": "2026-12-21T09:30:00.000Z",
+   "elapsed_ms": 4100,
+   "max_new_tokens": 256,
+   "generated_token_count": 61,
+   "token_ids": {
+    "path": "pools/pool-dff24d1a3ad95280/slot-0.ids",
+    "sha256": "23466067f626bf8a3ae1a39cdf81f31303220b331b5064c6e00662dcc34deaaf"
+   },
+   "raw_text": {
+    "path": "pools/pool-dff24d1a3ad95280/slot-0.txt",
+    "sha256": "d7439bee24773bcbfa2d0a97947ee36227b10d1022b1a55847e928965bb6bfde"
+   },
+   "payload": {
+    "start_byte": 0,
+    "end_byte": 233,
+    "nonempty": true,
+    "leading_blank_lines": 0,
+    "suffix_bytes": 0,
+    "scored_token_span": [
+     0,
+     61
+    ]
+   },
+   "attempt": {
+    "run_id": "run-20261221T093000Z-0a1b2c3d",
+    "parent_run_id": null
+   }
+  },
+  "candidate-assessment": {
+   "schema_version": 1,
+   "pool_id": "pool-dff24d1a3ad95280",
+   "slot": 0,
+   "assessor": "likelihood",
+   "assessor_version": "likelihood-v1",
+   "likelihood": {
+    "logprob_sum": -97.6,
+    "token_count": 61,
+    "mean": -1.6,
+    "permissive_only": false
+   },
+   "elapsed_ms": 140
+  },
+  "verification-report": {
+   "schema_version": 1,
+   "pool_id": "pool-dff24d1a3ad95280",
+   "slot": 0,
+   "request_sha256": "92090eb1f44313341f425b27a62ddb537b5dcc3ffb376667124633b1494fba37",
+   "parser_version": "bayt_lines_v1",
+   "ruleset_id": "classical-two-meter",
+   "ruleset_revision": "draft-1",
+   "provider_profile": "camel_mle-calima-msa-r13-w4-r32-p16",
+   "decision_rule": "unanimous_plausible_readings_v1",
+   "structure_ok": true,
+   "length_ok": true,
+   "meter": {
+    "outcome": "uncertain",
+    "reasons": [
+     "vocalization.conflicting_readings"
+    ]
+   },
+   "rawi": {
+    "outcome": "pass",
+    "reasons": []
+   },
+   "copy": null,
+   "eligible": "maybe",
+   "families_reachable": [
+    "TAW-A1D2"
+   ],
+   "bayts": [
+    {
+     "bayt_index": 0,
+     "boundary_kind": "unknown",
+     "sadr": {
+      "text": "بِسَيفِكَ يَعلو الحَقُّ وَالحَقُّ أَغلَبُ",
+      "coverage_complete": true,
+      "patterns": [
+       {
+        "pattern": "1101110101011010110110",
+        "reading": "بِسَيْفِكَ يَعْلُو الْحَقُّ وَالْحَقُّ أَغْلَبُ",
+        "prosodic_writing": "بِسَيْفِكَ يَعْلُلْحَقْقُ وَلْحَقْقُ أَغْلَبُو",
+        "rank": 0
+       }
+      ]
+     },
+     "ajuz": {
+      "text": "وَيُنصَرُ دينُ اللَهِ أَيّانَ تَضرِبُ",
+      "coverage_complete": true,
+      "patterns": [
+       {
+        "pattern": "1101110101011010110110",
+        "reading": "وَيُنْصَرُ دِينُ اللَّهِ أَيَّانَ تَضْرِبُ",
+        "prosodic_writing": "وَيُنْصَرُ دِينُلْلَاهِ أَيْيَانَ تَضْرِبُو",
+        "rank": 0
+       }
+      ]
+     },
+     "matches": [
+      {
+       "sadr_pattern": "1101110101011010110110",
+       "ajuz_pattern": "1101110101011010110110",
+       "families": [
+        "TAW-A1D2"
+       ],
+       "tasri": false,
+       "sadr_feet": [
+        "faulu",
+        "mafailun",
+        "faulun",
+        "mafailun_q"
+       ],
+       "ajuz_feet": [
+        "faulu",
+        "mafailun",
+        "faulun",
+        "mafailun_q"
+       ]
+      }
+     ],
+     "meter_outcome": "pass",
+     "rawi_candidates": [
+      {
+       "letter": "ب",
+       "suffix": "",
+       "rule_id": "RW01"
+      }
+     ],
+     "rawi_outcome": "pass",
+     "reasons": []
+    }
+   ],
+   "elapsed_ms": {
+    "parse": 1,
+    "readings": 850,
+    "meter": 12,
+    "rawi": 2
+   }
+  },
+  "selection-result": {
+   "schema_version": 1,
+   "schedule_id": "sch-3f522ad5b09e1a0c",
+   "request_id": "pilot-0001",
+   "replicate": 0,
+   "arm_id": "verified",
+   "pool_id": "pool-dff24d1a3ad95280",
+   "selector_version": "verified-v1",
+   "selected_slot": 1,
+   "served": true,
+   "outcome": "served",
+   "display_sha256": "591f0fefbf052f404cc14d6a322f1e9e42c972d5f2eef02aa34303176c7ab3f2",
+   "timing": {
+    "generation_elapsed_ms": 18250,
+    "selector_elapsed_ms": 3900,
+    "end_to_end_ms": 22150,
+    "deadline_ms": 90000,
+    "source": "scheduled_run"
+   },
+   "attempt": {
+    "run_id": "run-20261221T093000Z-0a1b2c3d",
+    "parent_run_id": null
+   },
+   "attempt_history": [
+    {
+     "run_id": "run-20261221T093000Z-0a1b2c3d",
+     "included": true,
+     "reason": "first eligible attempt"
+    }
+   ]
+  },
+  "blind-item": {
+   "schema_version": 1,
+   "blind_id": "b-abcdefghijklmnop",
+   "role": "literary_rater",
+   "rubric_version": "literary-v1",
+   "batch_id": "pilot-lit-01",
+   "display_text": "بِسَيفِكَ يَعلو الحَقُّ وَالحَقُّ أَغلَبُ || وَيُنصَرُ دينُ اللَهِ أَيّانَ تَضرِبُ\nسطر ثانٍ للعرض || عجز ثانٍ للعرض",
+   "display_sha256": "591f0fefbf052f404cc14d6a322f1e9e42c972d5f2eef02aa34303176c7ab3f2",
+   "subject": "هدوء البحر عند الفجر"
+  },
+  "rating": {
+   "schema_version": 1,
+   "blind_id": "b-abcdefghijklmnop",
+   "rater_id": "r-a1b2c3d4",
+   "role": "prosody_reader",
+   "revision": 1,
+   "active": true,
+   "rubric_version": "formal-v1",
+   "judgment_status": "complete",
+   "submitted_at": "2026-12-21T09:30:00.000Z",
+   "elapsed_s": 190,
+   "formal": {
+    "structure_ok": true,
+    "bayts": [
+     {
+      "bayt_index": 0,
+      "meter": "taweel",
+      "family": "TAW-A1D2",
+      "rawi": "ب",
+      "boundary_kind": "word_boundary",
+      "scansion": "1101 1101010 11010 110110 | 1101 1101010 11010 110110",
+      "defects": [],
+      "confidence": "high"
+     }
+    ]
+   }
+  },
+  "adjudication": {
+   "schema_version": 1,
+   "blind_id": "b-abcdefghijklmnop",
+   "method": "adjudicated",
+   "input_ratings": [
+    {
+     "rater_id": "r-a1b2c3d4",
+     "revision": 1
+    },
+    {
+     "rater_id": "r-e5f6g7h8",
+     "revision": 1
+    }
+   ],
+   "adjudicator_id": "r-z9y8x7w6",
+   "revision": 1,
+   "structure_ok": true,
+   "bayts": [
+    {
+     "bayt_index": 0,
+     "meter": "taweel",
+     "family": "TAW-A1D2",
+     "rawi": "ب"
+    }
+   ],
+   "rationale": "Second reader misread the sukūn on بسيفك."
+  },
+  "scored-request": {
+   "schema_version": 1,
+   "schedule_id": "sch-3f522ad5b09e1a0c",
+   "analysis_revision": "final-analysis-v1",
+   "request_id": "pilot-0001",
+   "prompt_family_id": "fam-sea-dawn",
+   "sampling_stratum": "taweel.common_rawi.len2",
+   "arm_id": "verified",
+   "checkpoint_role": "base",
+   "replicate": 0,
+   "served": true,
+   "selector_outcome": "served",
+   "length_ok": true,
+   "expert_meter": "valid",
+   "expert_rawi": "valid",
+   "subject_ratings_n": 2,
+   "subject_aggregate": 4.0,
+   "literary": {
+    "fluency": 4.0,
+    "coherence": 3.5,
+    "craft": 3.0,
+    "composite": 3.5
+   },
+   "joint_outcome": "joint_success",
+   "joint_success": true,
+   "flags": [
+    "two_subject_ratings"
+   ],
+   "evidence": [
+    "selections/verified.jsonl#sch-3f522ad5b09e1a0c"
+   ]
+  },
+  "decision-row": {
+   "schema_version": 1,
+   "criterion_id": "C2_statistical_evidence",
+   "intent": "Paired 95% lower bound above zero",
+   "estimate": 0.12,
+   "interval": [
+    0.03,
+    0.21
+   ],
+   "denominator": 228,
+   "threshold": 0.0,
+   "unit": "proportion_points",
+   "outcome": "met",
+   "analysis_revision": "final-analysis-v1",
+   "evidence": [
+    "scores/scores.jsonl",
+    "report/bootstrap.json"
+   ]
+  },
+  "qualification-record": {
+   "schema_version": 1,
+   "item_id": "q-taweel-meter-ahmed-x-broken-01",
+   "set": "qualification",
+   "requested_meter": "taweel",
+   "requested_rawi": "ب",
+   "checks": [
+    "meter"
+   ],
+   "cluster_id": "clu-5b6669222bd6a542",
+   "source_poem_ref": "edition-x:poem-12",
+   "poet_id": "poet-x",
+   "display_text": "صدر معدل || عجز سليم\nصدر ثان || عجز ثان",
+   "vocalization_condition": "partial",
+   "perturbation": {
+    "kind": "broken_foot",
+    "description": "One long syllable shortened in bayt 1, foot 2."
+   },
+   "intended_truth": {
+    "meter": "invalid"
+   },
+   "adjudicated_truth": {
+    "meter": "invalid"
+   },
+   "primary_for": [
+    "meter:invalid"
+   ]
+  },
+  "qualification-result": {
+   "schema_version": 1,
+   "meter": "taweel",
+   "check": "meter",
+   "stratum": "all",
+   "valid_n": 30,
+   "valid_pass": 25,
+   "valid_explicit_fail": 2,
+   "valid_abstain": 3,
+   "invalid_n": 46,
+   "false_accepts": 1,
+   "invalid_explicit_fail": 41,
+   "invalid_abstain": 4,
+   "valid_pass_rate": 0.833333,
+   "false_accept_rate": 0.021739,
+   "cp_upper_95": 0.099024,
+   "independent_clusters": 46,
+   "poets": {
+    "poet-x": 14,
+    "poet-y": 12,
+    "poet-z": 20
+   },
+   "fixture_sha256": "5b4818f81c7256e686ba2e0537258c852c6f5c3e646e84f9625f8744ede6a8f8",
+   "labels_sha256": "d772ebb4590212c65cc31888ee55c3a893d866d8479f84a4c0ca36918a3fa75f",
+   "gates": {
+    "valid_pass_ge_0.80": true,
+    "false_accept_rate_le_0.05": true,
+    "cp_upper_le_0.10": true
+   },
+   "decision": "qualified"
+  },
+  "poem-record": {
+   "schema_version": 1,
+   "poem_id": "poem-a1d58e305dfd3e06",
+   "record_version": 1,
+   "content_sha256": "ed7002b439e9ac845f22357d822bac1444730fbdb6016d3ec9432297b9ec9f73",
+   "source": {
+    "source_id": "authored-structure-fixture",
+    "revision": "v1",
+    "record_locator": "fixture-001",
+    "file_sha256": "3b9c358f36f0a31b6ad3e14f309c7cf198ac9246e8316f9ce543d5b19ac02b80"
+   },
+   "poet": null,
+   "era_id": null,
+   "source_theme": null,
+   "subject": null,
+   "subject_label": null,
+   "meter": null,
+   "rawi": null,
+   "diacritization": "partial",
+   "normalization_version": "nfc-v1",
+   "bayts": [
+    {
+     "sadr": "طابَ الهَوى",
+     "ajuz": "بَدا القَمَرُ",
+     "boundary_kind": "word_boundary",
+     "boundary_source": "source_delimiter",
+     "source_lines": [
+      1,
+      2
+     ],
+     "source_bytes": [
+      [
+       0,
+       19
+      ],
+      [
+       21,
+       42
+      ]
+     ]
+    },
+    {
+     "sadr": "مَرَّ النَّسيمُ",
+     "ajuz": "صَفا الخَبَرُ",
+     "boundary_kind": "word_boundary",
+     "boundary_source": "source_delimiter",
+     "source_lines": [
+      3,
+      4
+     ],
+     "source_bytes": [
+      [
+       44,
+       71
+      ],
+      [
+       73,
+       96
+      ]
+     ]
+    }
+   ],
+   "pairing_status": "source_delimited",
+   "cluster_id": null,
+   "use_decision_ref": "54f9a6748521c62ade91901353cba3bc2189dbb051f35679b7b0205dffb65feb"
+  },
+  "split-assignment": {
+   "schema_version": 1,
+   "poem_id": "poem-a1d58e305dfd3e06",
+   "record_version": 1,
+   "cluster_id": "clu-5b6669222bd6a542",
+   "partition": "train",
+   "reason": null
+  },
+  "source-registry-entry": {
+   "source_id": "shawqi-local",
+   "kind": "file_tree",
+   "title": "Local Ahmed Shawqi transcriptions",
+   "url": null,
+   "edition": null,
+   "acquired_on": "2026-12-21",
+   "revision": "local-2026-12-21",
+   "terms_evidence": [],
+   "files": [
+    {
+     "spelling": "Poetry/AhmedShawqi/Ahmed02 بسيفك يعلو.txt",
+     "display_name": "Ahmed02 بسيفك يعلو.txt",
+     "sha256": "b0076f069d80053fe2b802a74b6eec3e5b19d3fcb042a927628917a40a13cef9",
+     "bytes": 37897
+    }
+   ],
+   "permitted_uses": {
+    "acquisition": "pending",
+    "internal_indexing": "pending",
+    "training": "pending",
+    "evaluation": "pending",
+    "reviewer_access": "pending",
+    "hosted_judge": "pending",
+    "excerpt_publication": "pending",
+    "adapter_release": "pending",
+    "serving": "pending"
+   },
+   "attribution": "Ahmed Shawqi",
+   "owner": "data steward",
+   "restrictions": [
+    "permission pending; local fixtures only"
+   ],
+   "status": "pending_review"
+  },
+  "training-example": {
+   "schema_version": 1,
+   "example_id": "ex-5b22dab535451ffc",
+   "poem_id": "poem-a1d58e305dfd3e06",
+   "record_version": 1,
+   "cluster_id": "clu-5b6669222bd6a542",
+   "partition": "train",
+   "bayt_range": [
+    0,
+    2
+   ],
+   "request": {
+    "subject": "الحنين إلى الليل",
+    "meter_id": "kamil",
+    "rawi": "ر",
+    "bayt_count": 2
+   },
+   "prompt_profile": "arabic_zero_shot_v1",
+   "tokenizer_sha256": "5f97e3774c51edd1d63706c2ec3826c564a067794770cdab0f8c4797971cacf9",
+   "prompt_ids_sha256": "148de9c5a7a44d19e56cd9ae1a554bf67847afb0c58f6e12fa29ac7ddfca9940",
+   "target_ids_sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
+   "prompt_tokens": 58,
+   "target_tokens": 40,
+   "eos_id": 151643,
+   "supervised_tokens": 41
+  },
+  "clearance-record": {
+   "schema_version": 1,
+   "display_sha256": "591f0fefbf052f404cc14d6a322f1e9e42c972d5f2eef02aa34303176c7ab3f2",
+   "subject_context_sha256": "8d2a5afa084af15a55d64d78f277f309d1d6d0182a3635955d8dd697af722ad6",
+   "index_versions": {
+    "training": "433c33e5ecf8820507610bf879bb18486c5086a1b4c85bd2f445ca7482729ce2",
+    "external_reference": "11cede4f81908ada8a6014795dc6f9f1eabd7f07f0bbf15233ba5c01fc182c68"
+   },
+   "audit_policy": "originality-v1",
+   "disposition": "non_substantive",
+   "hits": [
+    {
+     "index_role": "external_reference",
+     "kind": "near_duplicate",
+     "source_ref": "ext:opaque-17",
+     "span": [
+      0,
+      41
+     ],
+     "score": 0.87,
+     "threshold_version": "copy-thresholds-v1"
+    }
+   ],
+   "review": [
+    {
+     "reviewer_id": "r-q1w2e3r4",
+     "decision": "non_substantive",
+     "rationale": "Stock opening formula.",
+     "at": "2026-12-21T09:30:00.000Z"
+    }
+   ],
+   "release_scope": "controlled_demo",
+   "state": "cleared",
+   "updated_at": "2026-12-21T09:30:00.000Z"
+  },
+  "manifest": {
+   "schema_version": 1,
+   "artifact_type": "candidate_pool",
+   "artifact_id": "pool-dff24d1a3ad95280",
+   "producer": {
+    "command": "arabic-poetry generate",
+    "code_revision": "0000000000000000000000000000000000000000",
+    "package_version": "0.1.0"
+   },
+   "run_id": "run-20261221T093000Z-0a1b2c3d",
+   "protocol_ref": {
+    "protocol_id": "pilot-frozen",
+    "sha256": "2ea88c7a30351b12a4dcfc06cdce2af6eab18416176466c2500cb6ef74f745bf"
+   },
+   "inputs": [
+    {
+     "role": "requests",
+     "artifact_id": "pilot-requests",
+     "sha256": "ec72420df5dfbdce4111f715c96338df3b7cb75f58e478d2449c9720e560de8c"
+    },
+    {
+     "role": "checkpoint",
+     "artifact_id": "qwen3-06b-base",
+     "sha256": "9372c470eeadd5ecd9c3c74c2b3cb633f8e2f2fad799250a0f70d652b6b825e4"
+    }
+   ],
+   "files": [
+    {
+     "path": "pool.json",
+     "bytes": 912,
+     "sha256": "c82b2dc01296be33b8057cee298fc6c4635b561e8c158beab07b250f84839cc8",
+     "media_type": "application/json"
+    },
+    {
+     "path": "slots.jsonl",
+     "bytes": 4380,
+     "sha256": "3b478a0a3fc655df9df052728812851b6b22ddf49daa1130ff37eafed057414f",
+     "media_type": "application/x-ndjson",
+     "records": 4
+    }
+   ],
+   "access_scope": "controlled",
+   "permissions_ref": "fdeb33892d1867626d6d2b06b5596653202e6a3ed9962cc4f542d86ba06837b1",
+   "summary": {
+    "slots": 4,
+    "normal_stops": 3
+   }
+  },
+  "terminal-summary": {
+   "schema_version": 1,
+   "command": "arabic-poetry evaluate score",
+   "status": "completed",
+   "exit_code": 0,
+   "run_id": "run-20261221T093000Z-0a1b2c3d",
+   "artifact": {
+    "path": "runs/pilot/scores/manifest.json",
+    "sha256": "fdf5463a2af584b54181dcc95de3ad4d44a3095aa4a26aa3cb33fae0e8752336"
+   },
+   "criteria": {
+    "C1_practical_gain": "not_met"
+   },
+   "messages": [
+    {
+     "code": "score.completed",
+     "text": "80 scheduled rows scored"
+    }
+   ]
+  },
+  "experiment-config": {
+   "schema_version": 1,
+   "purpose": "feasibility",
+   "models": {
+    "initial": "configs/models/qwen3-06b-base.yaml",
+    "fallback": "configs/models/qwen3-17b-base.yaml"
+   },
+   "generation": {
+    "slots": 4,
+    "max_prompt_tokens": 256,
+    "max_new_tokens_per_slot": 256,
+    "max_new_tokens_total": 1024,
+    "line_guard_offset": 0,
+    "stop_policy": "requested_lines_blank_eos_v2",
+    "prompt_profile": "arabic_zero_shot_v1",
+    "sampling": {
+     "kind": "top_p",
+     "temperature": 0.8,
+     "top_p": 0.95,
+     "top_k": 0,
+     "repetition_penalty": 1.0
+    }
+   },
+   "selection": {
+    "arms": [
+     "likelihood",
+     "verified"
+    ],
+    "verifier_profile": "configs/verification/qualified-two-meter.yaml",
+    "subject_ranker": "configs/models/multilingual-e5-small-fixed.yaml",
+    "copy_policy": null
+   },
+   "budget_profile": "configs/hardware/pilot-reference.yaml",
+   "evidence_profile": "configs/evaluation/pilot-audit.yaml",
+   "seeds": {
+    "experiment_seed": 20261221,
+    "protocol_seed": 7
+   }
+  },
+  "model-config": {
+   "schema_version": 1,
+   "model_id": "qwen3-06b-base",
+   "hf_repo": "Qwen/Qwen3-0.6B-Base",
+   "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "files": [
+    {
+     "path": "model.safetensors",
+     "sha256": "9a129038d9a00aed0cf6a7ea059ca50a813449061ab87848cf1a13eafdf33b2c"
+    }
+   ],
+   "loader": "AutoModelForCausalLM",
+   "trust_remote_code": false,
+   "code_revision": null,
+   "tokenizer": {
+    "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "add_special_tokens": false,
+    "eos_ids": [
+     151643
+    ],
+    "pad_id": 151643
+   },
+   "precision": "bfloat16",
+   "max_context": 2048,
+   "adapter": null,
+   "license_decision_ref": "cc1d3b0234846714b0aeda6cc34b057b4305bb83dd447fb88f816efeb59a4e96",
+   "prompt_adapter": "arabic_zero_shot_v1"
+  },
+  "api#generate_request": {
+   "subject": "هدوء البحر عند الفجر",
+   "meter_id": "taweel",
+   "rawi": "ر",
+   "bayt_count": 2,
+   "seed": 1729,
+   "profile_id": "verified-arabic"
+  },
+  "api#response": {
+   "schema_version": 1,
+   "request_id": "example-request-id",
+   "status": "pending_clearance",
+   "seed": 1729,
+   "profile_id": "verified-arabic",
+   "profile_revision": "example-profile-revision",
+   "status_path": "/v1/requests/example-request-id",
+   "poem": null
+  }
+ },
+ "invalid": [
+  {
+   "schema": "candidate-slot",
+   "why": "worker_error without interruption_cause",
+   "instance": {
+    "schema_version": 1,
+    "pool_id": "pool-dff24d1a3ad95280",
+    "slot": 0,
+    "slot_seed": 3246516210162288099,
+    "terminal_status": "worker_error",
+    "interruption_cause": null,
+    "started_at": "2026-12-21T09:30:00.000Z",
+    "elapsed_ms": 4100,
+    "max_new_tokens": 256,
+    "generated_token_count": 61,
+    "token_ids": {
+     "path": "pools/pool-dff24d1a3ad95280/slot-0.ids",
+     "sha256": "23466067f626bf8a3ae1a39cdf81f31303220b331b5064c6e00662dcc34deaaf"
+    },
+    "raw_text": {
+     "path": "pools/pool-dff24d1a3ad95280/slot-0.txt",
+     "sha256": "d7439bee24773bcbfa2d0a97947ee36227b10d1022b1a55847e928965bb6bfde"
+    },
+    "payload": null,
+    "attempt": {
+     "run_id": "run-20261221T093000Z-0a1b2c3d",
+     "parent_run_id": null
+    }
+   }
+  },
+  {
+   "schema": "candidate-slot",
+   "why": "budget_unstarted with tokens",
+   "instance": {
+    "schema_version": 1,
+    "pool_id": "pool-dff24d1a3ad95280",
+    "slot": 0,
+    "slot_seed": 3246516210162288099,
+    "terminal_status": "budget_unstarted",
+    "interruption_cause": null,
+    "started_at": "2026-12-21T09:30:00.000Z",
+    "elapsed_ms": 4100,
+    "max_new_tokens": 256,
+    "generated_token_count": 61,
+    "token_ids": {
+     "path": "pools/pool-dff24d1a3ad95280/slot-0.ids",
+     "sha256": "23466067f626bf8a3ae1a39cdf81f31303220b331b5064c6e00662dcc34deaaf"
+    },
+    "raw_text": null,
+    "payload": null,
+    "attempt": {
+     "run_id": "run-20261221T093000Z-0a1b2c3d",
+     "parent_run_id": null
+    }
+   }
+  },
+  {
+   "schema": "candidate-slot",
+   "why": "normal stop without payload record",
+   "instance": {
+    "schema_version": 1,
+    "pool_id": "pool-dff24d1a3ad95280",
+    "slot": 0,
+    "slot_seed": 3246516210162288099,
+    "terminal_status": "line_guard",
+    "interruption_cause": null,
+    "started_at": "2026-12-21T09:30:00.000Z",
+    "elapsed_ms": 4100,
+    "max_new_tokens": 256,
+    "generated_token_count": 61,
+    "token_ids": {
+     "path": "pools/pool-dff24d1a3ad95280/slot-0.ids",
+     "sha256": "23466067f626bf8a3ae1a39cdf81f31303220b331b5064c6e00662dcc34deaaf"
+    },
+    "raw_text": {
+     "path": "pools/pool-dff24d1a3ad95280/slot-0.txt",
+     "sha256": "d7439bee24773bcbfa2d0a97947ee36227b10d1022b1a55847e928965bb6bfde"
+    },
+    "payload": null,
+    "attempt": {
+     "run_id": "run-20261221T093000Z-0a1b2c3d",
+     "parent_run_id": null
+    }
+   }
+  },
+  {
+   "schema": "selection-result",
+   "why": "served with a failure outcome",
+   "instance": {
+    "schema_version": 1,
+    "schedule_id": "sch-3f522ad5b09e1a0c",
+    "request_id": "pilot-0001",
+    "replicate": 0,
+    "arm_id": "verified",
+    "pool_id": "pool-dff24d1a3ad95280",
+    "selector_version": "verified-v1",
+    "selected_slot": 1,
+    "served": true,
+    "outcome": "no_eligible_candidate",
+    "display_sha256": "591f0fefbf052f404cc14d6a322f1e9e42c972d5f2eef02aa34303176c7ab3f2",
+    "timing": {
+     "generation_elapsed_ms": 18250,
+     "selector_elapsed_ms": 3900,
+     "end_to_end_ms": 22150,
+     "deadline_ms": 90000,
+     "source": "scheduled_run"
+    },
+    "attempt": {
+     "run_id": "run-20261221T093000Z-0a1b2c3d",
+     "parent_run_id": null
+    },
+    "attempt_history": [
+     {
+      "run_id": "run-20261221T093000Z-0a1b2c3d",
+      "included": true,
+      "reason": "first eligible attempt"
+     }
+    ]
+   }
+  },
+  {
+   "schema": "selection-result",
+   "why": "unserved with outcome served",
+   "instance": {
+    "schema_version": 1,
+    "schedule_id": "sch-3f522ad5b09e1a0c",
+    "request_id": "pilot-0001",
+    "replicate": 0,
+    "arm_id": "verified",
+    "pool_id": "pool-dff24d1a3ad95280",
+    "selector_version": "verified-v1",
+    "selected_slot": 1,
+    "served": false,
+    "outcome": "served",
+    "display_sha256": "591f0fefbf052f404cc14d6a322f1e9e42c972d5f2eef02aa34303176c7ab3f2",
+    "timing": {
+     "generation_elapsed_ms": 18250,
+     "selector_elapsed_ms": 3900,
+     "end_to_end_ms": 22150,
+     "deadline_ms": 90000,
+     "source": "scheduled_run"
+    },
+    "attempt": {
+     "run_id": "run-20261221T093000Z-0a1b2c3d",
+     "parent_run_id": null
+    },
+    "attempt_history": [
+     {
+      "run_id": "run-20261221T093000Z-0a1b2c3d",
+      "included": true,
+      "reason": "first eligible attempt"
+     }
+    ]
+   }
+  },
+  {
+   "schema": "terminal-summary",
+   "why": "refused with exit code 0",
+   "instance": {
+    "schema_version": 1,
+    "command": "arabic-poetry evaluate score",
+    "status": "refused",
+    "exit_code": 0,
+    "run_id": "run-20261221T093000Z-0a1b2c3d",
+    "artifact": {
+     "path": "runs/pilot/scores/manifest.json",
+     "sha256": "fdf5463a2af584b54181dcc95de3ad4d44a3095aa4a26aa3cb33fae0e8752336"
+    },
+    "criteria": {
+     "C1_practical_gain": "not_met"
+    },
+    "messages": [
+     {
+      "code": "score.completed",
+      "text": "80 scheduled rows scored"
+     }
+    ]
+   }
+  },
+  {
+   "schema": "blind-item",
+   "why": "prosody item carrying the subject",
+   "instance": {
+    "schema_version": 1,
+    "blind_id": "b-abcdefghijklmnop",
+    "role": "prosody_reader",
+    "rubric_version": "literary-v1",
+    "batch_id": "pilot-lit-01",
+    "display_text": "بِسَيفِكَ يَعلو الحَقُّ وَالحَقُّ أَغلَبُ || وَيُنصَرُ دينُ اللَهِ أَيّانَ تَضرِبُ\nسطر ثانٍ للعرض || عجز ثانٍ للعرض",
+    "display_sha256": "591f0fefbf052f404cc14d6a322f1e9e42c972d5f2eef02aa34303176c7ab3f2",
+    "subject": "هدوء البحر عند الفجر"
+   }
+  },
+  {
+   "schema": "scored-request",
+   "why": "formal defect marked as joint success",
+   "instance": {
+    "schema_version": 1,
+    "schedule_id": "sch-3f522ad5b09e1a0c",
+    "analysis_revision": "final-analysis-v1",
+    "request_id": "pilot-0001",
+    "prompt_family_id": "fam-sea-dawn",
+    "sampling_stratum": "taweel.common_rawi.len2",
+    "arm_id": "verified",
+    "checkpoint_role": "base",
+    "replicate": 0,
+    "served": true,
+    "selector_outcome": "served",
+    "length_ok": true,
+    "expert_meter": "valid",
+    "expert_rawi": "valid",
+    "subject_ratings_n": 2,
+    "subject_aggregate": 4.0,
+    "literary": {
+     "fluency": 4.0,
+     "coherence": 3.5,
+     "craft": 3.0,
+     "composite": 3.5
+    },
+    "joint_outcome": "formal_defect",
+    "joint_success": true,
+    "flags": [
+     "two_subject_ratings"
+    ],
+    "evidence": [
+     "selections/verified.jsonl#sch-3f522ad5b09e1a0c"
+    ]
+   }
+  },
+  {
+   "schema": "request",
+   "why": "bayt_count 3",
+   "instance": {
+    "subject": "هدوء البحر عند الفجر",
+    "meter_id": "taweel",
+    "rawi": "ب",
+    "bayt_count": 3
+   }
+  },
+  {
+   "schema": "request",
+   "why": "rawi outside the inventory",
+   "instance": {
+    "subject": "هدوء البحر عند الفجر",
+    "meter_id": "taweel",
+    "rawi": "ق",
+    "bayt_count": 2
+   }
+  },
+  {
+   "schema": "request",
+   "why": "subject with surrounding space",
+   "instance": {
+    "subject": " هدوء البحر عند الفجر",
+    "meter_id": "taweel",
+    "rawi": "ب",
+    "bayt_count": 2
+   }
+  },
+  {
+   "schema": "manifest",
+   "why": "file path escaping the package",
+   "instance": {
+    "schema_version": 1,
+    "artifact_type": "candidate_pool",
+    "artifact_id": "pool-dff24d1a3ad95280",
+    "producer": {
+     "command": "arabic-poetry generate",
+     "code_revision": "0000000000000000000000000000000000000000",
+     "package_version": "0.1.0"
+    },
+    "run_id": "run-20261221T093000Z-0a1b2c3d",
+    "protocol_ref": {
+     "protocol_id": "pilot-frozen",
+     "sha256": "2ea88c7a30351b12a4dcfc06cdce2af6eab18416176466c2500cb6ef74f745bf"
+    },
+    "inputs": [
+     {
+      "role": "requests",
+      "artifact_id": "pilot-requests",
+      "sha256": "ec72420df5dfbdce4111f715c96338df3b7cb75f58e478d2449c9720e560de8c"
+     },
+     {
+      "role": "checkpoint",
+      "artifact_id": "qwen3-06b-base",
+      "sha256": "9372c470eeadd5ecd9c3c74c2b3cb633f8e2f2fad799250a0f70d652b6b825e4"
+     }
+    ],
+    "files": [
+     {
+      "path": "../x.json",
+      "bytes": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "media_type": "application/json"
+     }
+    ],
+    "access_scope": "controlled",
+    "permissions_ref": "fdeb33892d1867626d6d2b06b5596653202e6a3ed9962cc4f542d86ba06837b1",
+    "summary": {
+     "slots": 4,
+     "normal_stops": 3
+    }
+   }
+  },
+  {
+   "schema": "request-manifest-row",
+   "why": "request_id prefix missing",
+   "instance": {
+    "schema_version": 1,
+    "request_id": "0001",
+    "prompt_family_id": "fam-sea-dawn",
+    "split": "pilot",
+    "sampling_stratum": "taweel.common_rawi.len2",
+    "scope_version": "two-meter-v1",
+    "permission_ref": "fdeb33892d1867626d6d2b06b5596653202e6a3ed9962cc4f542d86ba06837b1",
+    "request": {
+     "subject": "هدوء البحر عند الفجر",
+     "meter_id": "taweel",
+     "rawi": "ب",
+     "bayt_count": 2
+    }
+   }
+  },
+  {
+   "schema": "qualification-record",
+   "why": "truth group spelled with a dot",
+   "instance": {
+    "schema_version": 1,
+    "item_id": "q-taweel-meter-ahmed-x-broken-01",
+    "set": "qualification",
+    "requested_meter": "taweel",
+    "requested_rawi": "ب",
+    "checks": [
+     "meter"
+    ],
+    "cluster_id": "clu-5b6669222bd6a542",
+    "source_poem_ref": "edition-x:poem-12",
+    "poet_id": "poet-x",
+    "display_text": "صدر معدل || عجز سليم\nصدر ثان || عجز ثان",
+    "vocalization_condition": "partial",
+    "perturbation": {
+     "kind": "broken_foot",
+     "description": "One long syllable shortened in bayt 1, foot 2."
+    },
+    "intended_truth": {
+     "meter": "invalid"
+    },
+    "adjudicated_truth": {
+     "meter": "invalid"
+    },
+    "primary_for": [
+     "meter.invalid"
+    ]
+   }
+  },
+  {
+   "schema": "rating",
+   "why": "complete literary rating without scores",
+   "instance": {
+    "schema_version": 1,
+    "blind_id": "b-abcdefghijklmnop",
+    "rater_id": "r-a1b2c3d4",
+    "role": "literary_rater",
+    "revision": 1,
+    "active": true,
+    "rubric_version": "formal-v1",
+    "judgment_status": "complete",
+    "submitted_at": "2026-12-21T09:30:00.000Z",
+    "elapsed_s": 190
+   }
+  }
+ ]
+}

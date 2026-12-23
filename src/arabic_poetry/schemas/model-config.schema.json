@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.arabic-poetry.invalid/v1/model-config.schema.json",
+  "title": "Model config (configs/models/*.yaml)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "model_id", "hf_repo", "revision", "files", "loader", "trust_remote_code", "tokenizer", "precision", "max_context", "license_decision_ref", "prompt_adapter"],
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "model_id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+    "hf_repo": {"type": "string"},
+    "revision": {"type": "string", "pattern": "^[0-9a-f]{40}$", "description": "Full commit hash, never a branch name."},
+    "files": {"type": "array", "items": {"type": "object", "required": ["path", "sha256"], "properties": {"path": {"type": "string"}, "sha256": {"$ref": "common.schema.json#/$defs/sha256"}}}, "minItems": 1},
+    "loader": {"enum": ["AutoModelForCausalLM", "keras_hub.GPT2CausalLM", "custom_isolated"]},
+    "trust_remote_code": {"type": "boolean"},
+    "code_revision": {"type": ["string", "null"]},
+    "tokenizer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["revision", "add_special_tokens", "eos_ids", "pad_id"],
+      "properties": {
+        "revision": {"type": "string"},
+        "add_special_tokens": {"type": "boolean", "description": "Verified at load: encoding the rendered prompt must add exactly the declared special tokens."},
+        "eos_ids": {"type": "array", "items": {"type": "integer", "minimum": 0}, "minItems": 1},
+        "pad_id": {"type": "integer", "minimum": 0}
+      }
+    },
+    "precision": {"enum": ["float32", "bfloat16", "float16"]},
+    "max_context": {"type": "integer", "minimum": 1},
+    "adapter": {"oneOf": [{"type": "null"}, {"type": "object", "required": ["path", "sha256", "base_model_id"], "properties": {"path": {"type": "string"}, "sha256": {"$ref": "common.schema.json#/$defs/sha256"}, "base_model_id": {"type": "string"}}}]},
+    "license_decision_ref": {"$ref": "common.schema.json#/$defs/sha256"},
+    "prompt_adapter": {"enum": ["arabic_zero_shot_v1", "arabic_one_example_v1", "fanar_native_v1", "legacy_prefix"]}
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.arabic-poetry.invalid/v1/training-example.schema.json",
+  "title": "Training example (examples.jsonl)",
+  "description": "Built only from published train or validation manifests (07-training-and-recovery.md §1).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "example_id", "poem_id", "record_version", "cluster_id", "partition", "bayt_range", "request", "prompt_profile", "tokenizer_sha256", "prompt_ids_sha256", "target_ids_sha256", "prompt_tokens", "target_tokens", "eos_id", "supervised_tokens"],
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "example_id": {"type": "string", "pattern": "^ex-[0-9a-f]{16}$"},
+    "poem_id": {"$ref": "common.schema.json#/$defs/poem_id"},
+    "record_version": {"type": "integer", "minimum": 1},
+    "cluster_id": {"$ref": "common.schema.json#/$defs/cluster_id"},
+    "partition": {"enum": ["train", "validation"]},
+    "bayt_range": {"type": "array", "items": {"type": "integer", "minimum": 0}, "minItems": 2, "maxItems": 2, "description": "[first, last+1] bayt indices of the excerpt."},
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["subject", "meter_id", "rawi", "bayt_count"],
+      "properties": {
+        "subject": {"type": "string", "minLength": 1, "maxLength": 240},
+        "meter_id": {"$ref": "common.schema.json#/$defs/meter_id"},
+        "rawi": {"$ref": "common.schema.json#/$defs/arabic_letter"},
+        "bayt_count": {"type": "integer", "minimum": 1}
+      }
+    },
+    "prompt_profile": {"type": "string"},
+    "tokenizer_sha256": {"$ref": "common.schema.json#/$defs/sha256"},
+    "prompt_ids_sha256": {"$ref": "common.schema.json#/$defs/sha256"},
+    "target_ids_sha256": {"$ref": "common.schema.json#/$defs/sha256"},
+    "prompt_tokens": {"type": "integer", "minimum": 1},
+    "target_tokens": {"type": "integer", "minimum": 1},
+    "eos_id": {"type": "integer", "minimum": 0},
+    "supervised_tokens": {"type": "integer", "minimum": 1, "description": "target_tokens + 1 (the EOS)."}
+  }
+}

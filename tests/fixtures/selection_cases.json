@@ -1,0 +1,463 @@
+{
+ "note": "Expected values were computed by a throwaway reference implementation and must be reproduced exactly by the real code. fx-1 and fx-2 are the regression pools printed in DES §14. Random uses derive_seed('random_selector', protocol_seed=7, request_id=..., replicate=0) % K with the request_id shown in random_seed63's derivation: pilot-0001 for fx-1, pilot-0002 for fx-2, and so on. A slot without payload_nonempty has a nonempty payload.",
+ "cases": [
+  {
+   "pool": "fx-1",
+   "K": 4,
+   "slots": [
+    {
+     "index": 0,
+     "stop": "line_guard",
+     "logp_sum": -2.0,
+     "content_tokens": 10,
+     "parse": {
+      "structure_ok": true,
+      "length_ok": true
+     },
+     "meter": "fail",
+     "rawi": "pass",
+     "subject_score": 0.4
+    },
+    {
+     "index": 1,
+     "stop": "eos",
+     "logp_sum": -9.0,
+     "content_tokens": 10,
+     "parse": {
+      "structure_ok": true,
+      "length_ok": true
+     },
+     "meter": "pass",
+     "rawi": "pass",
+     "subject_score": 0.31
+    },
+    {
+     "index": 2,
+     "stop": "eos",
+     "logp_sum": -7.0,
+     "content_tokens": 10,
+     "parse": {
+      "structure_ok": true,
+      "length_ok": true
+     },
+     "meter": "fail",
+     "rawi": "pass",
+     "subject_score": 0.52
+    },
+    {
+     "index": 3,
+     "stop": "budget_unstarted",
+     "content_tokens": 0
+    }
+   ],
+   "expected": {
+    "likelihood": {
+     "selected_slot": 0,
+     "served": true,
+     "outcome": "served"
+    },
+    "likelihood_permissive": {
+     "selected_slot": 0,
+     "served": true,
+     "outcome": "served"
+    },
+    "verified": {
+     "selected_slot": 1,
+     "served": true,
+     "outcome": "served"
+    },
+    "ablation_format_only": {
+     "selected_slot": 2,
+     "served": true,
+     "outcome": "served"
+    },
+    "ablation_no_meter": {
+     "selected_slot": 2,
+     "served": true,
+     "outcome": "served"
+    },
+    "ablation_no_rawi": {
+     "selected_slot": 1,
+     "served": true,
+     "outcome": "served"
+    },
+    "single_draw_slot0": {
+     "selected_slot": 0,
+     "served": true,
+     "outcome": "served"
+    },
+    "random": {
+     "selected_slot": 0,
+     "served": true,
+     "outcome": "served",
+     "random_seed63": 5399727428155917292
+    }
+   }
+  },
+  {
+   "pool": "fx-2",
+   "K": 4,
+   "slots": [
+    {
+     "index": 0,
+     "stop": "token_limit",
+     "logp_sum": -1.0,
+     "content_tokens": 10
+    },
+    {
+     "index": 1,
+     "stop": "line_guard",
+     "logp_sum": -11.0,
+     "content_tokens": 10,
+     "parse": {
+      "structure_ok": true,
+      "length_ok": true
+     },
+     "meter": "fail",
+     "rawi": "pass",
+     "subject_score": 0.2
+    },
+    {
+     "index": 2,
+     "stop": "worker_error",
+     "content_tokens": 0
+    },
+    {
+     "index": 3,
+     "stop": "budget_unstarted",
+     "content_tokens": 0
+    }
+   ],
+   "expected": {
+    "likelihood": {
+     "selected_slot": 1,
+     "served": true,
+     "outcome": "served"
+    },
+    "likelihood_permissive": {
+     "selected_slot": 0,
+     "served": false,
+     "outcome": "truncated_output"
+    },
+    "verified": {
+     "selected_slot": null,
+     "served": false,
+     "outcome": "no_eligible_candidate"
+    },
+    "ablation_format_only": {
+     "selected_slot": 1,
+     "served": true,
+     "outcome": "served"
+    },
+    "ablation_no_meter": {
+     "selected_slot": 1,
+     "served": true,
+     "outcome": "served"
+    },
+    "ablation_no_rawi": {
+     "selected_slot": null,
+     "served": false,
+     "outcome": "no_eligible_candidate"
+    },
+    "single_draw_slot0": {
+     "selected_slot": 0,
+     "served": false,
+     "outcome": "truncated_output"
+    },
+    "random": {
+     "selected_slot": 0,
+     "served": false,
+     "outcome": "truncated_output",
+     "random_seed63": 3733865581870658556
+    }
+   }
+  },
+  {
+   "pool": "fx-3-empty-payload-best-mean",
+   "K": 4,
+   "slots": [
+    {
+     "index": 0,
+     "stop": "blank_line",
+     "logp_sum": -0.3,
+     "content_tokens": 1,
+     "payload_nonempty": false
+    },
+    {
+     "index": 1,
+     "stop": "line_guard",
+     "logp_sum": -14.0,
+     "content_tokens": 20,
+     "parse": {
+      "structure_ok": true,
+      "length_ok": true
+     },
+     "meter": "pass",
+     "rawi": "pass",
+     "subject_score": 0.6
+    },
+    {
+     "index": 2,
+     "stop": "eos",
+     "logp_sum": -30.0,
+     "content_tokens": 20,
+     "parse": {
+      "structure_ok": false,
+      "length_ok": false
+     }
+    },
+    {
+     "index": 3,
+     "stop": "eos",
+     "logp_sum": -16.0,
+     "content_tokens": 20,
+     "parse": {
+      "structure_ok": true,
+      "length_ok": true
+     },
+     "meter": "uncertain",
+     "rawi": "pass",
+     "subject_score": 0.9
+    }
+   ],
+   "expected": {
+    "likelihood": {
+     "selected_slot": 1,
+     "served": true,
+     "outcome": "served"
+    },
+    "likelihood_permissive": {
+     "selected_slot": 1,
+     "served": true,
+     "outcome": "served"
+    },
+    "verified": {
+     "selected_slot": 1,
+     "served": true,
+     "outcome": "served"
+    },
+    "ablation_format_only": {
+     "selected_slot": 3,
+     "served": true,
+     "outcome": "served"
+    },
+    "ablation_no_meter": {
+     "selected_slot": 3,
+     "served": true,
+     "outcome": "served"
+    },
+    "ablation_no_rawi": {
+     "selected_slot": 1,
+     "served": true,
+     "outcome": "served"
+    },
+    "single_draw_slot0": {
+     "selected_slot": 0,
+     "served": false,
+     "outcome": "empty_payload"
+    },
+    "random": {
+     "selected_slot": 2,
+     "served": false,
+     "outcome": "malformed_output",
+     "random_seed63": 6452096697683111038
+    }
+   }
+  },
+  {
+   "pool": "fx-4-ties-and-uncertain",
+   "K": 4,
+   "slots": [
+    {
+     "index": 0,
+     "stop": "eos",
+     "logp_sum": -10.0,
+     "content_tokens": 10,
+     "parse": {
+      "structure_ok": true,
+      "length_ok": true
+     },
+     "meter": "uncertain",
+     "rawi": "pass",
+     "subject_score": 0.5
+    },
+    {
+     "index": 1,
+     "stop": "eos",
+     "logp_sum": -10.0,
+     "content_tokens": 10,
+     "parse": {
+      "structure_ok": true,
+      "length_ok": true
+     },
+     "meter": "fail",
+     "rawi": "pass",
+     "subject_score": 0.5
+    },
+    {
+     "index": 2,
+     "stop": "line_guard",
+     "logp_sum": -12.0,
+     "content_tokens": 10,
+     "parse": {
+      "structure_ok": true,
+      "length_ok": false
+     },
+     "meter": "pass",
+     "rawi": "pass",
+     "subject_score": 0.9
+    },
+    {
+     "index": 3,
+     "stop": "deadline",
+     "logp_sum": -2.0,
+     "content_tokens": 4
+    }
+   ],
+   "expected": {
+    "likelihood": {
+     "selected_slot": 0,
+     "served": true,
+     "outcome": "served"
+    },
+    "likelihood_permissive": {
+     "selected_slot": 0,
+     "served": true,
+     "outcome": "served"
+    },
+    "verified": {
+     "selected_slot": null,
+     "served": false,
+     "outcome": "verification_uncertain"
+    },
+    "ablation_format_only": {
+     "selected_slot": 0,
+     "served": true,
+     "outcome": "served"
+    },
+    "ablation_no_meter": {
+     "selected_slot": 0,
+     "served": true,
+     "outcome": "served"
+    },
+    "ablation_no_rawi": {
+     "selected_slot": null,
+     "served": false,
+     "outcome": "verification_uncertain"
+    },
+    "single_draw_slot0": {
+     "selected_slot": 0,
+     "served": true,
+     "outcome": "served"
+    },
+    "random": {
+     "selected_slot": 2,
+     "served": true,
+     "outcome": "served",
+     "random_seed63": 7276698327700473658
+    }
+   }
+  },
+  {
+   "pool": "fx-5-subject-tie",
+   "K": 4,
+   "slots": [
+    {
+     "index": 0,
+     "stop": "eos",
+     "logp_sum": -10.0,
+     "content_tokens": 10,
+     "parse": {
+      "structure_ok": true,
+      "length_ok": true
+     },
+     "meter": "pass",
+     "rawi": "pass",
+     "subject_score": 0.7
+    },
+    {
+     "index": 1,
+     "stop": "eos",
+     "logp_sum": -9.0,
+     "content_tokens": 10,
+     "parse": {
+      "structure_ok": true,
+      "length_ok": true
+     },
+     "meter": "pass",
+     "rawi": "pass",
+     "subject_score": 0.7
+    },
+    {
+     "index": 2,
+     "stop": "eos",
+     "logp_sum": -8.0,
+     "content_tokens": 10,
+     "parse": {
+      "structure_ok": true,
+      "length_ok": true
+     },
+     "meter": "pass",
+     "rawi": "fail",
+     "subject_score": 0.95
+    },
+    {
+     "index": 3,
+     "stop": "eos",
+     "logp_sum": -20.0,
+     "content_tokens": 10,
+     "parse": {
+      "structure_ok": true,
+      "length_ok": true
+     },
+     "meter": "pass",
+     "rawi": "pass",
+     "subject_score": 0.1
+    }
+   ],
+   "expected": {
+    "likelihood": {
+     "selected_slot": 2,
+     "served": true,
+     "outcome": "served"
+    },
+    "likelihood_permissive": {
+     "selected_slot": 2,
+     "served": true,
+     "outcome": "served"
+    },
+    "verified": {
+     "selected_slot": 0,
+     "served": true,
+     "outcome": "served"
+    },
+    "ablation_format_only": {
+     "selected_slot": 2,
+     "served": true,
+     "outcome": "served"
+    },
+    "ablation_no_meter": {
+     "selected_slot": 0,
+     "served": true,
+     "outcome": "served"
+    },
+    "ablation_no_rawi": {
+     "selected_slot": 2,
+     "served": true,
+     "outcome": "served"
+    },
+    "single_draw_slot0": {
+     "selected_slot": 0,
+     "served": true,
+     "outcome": "served"
+    },
+    "random": {
+     "selected_slot": 2,
+     "served": true,
+     "outcome": "served",
+     "random_seed63": 3322452017031546566
+    }
+   }
+  }
+ ]
+}

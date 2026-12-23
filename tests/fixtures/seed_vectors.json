@@ -1,0 +1,149 @@
+{
+ "note": "Expected values were computed by a throwaway reference implementation and must be reproduced exactly by the real code.",
+ "domains": {
+  "slot": "arabic-poetry/v1/slot-seed",
+  "random_selector": "arabic-poetry/v1/random-selector",
+  "panel_sample": "arabic-poetry/v1/panel-sample",
+  "audit_sample": "arabic-poetry/v1/audit-sample",
+  "verdict_sample": "arabic-poetry/v1/verdict-sample",
+  "bootstrap": "arabic-poetry/v1/bootstrap",
+  "split": "arabic-poetry/v1/split",
+  "subject_review_sample": "arabic-poetry/v1/subject-review-sample",
+  "training_shuffle": "arabic-poetry/v1/training-shuffle",
+  "blind_order": "arabic-poetry/v1/blind-order"
+ },
+ "rule": "seed63 = int.from_bytes(sha256(canonical_bytes({**fields, 'domain': DOMAIN})).digest()[:8], 'big') & (2**63 - 1); seed32 = seed63 % 2**32",
+ "slot_seeds": [
+  {
+   "domain": "slot",
+   "fields": {
+    "experiment_seed": 20261221,
+    "request_id": "pilot-0001",
+    "replicate": 0,
+    "slot": 0
+   },
+   "canonical_payload": "{\"domain\":\"arabic-poetry/v1/slot-seed\",\"experiment_seed\":20261221,\"replicate\":0,\"request_id\":\"pilot-0001\",\"slot\":0}",
+   "seed63": 3246516210162288099,
+   "seed32": 3628418531
+  },
+  {
+   "domain": "slot",
+   "fields": {
+    "experiment_seed": 20261221,
+    "request_id": "pilot-0001",
+    "replicate": 0,
+    "slot": 1
+   },
+   "canonical_payload": "{\"domain\":\"arabic-poetry/v1/slot-seed\",\"experiment_seed\":20261221,\"replicate\":0,\"request_id\":\"pilot-0001\",\"slot\":1}",
+   "seed63": 5048855801220295477,
+   "seed32": 3924290357
+  },
+  {
+   "domain": "slot",
+   "fields": {
+    "experiment_seed": 20261221,
+    "request_id": "pilot-0001",
+    "replicate": 0,
+    "slot": 3
+   },
+   "canonical_payload": "{\"domain\":\"arabic-poetry/v1/slot-seed\",\"experiment_seed\":20261221,\"replicate\":0,\"request_id\":\"pilot-0001\",\"slot\":3}",
+   "seed63": 8008820145894346590,
+   "seed32": 2047233886
+  },
+  {
+   "domain": "slot",
+   "fields": {
+    "experiment_seed": 20261221,
+    "request_id": "pilot-0002",
+    "replicate": 0,
+    "slot": 0
+   },
+   "canonical_payload": "{\"domain\":\"arabic-poetry/v1/slot-seed\",\"experiment_seed\":20261221,\"replicate\":0,\"request_id\":\"pilot-0002\",\"slot\":0}",
+   "seed63": 7936510019682783275,
+   "seed32": 1065701419
+  },
+  {
+   "domain": "slot",
+   "fields": {
+    "experiment_seed": 20261221,
+    "request_id": "final-0101",
+    "replicate": 2,
+    "slot": 7
+   },
+   "canonical_payload": "{\"domain\":\"arabic-poetry/v1/slot-seed\",\"experiment_seed\":20261221,\"replicate\":2,\"request_id\":\"final-0101\",\"slot\":7}",
+   "seed63": 8295105145524307250,
+   "seed32": 897434930
+  }
+ ],
+ "random_selector": [
+  {
+   "fields": {
+    "protocol_seed": 7,
+    "request_id": "pilot-0001",
+    "replicate": 0
+   },
+   "seed63": 5399727428155917292,
+   "K": 4,
+   "slot": 0
+  },
+  {
+   "fields": {
+    "protocol_seed": 7,
+    "request_id": "pilot-0002",
+    "replicate": 0
+   },
+   "seed63": 3733865581870658556,
+   "K": 4,
+   "slot": 0
+  },
+  {
+   "fields": {
+    "protocol_seed": 7,
+    "request_id": "pilot-0003",
+    "replicate": 0
+   },
+   "seed63": 6452096697683111038,
+   "K": 4,
+   "slot": 2
+  },
+  {
+   "fields": {
+    "protocol_seed": 7,
+    "request_id": "final-0101",
+    "replicate": 0
+   },
+   "seed63": 1957486932459637946,
+   "K": 4,
+   "slot": 2
+  }
+ ],
+ "bootstrap_draws": [
+  {
+   "fields": {
+    "analysis_seed": 20261221,
+    "replicate": 0,
+    "stratum": "kamil.x",
+    "draw": 0
+   },
+   "seed63": 355767540167489358
+  },
+  {
+   "fields": {
+    "analysis_seed": 20261221,
+    "replicate": 0,
+    "stratum": "kamil.x",
+    "draw": 1
+   },
+   "seed63": 3910568213282749455
+  },
+  {
+   "fields": {
+    "analysis_seed": 20261221,
+    "replicate": 1999,
+    "stratum": "kamil.x",
+    "draw": 5
+   },
+   "seed63": 5722090742364079079
+  }
+ ]
+}

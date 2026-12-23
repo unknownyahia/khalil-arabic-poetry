@@ -1,0 +1,113 @@
+{
+ "note": "DRAFT pending prosodist sign-off. Grades the rawī as a letter only; other rhyme defects are recorded separately. Shawqi-derived endings are internal rule-author examples.",
+ "cases": [
+  {
+   "id": "ishba_after_rawi",
+   "ending": "أَغْلَبُ",
+   "source": "Ahmed02 line 1",
+   "expected": {
+    "rawi": "ب",
+    "suffix": "",
+    "lengthening": "ū (unwritten)",
+    "rule": "RW01"
+   }
+  },
+  {
+   "id": "itlaq_alif_written",
+   "ending": "الجَوابا",
+   "source": "Ahmed 04 line 2",
+   "expected": {
+    "rawi": "ب",
+    "suffix": "ا",
+    "rule": "RW02"
+   }
+  },
+  {
+   "id": "alif_maqsura_after_rawi",
+   "ending": "حابى",
+   "source": "Ahmed 04 line 86",
+   "expected": {
+    "rawi": "ب",
+    "suffix": "ى",
+    "rule": "RW03"
+   }
+  },
+  {
+   "id": "plural_waw_silent_alif",
+   "ending": "وَأَسهَبوا",
+   "source": "Ahmed02 line 68",
+   "expected": {
+    "rawi": "ب",
+    "suffix": "وا",
+    "rule": "RW04"
+   }
+  },
+  {
+   "id": "hamza_on_waw_seat",
+   "ending": "جاؤوا",
+   "source": "Ahmed01 line 78",
+   "expected": {
+    "rawi": "ء",
+    "suffix": "وا",
+    "rule": "RW05",
+    "pilot_inventory": false
+   }
+  },
+  {
+   "id": "hamza_after_long_alif",
+   "ending": "الماءُ",
+   "source": "Ahmed01 line 2",
+   "expected": {
+    "rawi": "ء",
+    "suffix": "",
+    "ridf": "ا",
+    "rule": "RW01",
+    "pilot_inventory": false
+   }
+  },
+  {
+   "id": "muqayyad_sukun",
+   "ending": "الطَّرَبْ",
+   "source": "synthetic",
+   "expected": {
+    "rawi": "ب",
+    "suffix": "",
+    "rule": "RW06"
+   }
+  },
+  {
+   "id": "pronoun_hah_after_vowel",
+   "ending": "قَدْرَهُ",
+   "source": "synthetic",
+   "expected": {
+    "rawi": "ر",
+    "suffix": "هُ",
+    "rule": "RW07",
+    "confirm": "hāʾ after a mutaḥarrik is waṣl; prosodist to confirm"
+   }
+  },
+  {
+   "id": "pronoun_hah_after_sukun",
+   "ending": "مِنْهُ",
+   "source": "synthetic",
+   "expected": {
+    "rawi": null,
+    "outcome": "uncertain",
+    "reason": "rawi.ambiguous_suffix",
+    "rule": "RW08"
+   }
+  },
+  {
+   "id": "ta_marbuta_final",
+   "ending": "رَحْمَةْ",
+   "source": "synthetic",
+   "expected": {
+    "rawi": null,
+    "outcome": "uncertain",
+    "reason": "rawi.unresolved",
+    "rule": "RW09",
+    "note": "out of pilot scope"
+   }
+  }
+ ]
+}

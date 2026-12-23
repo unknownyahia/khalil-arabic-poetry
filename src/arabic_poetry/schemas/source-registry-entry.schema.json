@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.arabic-poetry.invalid/v1/source-registry-entry.schema.json",
+  "title": "Source registry entry (data/sources.yaml, one item of `sources`)",
+  "description": "A capability not listed as allowed is denied. A stage uses the intersection of its inputs' capabilities.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["source_id", "kind", "title", "url", "edition", "acquired_on", "revision", "terms_evidence", "files", "permitted_uses", "attribution", "owner", "restrictions", "status"],
+  "properties": {
+    "source_id": {"$ref": "common.schema.json#/$defs/source_id"},
+    "kind": {"enum": ["file_tree", "hf_dataset", "edition_transcription", "commissioned", "model_artifact"]},
+    "title": {"type": "string"},
+    "url": {"type": ["string", "null"]},
+    "edition": {"type": ["string", "null"]},
+    "acquired_on": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "revision": {"type": "string"},
+    "terms_evidence": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/artifact_ref"}},
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["spelling", "display_name", "sha256", "bytes"],
+        "properties": {
+          "spelling": {"type": "string", "description": "Relative path exactly as written in the manifest; resolved by the rule in 01-contracts.md §8."},
+          "display_name": {"type": "string"},
+          "sha256": {"$ref": "common.schema.json#/$defs/sha256"},
+          "bytes": {"$ref": "common.schema.json#/$defs/nonneg_int"}
+        }
+      }
+    },
+    "permitted_uses": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["acquisition", "internal_indexing", "training", "evaluation", "reviewer_access", "hosted_judge", "excerpt_publication", "adapter_release", "serving"],
+      "properties": {
+        "acquisition": {"$ref": "common.schema.json#/$defs/permission_state"},
+        "internal_indexing": {"$ref": "common.schema.json#/$defs/permission_state"},
+        "training": {"$ref": "common.schema.json#/$defs/permission_state"},
+        "evaluation": {"$ref": "common.schema.json#/$defs/permission_state"},
+        "reviewer_access": {"$ref": "common.schema.json#/$defs/permission_state"},
+        "hosted_judge": {"$ref": "common.schema.json#/$defs/permission_state"},
+        "excerpt_publication": {"$ref": "common.schema.json#/$defs/permission_state"},
+        "adapter_release": {"$ref": "common.schema.json#/$defs/permission_state"},
+        "serving": {"$ref": "common.schema.json#/$defs/permission_state"}
+      }
+    },
+    "attribution": {"type": "string"},
+    "owner": {"type": "string"},
+    "restrictions": {"type": "array", "items": {"type": "string"}},
+    "status": {"enum": ["pending_review", "admitted", "superseded", "withdrawn"]}
+  }
+}

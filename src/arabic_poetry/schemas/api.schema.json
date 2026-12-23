@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.arabic-poetry.invalid/v1/api.schema.json",
+  "title": "Demonstration API bodies",
+  "description": "POST /v1/generate request and the response body shared by POST /v1/generate and GET /v1/requests/{request_id}. HTTP status mapping is in 08-cli-and-configs.md §5.",
+  "$defs": {
+    "generate_request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["subject", "meter_id", "rawi", "bayt_count"],
+      "properties": {
+        "subject": {"$ref": "request.schema.json#/properties/subject"},
+        "meter_id": {"$ref": "common.schema.json#/$defs/meter_id"},
+        "rawi": {"$ref": "common.schema.json#/$defs/rawi"},
+        "bayt_count": {"$ref": "common.schema.json#/$defs/bayt_count"},
+        "seed": {"type": "integer", "minimum": 0, "maximum": 9007199254740991},
+        "profile_id": {"type": "string", "pattern": "^[a-z0-9-]{1,48}$"}
+      }
+    },
+    "response": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "request_id", "status", "seed", "profile_id", "profile_revision", "poem"],
+      "properties": {
+        "schema_version": {"$ref": "common.schema.json#/$defs/schema_version"},
+        "request_id": {"type": "string", "pattern": "^[A-Za-z0-9_-]{16,64}$"},
+        "status": {"enum": ["queued", "running", "pending_clearance", "served", "withheld", "no_eligible_candidate", "verification_uncertain", "no_normal_completion", "timed_out", "cancelled", "unavailable"]},
+        "seed": {"type": "integer", "minimum": 0},
+        "profile_id": {"type": "string"},
+        "profile_revision": {"type": "string"},
+        "status_path": {"type": "string"},
+        "retry_after_s": {"type": "integer", "minimum": 1},
+        "reason_category": {"enum": ["format", "length", "meter", "rawi", "copying", "budget", "service"]},
+        "poem": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["bayts", "checks", "clearance_id", "checkpoint_revision", "rules_revision", "elapsed_ms"],
+              "properties": {
+                "bayts": {"type": "array", "items": {"type": "object", "required": ["sadr", "ajuz"], "additionalProperties": false, "properties": {"sadr": {"type": "string"}, "ajuz": {"type": "string"}}}},
+                "checks": {"type": "object", "additionalProperties": false, "required": ["structure", "length", "meter", "rawi"],
+                  "properties": {"structure": {"$ref": "common.schema.json#/$defs/check_outcome"}, "length": {"$ref": "common.schema.json#/$defs/check_outcome"}, "meter": {"$ref": "common.schema.json#/$defs/check_outcome"}, "rawi": {"$ref": "common.schema.json#/$defs/check_outcome"}}},
+                "clearance_id": {"type": "string"},
+                "checkpoint_revision": {"type": "string"},
+                "rules_revision": {"type": "string"},
+                "elapsed_ms": {"$ref": "common.schema.json#/$defs/duration_ms"}
+              }
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {"if": {"properties": {"status": {"const": "served"}}}, "then": {"properties": {"poem": {"type": "object"}}}, "else": {"properties": {"poem": {"type": "null"}}}}
+      ]
+    }
+  }
+}

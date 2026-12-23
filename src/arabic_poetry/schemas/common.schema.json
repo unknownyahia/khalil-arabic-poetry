@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.arabic-poetry.invalid/v1/common.schema.json",
+  "title": "Shared definitions",
+  "description": "Identifiers, closed enumerations and value types shared by every record. Code-level checks that JSON Schema cannot express (NFC, UTF-8 byte caps, JSON integer tokens) are listed in 01-contracts.md.",
+  "$defs": {
+    "schema_version": {"type": "integer", "const": 1},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "timestamp": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"},
+    "duration_ms": {"type": "integer", "minimum": 0},
+    "nonneg_int": {"type": "integer", "minimum": 0},
+    "seed63": {"type": "integer", "minimum": 0, "maximum": 9223372036854775807},
+    "probability": {"type": "number", "minimum": 0, "maximum": 1},
+
+    "source_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,47}$"},
+    "poem_id": {"type": "string", "pattern": "^poem-[0-9a-f]{16}$"},
+    "cluster_id": {"type": "string", "pattern": "^clu-[0-9a-f]{16}$"},
+    "run_id": {"type": "string", "pattern": "^run-[0-9]{8}T[0-9]{6}Z-[0-9a-f]{8}$"},
+    "pool_id": {"type": "string", "pattern": "^pool-[0-9a-f]{16}$"},
+    "schedule_id": {"type": "string", "pattern": "^sch-[0-9a-f]{16}$"},
+    "blind_id": {"type": "string", "pattern": "^b-[a-z2-7]{16}$"},
+    "rater_id": {"type": "string", "pattern": "^r-[a-z0-9]{8}$"},
+    "request_split": {"enum": ["dev", "pilot", "fallback", "remedy1", "remedy2", "remedy3", "bridge", "final", "holdout", "reliability"]},
+    "request_id": {"type": "string", "maxLength": 64, "pattern": "^(dev|pilot|fallback|remedy[1-3]|bridge|final|holdout|reliability)-[a-z0-9]+(-[a-z0-9]+)*$"},
+    "prompt_family_id": {"type": "string", "maxLength": 64, "pattern": "^fam-[a-z0-9]+(-[a-z0-9]+)*$"},
+    "item_id": {"type": "string", "pattern": "^q-(taweel|kamil)-(meter|rawi|shared)-[a-z0-9-]{1,48}$"},
+
+    "meter_id": {"enum": ["taweel", "kamil"]},
+    "meter_label": {"enum": ["taweel", "kamil", "basit", "wafir", "khafif", "other", "not_metrical", "uncertain"]},
+    "family_id": {"type": "string", "pattern": "^(TAW-A1D[1-3]|KAM-A1D[1-3]|KAM-A2D[45])$"},
+    "rawi": {"enum": ["ب", "د", "ر", "س", "ع", "ل", "م", "ن"]},
+    "arabic_letter": {"type": "string", "pattern": "^[\u0621-\u063A\u0641-\u064A]$"},
+    "bayt_count": {"type": "integer", "enum": [2, 4]},
+
+    "check_outcome": {"enum": ["pass", "fail", "uncertain", "not_run"]},
+    "terminal_status": {"enum": ["eos", "line_guard", "blank_line", "token_limit", "deadline", "budget_unstarted", "cancelled", "worker_error"]},
+    "normal_stop": {"enum": ["eos", "line_guard", "blank_line"]},
+    "interruption_cause": {"enum": ["host_preempted", "host_lost", "storage_unavailable", "operator_abort", "code_error", "out_of_memory", "unknown"]},
+    "selector_outcome": {"enum": [
+      "served", "no_eligible_candidate", "verification_uncertain", "no_normal_completion",
+      "malformed_output", "truncated_output", "slot_unavailable", "empty_payload",
+      "deadline_exceeded", "service_unavailable", "selector_input_failure"]},
+    "arm_id": {"enum": ["single_draw", "random", "likelihood", "likelihood_permissive", "verified", "ablation_format_only", "ablation_no_meter", "ablation_no_rawi"]},
+    "checkpoint_role": {"enum": ["base", "adapted"]},
+    "reason_code": {"enum": [
+      "format.empty_payload", "format.missing_separator", "format.extra_separator", "format.residual_pipe",
+      "format.internal_blank_line", "format.empty_half", "format.no_arabic_letter",
+      "format.invalid_control", "format.replacement_character",
+      "length.mismatch",
+      "meter.no_allowed_pattern", "meter.ending_pair", "meter.inconsistent_family",
+      "meter.tadwir_unsupported", "meter.boundary_uncertain",
+      "rawi.mismatch", "rawi.ambiguous_suffix", "rawi.unresolved",
+      "vocalization.conflicting_readings", "vocalization.search_limit",
+      "vocalization.no_analysis", "vocalization.conflicting_marks",
+      "copy.training_match", "copy.ambiguous",
+      "verifier.deadline", "verifier.unavailable"]},
+    "vocalization_condition": {"enum": ["unvocalized", "partial", "full"]},
+    "boundary_kind": {"enum": ["word_boundary", "tadwir", "unknown"]},
+    "joint_outcome": {"enum": ["joint_success", "delivery_failure", "length_failure", "formal_defect", "formal_indeterminate", "annotation_missing", "subject_below_threshold"]},
+    "missingness": {"enum": ["not_returned", "withdrawn", "invalid_submission", "reserve_exhausted"]},
+    "originality_disposition": {"enum": ["no_detected_match", "pending_review", "non_substantive", "substantive", "unresolved"]},
+    "permission_state": {"enum": ["allowed", "denied", "pending"]},
+    "role": {"enum": [
+      "data_steward", "rights_reviewer", "request_custodian", "benchmark_author", "rule_author",
+      "provider_tuner", "prosody_reader", "adjudicator", "literary_rater", "originality_reviewer",
+      "coordinator", "evaluator", "trainer", "reproduction_reviewer", "subject_reviewer"]},
+
+    "artifact_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "attempt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["run_id", "parent_run_id"],
+      "properties": {
+        "run_id": {"$ref": "#/$defs/run_id"},
+        "parent_run_id": {"oneOf": [{"$ref": "#/$defs/run_id"}, {"type": "null"}]}
+      }
+    }
+  }
+}

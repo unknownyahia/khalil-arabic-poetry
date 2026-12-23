@@ -1,0 +1,336 @@
+{
+ "note": "Expected values were computed by a throwaway reference implementation and must be reproduced exactly by the real code. Each chunk is one decoding step; after each chunk the tracker runs with final=None; terminal_input applies only if no boundary was found. 'none' means generation continued past the last chunk (only valid when a boundary is found). Cases des1-des6 are the six cases printed in DES §14.",
+ "policy": "requested_lines_blank_eos_v2",
+ "cases": [
+  {
+   "id": "des1_line_guard_with_suffix",
+   "chunks": [
+    "س || ع\n",
+    "ب || ج\nلاحق"
+   ],
+   "requested_lines": 2,
+   "terminal_input": "token_limit",
+   "expected": {
+    "stop": "line_guard",
+    "payload": "س || ع\nب || ج\n",
+    "payload_nonempty": true,
+    "leading_blank_lines": 0,
+    "suffix": "لاحق",
+    "payload_start_byte": 0,
+    "payload_end_byte": 18,
+    "delivery_eligible": true
+   }
+  },
+  {
+   "id": "des2_blank_line_crlf",
+   "chunks": [
+    "س || ع\r\n",
+    "\r\n"
+   ],
+   "requested_lines": 2,
+   "terminal_input": "none",
+   "expected": {
+    "stop": "blank_line",
+    "payload": "س || ع\r\n",
+    "payload_nonempty": true,
+    "leading_blank_lines": 0,
+    "suffix": "",
+    "payload_start_byte": 0,
+    "payload_end_byte": 10,
+    "delivery_eligible": true
+   }
+  },
+  {
+   "id": "des3_eos_unterminated_last_line",
+   "chunks": [
+    "س || ع\n",
+    "ب || ج"
+   ],
+   "requested_lines": 2,
+   "terminal_input": "eos",
+   "expected": {
+    "stop": "eos",
+    "payload": "س || ع\nب || ج",
+    "payload_nonempty": true,
+    "leading_blank_lines": 0,
+    "suffix": "",
+    "payload_start_byte": 0,
+    "payload_end_byte": 17,
+    "delivery_eligible": true
+   }
+  },
+  {
+   "id": "des4_token_limit_truncation",
+   "chunks": [
+    "س || ع\n",
+    "ب || ج"
+   ],
+   "requested_lines": 2,
+   "terminal_input": "token_limit",
+   "expected": {
+    "stop": "token_limit",
+    "payload": "س || ع\nب || ج",
+    "payload_nonempty": true,
+    "leading_blank_lines": 0,
+    "suffix": "",
+    "payload_start_byte": 0,
+    "payload_end_byte": 17,
+    "delivery_eligible": false
+   }
+  },
+  {
+   "id": "des5_leading_blank_line_skipped",
+   "chunks": [
+    "\n",
+    "س || ع\n",
+    "ب || ج\n"
+   ],
+   "requested_lines": 2,
+   "terminal_input": "none",
+   "expected": {
+    "stop": "line_guard",
+    "payload": "س || ع\nب || ج\n",
+    "payload_nonempty": true,
+    "leading_blank_lines": 1,
+    "suffix": "",
+    "payload_start_byte": 1,
+    "payload_end_byte": 19,
+    "delivery_eligible": true
+   }
+  },
+  {
+   "id": "des6_leading_blank_then_eos_empty",
+   "chunks": [
+    "\n"
+   ],
+   "requested_lines": 2,
+   "terminal_input": "eos",
+   "expected": {
+    "stop": "eos",
+    "payload": "",
+    "payload_nonempty": false,
+    "leading_blank_lines": 1,
+    "suffix": "",
+    "payload_start_byte": null,
+    "payload_end_byte": null,
+    "delivery_eligible": false
+   }
+  },
+  {
+   "id": "space_only_leading_line_skipped",
+   "chunks": [
+    "   \n",
+    "س || ع\n",
+    "ب || ج\n"
+   ],
+   "requested_lines": 2,
+   "terminal_input": "none",
+   "expected": {
+    "stop": "line_guard",
+    "payload": "س || ع\nب || ج\n",
+    "payload_nonempty": true,
+    "leading_blank_lines": 1,
+    "suffix": "",
+    "payload_start_byte": 4,
+    "payload_end_byte": 22,
+    "delivery_eligible": true
+   }
+  },
+  {
+   "id": "internal_blank_line_ends_payload",
+   "chunks": [
+    "س || ع\n",
+    "\n",
+    "ب || ج\n"
+   ],
+   "requested_lines": 2,
+   "terminal_input": "none",
+   "expected": {
+    "stop": "blank_line",
+    "payload": "س || ع\n",
+    "payload_nonempty": true,
+    "leading_blank_lines": 0,
+    "suffix": "",
+    "payload_start_byte": 0,
+    "payload_end_byte": 9,
+    "delivery_eligible": true
+   }
+  },
+  {
+   "id": "tab_line_is_nonblank",
+   "chunks": [
+    "س || ع\n",
+    "\t\n"
+   ],
+   "requested_lines": 2,
+   "terminal_input": "none",
+   "expected": {
+    "stop": "line_guard",
+    "payload": "س || ع\n\t\n",
+    "payload_nonempty": true,
+    "leading_blank_lines": 0,
+    "suffix": "",
+    "payload_start_byte": 0,
+    "payload_end_byte": 11,
+    "delivery_eligible": true
+   }
+  },
+  {
+   "id": "crlf_split_across_chunks",
+   "chunks": [
+    "س || ع\r",
+    "\nب || ج\r",
+    "\n"
+   ],
+   "requested_lines": 2,
+   "terminal_input": "none",
+   "expected": {
+    "stop": "line_guard",
+    "payload": "س || ع\r\nب || ج\r\n",
+    "payload_nonempty": true,
+    "leading_blank_lines": 0,
+    "suffix": "",
+    "payload_start_byte": 0,
+    "payload_end_byte": 20,
+    "delivery_eligible": true
+   }
+  },
+  {
+   "id": "incomplete_utf8_tail_waits",
+   "chunks": [
+    "س || ع\n",
+    "ب || ج\n�"
+   ],
+   "requested_lines": 2,
+   "terminal_input": "none",
+   "expected": {
+    "stop": "line_guard",
+    "payload": "س || ع\nب || ج\n",
+    "payload_nonempty": true,
+    "leading_blank_lines": 0,
+    "suffix": "�",
+    "payload_start_byte": 0,
+    "payload_end_byte": 18,
+    "delivery_eligible": true
+   }
+  },
+  {
+   "id": "four_lines_eos_after_three",
+   "chunks": [
+    "أ || ب\n",
+    "ت || ث\n",
+    "ج || ح"
+   ],
+   "requested_lines": 4,
+   "terminal_input": "eos",
+   "expected": {
+    "stop": "eos",
+    "payload": "أ || ب\nت || ث\nج || ح",
+    "payload_nonempty": true,
+    "leading_blank_lines": 0,
+    "suffix": "",
+    "payload_start_byte": 0,
+    "payload_end_byte": 26,
+    "delivery_eligible": true
+   }
+  },
+  {
+   "id": "four_lines_guard",
+   "chunks": [
+    "أ || ب\nت || ث\n",
+    "ج || ح\nخ || د\n",
+    "ذ"
+   ],
+   "requested_lines": 4,
+   "terminal_input": "token_limit",
+   "expected": {
+    "stop": "line_guard",
+    "payload": "أ || ب\nت || ث\nج || ح\nخ || د\n",
+    "payload_nonempty": true,
+    "leading_blank_lines": 0,
+    "suffix": "",
+    "payload_start_byte": 0,
+    "payload_end_byte": 36,
+    "delivery_eligible": true
+   }
+  },
+  {
+   "id": "only_blank_lines_then_cap",
+   "chunks": [
+    "\n",
+    "\n",
+    " \n"
+   ],
+   "requested_lines": 2,
+   "terminal_input": "token_limit",
+   "expected": {
+    "stop": "token_limit",
+    "payload": "",
+    "payload_nonempty": false,
+    "leading_blank_lines": 3,
+    "suffix": "",
+    "payload_start_byte": null,
+    "payload_end_byte": null,
+    "delivery_eligible": false
+   }
+  },
+  {
+   "id": "eos_with_blank_tail",
+   "chunks": [
+    "س || ع\n",
+    "  "
+   ],
+   "requested_lines": 2,
+   "terminal_input": "eos",
+   "expected": {
+    "stop": "eos",
+    "payload": "س || ع\n",
+    "payload_nonempty": true,
+    "leading_blank_lines": 0,
+    "suffix": "",
+    "payload_start_byte": 0,
+    "payload_end_byte": 9,
+    "delivery_eligible": true
+   }
+  },
+  {
+   "id": "deadline_mid_line",
+   "chunks": [
+    "س || ع\n",
+    "ب ||"
+   ],
+   "requested_lines": 2,
+   "terminal_input": "deadline",
+   "expected": {
+    "stop": "deadline",
+    "payload": "س || ع\nب ||",
+    "payload_nonempty": true,
+    "leading_blank_lines": 0,
+    "suffix": "",
+    "payload_start_byte": 0,
+    "payload_end_byte": 14,
+    "delivery_eligible": false
+   }
+  },
+  {
+   "id": "n_plus_one_diagnostic_guard_3",
+   "chunks": [
+    "س || ع\n",
+    "ب || ج\n",
+    "د || ر\n"
+   ],
+   "requested_lines": 3,
+   "terminal_input": "none",
+   "expected": {
+    "stop": "line_guard",
+    "payload": "س || ع\nب || ج\nد || ر\n",
+    "payload_nonempty": true,
+    "leading_blank_lines": 0,
+    "suffix": "",
+    "payload_start_byte": 0,
+    "payload_end_byte": 27,
+    "delivery_eligible": true
+   }
+  }
+ ]
+}

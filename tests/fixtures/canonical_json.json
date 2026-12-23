@@ -1,0 +1,100 @@
+{
+ "note": "Expected values were computed by a throwaway reference implementation and must be reproduced exactly by the real code. Values are given as JSON; the reader must preserve int vs float and must not normalize strings.",
+ "serializer": "json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':'), allow_nan=False).encode('utf-8') after replacing -0.0 by 0.0",
+ "cases": [
+  {
+   "id": "des_golden",
+   "value": {
+    "n": 1,
+    "أ": "ب"
+   },
+   "canonical": "{\"n\":1,\"أ\":\"ب\"}",
+   "sha256": "c2600b2c9ecf64dea7e5276cc3210bd73a3473c8fd93045b17a3269d654d1efb"
+  },
+  {
+   "id": "negative_zero",
+   "value": {
+    "b": [
+     1,
+     2,
+     {
+      "z": 0.0,
+      "a": -0.0
+     }
+    ],
+    "a": "x"
+   },
+   "canonical": "{\"a\":\"x\",\"b\":[1,2,{\"a\":0.0,\"z\":0.0}]}",
+   "sha256": "4af3e132ec25dc6d142bb8cc77bfebfac62ab9765599842f84de061bf6cd27c2"
+  },
+  {
+   "id": "int_vs_float",
+   "value": {
+    "int": 1,
+    "intlike_float": 1.0,
+    "float": 1.5
+   },
+   "canonical": "{\"float\":1.5,\"int\":1,\"intlike_float\":1.0}",
+   "sha256": "fee0592d4653650bea982736b43363918c8cf7320b883f8f6154656334fbc8d3"
+  },
+  {
+   "id": "nfc_string",
+   "value": {
+    "s": "أ"
+   },
+   "canonical": "{\"s\":\"أ\"}",
+   "sha256": "81e12f74fdbd52d1c131a94e2b7c14e418e9ad3b9fb4fc28d7910b51b5a481a0"
+  },
+  {
+   "id": "nfd_string",
+   "value": {
+    "s": "أ"
+   },
+   "canonical": "{\"s\":\"أ\"}",
+   "sha256": "6791211da05079c6c041c2e66d6ed2a567d1342aebe9226ae0c2e6859eec0c75"
+  },
+  {
+   "id": "escapes",
+   "value": {
+    "t": "a\"b\\c\u0007"
+   },
+   "canonical": "{\"t\":\"a\\\"b\\\\c\\u0007\"}",
+   "sha256": "d4d18865a11217c52f048163d1e8fd634105e0e17c76cb859f7d110b27ec3859"
+  },
+  {
+   "id": "empty",
+   "value": {
+    "o": {},
+    "l": []
+   },
+   "canonical": "{\"l\":[],\"o\":{}}",
+   "sha256": "111c683c055d4f0a50ce55366e2dfc66644f79266248039a271dd7e25cd5b104"
+  },
+  {
+   "id": "max_seed",
+   "value": {
+    "seed": 9223372036854775807
+   },
+   "canonical": "{\"seed\":9223372036854775807}",
+   "sha256": "813b4fcec90ec6ac1b5e99b2d2f53e1ef849c99534f5bb045bce476c92a4d122"
+  }
+ ],
+ "jsonl_rule": "each record is canonical bytes followed by exactly one LF; a standalone object has no terminal LF",
+ "rejections": [
+  {
+   "id": "nan",
+   "input_text": "{\"x\": NaN}",
+   "expected": "reject non-finite number"
+  },
+  {
+   "id": "duplicate_key",
+   "input_text": "{\"a\": 1, \"a\": 2}",
+   "expected": "reject duplicate key on read"
+  },
+  {
+   "id": "non_string_key",
+   "input_python": "{1: 'x'}",
+   "expected": "reject non-string key"
+  }
+ ]
+}

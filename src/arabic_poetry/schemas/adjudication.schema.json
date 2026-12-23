@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.arabic-poetry.invalid/v1/adjudication.schema.json",
+  "title": "Formal adjudication",
+  "description": "Resolved per-bayt formal labels for one blind item. Written for every formal item, including those where the two readers agreed (method = reader_agreement).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "blind_id", "method", "input_ratings", "adjudicator_id", "revision", "bayts", "rationale"],
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "blind_id": {"$ref": "common.schema.json#/$defs/blind_id"},
+    "method": {"enum": ["reader_agreement", "adjudicated", "unresolved"]},
+    "input_ratings": {"type": "array", "items": {"type": "object", "required": ["rater_id", "revision"], "properties": {"rater_id": {"$ref": "common.schema.json#/$defs/rater_id"}, "revision": {"type": "integer"}}}, "minItems": 2},
+    "adjudicator_id": {"oneOf": [{"$ref": "common.schema.json#/$defs/rater_id"}, {"type": "null"}]},
+    "revision": {"type": "integer", "minimum": 1},
+    "structure_ok": {"type": "boolean"},
+    "bayts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["bayt_index", "meter", "family", "rawi"],
+        "properties": {
+          "bayt_index": {"type": "integer", "minimum": 0},
+          "meter": {"$ref": "common.schema.json#/$defs/meter_label"},
+          "family": {"oneOf": [{"$ref": "common.schema.json#/$defs/family_id"}, {"enum": ["other", "uncertain", "none"]}]},
+          "rawi": {"oneOf": [{"$ref": "common.schema.json#/$defs/arabic_letter"}, {"enum": ["none", "uncertain"]}]}
+        }
+      }
+    },
+    "rationale": {"type": "string"}
+  }
+}

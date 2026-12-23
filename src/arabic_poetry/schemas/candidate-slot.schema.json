@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.arabic-poetry.invalid/v1/candidate-slot.schema.json",
+  "title": "Candidate slot (one line of candidates.jsonl)",
+  "description": "Terminal record for one scheduled slot. Byte offsets refer to the raw decoded text artifact. payload_nonempty is true only for a payload with at least one nonblank line.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "pool_id", "slot", "slot_seed", "terminal_status", "interruption_cause", "started_at", "elapsed_ms", "max_new_tokens", "generated_token_count", "token_ids", "raw_text", "payload", "attempt"],
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "pool_id": {"$ref": "common.schema.json#/$defs/pool_id"},
+    "slot": {"type": "integer", "minimum": 0, "maximum": 7},
+    "slot_seed": {"$ref": "common.schema.json#/$defs/seed63"},
+    "terminal_status": {"$ref": "common.schema.json#/$defs/terminal_status"},
+    "interruption_cause": {"oneOf": [{"$ref": "common.schema.json#/$defs/interruption_cause"}, {"type": "null"}]},
+    "started_at": {"oneOf": [{"$ref": "common.schema.json#/$defs/timestamp"}, {"type": "null"}]},
+    "elapsed_ms": {"$ref": "common.schema.json#/$defs/duration_ms"},
+    "max_new_tokens": {"$ref": "common.schema.json#/$defs/nonneg_int"},
+    "generated_token_count": {"$ref": "common.schema.json#/$defs/nonneg_int"},
+    "token_ids": {"oneOf": [{"$ref": "common.schema.json#/$defs/artifact_ref"}, {"type": "null"}], "description": "Emitted IDs excluding EOS, when permitted."},
+    "raw_text": {"oneOf": [{"$ref": "common.schema.json#/$defs/artifact_ref"}, {"type": "null"}]},
+    "payload": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["start_byte", "end_byte", "nonempty", "leading_blank_lines", "suffix_bytes", "scored_token_span"],
+          "properties": {
+            "start_byte": {"oneOf": [{"$ref": "common.schema.json#/$defs/nonneg_int"}, {"type": "null"}]},
+            "end_byte": {"oneOf": [{"$ref": "common.schema.json#/$defs/nonneg_int"}, {"type": "null"}]},
+            "nonempty": {"type": "boolean"},
+            "leading_blank_lines": {"$ref": "common.schema.json#/$defs/nonneg_int"},
+            "suffix_bytes": {"$ref": "common.schema.json#/$defs/nonneg_int"},
+            "scored_token_span": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/nonneg_int"}, "minItems": 2, "maxItems": 2, "description": "[first, last+1] indices into token_ids: every emitted token up to and including the boundary token."}
+          }
+        }
+      ]
+    },
+    "attempt": {"$ref": "common.schema.json#/$defs/attempt"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"terminal_status": {"enum": ["worker_error", "cancelled"]}}},
+      "then": {"properties": {"interruption_cause": {"$ref": "common.schema.json#/$defs/interruption_cause"}}},
+      "else": {"properties": {"interruption_cause": {"type": "null"}}}
+    },
+    {
+      "if": {"properties": {"terminal_status": {"const": "budget_unstarted"}}},
+      "then": {"properties": {"generated_token_count": {"const": 0}, "raw_text": {"type": "null"}, "payload": {"type": "null"}}}
+    },
+    {
+      "if": {"properties": {"terminal_status": {"enum": ["eos", "line_guard", "blank_line"]}}},
+      "then": {"properties": {"payload": {"type": "object"}}}
+    }
+  ]
+}

@@ -7,7 +7,7 @@ Implements DES §12, §15 and §19. Schemas: `request`, `request-manifest-row`, 
 - Entry point `arabic-poetry <group> <command>`. Importing the CLI or running `--help` must not import `torch`, `transformers` or `camel_tools`; a test checks `sys.modules` after `--help`.
 - Every command: parse arguments → load and validate inputs (schemas, digests, permissions, protocol state, lock) → work → publish → terminal summary. Any failure before work is exit 2; after work starts, exit 3 (01 §9).
 - `--env configs/hardware/<profile>.yaml` supplies execution-only values (store root, device, memory capacity). They are recorded in `environment.json` and never enter the experiment fingerprint.
-- `--role <role>` names the access role; commands check it against the artifact scopes they open.
+- `--access-role <role>` names the access role; commands check it against the artifact scopes they open. (`--role` belongs to `data index`, as DES §15 uses it; the access role was renamed on 23 Dec 2026, P-0022.)
 
 ## 2. Commands
 

@@ -10,7 +10,7 @@
     "schema_version": {"$ref": "common.schema.json#/$defs/schema_version"},
     "command": {"type": "string"},
     "status": {"enum": ["completed", "refused", "failed"]},
-    "exit_code": {"enum": [0, 2, 3]},
+    "exit_code": {"type": "integer", "enum": [0, 2, 3]},
     "run_id": {"oneOf": [{"$ref": "common.schema.json#/$defs/run_id"}, {"type": "null"}]},
     "artifact": {"oneOf": [{"$ref": "common.schema.json#/$defs/artifact_ref"}, {"type": "null"}]},
     "criteria": {"type": "object", "additionalProperties": {"enum": ["met", "not_met", "inconclusive", "missing_evidence"]}},

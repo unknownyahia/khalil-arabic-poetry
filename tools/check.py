@@ -220,6 +220,64 @@ def history_append_only():
     return True, "only appended since " + (", ".join(compared) if compared else "the file was created")
 
 
+@check("design-copies", guards=["P-0002"])
+def design_copies():
+    """The package's schemas and the tests' fixtures are byte-identical to the design package (01: slice 1
+    copies both directories unchanged)."""
+    pairs = [(DESIGN / "schemas", REPO / "src" / "arabic_poetry" / "schemas"), (DESIGN / "fixtures", REPO / "tests" / "fixtures")]
+    differ = []
+    for src, dst in pairs:
+        names = {p.name for p in src.glob("*.json")} | {p.name for p in dst.glob("*.json")}
+        differ += [f"{dst.relative_to(REPO).as_posix()}/{n}" for n in sorted(names)
+                   if not (src / n).exists() or not (dst / n).exists() or (src / n).read_bytes() != (dst / n).read_bytes()]
+    return not differ, "identical" if not differ else f"differ from docs/design: {differ}"
+
+
+@check("unit-tests", guards=["P-0022", "P-0023"])
+def unit_tests():
+    """The package's tests (python -m pytest): contracts, generation, evaluation, states and CLI."""
+    try:
+        import pytest  # noqa: F401
+    except ImportError:
+        return None, "skipped: pytest is not installed (pip install -r tools/requirements-checks.txt)"
+    code, out = run("-m", "pytest", "-p", "no:cacheprovider")
+    last = [ln for ln in out.splitlines() if ln.strip()][-1] if out else "no output"
+    return code == 0, last if code == 0 else out[-1500:]
+
+
+@check("times-not-in-future", guards=["P-0024"])
+def times_not_in_future():
+    """Times in the history and in the problem log's 'Found' lines are not later than now (Qatar time, UTC+3).
+    This catches a typed time only while it is still in the future; CLAUDE.md rule 15 covers the rest."""
+    import datetime as dt
+    now = dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).replace(tzinfo=None)
+    months = {m: i for i, m in enumerate(["January", "February", "March", "April", "May", "June", "July", "August",
+                                          "September", "October", "November", "December"], 1)}
+    seen, late = 0, []
+
+    def stamp(day, month, year, hhmm, where):
+        nonlocal seen
+        h, m = map(int, hhmm.split(":"))
+        t = dt.datetime(int(year), months[month], int(day), h, m)
+        seen += 1
+        if t > now:
+            late.append(f"{where}: {t:%d %b %H:%M}")
+
+    day = None
+    for line in (REPO / "docs" / "history" / "HISTORY.md").read_text(encoding="utf-8").splitlines():
+        head = re.match(r"^## (\d{1,2}) (\w+) (\d{4})$", line)
+        if head:
+            day = head.groups()
+            continue
+        lead = re.match(r"^- (\d{2}:\d{2})(?:[–-](\d{2}:\d{2}))?\b", line)
+        if day and lead:
+            for hhmm in filter(None, lead.groups()):
+                stamp(*day, hhmm, "HISTORY.md")
+    for found in re.finditer(r"^- Found: (\d{1,2}) (\w+) (\d{4}), (\d{2}:\d{2})", (REPO / "docs" / "problems" / "PROBLEMS.md").read_text(encoding="utf-8"), re.M):
+        stamp(*found.groups(), "PROBLEMS.md")
+    return not late, f"{seen} times, none after {now:%d %b %H:%M}" if not late else f"in the future: {late}"
+
+
 @check("figure-icons", guards=["P-0006"])
 def figure_icons():
     """Every icon loads into valid SVG through the figure's own loader. The committed icons carry the

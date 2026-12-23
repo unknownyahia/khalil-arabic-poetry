@@ -1,0 +1,124 @@
+{
+ "note": "Expected values were computed by a throwaway reference implementation and must be reproduced exactly by the real code. Families resampled with replacement within strata; draw j of replicate b in stratum s picks family index derive_seed('bootstrap', analysis_seed, replicate=b, stratum=s, draw=j) % n_families_in_stratum, families sorted by ID. Interval = sorted replicates at indices floor(0.025*B) and ceil(0.975*B)-1.",
+ "analysis_seed": 20261221,
+ "replicates": 2000,
+ "weights": {
+  "taweel.x": 0.5,
+  "kamil.x": 0.5
+ },
+ "rows": [
+  {
+   "request_id": "final-a0",
+   "family": "fam-a",
+   "stratum": "taweel.x",
+   "d": 1
+  },
+  {
+   "request_id": "final-a1",
+   "family": "fam-a",
+   "stratum": "taweel.x",
+   "d": 0
+  },
+  {
+   "request_id": "final-b0",
+   "family": "fam-b",
+   "stratum": "taweel.x",
+   "d": 1
+  },
+  {
+   "request_id": "final-c0",
+   "family": "fam-c",
+   "stratum": "taweel.x",
+   "d": 0
+  },
+  {
+   "request_id": "final-c1",
+   "family": "fam-c",
+   "stratum": "taweel.x",
+   "d": 0
+  },
+  {
+   "request_id": "final-d0",
+   "family": "fam-d",
+   "stratum": "taweel.x",
+   "d": -1
+  },
+  {
+   "request_id": "final-e0",
+   "family": "fam-e",
+   "stratum": "taweel.x",
+   "d": 1
+  },
+  {
+   "request_id": "final-e1",
+   "family": "fam-e",
+   "stratum": "taweel.x",
+   "d": 1
+  },
+  {
+   "request_id": "final-f0",
+   "family": "fam-f",
+   "stratum": "taweel.x",
+   "d": 0
+  },
+  {
+   "request_id": "final-g0",
+   "family": "fam-g",
+   "stratum": "kamil.x",
+   "d": 0
+  },
+  {
+   "request_id": "final-h0",
+   "family": "fam-h",
+   "stratum": "kamil.x",
+   "d": 1
+  },
+  {
+   "request_id": "final-h1",
+   "family": "fam-h",
+   "stratum": "kamil.x",
+   "d": 0
+  },
+  {
+   "request_id": "final-i0",
+   "family": "fam-i",
+   "stratum": "kamil.x",
+   "d": -1
+  },
+  {
+   "request_id": "final-i1",
+   "family": "fam-i",
+   "stratum": "kamil.x",
+   "d": 0
+  },
+  {
+   "request_id": "final-j0",
+   "family": "fam-j",
+   "stratum": "kamil.x",
+   "d": 1
+  },
+  {
+   "request_id": "final-k0",
+   "family": "fam-k",
+   "stratum": "kamil.x",
+   "d": 0
+  },
+  {
+   "request_id": "final-k1",
+   "family": "fam-k",
+   "stratum": "kamil.x",
+   "d": 1
+  },
+  {
+   "request_id": "final-l0",
+   "family": "fam-l",
+   "stratum": "kamil.x",
+   "d": 1
+  }
+ ],
+ "expected": {
+  "point": 0.3333333333333333,
+  "lower": 0.0,
+  "upper": 0.6571428571428571
+ }
+}

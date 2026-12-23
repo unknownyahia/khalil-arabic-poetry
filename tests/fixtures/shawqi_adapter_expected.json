@@ -1,0 +1,174 @@
+{
+ "note": "Expected values were computed by a throwaway reference implementation and must be reproduced exactly by the real code. Local, permission-pending files: run this fixture only on the machine that holds them; never publish their text. poem_id uses source_id 'shawqi-local' and the NFC display name as locator. Byte spans exclude the CRLF.",
+ "source_id": "shawqi-local",
+ "totals": {
+  "bytes": 96682,
+  "lines": 1414,
+  "pairs": 707,
+  "nfc_changed_lines": 604
+ },
+ "files": [
+  {
+   "display_name": "Ahmed 04 أنادي الرسم.txt",
+   "on_device_spelling": "NFD",
+   "sha256": "b48b8467899b4a310ef716288b10e25666c757565d8f5ac9501ee1c01257fe6f",
+   "bytes": 7511,
+   "physical_lines": 120,
+   "crlf": 119,
+   "terminal_newline": false,
+   "candidate_pairs": 60,
+   "poem_id": "poem-9227d8050e244002",
+   "first_pair": {
+    "source_lines": [
+     1,
+     2
+    ],
+    "source_bytes": [
+     [
+      0,
+      64
+     ],
+     [
+      66,
+      123
+     ]
+    ]
+   },
+   "lines_with_surrounding_space": [],
+   "nfc_changed_lines": 46,
+   "pairing_status": "pending_edition_check",
+   "boundary_kind": "unknown",
+   "boundary_source": "line_pairing"
+  },
+  {
+   "display_name": "Ahmed 07 أعدت.txt",
+   "on_device_spelling": "NFD",
+   "sha256": "de05195a658c61db1bb7e12c6e3c650794dac7189dc244f124b3f013684b7955",
+   "bytes": 5179,
+   "physical_lines": 70,
+   "crlf": 69,
+   "terminal_newline": false,
+   "candidate_pairs": 35,
+   "poem_id": "poem-840ce9636b809f7d",
+   "first_pair": {
+    "source_lines": [
+     1,
+     2
+    ],
+    "source_bytes": [
+     [
+      0,
+      74
+     ],
+     [
+      76,
+      142
+     ]
+    ]
+   },
+   "lines_with_surrounding_space": [],
+   "nfc_changed_lines": 41,
+   "pairing_status": "pending_edition_check",
+   "boundary_kind": "unknown",
+   "boundary_source": "line_pairing"
+  },
+  {
+   "display_name": "Ahmed01 همت الفلك.txt",
+   "on_device_spelling": "NFC (identical to NFD)",
+   "sha256": "7cc8c693728c12f7f84d3c012581f0ab38be17217af972208b837fbf2d26556a",
+   "bytes": 33036,
+   "physical_lines": 528,
+   "crlf": 527,
+   "terminal_newline": false,
+   "candidate_pairs": 264,
+   "poem_id": "poem-ccbbd1387c2d6e92",
+   "first_pair": {
+    "source_lines": [
+     1,
+     2
+    ],
+    "source_bytes": [
+     [
+      0,
+      65
+     ],
+     [
+      67,
+      126
+     ]
+    ]
+   },
+   "lines_with_surrounding_space": [
+    300
+   ],
+   "nfc_changed_lines": 176,
+   "pairing_status": "pending_edition_check",
+   "boundary_kind": "unknown",
+   "boundary_source": "line_pairing"
+  },
+  {
+   "display_name": "Ahmed02 بسيفك يعلو.txt",
+   "on_device_spelling": "NFC (identical to NFD)",
+   "sha256": "b0076f069d80053fe2b802a74b6eec3e5b19d3fcb042a927628917a40a13cef9",
+   "bytes": 37897,
+   "physical_lines": 520,
+   "crlf": 519,
+   "terminal_newline": false,
+   "candidate_pairs": 260,
+   "poem_id": "poem-5a382278ab373225",
+   "first_pair": {
+    "source_lines": [
+     1,
+     2
+    ],
+    "source_bytes": [
+     [
+      0,
+      78
+     ],
+     [
+      80,
+      150
+     ]
+    ]
+   },
+   "lines_with_surrounding_space": [],
+   "nfc_changed_lines": 271,
+   "pairing_status": "pending_edition_check",
+   "boundary_kind": "unknown",
+   "boundary_source": "line_pairing"
+  },
+  {
+   "display_name": "Ahmed03 كم في الفتح.txt",
+   "on_device_spelling": "NFC (identical to NFD)",
+   "sha256": "de8a3d555e958acb18e2863d2f5eb79424af967eb5a62d1f7d2a9a71407f15df",
+   "bytes": 13059,
+   "physical_lines": 176,
+   "crlf": 175,
+   "terminal_newline": false,
+   "candidate_pairs": 88,
+   "poem_id": "poem-caa5a311221f80da",
+   "first_pair": {
+    "source_lines": [
+     1,
+     2
+    ],
+    "source_bytes": [
+     [
+      0,
+      74
+     ],
+     [
+      76,
+      151
+     ]
+    ]
+   },
+   "lines_with_surrounding_space": [],
+   "nfc_changed_lines": 70,
+   "pairing_status": "pending_edition_check",
+   "boundary_kind": "unknown",
+   "boundary_source": "line_pairing"
+  }
+ ]
+}

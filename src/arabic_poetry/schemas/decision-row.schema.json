@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.arabic-poetry.invalid/v1/decision-row.schema.json",
+  "title": "Decision table row",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "criterion_id", "intent", "estimate", "interval", "denominator", "threshold", "unit", "outcome", "analysis_revision", "evidence"],
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "criterion_id": {"enum": ["C1_practical_gain", "C2_statistical_evidence", "C2b_gain_at_least_10", "C3_literary_noninferiority", "C4_delivery", "C5_latency_ratio", "C5b_latency_absolute", "C6_cost"]},
+    "intent": {"type": "string"},
+    "estimate": {"type": ["number", "null"]},
+    "interval": {"oneOf": [{"type": "null"}, {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}]},
+    "denominator": {"type": "integer", "minimum": 0},
+    "threshold": {"type": ["number", "null"]},
+    "unit": {"enum": ["proportion_points", "score_points", "proportion", "ratio", "seconds", "currency_per_100_requests", "accelerator_hours"]},
+    "outcome": {"enum": ["met", "not_met", "inconclusive", "missing_evidence"]},
+    "analysis_revision": {"type": "string"},
+    "evidence": {"type": "array", "items": {"type": "string"}}
+  }
+}

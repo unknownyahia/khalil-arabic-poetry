@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arabic-poetry"
+version = "0.1.0"
+description = "Khalīl: controllable classical Arabic poetry research platform"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "jsonschema==4.26.0",
+  "referencing==0.37.0",
+  "PyYAML==6.0.3",
+  "filelock==4.7.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest==9.2.0"]
+
+[project.scripts]
+arabic-poetry = "arabic_poetry.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+arabic_poetry = ["schemas/*.json"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"

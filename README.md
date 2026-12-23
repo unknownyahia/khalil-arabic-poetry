@@ -19,7 +19,9 @@ Khalīl is a research platform for controllable classical Arabic poetry. A reque
 | `docs/history/HISTORY.md` | Dated timeline of the project, append-only |
 | `docs/PRIOR_ART.md` | Existing papers, code and data, and what was adopted or skipped |
 | `docs/reviews/` | Dated reviews of the whole project against the principles |
-| `tools/check.py` | Runs every check. CI runs it on every push (`.github/workflows/checks.yml`) |
+| `src/arabic_poetry/` | The platform's package. Slice 1 so far: contracts, records, artifacts, requests, prompts, output boundary, parser, selectors, attempt inclusion, scores, statistics, state tables and the CLI skeleton |
+| `tests/` | The package's tests, driven by the design fixtures (`tests/fixtures/` is a byte-identical copy) |
+| `tools/check.py` | Runs every check, the package tests included. CI runs it on every push (`.github/workflows/checks.yml`) |
 | `CLAUDE.md`, `AGENTS.md` | Working rules for people and agents |
 
 ## Set up on a new machine
@@ -31,8 +33,9 @@ Khalīl is a research platform for controllable classical Arabic poetry. A reque
    ```
 
 2. Copy `Poetry/` and the two original notebooks by hand (see below), then check them against the SHA-256 digests in the plan's appendix.
-3. With Python 3.10 or newer: `pip install -r tools/requirements-checks.txt`, then `python tools/check.py`. Every check should pass, or skip with its reason.
-4. To run the notebook tests as well: create an environment from `tools/notebooks/requirements-kaggle-2026-12-22.txt` and run `python tools/check.py --notebook`.
+3. With Python 3.12 or newer: `pip install -r tools/requirements-checks.txt`, then `python tools/check.py`. Every check should pass, or skip with its reason.
+4. To use the command: `pip install -e .`, then `arabic-poetry --help`. Commands that later slices implement refuse with exit 2 for now.
+5. To run the notebook tests as well: create an environment from `tools/notebooks/requirements-kaggle-2026-12-22.txt` and run `python tools/check.py --notebook`.
 
 ## Run the smoke test on Kaggle
 

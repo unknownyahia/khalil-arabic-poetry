@@ -1,0 +1,271 @@
+{
+ "note": "Expected values were computed by a throwaway reference implementation and must be reproduced exactly by the real code. Names are also given as UTF-8 hex because NFC and NFD look identical when printed.",
+ "cases": [
+  {
+   "id": "mac_exact_nfd",
+   "listing": {
+    ".": [
+     {
+      "name": "Poetry",
+      "utf8_hex": "506f65747279"
+     }
+    ],
+    "Poetry": [
+     {
+      "name": "AhmedShawqi",
+      "utf8_hex": "41686d6564536861777169"
+     }
+    ],
+    "Poetry/AhmedShawqi": [
+     {
+      "name": "Ahmed 04 أنادي الرسم.txt",
+      "utf8_hex": "41686d656420303420d8a7d994d986d8a7d8afd98a20d8a7d984d8b1d8b3d9852e747874"
+     },
+     {
+      "name": "Ahmed 07 أعدت.txt",
+      "utf8_hex": "41686d656420303720d8a7d994d8b9d8afd8aa2e747874"
+     },
+     {
+      "name": "Ahmed02 بسيفك يعلو.txt",
+      "utf8_hex": "41686d6564303220d8a8d8b3d98ad981d98320d98ad8b9d984d9882e747874"
+     }
+    ]
+   },
+   "spelling": [
+    {
+     "name": "Poetry",
+     "utf8_hex": "506f65747279"
+    },
+    {
+     "name": "AhmedShawqi",
+     "utf8_hex": "41686d6564536861777169"
+    },
+    {
+     "name": "Ahmed 04 أنادي الرسم.txt",
+     "utf8_hex": "41686d656420303420d8a7d994d986d8a7d8afd98a20d8a7d984d8b1d8b3d9852e747874"
+    }
+   ],
+   "expected": {
+    "status": "resolved",
+    "path": [
+     "Poetry",
+     "AhmedShawqi",
+     "Ahmed 04 أنادي الرسم.txt"
+    ],
+    "aliases": []
+   }
+  },
+  {
+   "id": "mac_nfc_spelling_unique_alias",
+   "listing": {
+    ".": [
+     {
+      "name": "Poetry",
+      "utf8_hex": "506f65747279"
+     }
+    ],
+    "Poetry": [
+     {
+      "name": "AhmedShawqi",
+      "utf8_hex": "41686d6564536861777169"
+     }
+    ],
+    "Poetry/AhmedShawqi": [
+     {
+      "name": "Ahmed 04 أنادي الرسم.txt",
+      "utf8_hex": "41686d656420303420d8a7d994d986d8a7d8afd98a20d8a7d984d8b1d8b3d9852e747874"
+     },
+     {
+      "name": "Ahmed 07 أعدت.txt",
+      "utf8_hex": "41686d656420303720d8a7d994d8b9d8afd8aa2e747874"
+     },
+     {
+      "name": "Ahmed02 بسيفك يعلو.txt",
+      "utf8_hex": "41686d6564303220d8a8d8b3d98ad981d98320d98ad8b9d984d9882e747874"
+     }
+    ]
+   },
+   "spelling": [
+    {
+     "name": "Poetry",
+     "utf8_hex": "506f65747279"
+    },
+    {
+     "name": "AhmedShawqi",
+     "utf8_hex": "41686d6564536861777169"
+    },
+    {
+     "name": "Ahmed 04 أنادي الرسم.txt",
+     "utf8_hex": "41686d656420303420d8a3d986d8a7d8afd98a20d8a7d984d8b1d8b3d9852e747874"
+    }
+   ],
+   "expected": {
+    "status": "resolved",
+    "path": [
+     "Poetry",
+     "AhmedShawqi",
+     "Ahmed 04 أنادي الرسم.txt"
+    ],
+    "aliases": [
+     {
+      "spelling": "Ahmed 04 أنادي الرسم.txt",
+      "on_disk": "Ahmed 04 أنادي الرسم.txt"
+     }
+    ]
+   }
+  },
+  {
+   "id": "linux_nfd_spelling_unique_alias",
+   "listing": {
+    ".": [
+     {
+      "name": "Poetry",
+      "utf8_hex": "506f65747279"
+     }
+    ],
+    "Poetry": [
+     {
+      "name": "AhmedShawqi",
+      "utf8_hex": "41686d6564536861777169"
+     }
+    ],
+    "Poetry/AhmedShawqi": [
+     {
+      "name": "Ahmed 04 أنادي الرسم.txt",
+      "utf8_hex": "41686d656420303420d8a3d986d8a7d8afd98a20d8a7d984d8b1d8b3d9852e747874"
+     },
+     {
+      "name": "Ahmed 07 أعدت.txt",
+      "utf8_hex": "41686d656420303720d8a3d8b9d8afd8aa2e747874"
+     },
+     {
+      "name": "Ahmed02 بسيفك يعلو.txt",
+      "utf8_hex": "41686d6564303220d8a8d8b3d98ad981d98320d98ad8b9d984d9882e747874"
+     }
+    ]
+   },
+   "spelling": [
+    {
+     "name": "Poetry",
+     "utf8_hex": "506f65747279"
+    },
+    {
+     "name": "AhmedShawqi",
+     "utf8_hex": "41686d6564536861777169"
+    },
+    {
+     "name": "Ahmed 04 أنادي الرسم.txt",
+     "utf8_hex": "41686d656420303420d8a7d994d986d8a7d8afd98a20d8a7d984d8b1d8b3d9852e747874"
+    }
+   ],
+   "expected": {
+    "status": "resolved",
+    "path": [
+     "Poetry",
+     "AhmedShawqi",
+     "Ahmed 04 أنادي الرسم.txt"
+    ],
+    "aliases": [
+     {
+      "spelling": "Ahmed 04 أنادي الرسم.txt",
+      "on_disk": "Ahmed 04 أنادي الرسم.txt"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ambiguous_alias",
+   "listing": {
+    ".": [
+     {
+      "name": "Poetry",
+      "utf8_hex": "506f65747279"
+     }
+    ],
+    "Poetry": [
+     {
+      "name": "AhmedShawqi",
+      "utf8_hex": "41686d6564536861777169"
+     }
+    ],
+    "Poetry/AhmedShawqi": [
+     {
+      "name": "قصيدة أإ.txt",
+      "utf8_hex": "d982d8b5d98ad8afd8a920d8a3d8a52e747874"
+     },
+     {
+      "name": "قصيدة أإ.txt",
+      "utf8_hex": "d982d8b5d98ad8afd8a920d8a7d994d8a7d9952e747874"
+     }
+    ]
+   },
+   "spelling": [
+    {
+     "name": "Poetry",
+     "utf8_hex": "506f65747279"
+    },
+    {
+     "name": "AhmedShawqi",
+     "utf8_hex": "41686d6564536861777169"
+    },
+    {
+     "name": "قصيدة أإ.txt",
+     "utf8_hex": "d982d8b5d98ad8afd8a920d8a3d8a7d9952e747874"
+    }
+   ],
+   "expected": {
+    "status": "ambiguous",
+    "at_segment": "قصيدة أإ.txt"
+   }
+  },
+  {
+   "id": "missing",
+   "listing": {
+    ".": [
+     {
+      "name": "Poetry",
+      "utf8_hex": "506f65747279"
+     }
+    ],
+    "Poetry": [
+     {
+      "name": "AhmedShawqi",
+      "utf8_hex": "41686d6564536861777169"
+     }
+    ],
+    "Poetry/AhmedShawqi": [
+     {
+      "name": "Ahmed 04 أنادي الرسم.txt",
+      "utf8_hex": "41686d656420303420d8a3d986d8a7d8afd98a20d8a7d984d8b1d8b3d9852e747874"
+     },
+     {
+      "name": "Ahmed 07 أعدت.txt",
+      "utf8_hex": "41686d656420303720d8a3d8b9d8afd8aa2e747874"
+     },
+     {
+      "name": "Ahmed02 بسيفك يعلو.txt",
+      "utf8_hex": "41686d6564303220d8a8d8b3d98ad981d98320d98ad8b9d984d9882e747874"
+     }
+    ]
+   },
+   "spelling": [
+    {
+     "name": "Poetry",
+     "utf8_hex": "506f65747279"
+    },
+    {
+     "name": "AhmedShawqi",
+     "utf8_hex": "41686d6564536861777169"
+    },
+    {
+     "name": "Ahmed 05.txt",
+     "utf8_hex": "41686d65642030352e747874"
+    }
+   ],
+   "expected": {
+    "status": "not_found",
+    "at_segment": "Ahmed 05.txt"
+   }
+  }
+ ]
+}

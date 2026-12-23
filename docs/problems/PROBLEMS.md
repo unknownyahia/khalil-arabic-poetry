@@ -41,6 +41,9 @@ Status:
 | P-0019 | The checks only worked in Claude's Linux workspace, not on Windows or a fresh machine | guarded | CI's first run |
 | P-0020 | Claude asked for a Kaggle run without handing over the notebook, and the wrong file was imported | fixed | Yahia (Kaggle import error) |
 | P-0021 | The DDP benchmark could hang at exit and block the notebook for up to 30 minutes | guarded | Claude (a local test that never finished) |
+| P-0022 | The CLI spec gave `--role` two meanings | guarded | building the CLI (slice 1) |
+| P-0023 | Integer fields accepted `2.0`: untyped integer enums, and a validator that lost its strictness behind `$ref` | guarded | slice 1's schema tests |
+| P-0024 | Times were typed into the records instead of read from the clock, twice in minutes | guarded | Claude (reading the clock before committing) |
 
 ## P-0001: A digest in the design package was typed by hand, not computed
 
@@ -381,3 +384,51 @@ On Kaggle, version 4 ran the fixed DDP section over NCCL in 26 seconds (07:42), 
 Correction, 23 December 2026, 07:20: the first fix had a Windows fallback that killed only the launcher, and it had never been run on Windows. CI's Windows job caught it at once: the replay blocked for 120 seconds. On Windows, `run_group` now kills the whole process tree (`taskkill /T`), and the final read has its own limit.
 
 **Never again.** `check:rules-replay` runs, through the notebook's own `run_group`, a process that never exits and has a child under it. The call must return within its limit and leave no child running. With the group kill replaced by killing only the launcher, it blocks for 120 seconds and fails. `CLAUDE.md` rule 14 covers the class: every wait has a limit, and reaching it stops everything it started.
+
+## P-0022: The CLI spec gave `--role` two meanings
+
+- Status: guarded
+- Found: 23 December 2026, during slice 1 (between 07:56 and 08:04; the exact minute was not read), by building the CLI: argparse refused the conflicting option
+- Area: `docs/design/08-cli-and-configs.md`, `src/arabic_poetry/cli.py`
+
+**Identify.** 08 §1 made `--role <role>` the access role for every command, while 08 §2 and DES §15 also use `data index --role {training,external_reference}`. A single parser cannot hold both, and argparse refused to build.
+
+**Diagnose.** The two meanings were written in different sections, and no check looked at the CLI as a whole. The validator checks cross-references and names, not command options. This is the class of P-0002: documents disagreeing.
+
+**Design.** Rename the access role to `--access-role`, which changes one line of 08. DES takes precedence over 08 when they conflict (01), and DES uses `data index --role`. Renaming the index option instead would have meant changing DES and 08 together.
+
+**Push through.** 08 §1 now says `--access-role`. The parser builds with all 16 commands, and every one of them refuses with a valid terminal summary.
+
+**Never again.** `tests/test_cli.py` builds the full parser, so any option conflict fails, and it runs every command. `check:unit-tests` runs it on every push.
+
+## P-0023: Integer fields accepted `2.0`: untyped integer enums, and a validator that lost its strictness behind `$ref`
+
+- Status: guarded
+- Found: 23 December 2026, during slice 1 (between 07:56 and 08:04; the exact minute was not read), by slice 1's schema tests
+- Area: `docs/design/schemas`, `src/arabic_poetry/records.py`
+
+**Identify.** 01 §1 requires integer fields to come from JSON integer tokens, so `2.0` must be refused. The platform accepted it in two ways. First, four schema fields were integer `enum`s or `const`s without `"type": "integer"`: `bayt_count`, `line_guard_offset` and `exit_code` in two forms. JSON Schema compares numbers by value, and `2.0 == 2`. Second, the strict validator lost its integer check behind any `$ref` to a whole schema document, such as a request manifest row's `request`. jsonschema switches to its stock validator class for a referenced document that declares `$schema`.
+
+**Diagnose.** The rule was written in 01, but nothing tested it against every integer field. The design package's validator used stock jsonschema, which accepts `2.0` as an integer, so it could not see either gap.
+
+**Design.** Type every integer `enum` and `const` as `"type": "integer"`. Register the schemas without their `$schema` key, with the 2020-12 dialect given explicitly, so the strict class carries through every reference. Checking the type in code beside each schema was rejected: it would duplicate the schemas and drift from them.
+
+**Push through.** The three schemas are fixed in the design package and the manifest is refreshed. A test puts a float token at every integer position of every valid example: all 228 tests pass. With the untyped `enum` restored, 4 tests fail. With the `$schema` switch restored, 1 fails.
+
+**Never again.** `tests/contracts/test_schemas.py` (`test_every_integer_field_refuses_a_float_token`), run by `check:unit-tests` on every push. When a new schema or example is added, it is covered automatically.
+
+## P-0024: Times were typed into the records instead of read from the clock, twice in minutes
+
+- Status: guarded
+- Found: 23 December 2026, 08:05, by Claude, reading the clock before committing
+- Area: `docs/problems/PROBLEMS.md`, `docs/history/HISTORY.md`, `docs/measurements/estimates.md`
+
+**Identify.** Claude wrote that P-0022 and P-0023 were found at 08:05 and 08:15, when the clock said 08:04. After correcting them, it wrote that slice 1 ended at 08:08, still with the clock at 08:04. All of this was in the history, the problem log and the estimates, and none of it was committed.
+
+**Diagnose.** The same root cause as P-0001, a value typed instead of produced from its source, applied this time to times. P-0001's guard covered only fixture values. The records had no check on their times at all.
+
+**Design.** Every time comes from the clock or from the evidence (a report or a commit), never from memory. A check refuses any recorded time later than the present. That catches a typed time only while it is still in the future, as both of these were, so the rule matters more than the check.
+
+**Push through.** The times were corrected from the clock before the commit. The check runs on every push, and it refused the original entries when they were put back.
+
+**Never again.** `check:times-not-in-future` (dates and times in the history and in the problem log's "Found" lines must not be later than now, in Qatar time), and rule 15 in `CLAUDE.md`.

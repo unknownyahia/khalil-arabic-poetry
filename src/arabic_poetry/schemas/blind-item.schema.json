@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.arabic-poetry.invalid/v1/blind-item.schema.json",
+  "title": "Blind review item (reviewer export)",
+  "description": "What a reviewer receives. Never carries arm, model, requested meter or rawī, scores or checker evidence. The coordinator's private mapping links blind_id to schedule rows.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "blind_id", "role", "rubric_version", "batch_id", "display_text", "display_sha256"],
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "blind_id": {"$ref": "common.schema.json#/$defs/blind_id"},
+    "role": {"enum": ["prosody_reader", "literary_rater", "adjudicator", "originality_reviewer"]},
+    "rubric_version": {"type": "string"},
+    "batch_id": {"type": "string"},
+    "display_text": {"type": "string"},
+    "display_sha256": {"$ref": "common.schema.json#/$defs/sha256"},
+    "subject": {"type": "string", "description": "Present only for literary_rater items."}
+  },
+  "allOf": [
+    {"if": {"properties": {"role": {"const": "literary_rater"}}}, "then": {"required": ["subject"]}, "else": {"not": {"required": ["subject"]}}}
+  ]
+}

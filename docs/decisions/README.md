@@ -28,5 +28,7 @@ A decision is never edited away. To change one, write a new record and set the o
 | [D-0020](D-0020-process-records.md) | Problems, decisions and history as checked Markdown files | accepted |
 | [D-0021](D-0021-reuse-existing-tools.md) | Existing scansion tools and datasets as cross-checks only | proposed |
 | [D-0022](D-0022-b200-runs.md) | Prepare every B200 run elsewhere; cap Modal spending at the free credit | accepted |
+| [D-0023](D-0023-package-and-tooling.md) | One package under src/, pyproject.toml, exact pins and pytest | accepted |
+| [D-0024](D-0024-cli-argparse.md) | The CLI on argparse | accepted |
 
 Decisions recorded before this folder existed live in the research plan and the improved design: the study's arms, gates, freeze points and statistics. Those documents give their reasons, and this folder does not repeat them.
