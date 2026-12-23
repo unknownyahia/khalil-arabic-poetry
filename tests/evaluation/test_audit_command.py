@@ -97,3 +97,14 @@ def test_refusals(tmp_path):
     code, out, _ = _audit(run_id, _protocol(tmp_path, split_sha256="0" * 64), training, reference)
     assert code == 2 and _code(out) == "index.split_digest_wrong"
     assert not (STORE / "audits" / run_id).exists()
+
+
+def test_the_live_clearance_scan_matches_the_audit(tmp_path):
+    """The demo's clearance job (08 §5) finds the same copy as `evaluate audit` and holds it for review."""
+    from arabic_poetry import demo
+    training, reference, _ = _indexes(tmp_path)
+    audit = yaml.safe_load(_protocol(tmp_path).read_text(encoding="utf-8"))["audit"]
+    clear = demo.clearance_scanner(audit, training, reference, STORE)
+    rec = clear(f"{SADR} || {AJUZ}\n{SADR} || {AJUZ}")
+    assert rec["state"] == "pending_review" and ("external_reference", "exact_poem") in {(h["index_role"], h["kind"]) for h in rec["hits"]}
+    assert clear("سطر لا يوجد || في أي ديوان\nسطر آخر لا يوجد || في الفهرس")["state"] == "cleared"

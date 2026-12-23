@@ -158,7 +158,7 @@ Bodies: `schemas/api.schema.json`. The live profile runs one bounded worker, a S
 | Worker or model unavailable | 503 | `unavailable` |
 | Live deadline passed | 504 | `timed_out` |
 
-Routes: `GET /v1/profiles`, `POST /v1/generate`, `GET /v1/requests/{request_id}`, `GET /healthz`, `GET /readyz`. Generated-text responses are `Cache-Control: no-store`, and every read rechecks clearance (06 §6).
+Routes: `GET /v1/profiles`, `POST /v1/generate`, `GET /v1/requests/{request_id}`, `GET /healthz`, `GET /readyz`. Generated-text responses are `Cache-Control: no-store`, and every read rechecks clearance (06 §6). `arabic_poetry.demo` implements this: a `JobStore` (SQLite; a claim is one `BEGIN IMMEDIATE` transaction), a `Service` whose worker runs the live pipeline (`live_respond`: a pool of K slots, the assessment step and the verified arm) and then the clearance scan, and the HTTP handler. Its pools use request IDs `live-<digest>`.
 
 ## 6. Environments
 

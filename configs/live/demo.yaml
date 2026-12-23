@@ -1,0 +1,12 @@
+# The live demonstration profile (08 §5). It serves only with a qualified verifier profile and after the release
+# review (06 §4); every null is decided then.
+profile_id: khalil-demo
+profile_revision: null          # the release bundle's revision
+experiment: null                # the experiment config whose generation settings and checkpoint the demo serves
+verifier_profile: configs/verification/qualified-two-meter.yaml
+store: null                     # the SQLite job store, outside the repository
+deadline_s: null                # the live deadline: queue wait, generation and selection
+queue_capacity: null
+audit: null                     # the audit block of 05 §7 (policy, thresholds, release_scope, rights_clear)
+training_index: null            # published index packages (data index)
+reference_index: null

@@ -24,7 +24,7 @@ Schemas live in `schemas/`, test vectors in `fixtures/`. Slice 1 copies both dir
 | `poem_id` | `poem-` + hex16 | `hex16({"locator": L, "source_id": S})`. `L` is the source's stable locator (file display name in NFC, dataset row key, edition page and poem number). |
 | `content_sha256` | 64 hex | Digest of the canonical record with `content_sha256` and `record_version` removed. |
 | `cluster_id` | `clu-` + 16 hex | First 16 hex of `sha256("\n".join(sorted(member_poem_ids)))`. Recomputed per split version. |
-| `request_id` | `<split>-<slug>` | Authored. The prefix must equal the manifest row's `split` (`dev`, `pilot`, `fallback`, `remedy1-3`, `bridge`, `final`, `holdout`, `reliability`). This stops a final request from entering a development run. |
+| `request_id` | `<split>-<slug>` | Authored. The prefix must equal the manifest row's `split` (`dev`, `pilot`, `fallback`, `remedy1-3`, `bridge`, `final`, `holdout`, `reliability`). This stops a final request from entering a development run. Demo traffic uses `live-<digest>`, which no experiment purpose runs (08 §5). |
 | `prompt_family_id` | `fam-<slug>` | Authored; groups paraphrases and near-identical subjects. |
 | `run_id` | `run-YYYYMMDDTHHMMSSZ-xxxxxxxx` | UTC start time plus 8 random hex characters. One per execution attempt. |
 | `pool_key` | `pk-` + hex16 | `hex16({checkpoint_sha256, generator_profile_sha256, replicate, request_id})`. Arms that share a pool share this key. |

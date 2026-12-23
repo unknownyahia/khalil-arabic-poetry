@@ -21,7 +21,7 @@
     "blind_id": {"type": "string", "pattern": "^b-[a-z2-7]{16}$"},
     "rater_id": {"type": "string", "pattern": "^r-[a-z0-9]{8}$"},
     "request_split": {"enum": ["dev", "pilot", "fallback", "remedy1", "remedy2", "remedy3", "bridge", "final", "holdout", "reliability"]},
-    "request_id": {"type": "string", "maxLength": 64, "pattern": "^(dev|pilot|fallback|remedy[1-3]|bridge|final|holdout|reliability)-[a-z0-9]+(-[a-z0-9]+)*$"},
+    "request_id": {"type": "string", "maxLength": 64, "pattern": "^(dev|pilot|fallback|remedy[1-3]|bridge|final|holdout|reliability|live)-[a-z0-9]+(-[a-z0-9]+)*$"},
     "prompt_family_id": {"type": "string", "maxLength": 64, "pattern": "^fam-[a-z0-9]+(-[a-z0-9]+)*$"},
     "item_id": {"type": "string", "pattern": "^q-(taweel|kamil)-(meter|rawi|shared)-[a-z0-9-]{1,48}$"},
 

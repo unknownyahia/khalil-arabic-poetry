@@ -91,7 +91,8 @@ def blind_id() -> str:
     return "b-" + base64.b32encode(os.urandom(10)).decode().lower()
 
 
-SPLIT_PREFIXES = ("dev", "pilot", "fallback", "remedy1", "remedy2", "remedy3", "bridge", "final", "holdout", "reliability")
+SPLIT_PREFIXES = ("dev", "pilot", "fallback", "remedy1", "remedy2", "remedy3", "bridge", "final", "holdout", "reliability",
+                  "live")              # live: demo traffic (08 §5), never in a study split or schedule
 
 
 def request_split(request_id_value: str) -> str:
