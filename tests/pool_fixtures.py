@@ -118,3 +118,31 @@ def _select(tmp, req, pools, lik, out="s", *extra):
     assert code == 0, err + out_text
     return {a: json.loads((tmp / out / "selections" / f"{a}.jsonl").read_text(encoding="utf-8"))
             for a in ("single_draw", "likelihood", "verified")}
+
+
+def assessed_select_run(tmp):
+    """Request 01 (ṭawīl, rawī ب, two bayts): slot 0 has no separator, slot 1 is the worked example."""
+    req = _request_file(tmp, "dev-readiness-01")
+    pools, pid = _pool(tmp, "dev-readiness-01", [NO_SEPARATOR, GOOD, None])
+    from arabic_poetry import records
+    from arabic_poetry.generation import pipeline
+    from arabic_poetry.generation.evaluate_cmds import _NoProvider
+    from arabic_poetry.verification import meter as M
+    from arabic_poetry.verification.readings import Profile
+    d = next(pools.iterdir())
+    pool = records.strict_loads((d / "pool.json").read_text(encoding="utf-8"))
+    request = json.loads(req.read_text(encoding="utf-8"))["request"]
+    (tmp / "v" / "reports").mkdir(parents=True)
+    rows = []
+    for line in (d / "slots.jsonl").read_text(encoding="utf-8").splitlines():
+        got, _, _ = pipeline._assess(pool, d, json.loads(line), request, None, None, _NoProvider(),
+                                     Profile(4, 32, 16, "none"), lambda s, t: 0.5, tmp / "v" / "reports", M.load())
+        rows += got
+    (tmp / "v" / "assessments.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows),
+                                                 encoding="utf-8")
+    lik = _likelihood(tmp, pid, {0: (-1.0, len(NO_SEPARATOR)), 1: (-50.0, len(GOOD))})   # likelihood picks slot 0
+    code, out, err = run_cli("select", "--requests", str(req), "--pools", str(pools), "--assessments",
+                             str(tmp / "v" / "assessments.jsonl"), "--likelihood-scores", str(lik), "--config",
+                             str(_config(tmp)), "--out", str(tmp / "s"), "--env", CPU)
+    assert code == 0, err + out
+    return json.loads(out.splitlines()[-1])["run_id"]

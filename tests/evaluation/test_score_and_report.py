@@ -8,13 +8,8 @@ from pathlib import Path
 import pytest
 import yaml
 
-from arabic_poetry import records
 from arabic_poetry.evaluation import scoring as SC
-from arabic_poetry.generation import pipeline
-from arabic_poetry.generation.evaluate_cmds import _NoProvider
-from arabic_poetry.verification import meter as M
-from arabic_poetry.verification.readings import Profile
-from pool_fixtures import CPU, GOOD, NO_SEPARATOR, _code, _config, _likelihood, _pool, _request_file, run_cli
+from pool_fixtures import CPU, _code, assessed_select_run, run_cli
 
 STORE = Path(os.environ["KHALIL_STORE"])
 CONSENT = {"recorded_at": "x", "access_terms": "x", "retention": "x", "withdrawal_contact": "x"}
@@ -61,29 +56,6 @@ def test_poem_level_expert_labels(bayts, expected):
     assert SC.expert_labels(bayts, "taweel", "ب") == expected
 
 
-def _assessed_pool(tmp):
-    """Request 01 (ṭawīl, rawī ب, two bayts): slot 0 has no separator, slot 1 is the worked example."""
-    req = _request_file(tmp, "dev-readiness-01")
-    pools, pid = _pool(tmp, "dev-readiness-01", [NO_SEPARATOR, GOOD, None])
-    d = next(pools.iterdir())
-    pool = records.strict_loads((d / "pool.json").read_text(encoding="utf-8"))
-    request = json.loads(req.read_text(encoding="utf-8"))["request"]
-    (tmp / "v" / "reports").mkdir(parents=True)
-    rows = []
-    for line in (d / "slots.jsonl").read_text(encoding="utf-8").splitlines():
-        got, _, _ = pipeline._assess(pool, d, json.loads(line), request, None, None, _NoProvider(),
-                                     Profile(4, 32, 16, "none"), lambda s, t: 0.5, tmp / "v" / "reports", M.load())
-        rows += got
-    (tmp / "v" / "assessments.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows),
-                                                 encoding="utf-8")
-    lik = _likelihood(tmp, pid, {0: (-1.0, len(NO_SEPARATOR)), 1: (-50.0, len(GOOD))})   # likelihood picks slot 0
-    code, out, err = run_cli("select", "--requests", str(req), "--pools", str(pools), "--assessments",
-                             str(tmp / "v" / "assessments.jsonl"), "--likelihood-scores", str(lik), "--config",
-                             str(_config(tmp)), "--out", str(tmp / "s"), "--env", CPU)
-    assert code == 0, err + out
-    return json.loads(out.splitlines()[-1])["run_id"]
-
-
 def _protocol(tmp, cutoff=None, analysis=True):
     roster = tmp / "roster.yaml"
     roster.write_text(yaml.safe_dump({"raters": [{"rater_id": r, "roles": ["literary_rater"], "consent": CONSENT} for r in LIT]
@@ -116,7 +88,7 @@ def _import(tmp, packet, rows, name):
 
 
 def test_score_then_report(tmp_path):
-    run_id = _assessed_pool(tmp_path)
+    run_id = assessed_select_run(tmp_path)
     protocol = _protocol(tmp_path)
     code, out, err = run_cli("evaluate", "export-review", "--run", run_id, "--protocol", str(protocol), "--out",
                              str(tmp_path / "packet"), "--env", CPU)
