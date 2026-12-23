@@ -90,6 +90,38 @@ def with_extra(words: list, extra_half: str | None, policy: str = "full") -> lis
     return words
 
 
+def ending_variants(diac: str, tanwin: bool) -> list[str]:
+    """The diacritizer's reading with its last letter's mark replaced by each short vowel or sukūn, and with
+    tanwīn too when asked; shadda kept. None when the word ends on a long vowel letter (its ending is fixed)."""
+    from arabic_poetry.verification.camel import render
+    from arabic_poetry.verification.prosody import DAMMA, FATHA, KASRA, units
+    us = units(diac)
+    if not us or (us[-1].ch in "اوىي" and not (us[-1].vowel or us[-1].tanwin or us[-1].sukun or us[-1].shadda)):
+        return []
+    out = []
+    marks = [(v, None, False) for v in (FATHA, DAMMA, KASRA)] + [(None, None, True)]
+    if tanwin:
+        marks += [(None, v, False) for v in (FATHA, DAMMA, KASRA)]
+    for vowel, tan, sukun in marks:
+        us[-1].vowel, us[-1].tanwin, us[-1].sukun = vowel, tan, sukun
+        r = render(us)
+        if r != diac and r not in out:
+            out.append(r)
+    return out
+
+
+def with_endings(words: list, tanwin: bool) -> list:
+    """D-0040's readings plus, for each word read only by the diacritizer, its ending variants (still incomplete
+    coverage: they can add passes, never fails)."""
+    for wc in words:
+        if wc.only_diacritizer:
+            have = {f.diac for f in wc.forms}
+            new = [x for x in ending_variants(wc.forms[-1].diac, tanwin) if x not in have]
+            STATS["ending variants added"] += len(new)
+            wc.forms = wc.forms + [R.Form(x, PROFILE.window_per_token, float("-inf")) for x in new]
+    return words
+
+
 def attribution(g, meter_id, pair, words_pair) -> dict:
     """For a pass: how the diacritizer took part. Words with no other reading (it let the half be read at all), and
     its readings inside the passing reading (it supplied the pattern). Evidence for naming a cause (P-0041)."""
@@ -142,14 +174,19 @@ def main():
     from arabic_poetry.verification.diacritizer import WithDiacritizer
     package = WithDiacritizer(provider, lambda texts: [dia_by_bare[t] for t in texts], "catt_eo_v2")
     dia_by_bare = {bare[h]: dia[h] for h in halves}
-    for variant in ("camel", "camel+catt as-is", "camel+catt full", "camel+catt expand", "package"):
+    variants = ("camel", "camel+catt as-is", "camel+catt full", "camel+catt expand", "package")
+    if "--endings" in sys.argv[3:]:
+        variants = ("package", "package+endings", "package+endings+tanwin")
+    for variant in variants:
         STATS.clear()
         cache, words_of, wrong_passes = {}, {}, []
         policy = variant.split(" ")[-1]
         for name, bs in poems.items():
             for s, a in bs:
-                if variant == "package":                 # the package's path (D-0040): must equal "camel+catt full"
+                if variant.startswith("package"):        # the package's path (D-0040): must equal "camel+catt full"
                     ws, wa = R.propose_readings(bare[s], package, PROFILE), R.propose_readings(bare[a], package, PROFILE)
+                    if "endings" in variant:
+                        ws, wa = with_endings(ws, "tanwin" in variant), with_endings(wa, "tanwin" in variant)
                 else:
                     ws = with_extra(R.propose_readings(bare[s], provider, PROFILE), dia[s] if variant != "camel" else None, policy)
                     wa = with_extra(R.propose_readings(bare[a], provider, PROFILE), dia[a] if variant != "camel" else None, policy)

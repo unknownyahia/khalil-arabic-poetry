@@ -72,3 +72,11 @@ Against Yahia's friend's marks (`2026-12-23-friend-vs-verifier-studio.md`, `2026
   Whether he rejects the ḍarb, the reading «أَقَلٌّ», or something else is not known yet.
 - The rawī disagreements that remain (3 passes he calls wrong) end on the requested letter. His notes suggest he
   judges the whole rhyme, its vowel included, where the check looks at the letter.
+
+## Later the same day: other endings for words only CATT can read
+
+Most of the studio's abstentions in the four-try run (27 of 43 uncertain bayts) have a word that only CATT can read,
+whose one reading does not scan. Giving that reading each other ending was tried (`try_diacritizer.py --endings`,
+`2026-12-23-catt-endings-shawqi.json`): on bare Shawqi ṭawīl it added no pass (151 with the four short vowels and
+sukūn; 150 with tanwīn as well, one pass lost to the search cap, and a second wrong-meter pass). Not adopted (D-0040,
+option 7).

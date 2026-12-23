@@ -24,6 +24,10 @@ Measured on the same data (`docs/measurements/2026-12-23-catt-readings.md`):
 5. **CATT in place of CAMeL Tools.** Not measured: CATT gives one reading per word, and it agrees with every mark the
    poet wrote in only 4,296 of 6,347 marked words, so on its own it would lose the readings that scan today.
 6. **Several CATT readings per word** (its second choices). Not measured yet.
+7. **CATT's reading with each other ending**, for words only CATT can read (measured later the same day, after the
+   studio's abstentions turned out to come mostly from such words: 27 of its 43 uncertain bayts in the four-try run).
+   On bare Shawqi it added no pass: 151 with the four short-vowel and sukūn endings, 150 with tanwīn as well, which
+   also added a second wrong-meter pass (`docs/measurements/2026-12-23-catt-endings-shawqi.json`).
 
 ## Decision
 
@@ -55,6 +59,7 @@ checks them by digest. The formal profiles are unchanged.
 - Options 2 and 4: the same passes, with readings CATT never gave.
 - Option 5: CATT alone would lose the readings that scan today.
 - Option 6 may add more recall and more false passes. Revisit with the friend's next marks.
+- Option 7: no recall gained on real verse; with tanwīn, a pass lost to the search cap and a false pass added.
 - Sadeed (1.5B) is too heavy beside the generator, and the other diacritizers have no licence or no stable weights
   (review §3).
 

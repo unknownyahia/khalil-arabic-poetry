@@ -1,0 +1,90 @@
+{
+ "provider": "camel_mle_calima_msa_r13",
+ "profile": {
+  "window_per_token": 8,
+  "retrieval_bound": 32,
+  "paths_per_half": 256,
+  "provider_profile": "camel_mle_calima_msa_r13",
+  "spelling_map": "spelling-map-v1",
+  "decision_rule": "existential_plausible_readings_v1",
+  "expand_unmarked": 2
+ },
+ "diacritizer": "catt-tashkeel 1.0.2, eo_model v2",
+ "variants": {
+  "package": {
+   "Ahmed02 taweel": {
+    "pass": 151,
+    "fail": 60,
+    "uncertain": 49
+   },
+   "wrong-meter checks": 1154,
+   "wrong-meter passes": 1,
+   "wrong-meter passes, each": [
+    {
+     "file": "Ahmed 04",
+     "bayt": 47,
+     "meter": "taweel",
+     "words read only by the diacritizer": 1,
+     "diacritizer readings in the passing reading": 2
+    }
+   ],
+   "stats": {}
+  },
+  "package+endings": {
+   "Ahmed02 taweel": {
+    "pass": 151,
+    "fail": 60,
+    "uncertain": 49
+   },
+   "wrong-meter checks": 1154,
+   "wrong-meter passes": 1,
+   "wrong-meter passes, each": [
+    {
+     "file": "Ahmed 04",
+     "bayt": 47,
+     "meter": "taweel",
+     "words read only by the diacritizer": 1,
+     "diacritizer readings in the passing reading": 2
+    }
+   ],
+   "stats": {
+    "ending variants added": 431
+   }
+  },
+  "package+endings+tanwin": {
+   "Ahmed02 taweel": {
+    "pass": 150,
+    "fail": 60,
+    "uncertain": 50
+   },
+   "wrong-meter checks": 1154,
+   "wrong-meter passes": 2,
+   "wrong-meter passes, each": [
+    {
+     "file": "Ahmed 04",
+     "bayt": 47,
+     "meter": "taweel",
+     "words read only by the diacritizer": 1,
+     "diacritizer readings in the passing reading": 2
+    },
+    {
+     "file": "Ahmed01",
+     "bayt": 54,
+     "meter": "kamil",
+     "words read only by the diacritizer": 1,
+     "diacritizer readings in the passing reading": 2
+    }
+   ],
+   "stats": {
+    "ending variants added": 798
+   }
+  }
+ },
+ "marks": {
+  "poet-marked words": 6347,
+  "CATT agrees with every mark": 4296
+ },
+ "diacritizer_seconds": 15.6,
+ "halves": 1414,
+ "seconds": 74.1
+}
