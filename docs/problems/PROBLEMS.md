@@ -376,4 +376,6 @@ Status:
 
 **Push through.** After the fix, 12 of 12 local notebook runs finished, with no hang. At the old rate of 1 in 4, the chance of 12 clean runs is about 3%. Notebook version 4 carries both changes.
 
+Correction, 23 December 2026, 07:20: the first fix had a Windows fallback that killed only the launcher, and it had never been run on Windows. CI's Windows job caught it at once: the replay blocked for 120 seconds. On Windows, `run_group` now kills the whole process tree (`taskkill /T`), and the final read has its own limit.
+
 **Never again.** `check:rules-replay` runs, through the notebook's own `run_group`, a process that never exits and has a child under it. The call must return within its limit and leave no child running. With the group kill replaced by killing only the launcher, it blocks for 120 seconds and fails. `CLAUDE.md` rule 14 covers the class: every wait has a limit, and reaching it stops everything it started.

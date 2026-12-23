@@ -688,9 +688,12 @@ def run_group(cmd, timeout):
     except subprocess.TimeoutExpired:
         if hasattr(os, "killpg"):
             os.killpg(proc.pid, 9)
-        else:
-            proc.kill()
-        out, err = proc.communicate()
+        else:                                  # Windows has no process groups: kill the process tree
+            subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)], capture_output=True, timeout=30)
+        try:
+            out, err = proc.communicate(timeout=30)   # bounded too: a survivor could hold the pipes open
+        except subprocess.TimeoutExpired:
+            out, err = "", ""
         err = (err or "") + f"\n[timeout after {timeout} s: the process group was killed]"
     return proc.returncode, out, err
 
