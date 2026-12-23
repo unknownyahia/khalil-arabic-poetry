@@ -49,6 +49,7 @@ Status:
 | P-0027 | A half trimmed at both ends got one repair row whose spans covered the whole half | guarded | slice 2's prepare test |
 | P-0028 | Two fixtures said their values were computed, but the scansion segments and rawī answers were typed by hand, and two rule lists broke their own convention | guarded | building the prosodic writer (slice 3) |
 | P-0029 | The verifier was designed and tested only on full, hand-written readings; the real provider's readings leave positions unmarked | guarded | the first run with CAMeL Tools (slice 3b) |
+| P-0030 | The `.gitignore` rule `models/` also hid `configs/models/`, so the model configs would never have been committed | guarded | Claude, checking `git status` after a restart |
 
 ## P-0001: A digest in the design package was typed by hand, not computed
 
@@ -521,3 +522,19 @@ Correction, 23 December 2026, 07:20: the first fix had a Windows fallback that k
 **Push through.** `camel.complete` and `readings.fully_marked` are in place, and 03 §5 describes both. The worked example passes with the real provider. Over the Shawqi files, Ahmed02 under الطويل went from 1 pass, 42 fails and 217 uncertain to 2, 28 and 230 (`docs/measurements/2026-12-23-verifier-shawqi-camel-mle.md`). The verifier is still far from the 0.80 gate; that is open calibration work, not part of this fix. Where else the class could strike: the model runner and the parser will meet real model output in slice 4; the Kaggle notebook already measures real training on the target GPUs.
 
 **Never again.** `tests/verification/test_camel_completion.py` (recorded CAMeL outputs, run on every push; and the worked example with the real provider wherever it is installed) and `tests/verification/test_prosody.py` (the two writer gaps), run by `check:unit-tests`. With the old diphthong rule restored, the prosody test fails (replayed 23 Dec).
+
+## P-0030: The `.gitignore` rule `models/` also hid `configs/models/`, so the model configs would never have been committed
+
+- Status: guarded
+- Found: 23 December 2026, 09:12 (clock), by Claude, checking `git status` after the session's worker restarted
+- Area: `.gitignore`, `configs/models/`
+
+**Identify.** The three model configs written for slice 4b were on disk but missing from `git status`. `git check-ignore -v` named the rule: line 20, `models/`, meant for downloaded model files at the top of the repository, matched any folder called `models`. Committed as it was, the Kaggle run would have failed for want of its model configs, and so would any fresh checkout.
+
+**Diagnose.** An ignore pattern without a leading slash matches at every depth. Nothing checked that the files the platform reads are tracked, so a hidden file is noticed only when someone looks for it. The class: a file the code needs is silently left out of Git.
+
+**Design.** Anchor the rule (`/models/`) and add a check that nothing under the source folders (`configs`, `data`, `src`, `tests`, `tools`, `docs`, `notebooks`, `.github`) is ignored, apart from the intended ignores (Python caches, the figure's preview and font folders). Rejected: anchoring the rule alone, which guards only this instance.
+
+**Push through.** With the anchored rule, the check reports nothing hidden and `git status` lists the model configs.
+
+**Never again.** `check:no-ignored-sources`, run on every push. With the old rule restored, it fails and names all three model configs (replayed 23 Dec).

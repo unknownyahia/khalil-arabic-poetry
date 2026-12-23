@@ -17,7 +17,7 @@ Poetry/
 runs/
 artifacts/
 store/
-models/
+/models/
 *.safetensors
 docs/architecture/source/_preview/
 docs/architecture/source/fonts/

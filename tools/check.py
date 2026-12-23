@@ -244,6 +244,24 @@ def design_copies():
     return not differ, "identical" if not differ else f"differ from docs/design: {differ}"
 
 
+@check("no-ignored-sources", guards=["P-0030"])
+def no_ignored_sources():
+    """Nothing the platform reads is hidden by .gitignore: every file under the source folders is tracked or
+    trackable, apart from the intended ignores (P-0030: `models/` once hid `configs/models/`)."""
+    intended = ("__pycache__/", ".pyc", ".DS_Store", "docs/architecture/source/_preview/", "docs/architecture/source/fonts/",
+                ".pytest_cache/", ".ipynb_checkpoints/")
+    folders = ["configs", "data", "src", "tests", "tools", "docs", "notebooks", ".github"]
+    try:
+        out = subprocess.run(["git", "ls-files", "--others", "--ignored", "--exclude-standard", "--", *folders],
+                             cwd=REPO, capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return None, f"skipped: git is not available ({e})"
+    if out.returncode != 0:
+        return None, f"skipped: not a git checkout ({out.stderr.strip()[:80]})"
+    hidden = [p for p in out.stdout.splitlines() if p and not any(m in p for m in intended)]
+    return not hidden, "none hidden" if not hidden else f"ignored by .gitignore: {hidden[:8]}"
+
+
 @check("unit-tests", guards=["P-0022", "P-0023", "P-0025", "P-0026", "P-0027", "P-0028", "P-0029"])
 def unit_tests():
     """The package's tests (python -m pytest): contracts, generation, evaluation, states and CLI."""

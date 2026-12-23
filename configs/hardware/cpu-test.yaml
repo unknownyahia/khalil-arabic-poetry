@@ -1,0 +1,6 @@
+# Tests and small local runs on a CPU (08 §4). Execution-only values.
+device: cpu
+dtype: float32
+generator_time_ms: 600000
+deadline_ms: 900000
+store_root: store

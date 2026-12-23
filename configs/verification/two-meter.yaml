@@ -1,0 +1,12 @@
+# The verifier profile (08 §4). DRAFT: the rules await the prosodist's sign-off (03 §1) and the provider is not yet
+# chosen on calibration data (03 §5); CAMeL Tools MLE is the first candidate measured (P-0029).
+schema_version: 1
+ruleset: {path: src/arabic_poetry/rules/meters.draft.yaml}
+decision_rule: unanimous_plausible_readings_v1
+parser: bayt_lines_v1
+provider: {kind: camel_mle, model: calima-msa-r13, package_version: 1.6.0}
+search: {window_per_token: 4, retrieval_bound: 32, paths_per_half: 16}
+spelling_map: spelling-map-v1
+vocalization_cutoffs: {unvocalized_below: 0.05, full_from: 0.30}
+subject_ranker: configs/models/multilingual-e5-small-fixed.yaml
+copy_policy: null

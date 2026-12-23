@@ -1,0 +1,18 @@
+# 08 §4. Snapshot pinned on 22 Dec 2026 (docs/measurements/2026-12-22-kaggle-t4x2-smoke.md). The loader refuses
+# a file whose digest differs.
+schema_version: 1
+model_id: qwen3-17b-base
+hf_repo: Qwen/Qwen3-1.7B-Base
+revision: ea980cb0a6c2ae4b936e82123acc929f1cec04c1
+files:
+  - {path: model.safetensors, sha256: 6df85b39330e5a425ee36253d0f894e4387e4f0a15b9c53cb467d668e6b3a841}
+  - {path: tokenizer.json, sha256: c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539}
+  - {path: config.json, sha256: 1bb33a92c3548fbc68b889b490e810440435253598835bd71dff0396060c12db}
+loader: AutoModelForCausalLM
+trust_remote_code: false
+tokenizer: {revision: ea980cb0a6c2ae4b936e82123acc929f1cec04c1, add_special_tokens: false, eos_ids: [151643], pad_id: 151643}
+precision: bfloat16
+max_context: 32768          # the model's own limit (config.json, read 23 Dec); the approved context is still to decide
+adapter: null
+license_decision_ref: "875c4f541dc80499767e1a4b7888399ed1fcce7778ec0287eae977b17c197333"   # sha256 of docs/decisions/D-0028-model-and-data-licenses.md as written on 23 Dec
+prompt_adapter: arabic_zero_shot_v1

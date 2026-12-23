@@ -30,7 +30,7 @@ Implements DES §12, §15 and §19. Schemas: `request`, `request-manifest-row`, 
 | `evaluate audit` | `--run --protocol --training-index --reference-index` | index roles or split digests wrong |
 | `report` | `--run --out` | scoring revision missing |
 
-`generate` writes `schedule.jsonl`, `pools/`, assessments and `selections/<arm>.jsonl` through the same selection library `select` uses. `select --replay` uses recorded timing; a selector without recorded timing is published as `timing.source: content_diagnostic`.
+`generate` writes `schedule.jsonl`, `pools/`, assessments and `selections/<arm>.jsonl` through the same selection library `select` uses. Purposes and the request splits they run: `readiness`, `vocalization_survey`, `benchmark` and `latency_profile` run `dev`; `feasibility` runs `pilot`; `fallback` runs `fallback`; `remedy` runs `remedy1`–`remedy3`; `bridge` runs `bridge`; `final` runs `final`; `count_control_diagnostic` runs `dev` or `pilot` (written down in slice 4b). `select --replay` uses recorded timing; a selector without recorded timing is published as `timing.source: content_diagnostic`.
 
 ## 3. Request validation
 

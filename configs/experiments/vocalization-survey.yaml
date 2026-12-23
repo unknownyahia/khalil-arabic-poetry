@@ -1,0 +1,24 @@
+# The unscored vocalization survey (05 §1, DES §7): the eight readiness requests, four draws each, with the
+# planned prompt, boundary and decoding. Run once per pilot checkpoint: this file for Qwen3-0.6B; set
+# models.initial to configs/models/qwen3-17b-base.yaml for the fallback. The seeds are development seeds for this
+# survey only; the pilot's seeds are recorded at pilot freeze.
+schema_version: 1
+purpose: vocalization_survey
+models: {initial: configs/models/qwen3-06b-base.yaml}
+generation:
+  slots: 4
+  max_prompt_tokens: 256
+  max_new_tokens_per_slot: 384
+  max_new_tokens_total: 1536
+  line_guard_offset: 0
+  stop_policy: requested_lines_blank_eos_v2
+  prompt_profile: arabic_zero_shot_v1
+  sampling: {kind: top_p, temperature: 0.8, top_p: 0.95, top_k: 0, repetition_penalty: 1.0}
+selection:
+  arms: [single_draw, likelihood, verified]
+  verifier_profile: configs/verification/two-meter.yaml
+  subject_ranker: configs/models/multilingual-e5-small-fixed.yaml
+  copy_policy: null
+budget_profile: configs/hardware/kaggle-t4x2.yaml
+evidence_profile: none
+seeds: {experiment_seed: 1, protocol_seed: 1}

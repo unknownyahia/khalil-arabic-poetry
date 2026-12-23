@@ -34,13 +34,19 @@ def tiny():
     return model, tokenizer
 
 
-def _script(tokenizer, text, eos=True):
-    """Force this output through prefix_allowed_tokens_fn: the test seam for scripted slots."""
+def _script(tokenizer, text, eos=True, prompt_len=None):
+    """Force this output through prefix_allowed_tokens_fn: the test seam for scripted slots. Each generate call
+    starts with the input no longer than the last one seen, which gives the prompt length of every slot."""
     ids = tokenizer(text, add_special_tokens=False)["input_ids"] + ([tokenizer.eos_token_id] if eos else [])
 
     def allowed(batch_id, input_ids):
-        k = input_ids.shape[-1] - allowed.prompt_len
+        n = input_ids.shape[-1]
+        if allowed.last is None or n <= allowed.last:
+            allowed.prompt_len = n
+        allowed.last = n
+        k = n - allowed.prompt_len
         return [ids[k]] if k < len(ids) else [tokenizer.eos_token_id]
+    allowed.prompt_len, allowed.last = prompt_len, None
     return allowed
 
 
@@ -48,7 +54,6 @@ def _pool(tmp_path, model, tokenizer, k=2, script=None, budgets=BUDGETS, n=1, cl
     prompt = "اكتب\n"
     kwargs = {}
     if script is not None:
-        script.prompt_len = len(tokenizer(prompt, add_special_tokens=False)["input_ids"])
         kwargs["prefix_allowed_tokens_fn"] = script
     extra = {"clock": clock} if clock else {}
     return W.generate_pool(model, tokenizer, prompt, request_id="pilot-0001", replicate=0, k=k, experiment_seed=7,

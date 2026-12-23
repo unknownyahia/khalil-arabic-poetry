@@ -20,8 +20,8 @@ Khalīl is a research platform for controllable classical Arabic poetry. A reque
 | `docs/PRIOR_ART.md` | Existing papers, code and data, and what was adopted or skipped |
 | `docs/reviews/` | Dated reviews of the whole project against the principles |
 | `src/arabic_poetry/` | The platform's package. Slice 1: contracts, records, artifacts, requests, prompts, output boundary, parser, selectors, attempt inclusion, scores, statistics, state tables and the CLI. Slice 2: the data pipeline (`data prepare`, `split`, `index`, `takedown`) with run records. Slice 3: the formal verifier (prosodic writing, meter and rawī checks, readings, qualification gates) |
-| `configs/data/` | The matching profile (`matching.yaml`) and the split settings (`split.yaml`). The split seed and the holdout poets are still to be decided, so `data split` refuses the repo's config for now |
-| `data/` | The source registry (`sources.yaml`: the Shawqi files, every permission `pending`) and the poet alias table |
+| `configs/` | `data/`: matching profile and split settings (the split seed and holdout poets are still to decide, so `data split` refuses the repo's config). `models/`: the pinned generators and the E5 ranker. `experiments/`: the vocalization survey. `verification/`: the draft verifier profile. `hardware/`: Kaggle T4×2 and CPU test profiles |
+| `data/` | The source registry (`sources.yaml`: the Shawqi files, every permission `pending`), the poet alias table, and `requests/readiness.jsonl` (eight development requests written for the project) |
 | `tests/` | The package's tests, driven by the design fixtures (`tests/fixtures/` is a byte-identical copy) |
 | `tools/check.py` | Runs every check, the package tests included. CI runs it on every push (`.github/workflows/checks.yml`) |
 | `CLAUDE.md`, `AGENTS.md` | Working rules for people and agents |

@@ -1,0 +1,9 @@
+# Kaggle GPU T4 x2 (08 §4). Execution-only values; they never enter the experiment fingerprint. T4 has no bfloat16
+# tensor cores, so inference runs in float16 (the smoke test trained with float16 autocast, D-0010).
+# The time budgets are starting values for development runs; readiness measures the real ones.
+device: cuda
+dtype: float16
+memory_capacity_bytes: 16106127360
+generator_time_ms: 600000
+deadline_ms: 900000
+store_root: /kaggle/working/store
