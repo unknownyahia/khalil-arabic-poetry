@@ -121,7 +121,9 @@ if not LOCAL_TEST:
                     "referencing==0.37.0", "PyYAML==6.0.3", "filelock==4.7.0"], check=True, timeout=600)
     sys.path.insert(0, DEPS)
 import jsonschema, referencing, yaml, filelock
-REPORT["dependencies"] = {"jsonschema": jsonschema.__version__ if hasattr(jsonschema, "__version__") else "?",
+from importlib.metadata import version
+REPORT["dependencies"] = {"versions": {n: version(n) for n in ("jsonschema", "referencing", "PyYAML", "filelock")},
+                          "from_target": {m.__name__: m.__file__.startswith(DEPS) for m in (jsonschema, referencing, yaml, filelock)},
                           "target": DEPS if not LOCAL_TEST else None}
 ''', needs=["environment"])
 
