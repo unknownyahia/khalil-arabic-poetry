@@ -59,7 +59,7 @@ configs/
   evaluation/    fixture.yaml  pilot-audit.yaml  pilot.yaml  final.yaml
   data/          normalization.yaml  split.yaml  matching.yaml  subjects.yaml
   training/      anchor-lora.yaml
-  hardware/      cpu-test.yaml  xpu-windows.yaml  pilot-reference.yaml  accelerator-study.yaml
+  hardware/      cpu-test.yaml  xpu-windows.yaml  kaggle-t4x2.yaml  pilot-reference.yaml  accelerator-study.yaml
 ```
 
 Authoring YAML may use paths. Before a work item starts, the loader writes `resolved_config.json`: every path replaced by `{"path": ..., "sha256": ...}`, every default filled in, each dependency set exactly once. Experiment fingerprint:
@@ -81,8 +81,8 @@ models: {initial: configs/models/qwen3-06b-base.yaml, fallback: configs/models/q
 generation:
   slots: 4
   max_prompt_tokens: 256
-  max_new_tokens_per_slot: 256
-  max_new_tokens_total: 1024
+  max_new_tokens_per_slot: 384
+  max_new_tokens_total: 1536
   line_guard_offset: 0
   stop_policy: requested_lines_blank_eos_v2
   prompt_profile: arabic_zero_shot_v1
@@ -97,17 +97,19 @@ evidence_profile: configs/evaluation/pilot-audit.yaml   # audit samples and seed
 seeds: {experiment_seed: <recorded at pilot freeze>, protocol_seed: <recorded at pilot freeze>}
 ```
 
-Model (`model-config`; hashes are filled when the snapshot is pinned):
+Model (`model-config`; snapshot pinned 22 December 2026, `docs/measurements/2026-12-22-kaggle-t4x2-smoke.md`):
 
 ```yaml
 schema_version: 1
 model_id: qwen3-06b-base
 hf_repo: Qwen/Qwen3-0.6B-Base
-revision: <40-hex commit>
-files: [{path: model.safetensors, sha256: <hex>}, {path: tokenizer.json, sha256: <hex>}, {path: config.json, sha256: <hex>}]
+revision: da87bfb608c14b7cf20ba1ce41287e8de496c0cd
+files: [{path: model.safetensors, sha256: cd2a512003e2f9f3cd3c32a9c3573f820bb28c940f73c57b1ddaa983d9223eba},
+        {path: tokenizer.json, sha256: c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539},
+        {path: config.json, sha256: 504a6b58c4271583724e66584b6b7698aea18450209df6b2f7582df0e89cee59}]
 loader: AutoModelForCausalLM
 trust_remote_code: false
-tokenizer: {revision: <40-hex commit>, add_special_tokens: <verified at load>, eos_ids: [<from config>], pad_id: <from config>}
+tokenizer: {revision: da87bfb608c14b7cf20ba1ce41287e8de496c0cd, add_special_tokens: false, eos_ids: [151643], pad_id: 151643}   # no BOS; true and false give the same prompt IDs
 precision: bfloat16
 max_context: <approved context>
 adapter: null
@@ -160,7 +162,8 @@ Routes: `GET /v1/profiles`, `POST /v1/generate`, `GET /v1/requests/{request_id}`
 | --- | --- |
 | `cpu-test` | All contract tests, fixtures, tiny random model. Runs in CI. |
 | `xpu-windows` | The project laptop: Windows 11, Intel Core Ultra 7 155H, Intel Arc graphics through PyTorch's `xpu` device, 16 GB shared memory. Development, the pilot and small LoRA runs, after the device qualifies. Confirm first that CAMeL Tools and every pinned package install here. |
+| `kaggle-t4x2` | Kaggle Notebooks: two NVIDIA T4 GPUs (16 GB each, no native bf16) through CUDA, with a weekly GPU quota (about 30 hours in December 2026). A session ends after at most 12 hours, and only `/kaggle/working` (20 GB) survives it. Development, the pilot and Qwen3-0.6B LoRA runs: about 2,000 tokens/s per T4, microbatch 4 up to 384 tokens. Qwen3-1.7B fits only at microbatch 1 (about 1,000 tokens/s), so its larger runs belong to `accelerator-study`. Both T4s together measured 1.86 times one T4, but 07 trains on one GPU until it has a data-parallel section. fp16 precision (07 §4). Remove the image's `torchao` before importing PEFT. Checkpoint often enough that a lost session costs less than an hour, and resume in the next session (07 §7). Install the profile lockfile at session start and record the image and `pip freeze` digest in `environment.json`. Corpus files go in only as a private Kaggle dataset. Qualify the device first with `notebooks/kaggle_t4x2_smoke_test.ipynb`; results in `docs/measurements/`. |
 | `accelerator-study` | Principal training and inference. |
 | `keras-legacy` | Historical replay only. |
 
-One lockfile per profile with exact versions and hashes, a CPython minor supported by the pinned frameworks, and local model snapshots. The resolved lockfile digest is part of the environment identity.
+One lockfile per profile with exact versions and hashes, a CPython minor supported by the pinned frameworks, and local model snapshots. The resolved lockfile digest is part of the environment identity. A profile's precision overrides the model config's `precision` on that profile and is part of the environment identity too.

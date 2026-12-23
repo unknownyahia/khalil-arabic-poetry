@@ -11,6 +11,8 @@ Khalīl is a research platform for controllable classical Arabic poetry. A reque
 | `docs/ARABIC_POETRY_EXISTING_DESIGN.md` | As-built design of the original notebooks |
 | `docs/design/` | Detailed design: specs, JSON Schemas, test fixtures, parameter register |
 | `docs/architecture/` | Architecture figure (PNG, PDF, SVG) and its source |
+| `notebooks/kaggle_t4x2_smoke_test.ipynb` | Device check for the `kaggle-t4x2` profile: GPUs, model digests, fp16 training, speed, resume test |
+| `docs/measurements/` | Device test results, starting with the Kaggle T4×2 smoke test of 22 December 2026 |
 
 ## Kept out of Git
 

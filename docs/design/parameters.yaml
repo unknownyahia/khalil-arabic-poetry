@@ -23,8 +23,8 @@ generation:
   k_remedy:                  {value: 8, status: fixed, where: 06 §4, note: "first remedy, if funded"}
   k_study:                   {value: null, status: decide, freeze: bridge_frozen, where: 06 §4}
   max_prompt_tokens:         {value: 256, unit: tokens, status: starting, freeze: pilot_frozen, where: 02 §1}
-  max_new_tokens_per_slot:   {value: 256, unit: tokens, status: starting, freeze: pilot_frozen, where: 02 §2}
-  max_new_tokens_total:      {value: 1024, unit: tokens, status: starting, freeze: pilot_frozen, where: 02 §2, note: "2048 at K=8"}
+  max_new_tokens_per_slot:   {value: 384, unit: tokens, status: starting, freeze: pilot_frozen, where: 02 §2, note: "was 256; 4 fully vocalized bayts are 307 Qwen3 tokens (docs/measurements/2026-12-22-kaggle-t4x2-smoke.md)"}
+  max_new_tokens_total:      {value: 1536, unit: tokens, status: starting, freeze: pilot_frozen, where: 02 §2, note: "was 1024; 3072 at K=8"}
   temperature:               {value: 0.8, status: starting, freeze: pilot_frozen, where: 02 §2}
   top_p:                     {value: 0.95, status: starting, freeze: pilot_frozen, where: 02 §2}
   top_k:                     {value: 0, status: fixed, where: 02 §2}
@@ -117,14 +117,15 @@ training:
   warmup_share:              {value: 0.03, status: starting, freeze: training_preflight, where: 07 §4}
   min_lr_share:              {value: 0.10, status: starting, freeze: training_preflight, where: 07 §4}
   max_grad_norm:             {value: 1.0, status: starting, freeze: training_preflight, where: 07 §4}
-  microbatch_size:           {value: null, status: measure, freeze: training_preflight, where: 07 §3}
+  microbatch_size:           {value: null, status: measure, freeze: training_preflight, where: 07 §3, note: "per profile; kaggle-t4x2: Qwen3-0.6B 4 while the longest example is at most 384 tokens, else 2; Qwen3-1.7B 1 (docs/measurements/2026-12-22-kaggle-t4x2-smoke.md)"}
   grad_accum:                {value: null, status: measure, freeze: training_preflight, where: 07 §3}
-  max_train_context:         {value: null, unit: tokens, status: measure, freeze: training_preflight, where: 07 §1}
+  max_train_context:         {value: 512, unit: tokens, status: starting, freeze: training_preflight, where: 07 §1, note: "longest example is 381 tokens: prompt 73 + 4 fully vocalized bayts 307 + EOS"}
   validate_every:            {value: null, unit: updates, status: decide, freeze: training_preflight, where: 07 §5}
   patience:                  {value: 3, unit: validations, status: starting, freeze: training_preflight, where: 07 §5}
   checkpoint_every:          {value: null, unit: updates, status: decide, freeze: training_preflight, where: 07 §6}
   training_seeds:            {value: 3, status: decide, freeze: training_preflight, where: 07 §4, note: "when resourced"}
   resume_tolerance_cpu:      {value: 1.0e-6, status: fixed, where: 07 §7}
+  resume_tolerance_kaggle_t4x2: {value: 3.0e-3, status: fixed, where: 07 §7, note: "10x the larger noise floor of two identical 20-update runs (2.3e-4, 2.8e-4), measured 22 Dec 2026; the CPU test stays the exact check"}
 
 evaluation:
   literary_raters:           {value: 3, status: fixed, where: 05 §4, note: "plus 1 reserve"}

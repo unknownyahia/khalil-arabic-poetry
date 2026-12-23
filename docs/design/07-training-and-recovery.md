@@ -75,7 +75,7 @@ def window_step(microbatches):          # one optimizer update
 | Optimizer | AdamW, lr 1e-4, betas (0.9, 0.999), eps 1e-8, weight decay 0.0 |
 | Schedule | linear warm-up over 3% of updates, then cosine to 10% of peak |
 | Clipping | max grad norm 1.0 |
-| Precision | the qualified device profile (bf16 on a supporting accelerator, fp32 on CPU). A device without native FP64, such as Intel Arc graphics, trains without GradScaler; bf16 does not need it |
+| Precision | the qualified device profile: bf16 autocast on an accelerator with native bf16; on one without it (the T4s of `kaggle-t4x2`), fp16 autocast over fp32 base weights, with fp32 LoRA weights, fp32 optimizer state and a GradScaler; fp32 on CPU. A device without native FP64, such as Intel Arc graphics, trains without GradScaler; bf16 does not need it. Log every skipped fp16 update; a loss scale below 1 stops the run (exit 3) |
 | Seeds | three training seeds when resourced |
 
 ## 5. Validation and selection
