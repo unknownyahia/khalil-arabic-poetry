@@ -18,6 +18,8 @@ The project needed a short name for the repository, the documents and the comman
 
 The project is Khalīl. The repository is `unknownyahia/khalil`. The Python package and command keep their descriptive names (`arabic_poetry`, `arabic-poetry`).
 
+Amended 23 December 2026: the repository is `unknownyahia/khalil`, because the GitHub account was renamed; Yahia confirmed the name at 13:17 (H-003 in `docs/handoffs/README.md`).
+
 ## Why
 
 Al-Khalīl ibn Aḥmad al-Farāhīdī systematized Arabic prosody (ʿarūḍ). Checking meter is the core of this platform, so the name says what the project is about. It is short, easy to say, and an ASCII spelling (`khalil`) works for paths.

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Khalīl — prosody rules for review and sign-off</title>
+<style>
+@page { size: A4; margin: 16mm 15mm; }
+body { font-family: "Amiri", "Noto Naskh Arabic", "Geeza Pro", "Traditional Arabic", "Times New Roman", serif;
+       font-size: 11.5pt; line-height: 1.45; color: #111; max-width: 190mm; margin: 0 auto; }
+h1 { font-size: 20pt; margin: 0 0 4pt; } h2 { font-size: 15pt; margin: 18pt 0 6pt; border-bottom: 1px solid #999; }
+h3 { font-size: 12.5pt; margin: 12pt 0 4pt; }
+.ar { font-family: "Amiri", "Noto Naskh Arabic", "Geeza Pro", "Traditional Arabic", serif; font-size: 12.5pt; }
+p.ar, li.ar, div.ar { text-align: right; background: #f6f6f2; padding: 2pt 6pt; margin: 2pt 0 8pt; }
+code { font-family: "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 9.5pt; }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 10pt; page-break-inside: auto; }
+tr { page-break-inside: avoid; }
+th, td { border: 1px solid #aaa; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+th { background: #eee; } td.ar { text-align: right; }
+.page { break-before: page; }
+pre { font-family: "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 8.5pt; white-space: pre-wrap;
+      border: 1px solid #ccc; padding: 6pt; direction: ltr; }
+.box { display: inline-block; width: 9pt; height: 9pt; border: 1px solid #333; margin: 0 4pt; vertical-align: middle; }
+.line { display: inline-block; min-width: 120mm; border-bottom: 1px solid #333; }
+.sums code { word-break: break-all; font-size: 8pt; }
+</style></head><body>
+<h1>Khalīl — prosody rules for review and sign-off</h1>
+<h1 class="ar" dir="rtl" lang="ar">خليل — مراجعة قواعد العَروض واعتمادها</h1>
+<div class="ar" dir="rtl" lang="ar">خليل منصّةٌ بحثية تولّد قصائد عربية عمودية على بحرٍ وحرفِ رويٍّ يطلبهما المستخدم، ثم تفحصها آليًّا: هل جاءت على البحر المطلوب؟ وهل التزمت الرويّ؟ ويبدأ المشروع ببحرين هما الطويل والكامل، وبثمانية أحرف رويّ: ب د ر س ع ل م ن.</div>
+<div class="ar" dir="rtl" lang="ar">المدقّق العروضيّ الآليّ يعمل بقواعد مكتوبة. وقبل أن نختبره على أبياتٍ يحكم عليها قرّاءٌ مختصّون، يجب أن يراجع هذه القواعدَ عارفٌ بالعروض ويعتمدها، حتى يكون ما يفحصه البرنامج هو ما يعرفه أهل الصنعة. وقد جرّبناه على قصيدةٍ من الطويل لشوقي، فتوقّف في أكثر أبياتها ولم يجزم بها؛ ومراجعتك أول خطوةٍ في إصلاح ذلك.</div>
+<div class="ar" dir="rtl" lang="ar">المطلوب أن تنظر في أربعة أمور، وتكتب رأيك في كلٍّ منها:</div>
+<div class="ar" dir="rtl" lang="ar"><bdi dir="ltr">1</bdi>. التفاعيل وزحافاتها وعللها، وأعاريض البحرين وأضربها (القسم <bdi dir="ltr">2</bdi>).</div>
+<div class="ar" dir="rtl" lang="ar"><bdi dir="ltr">2</bdi>. اثنتا عشرة قاعدة للكتابة العروضية، <bdi dir="ltr">PW01–PW12</bdi> (القسم <bdi dir="ltr">3</bdi>).</div>
+<div class="ar" dir="rtl" lang="ar"><bdi dir="ltr">3</bdi>. تسع قواعد لتعيين حرف الرويّ، <bdi dir="ltr">RW01–RW09</bdi> (القسم <bdi dir="ltr">4</bdi>).</div>
+<div class="ar" dir="rtl" lang="ar"><bdi dir="ltr">4</bdi>. تعليمات القرّاء الذين سيحكمون على الأبيات (القسم <bdi dir="ltr">5</bdi>).</div>
+<div class="ar" dir="rtl" lang="ar">وفي القسم <bdi dir="ltr">6</bdi> أسئلةٌ محدّدة (<bdi dir="ltr">9</bdi>) تحتاج إلى قرارك، وفي القسم <bdi dir="ltr">7</bdi> ورقة الاعتماد، وفي الملحق ملف القواعد كما يقرؤه البرنامج.</div>
+<div class="ar" dir="rtl" lang="ar">ملاحظات: النصّ الإنجليزي هو المرجع، وبجانبه ترجمةٌ عربية للتيسير، فإن وجدت بينهما اختلافًا فنبّه إليه. واكتب التعديل كما تراه صوابًا: قاعدةً بديلة، أو استثناءً، أو بيتًا شاهدًا؛ وكلّ تعديلٍ يُنفَّذ في البرنامج ثم يُعرض عليك من جديد. ومن يعتمد القواعد لا يكون بعد ذلك من قرّاء التأهيل ولا الحَكَم بينهم، حفاظًا على استقلال التقييم. والوقت المتوقّع نحو ساعتين بتقديرنا.</div>
+<p>Khalīl is a research platform that generates classical Arabic poems in a meter and rawī the user asks for, then checks them automatically. It starts with two meters, al-ṭawīl and al-kāmil, and eight rawī letters (<bdi dir="rtl" lang="ar">ب د ر س ع ل م ن</bdi>).</p>
+<p>The automatic checker follows written rules. Before it is tested on verse judged by expert readers, a prosodist must review and sign off those rules (03 §1). Tried on a ṭawīl poem by Shawqi, the checker left most bayts undecided; this review is the first step in fixing that.</p>
+<p>Please review the four items in section 1, answer the questions in section 6 (9) and fill in the sign-off sheet in section 7. The English text is the reference; the Arabic beside it is an aid. Whoever signs off the rules cannot later be a qualification reader or adjudicator. Expected time: about two hours (our estimate).</p>
+<h2>Contents</h2><ol><li>What the sign-off covers — <bdi class="ar" dir="rtl" lang="ar">ما الذي يُعتمد</bdi> (03 §1)</li><li>The two meters — <bdi class="ar" dir="rtl" lang="ar">البحران</bdi> (rules/meters.draft.yaml)</li><li>Prosodic writing, PW01–PW12 — <bdi class="ar" dir="rtl" lang="ar">الكتابة العروضية</bdi> (03 §4)</li><li>Rawī, RW01–RW09 — <bdi class="ar" dir="rtl" lang="ar">حرف الرويّ</bdi> (03 §9)</li><li>Prosody reader instructions — <bdi class="ar" dir="rtl" lang="ar">تعليمات القرّاء</bdi> (05 §2)</li><li>Questions that need your decision — <bdi class="ar" dir="rtl" lang="ar">أسئلة تحتاج قرارك</bdi></li><li>Sign-off sheet — <bdi class="ar" dir="rtl" lang="ar">ورقة الاعتماد</bdi></li><li>Appendix: the rule file as the code reads it — <bdi class="ar" dir="rtl" lang="ar">ملحق: ملف القواعد</bdi></li></ol>
+<h2>1. What the sign-off covers <bdi class="ar" dir="rtl" lang="ar">ما الذي يُعتمد</bdi> <small>(03 §1)</small></h2>
+<p>Everything marked <strong>DRAFT</strong> here encodes classical prosody as commonly taught, so that code and tests can be written now. Before qualification a prosodist who is <strong>not</strong> a qualification reader or adjudicator signs off, in one dated record:</p><p class="ar" dir="rtl" lang="ar">كلّ ما وُسم هنا بـ«مسودة» يصوغ العروض كما يُدرَّس عادةً، حتى تُكتب الشيفرة والاختبارات الآن. وقبل التأهيل يعتمد عروضيٌّ ليس من قرّاء التأهيل ولا الحَكَم بينهم، في سجلٍّ واحدٍ مؤرَّخ، ما يلي:</p>
+<table class="pairs"><tr><th></th><th>English (reference)</th><th>بالعربية (للتيسير)</th></tr>
+<tr><td>1</td><td>every foot, variation and (ʿarūḍ, ḍarb) family in <code>rules/meters.draft.yaml</code>, including its <code>confirm:</code> items;</td><td class="ar" dir="rtl" lang="ar"><bdi dir="rtl" lang="ar">كلّ تفعيلةٍ وزحافٍ وعلّة، وكلّ زوجٍ من العروض والضرب في ملف القواعد</bdi> <code>rules/meters.draft.yaml</code><bdi dir="rtl" lang="ar">، ومنها البنود الموسومة</bdi> <code>confirm:</code> (<bdi dir="rtl" lang="ar">تأكيد مطلوب</bdi>)<bdi dir="rtl" lang="ar">؛</bdi></td></tr>
+<tr><td>2</td><td>prosodic-writing rules PW01–PW12 (§4), especially PW03 at the start of the ʿajuz, PW08 and PW09 at the end of the ṣadr;</td><td class="ar" dir="rtl" lang="ar"><bdi dir="rtl" lang="ar">قواعد الكتابة العروضية</bdi> PW01–PW12 (§4)<bdi dir="rtl" lang="ar">، ولا سيّما</bdi> PW03 <bdi dir="rtl" lang="ar">في أول العجز، و</bdi>PW08 <bdi dir="rtl" lang="ar">و</bdi>PW09 <bdi dir="rtl" lang="ar">في آخر الصدر؛</bdi></td></tr>
+<tr><td>3</td><td>rawī rules RW01–RW09 (§9), especially RW07 and RW08;</td><td class="ar" dir="rtl" lang="ar"><bdi dir="rtl" lang="ar">قواعد الرويّ</bdi> RW01–RW09 (§9)<bdi dir="rtl" lang="ar">، ولا سيّما</bdi> RW07 <bdi dir="rtl" lang="ar">و</bdi>RW08<bdi dir="rtl" lang="ar">؛</bdi></td></tr>
+<tr><td>4</td><td>the expert labeling instructions (05 §2), so readers and checker share one construct.</td><td class="ar" dir="rtl" lang="ar"><bdi dir="rtl" lang="ar">تعليمات القرّاء المختصّين</bdi> (05 §2)<bdi dir="rtl" lang="ar">، حتى يحكم القرّاء والمدقّق الآليّ بمفهومٍ واحد</bdi>.</td></tr>
+</table>
+<p>After sign-off the file is renamed <code>rules/meters.yaml</code>, its status becomes <code>signed_off</code>, and <code>meter_dictionary.json</code> is regenerated. The worked examples in this package are rule-author material and stay out of qualification clusters.</p><p class="ar" dir="rtl" lang="ar">بعد الاعتماد يُغيَّر اسم الملف إلى <code><bdi dir="ltr">rules/meters.yaml</bdi></code> وتصبح حالته <code><bdi dir="ltr">signed_off</bdi></code> (معتمد)، ويُعاد توليد <code><bdi dir="ltr">meter_dictionary.json</bdi></code>. والأمثلة المشروحة في وثائق التصميم من مادّة كاتب القواعد، فلا تدخل في أبيات التأهيل.</p>
+<h2 class="page">2. The two meters <bdi class="ar" dir="rtl" lang="ar">البحران: التفاعيل والأعاريض والأضرب</bdi> <small>(rules/meters.draft.yaml)</small></h2>
+<p>Notation: <code>1</code> is a mutaḥarrik letter and <code>0</code> a sākin letter in prosodic writing; the leftmost digit is the first letter of the foot.</p>
+<p class="ar" dir="rtl" lang="ar">الأنماط: ١ للحرف المتحرّك و٠ للساكن في الكتابة العروضية، وأول رقمٍ من اليسار هو أول حرفٍ في التفعيلة؛ فـ«فعولن» = <bdi dir="ltr">11010</bdi>.</p>
+<p>Rule set <code>classical-two-meter</code>, revision <code>draft-1</code>, status <code>draft_requires_prosodist_signoff</code>, taḍwīr supported: <code>false</code>.</p>
+<h3>Feet <bdi class="ar" dir="rtl" lang="ar">التفاعيل</bdi></h3>
+<table><tr><th>ID</th><th>Foot</th><th>Pattern</th><th>Derived from</th><th>Variation</th></tr>
+<tr><td><code>faulun</code></td><td class="ar" dir="rtl" lang="ar">فعولن</td><td><code>11010</code></td><td>—</td><td>—</td></tr>
+<tr><td><code>faulu</code></td><td class="ar" dir="rtl" lang="ar">فعولُ</td><td><code>1101</code></td><td><bdi class="ar" dir="rtl" lang="ar">فعولن</bdi> <code>11010</code></td><td>qabd (<bdi class="ar" dir="rtl" lang="ar">قبض</bdi>)</td></tr>
+<tr><td><code>mafailun</code></td><td class="ar" dir="rtl" lang="ar">مفاعيلن</td><td><code>1101010</code></td><td>—</td><td>—</td></tr>
+<tr><td><code>mafailun_q</code></td><td class="ar" dir="rtl" lang="ar">مفاعِلن</td><td><code>110110</code></td><td><bdi class="ar" dir="rtl" lang="ar">مفاعيلن</bdi> <code>1101010</code></td><td>qabd (<bdi class="ar" dir="rtl" lang="ar">قبض</bdi>)</td></tr>
+<tr><td><code>mafailu_k</code></td><td class="ar" dir="rtl" lang="ar">مفاعيلُ</td><td><code>110101</code></td><td><bdi class="ar" dir="rtl" lang="ar">مفاعيلن</bdi> <code>1101010</code></td><td>kaff (<bdi class="ar" dir="rtl" lang="ar">كفّ</bdi>)</td></tr>
+<tr><td><code>faulun_h</code></td><td class="ar" dir="rtl" lang="ar">فعولن (مفاعي)</td><td><code>11010</code></td><td><bdi class="ar" dir="rtl" lang="ar">مفاعيلن</bdi> <code>1101010</code></td><td>hadhf (<bdi class="ar" dir="rtl" lang="ar">حذف</bdi>)</td></tr>
+<tr><td><code>mutafailun</code></td><td class="ar" dir="rtl" lang="ar">متَفاعلن</td><td><code>1110110</code></td><td>—</td><td>—</td></tr>
+<tr><td><code>mutfailun</code></td><td class="ar" dir="rtl" lang="ar">متْفاعلن</td><td><code>1010110</code></td><td><bdi class="ar" dir="rtl" lang="ar">متَفاعلن</bdi> <code>1110110</code></td><td>idmar (<bdi class="ar" dir="rtl" lang="ar">إضمار</bdi>)</td></tr>
+<tr><td><code>mutafail</code></td><td class="ar" dir="rtl" lang="ar">متَفاعلْ (فعِلاتن)</td><td><code>111010</code></td><td><bdi class="ar" dir="rtl" lang="ar">متَفاعلن</bdi> <code>1110110</code></td><td>qat (<bdi class="ar" dir="rtl" lang="ar">قطع</bdi>)</td></tr>
+<tr><td><code>mutfail</code></td><td class="ar" dir="rtl" lang="ar">متْفاعلْ (مفعولن)</td><td><code>101010</code></td><td><bdi class="ar" dir="rtl" lang="ar">متَفاعلن</bdi> <code>1110110</code></td><td>idmar (<bdi class="ar" dir="rtl" lang="ar">إضمار</bdi>) + qat (<bdi class="ar" dir="rtl" lang="ar">قطع</bdi>)</td></tr>
+<tr><td><code>mutafa</code></td><td class="ar" dir="rtl" lang="ar">متَفا (فعِلن)</td><td><code>1110</code></td><td><bdi class="ar" dir="rtl" lang="ar">متَفاعلن</bdi> <code>1110110</code></td><td>hadhadh (<bdi class="ar" dir="rtl" lang="ar">حذذ</bdi>)</td></tr>
+<tr><td><code>mutfa</code></td><td class="ar" dir="rtl" lang="ar">متْفا (فعْلن)</td><td><code>1010</code></td><td><bdi class="ar" dir="rtl" lang="ar">متَفاعلن</bdi> <code>1110110</code></td><td>idmar (<bdi class="ar" dir="rtl" lang="ar">إضمار</bdi>) + hadhadh (<bdi class="ar" dir="rtl" lang="ar">حذذ</bdi>)</td></tr>
+</table>
+<h3>taweel <bdi class="ar" dir="rtl" lang="ar">الطويل</bdi> — form full (<bdi class="ar" dir="rtl" lang="ar">تامّ</bdi>)</h3>
+<table><tr><th>Ḥashw position (each half)</th><th>Allowed feet</th></tr>
+<tr><td>1</td><td><bdi class="ar" dir="rtl" lang="ar">فعولن</bdi> <code>11010</code> · <bdi class="ar" dir="rtl" lang="ar">فعولُ</bdi> <code>1101</code></td></tr>
+<tr><td>2</td><td><bdi class="ar" dir="rtl" lang="ar">مفاعيلن</bdi> <code>1101010</code> · <bdi class="ar" dir="rtl" lang="ar">مفاعِلن</bdi> <code>110110</code> · <bdi class="ar" dir="rtl" lang="ar">مفاعيلُ</bdi> <code>110101</code></td></tr>
+<tr><td>3</td><td><bdi class="ar" dir="rtl" lang="ar">فعولن</bdi> <code>11010</code> · <bdi class="ar" dir="rtl" lang="ar">فعولُ</bdi> <code>1101</code></td></tr>
+</table>
+<table><tr><th>ʿArūḍ (last foot of the ṣadr) العروض</th><th>Name</th><th>Feet</th></tr>
+<tr><td><code>A1</code></td><td class="ar" dir="rtl" lang="ar">مقبوضة</td><td><bdi class="ar" dir="rtl" lang="ar">مفاعِلن</bdi> <code>110110</code></td></tr>
+</table>
+<table><tr><th>Ḍarb (last foot of the ʿajuz) الضرب</th><th>Name</th><th>Feet</th></tr>
+<tr><td><code>D1</code></td><td class="ar" dir="rtl" lang="ar">صحيح</td><td><bdi class="ar" dir="rtl" lang="ar">مفاعيلن</bdi> <code>1101010</code></td></tr>
+<tr><td><code>D2</code></td><td class="ar" dir="rtl" lang="ar">مقبوض</td><td><bdi class="ar" dir="rtl" lang="ar">مفاعِلن</bdi> <code>110110</code></td></tr>
+<tr><td><code>D3</code></td><td class="ar" dir="rtl" lang="ar">محذوف</td><td><bdi class="ar" dir="rtl" lang="ar">فعولن (مفاعي)</bdi> <code>11010</code></td></tr>
+</table>
+<p>Families (ʿarūḍ + ḍarb): <code>TAW-A1D1</code> = A1 + D1, <code>TAW-A1D2</code> = A1 + D2, <code>TAW-A1D3</code> = A1 + D3.</p>
+<p>Not allowed: kharm (<bdi class="ar" dir="rtl" lang="ar">خرم</bdi>), tharm (<bdi class="ar" dir="rtl" lang="ar">ثرم</bdi>), qabd_and_kaff_in_one_foot (<bdi class="ar" dir="rtl" lang="ar">اجتماع القبض والكفّ في تفعيلة واحدة</bdi>).</p>
+<p><strong>Confirm:</strong> kaff (<bdi dir="rtl" lang="ar">مفاعيلُ</bdi>) in the second ḥashw foot is allowed</p>
+<p><strong>Confirm:</strong> no extra constraint on the foot before ḍarb D3</p>
+<h3>kamil <bdi class="ar" dir="rtl" lang="ar">الكامل</bdi> — form full (<bdi class="ar" dir="rtl" lang="ar">تامّ</bdi>)</h3>
+<table><tr><th>Ḥashw position (each half)</th><th>Allowed feet</th></tr>
+<tr><td>1</td><td><bdi class="ar" dir="rtl" lang="ar">متَفاعلن</bdi> <code>1110110</code> · <bdi class="ar" dir="rtl" lang="ar">متْفاعلن</bdi> <code>1010110</code></td></tr>
+<tr><td>2</td><td><bdi class="ar" dir="rtl" lang="ar">متَفاعلن</bdi> <code>1110110</code> · <bdi class="ar" dir="rtl" lang="ar">متْفاعلن</bdi> <code>1010110</code></td></tr>
+</table>
+<table><tr><th>ʿArūḍ (last foot of the ṣadr) العروض</th><th>Name</th><th>Feet</th></tr>
+<tr><td><code>A1</code></td><td class="ar" dir="rtl" lang="ar">صحيحة</td><td><bdi class="ar" dir="rtl" lang="ar">متَفاعلن</bdi> <code>1110110</code> · <bdi class="ar" dir="rtl" lang="ar">متْفاعلن</bdi> <code>1010110</code></td></tr>
+<tr><td><code>A2</code></td><td class="ar" dir="rtl" lang="ar">حذّاء</td><td><bdi class="ar" dir="rtl" lang="ar">متَفا (فعِلن)</bdi> <code>1110</code><br><strong>Confirm:</strong> whether iḍmār (<bdi dir="rtl" lang="ar">متْفا</bdi>) is also allowed in the ḥadhdhāʾ ʿarūḍ</td></tr>
+</table>
+<table><tr><th>Ḍarb (last foot of the ʿajuz) الضرب</th><th>Name</th><th>Feet</th></tr>
+<tr><td><code>D1</code></td><td class="ar" dir="rtl" lang="ar">صحيح</td><td><bdi class="ar" dir="rtl" lang="ar">متَفاعلن</bdi> <code>1110110</code> · <bdi class="ar" dir="rtl" lang="ar">متْفاعلن</bdi> <code>1010110</code></td></tr>
+<tr><td><code>D2</code></td><td class="ar" dir="rtl" lang="ar">مقطوع</td><td><bdi class="ar" dir="rtl" lang="ar">متَفاعلْ (فعِلاتن)</bdi> <code>111010</code> · <bdi class="ar" dir="rtl" lang="ar">متْفاعلْ (مفعولن)</bdi> <code>101010</code></td></tr>
+<tr><td><code>D3</code></td><td class="ar" dir="rtl" lang="ar">أحذّ مضمر</td><td><bdi class="ar" dir="rtl" lang="ar">متْفا (فعْلن)</bdi> <code>1010</code></td></tr>
+<tr><td><code>D4</code></td><td class="ar" dir="rtl" lang="ar">أحذّ</td><td><bdi class="ar" dir="rtl" lang="ar">متَفا (فعِلن)</bdi> <code>1110</code></td></tr>
+<tr><td><code>D5</code></td><td class="ar" dir="rtl" lang="ar">أحذّ مضمر</td><td><bdi class="ar" dir="rtl" lang="ar">متْفا (فعْلن)</bdi> <code>1010</code></td></tr>
+</table>
+<p>Families (ʿarūḍ + ḍarb): <code>KAM-A1D1</code> = A1 + D1, <code>KAM-A1D2</code> = A1 + D2, <code>KAM-A1D3</code> = A1 + D3, <code>KAM-A2D4</code> = A2 + D4, <code>KAM-A2D5</code> = A2 + D5.</p>
+<p>Not allowed: waqs (<bdi class="ar" dir="rtl" lang="ar">وقص</bdi>), khazl (<bdi class="ar" dir="rtl" lang="ar">خزل</bdi>), majzu_forms (<bdi class="ar" dir="rtl" lang="ar">الصور المجزوءة</bdi>).</p>
+<h3>Taṣrīʿ <bdi class="ar" dir="rtl" lang="ar">التصريع</bdi></h3>
+<p>Opening convention (taṣrīʿ): in the first bayt only, the ṣadr's last foot may take any foot allowed for the poem's ḍarb instead of the ʿarūḍ foot. The family is still fixed by the (ʿarūḍ, ḍarb) pair of the remaining bayts.</p>
+<p><code>first_bayt_arud_may_follow_darb: true</code>. <strong>Confirm:</strong> taṣrīʿ handling for single-bayt poems (not requested in the pilot)</p>
+<p>One family per poem: <code>true</code> (the reachable family sets of all bayts must intersect).</p>
+<h2 class="page">3. Prosodic writing, PW01–PW12 <bdi class="ar" dir="rtl" lang="ar">الكتابة العروضية</bdi> <small>(03 §4)</small></h2>
+<p>Patterns use <code>1</code> for a mutaḥarrik letter and <code>0</code> for a sākin letter in prosodic writing (<bdi dir="rtl" lang="ar">الكتابة العروضية</bdi>). A rule trace lists, in the order applied, the rules that changed the reading's text (a letter or a mark added, dropped or replaced); a rule that only classifies a letter, such as PW10 for a long vowel already written, is not listed (P-0028).</p><p class="ar" dir="rtl" lang="ar">الأنماط: <code><bdi dir="ltr">1</bdi></code> للحرف المتحرّك و<code><bdi dir="ltr">0</bdi></code> للساكن في الكتابة العروضية. ويسجّل البرنامج مع كل قراءةٍ القواعدَ التي غيّرت نصّها، بترتيب تطبيقها (حرفٌ أو حركةٌ أُضيف أو حُذف أو استُبدل)؛ أمّا القاعدة التي تصنّف حرفًا فقط، مثل <bdi dir="ltr">PW10</bdi> لحرف مدٍّ مكتوبٍ أصلًا، فلا تُسجَّل.</p>
+<table><tr><th>ID</th><th>Rule</th><th>Example (reading → prosodic writing)</th><th>بالعربية (للتيسير)</th></tr>
+<tr><td>PW01</td><td>Shadda: write the letter twice, the first sākin and the second with the vowel.</td><td><bdi dir="rtl" lang="ar">الْحَقُّ ← حَقْقُ</bdi></td><td class="ar" dir="rtl" lang="ar"><bdi dir="rtl" lang="ar">الشدّة</bdi>: <bdi dir="rtl" lang="ar">يُكتب الحرف المشدّد حرفين، أولهما ساكن والثاني متحرّك بحركته</bdi>.</td></tr>
+<tr><td>PW02</td><td>Tanwīn inside the bayt and at the end of the ṣadr: write as a sākin nūn after the vowel.</td><td><bdi dir="rtl" lang="ar">عَجَبٍ ← عَجَبِنْ</bdi></td><td class="ar" dir="rtl" lang="ar"><bdi dir="rtl" lang="ar">التنوين داخل البيت وفي آخر الصدر</bdi>: <bdi dir="rtl" lang="ar">يُكتب نونًا ساكنة بعد الحركة</bdi>.</td></tr>
+<tr><td>PW03</td><td>Hamzat al-waṣl (including the article's alif) is dropped after a preceding word. At the start of a hemistich it is pronounced with its vowel. <strong>Confirm</strong> for the start of the ʿajuz.</td><td><bdi dir="rtl" lang="ar">يَعْلُو الْحَقُّ ← يَعْلُلْحَقْقُ</bdi></td><td class="ar" dir="rtl" lang="ar"><bdi dir="rtl" lang="ar">همزة الوصل</bdi> (<bdi dir="rtl" lang="ar">ومنها ألف</bdi> «<bdi dir="rtl" lang="ar">أل</bdi>») <bdi dir="rtl" lang="ar">تسقط إذا سبقتها كلمة، وفي أول الشطر تُنطق بحركتها</bdi>. (<bdi dir="rtl" lang="ar">تأكيد مطلوب</bdi>: <bdi dir="rtl" lang="ar">حكمها في أول العجز</bdi>.)</td></tr>
+<tr><td>PW04</td><td>Article: lām before a moon letter is a sākin lām; before a sun letter it is dropped and the sun letter gets PW01.</td><td><bdi dir="rtl" lang="ar">الشُّعَرَاءُ ← شْشُعَرَاءُ</bdi></td><td class="ar" dir="rtl" lang="ar">«<bdi dir="rtl" lang="ar">أل</bdi>» <bdi dir="rtl" lang="ar">التعريف</bdi>: <bdi dir="rtl" lang="ar">اللام قبل الحرف القمريّ لامٌ ساكنة، وقبل الحرف الشمسيّ تسقط ويُكتب الحرف الشمسيّ مشدّدًا حرفين</bdi> (PW01).</td></tr>
+<tr><td>PW05</td><td>A long vowel followed by a sākin across a word boundary (after PW03) is shortened: the long-vowel letter is dropped.</td><td><bdi dir="rtl" lang="ar">يَعْلُو + لْ ← يَعْلُلْ</bdi></td><td class="ar" dir="rtl" lang="ar"><bdi dir="rtl" lang="ar">حرف المدّ إذا تلاه ساكنٌ في أول الكلمة التالية</bdi> (<bdi dir="rtl" lang="ar">بعد</bdi> PW03) <bdi dir="rtl" lang="ar">يُحذف لالتقاء الساكنين</bdi>.</td></tr>
+<tr><td>PW06</td><td>Letters written but not pronounced are dropped: alif after plural wāw, wāw of <bdi dir="rtl" lang="ar">عمرو</bdi>, alif of <bdi dir="rtl" lang="ar">مائة</bdi>.</td><td><bdi dir="rtl" lang="ar">كَتَبُوا ← كَتَبُو</bdi></td><td class="ar" dir="rtl" lang="ar"><bdi dir="rtl" lang="ar">الحروف التي تُكتب ولا تُنطق تُحذف</bdi>: <bdi dir="rtl" lang="ar">الألف بعد واو الجماعة، وواو</bdi> «<bdi dir="rtl" lang="ar">عمرو</bdi>»<bdi dir="rtl" lang="ar">، وألف</bdi> «<bdi dir="rtl" lang="ar">مائة</bdi>».</td></tr>
+<tr><td>PW07</td><td>Long vowels pronounced but not written are added: dagger alif (<bdi dir="rtl" lang="ar">هذا، لكن، الله، الرحمن</bdi>), the second wāw of <bdi dir="rtl" lang="ar">داود</bdi>.</td><td><bdi dir="rtl" lang="ar">اللَّهِ ← لْلَاهِ</bdi></td><td class="ar" dir="rtl" lang="ar"><bdi dir="rtl" lang="ar">حروف المدّ التي تُنطق ولا تُكتب تُزاد</bdi>: <bdi dir="rtl" lang="ar">الألف الخنجرية</bdi> (<bdi dir="rtl" lang="ar">هذا، لكن، الله، الرحمن</bdi>)<bdi dir="rtl" lang="ar">، والواو الثانية في</bdi> «<bdi dir="rtl" lang="ar">داود</bdi>».</td></tr>
+<tr><td>PW08</td><td>Ṣila: the pronoun <bdi dir="rtl" lang="ar">هُ/هِ</bdi> after a mutaḥarrik is read long (<bdi dir="rtl" lang="ar">هُو، هِي</bdi>) unless a sākin follows. Mīm al-jamʿ may be read with or without ṣila; both readings are plausible. <strong>Confirm.</strong></td><td><bdi dir="rtl" lang="ar">عَهْدُهُ ← عَهْدُهُو</bdi></td><td class="ar" dir="rtl" lang="ar"><bdi dir="rtl" lang="ar">الصلة</bdi>: <bdi dir="rtl" lang="ar">هاء الضمير</bdi> (<bdi dir="rtl" lang="ar">هُ/هِ</bdi>) <bdi dir="rtl" lang="ar">بعد متحرّكٍ تُشبَع</bdi> (<bdi dir="rtl" lang="ar">هُو، هِي</bdi>) <bdi dir="rtl" lang="ar">ما لم يلِها ساكن</bdi>. <bdi dir="rtl" lang="ar">وميم الجمع تجوز صلتها وتركها، والقراءتان محتملتان</bdi>. (<bdi dir="rtl" lang="ar">تأكيد مطلوب</bdi>.)</td></tr>
+<tr><td>PW09</td><td>Hemistich-final lengthening: a final short vowel at the end of either half becomes long (<bdi dir="rtl" lang="ar">ـُ←ـُو، ـَ←ـَا، ـِ←ـِي</bdi>). At the end of the ʿajuz, tanwīn is not pronounced; its vowel is lengthened. <strong>Confirm</strong> for the end of the ṣadr.</td><td><bdi dir="rtl" lang="ar">أَغْلَبُ ← أَغْلَبُو</bdi></td><td class="ar" dir="rtl" lang="ar"><bdi dir="rtl" lang="ar">الإشباع في آخر الشطر</bdi>: <bdi dir="rtl" lang="ar">الحركة القصيرة في آخر كلٍّ من الشطرين تُشبَع حرفَ مدّ</bdi> (<bdi dir="rtl" lang="ar">ـُ←ـُو، ـَ←ـَا، ـِ←ـِي</bdi>). <bdi dir="rtl" lang="ar">وفي آخر العجز لا يُنطق التنوين، بل تُشبَع حركته</bdi>. (<bdi dir="rtl" lang="ar">تأكيد مطلوب</bdi>: <bdi dir="rtl" lang="ar">حكم آخر الصدر</bdi>.)</td></tr>
+<tr><td>PW10</td><td><bdi dir="rtl" lang="ar">ا، و، ي</bdi> as long-vowel letters after their matching short vowel are sākin. Alif maqṣūra read as ā is a sākin alif.</td><td><bdi dir="rtl" lang="ar">غَادَرَ ← غَا = <bdi dir="ltr">1 0</bdi></bdi></td><td class="ar" dir="rtl" lang="ar"><bdi dir="rtl" lang="ar">الألف والواو والياء حروفَ مدٍّ بعد الحركة المجانسة لها سواكن</bdi>. <bdi dir="rtl" lang="ar">والألف المقصورة المنطوقة ألفًا ألفٌ ساكنة</bdi>.</td></tr>
+<tr><td>PW11</td><td>Tāʾ marbūṭa: tāʾ with its vowel inside the bayt; a sākin hāʾ at the end of the ʿajuz.</td><td></td><td class="ar" dir="rtl" lang="ar"><bdi dir="rtl" lang="ar">التاء المربوطة</bdi>: <bdi dir="rtl" lang="ar">تاءٌ بحركتها داخل البيت، وهاءٌ ساكنة في آخر العجز</bdi>.</td></tr>
+<tr><td>PW12</td><td>Hamza on any seat (<bdi dir="rtl" lang="ar">أ إ ؤ ئ ء</bdi>) is one consonant; <bdi dir="rtl" lang="ar">آ</bdi> is hamza followed by ā.</td><td><bdi dir="rtl" lang="ar">آمَنَ ← ءَا مَنَ</bdi></td><td class="ar" dir="rtl" lang="ar"><bdi dir="rtl" lang="ar">الهمزة على أي كرسيّ</bdi> (<bdi dir="rtl" lang="ar">أ إ ؤ ئ ء</bdi>) <bdi dir="rtl" lang="ar">حرفٌ واحد، و</bdi>«<bdi dir="rtl" lang="ar">آ</bdi>» <bdi dir="rtl" lang="ar">همزةٌ بعدها ألف مدّ</bdi>.</td></tr>
+</table>
+<h2 class="page">4. Rawī, RW01–RW09 <bdi class="ar" dir="rtl" lang="ar">حرف الرويّ</bdi> <small>(03 §9)</small></h2>
+<p>Work on the paused ending of each ʿajuz reading (after PW09/PW11).</p><p class="ar" dir="rtl" lang="ar">يُنظر في آخر كل عجزٍ موقوفًا عليه (بعد تطبيق <bdi dir="ltr">PW09</bdi> و<bdi dir="ltr">PW11</bdi>).</p>
+<table><tr><th>ID</th><th>Ending</th><th>Rawī</th><th>Suffix</th><th>بالعربية (للتيسير)</th></tr>
+<tr><td>RW01</td><td>Consonant + short vowel lengthened at the pause (no written suffix); also hamza after a long alif</td><td>that consonant</td><td>none (ridf recorded if present)</td><td class="ar" dir="rtl" lang="ar"><bdi dir="rtl" lang="ar">حرفٌ متحرّك تُشبَع حركته عند الوقف</bdi> (<bdi dir="rtl" lang="ar">بلا لاحقةٍ مكتوبة</bdi>)<bdi dir="rtl" lang="ar">، ومثله الهمزة بعد ألف المدّ</bdi> ← <bdi dir="rtl" lang="ar">الرويّ</bdi>: <bdi dir="rtl" lang="ar">ذلك الحرف؛ اللاحقة</bdi>: <bdi dir="rtl" lang="ar">لا شيء</bdi> (<bdi dir="rtl" lang="ar">ويُسجَّل الردف إن وُجد</bdi>).</td></tr>
+<tr><td>RW02</td><td>Consonant + written alif of iṭlāq</td><td>consonant</td><td><bdi dir="rtl" lang="ar">ا</bdi></td><td class="ar" dir="rtl" lang="ar"><bdi dir="rtl" lang="ar">حرفٌ بعده ألف الإطلاق مكتوبةً</bdi> ← <bdi dir="rtl" lang="ar">الرويّ</bdi>: <bdi dir="rtl" lang="ar">الحرف؛ اللاحقة</bdi>: <bdi dir="rtl" lang="ar">ا</bdi>.</td></tr>
+<tr><td>RW03</td><td>Consonant + alif maqṣūra read ā</td><td>consonant</td><td><bdi dir="rtl" lang="ar">ى</bdi></td><td class="ar" dir="rtl" lang="ar"><bdi dir="rtl" lang="ar">حرفٌ بعده ألفٌ مقصورة تُنطق ألفًا</bdi> ← <bdi dir="rtl" lang="ar">الرويّ</bdi>: <bdi dir="rtl" lang="ar">الحرف؛ اللاحقة</bdi>: <bdi dir="rtl" lang="ar">ى</bdi>.</td></tr>
+<tr><td>RW04</td><td>Consonant + plural wāw + silent alif</td><td>consonant</td><td><bdi dir="rtl" lang="ar">وا</bdi></td><td class="ar" dir="rtl" lang="ar"><bdi dir="rtl" lang="ar">حرفٌ بعده واو الجماعة وألفٌ لا تُنطق</bdi> ← <bdi dir="rtl" lang="ar">الرويّ</bdi>: <bdi dir="rtl" lang="ar">الحرف؛ اللاحقة</bdi>: <bdi dir="rtl" lang="ar">وا</bdi>.</td></tr>
+<tr><td>RW05</td><td>Hamza on any seat + plural wāw + silent alif</td><td><bdi dir="rtl" lang="ar">ء</bdi></td><td><bdi dir="rtl" lang="ar">وا</bdi></td><td class="ar" dir="rtl" lang="ar"><bdi dir="rtl" lang="ar">همزةٌ على أي كرسيّ بعدها واو الجماعة وألفٌ لا تُنطق</bdi> ← <bdi dir="rtl" lang="ar">الرويّ</bdi>: <bdi dir="rtl" lang="ar">الهمزة؛ اللاحقة</bdi>: <bdi dir="rtl" lang="ar">وا</bdi>.</td></tr>
+<tr><td>RW06</td><td>Consonant with sukūn (restricted rhyme)</td><td>consonant</td><td>none</td><td class="ar" dir="rtl" lang="ar"><bdi dir="rtl" lang="ar">حرفٌ ساكن</bdi> (<bdi dir="rtl" lang="ar">قافية مقيّدة</bdi>) ← <bdi dir="rtl" lang="ar">الرويّ</bdi>: <bdi dir="rtl" lang="ar">الحرف؛ اللاحقة</bdi>: <bdi dir="rtl" lang="ar">لا شيء</bdi>.</td></tr>
+<tr><td>RW07</td><td>Consonant with a vowel + pronoun <bdi dir="rtl" lang="ar">هُ/هِ/ها</bdi></td><td>consonant</td><td>the pronoun. <strong>Confirm.</strong></td><td class="ar" dir="rtl" lang="ar"><bdi dir="rtl" lang="ar">حرفٌ متحرّك بعده ضمير</bdi> (<bdi dir="rtl" lang="ar">هُ/هِ/ها</bdi>) ← <bdi dir="rtl" lang="ar">الرويّ</bdi>: <bdi dir="rtl" lang="ar">الحرف؛ اللاحقة</bdi>: <bdi dir="rtl" lang="ar">الضمير</bdi>. (<bdi dir="rtl" lang="ar">تأكيد مطلوب</bdi>.)</td></tr>
+<tr><td>RW08</td><td>Sākin letter + pronoun <bdi dir="rtl" lang="ar">هُ</bdi></td><td>ambiguous: <code>uncertain</code>, <code>rawi.ambiguous_suffix</code></td><td></td><td class="ar" dir="rtl" lang="ar"><bdi dir="rtl" lang="ar">حرفٌ ساكن بعده هاء الضمير</bdi> (<bdi dir="rtl" lang="ar">هُ</bdi>) ← <bdi dir="rtl" lang="ar">غير محسوم</bdi>: <bdi dir="rtl" lang="ar">يحكم المدقّق بـ</bdi><code>uncertain</code> (<bdi dir="rtl" lang="ar">غير متيقَّن</bdi>) <bdi dir="rtl" lang="ar">مع السبب</bdi> <code>rawi.ambiguous_suffix</code>.</td></tr>
+<tr><td>RW09</td><td>Final tāʾ marbūṭa</td><td><code>uncertain</code>, <code>rawi.unresolved</code> (out of pilot scope)</td><td></td><td class="ar" dir="rtl" lang="ar"><bdi dir="rtl" lang="ar">تاءٌ مربوطة في الآخر</bdi> ← <code>uncertain</code> <bdi dir="rtl" lang="ar">مع السبب</bdi> <code>rawi.unresolved</code> (<bdi dir="rtl" lang="ar">خارج نطاق التجربة الأولى</bdi>).</td></tr>
+</table>
+<p>Hamza seats compare equal (RW05/PW12). The pilot inventory <code><bdi dir="rtl" lang="ar">ب د ر س ع ل م ن</bdi></code> has no aliases. Other rhyme features (ridf, majrā, iqwāʾ, sinād) are recorded as evidence and never change the letter verdict.</p><p class="ar" dir="rtl" lang="ar">الهمزة حرفٌ واحد أيًّا كان كرسيّها (<bdi dir="ltr">RW05</bdi> و<bdi dir="ltr">PW12</bdi>). وأحرف الرويّ في التجربة الأولى <code>ب د ر س ع ل م ن</code> لا بدائل لها. وسائر عناصر القافية (الردف، والمجرى، والإقواء، والسناد) تُسجَّل شواهدَ، ولا تغيّر الحكم على حرف الرويّ.</p>
+<h2 class="page">5. Prosody reader instructions <bdi class="ar" dir="rtl" lang="ar">تعليمات القرّاء</bdi> <small>(05 §2)</small></h2>
+<p>The same instruction governs qualification, pilot audits and the final panel. The prosodist signs it off with the rules (03 §1).</p><p class="ar" dir="rtl" lang="ar">هذه التعليمات نفسها تحكم التأهيل، ومراجعات التجربة الأولى، والتقييم النهائي، ويعتمدها العروضيّ مع القواعد (<bdi dir="ltr">03 §1</bdi>).</p>
+<table class="pairs"><tr><th></th><th>English (reference)</th><th>بالعربية (للتيسير)</th></tr>
+<tr><td>1</td><td>Read every display exactly as written. Written short vowels, tanwīn, sukūn and shadda are binding. Unmarked positions may take any reading the approved conventions allow.</td><td class="ar" dir="rtl" lang="ar"><bdi dir="rtl" lang="ar">اقرأ كل نصٍّ معروضٍ كما كُتب تمامًا</bdi>. <bdi dir="rtl" lang="ar">الحركات القصيرة والتنوين والسكون والشدّة المكتوبة مُلزِمة، وما لم يُضبط يجوز فيه كلّ ما تجيزه الأعراف المعتمدة من قراءات</bdi>.</td></tr>
+<tr><td>2</td><td>For each bayt record: actual meter (<code>taweel</code>, <code>kamil</code>, another named meter, <code>not_metrical</code> or <code>uncertain</code>), the (ʿarūḍ, ḍarb) family, the rawī letter of the ʿajuz, defects, a scansion string as evidence and a confidence level.</td><td class="ar" dir="rtl" lang="ar"><bdi dir="rtl" lang="ar">سجّل لكل بيت</bdi>: <bdi dir="rtl" lang="ar">بحره الفعليّ</bdi> (<bdi dir="rtl" lang="ar">الطويل، أو الكامل، أو بحرًا آخر تسمّيه، أو</bdi> «<bdi dir="rtl" lang="ar">غير موزون</bdi>»<bdi dir="rtl" lang="ar">، أو</bdi> «<bdi dir="rtl" lang="ar">غير متيقَّن</bdi>»)<bdi dir="rtl" lang="ar">، وزوج العروض والضرب، وحرف رويّ العجز، والعيوب، وتقطيعًا عروضيًّا شاهدًا، ودرجة الثقة</bdi>.</td></tr>
+<tr><td>3</td><td>A written mark that breaks the meter makes the bayt invalid (<code>mark_breaks_meter</code>). A written mark that changes the rawī makes that ʿajuz invalid.</td><td class="ar" dir="rtl" lang="ar"><bdi dir="rtl" lang="ar">الضبط المكتوب الذي يكسر الوزن يُبطل البيت</bdi> (<code>mark_breaks_meter</code>)<bdi dir="rtl" lang="ar">، والضبط المكتوب الذي يغيّر الرويّ يُبطل ذلك العجز</bdi>.</td></tr>
+<tr><td>4</td><td>A poem is metrically valid only when every bayt is in one meter and all bayts share one family (taṣrīʿ allowed in the first bayt).</td><td class="ar" dir="rtl" lang="ar"><bdi dir="rtl" lang="ar">لا تصحّ القصيدة وزنًا إلا إذا جاءت أبياتها كلّها على بحرٍ واحد، واشتركت في زوجٍ واحد من العروض والضرب</bdi> (<bdi dir="rtl" lang="ar">ويجوز التصريع في البيت الأول</bdi>).</td></tr>
+<tr><td>5</td><td>Record rhyme defects other than the rawī letter (iqwāʾ, sinād, īṭāʾ) as defects. They do not change the rawī judgment.</td><td class="ar" dir="rtl" lang="ar"><bdi dir="rtl" lang="ar">سجّل عيوب القافية غير حرف الرويّ</bdi> (<bdi dir="rtl" lang="ar">الإقواء، والسناد، والإيطاء</bdi>) <bdi dir="rtl" lang="ar">عيوبًا، ولا تغيّر الحكم على الرويّ</bdi>.</td></tr>
+<tr><td>6</td><td>You never see the requested meter or rawī, the model, the selector or any checker output.</td><td class="ar" dir="rtl" lang="ar"><bdi dir="rtl" lang="ar">لن ترى البحر أو الرويّ المطلوبَين، ولا النموذج، ولا طريقة الاختيار، ولا شيئًا من نتائج المدقّق الآليّ</bdi>.</td></tr>
+</table>
+<p>Poem-level expert truth after adjudication:</p><p class="ar" dir="rtl" lang="ar">الحكم النهائي على القصيدة بعد التحكيم:</p>
+<table><tr><th>Field</th><th><code>valid</code></th><th><code>invalid</code></th><th><code>indeterminate</code></th><th>بالعربية (للتيسير)</th></tr>
+<tr><td><code>expert_meter</code></td><td>Every bayt in the requested meter and one shared family</td><td>Any bayt in another meter or not metrical, a family mismatch, or <code>broken_foot</code> / <code>mark_breaks_meter</code></td><td>Otherwise (some bayt <code>uncertain</code> or unresolved, none invalid)</td><td class="ar" dir="rtl" lang="ar"><bdi dir="rtl" lang="ar">الوزن</bdi>: <bdi dir="rtl" lang="ar">صحيح إذا كانت الأبيات كلّها على البحر المطلوب وبزوجٍ واحد من العروض والضرب؛ وباطل إذا جاء بيتٌ على بحرٍ آخر أو غيرَ موزون، أو اختلف الزوج، أو وُجدت تفعيلة مكسورة</bdi> (<code>broken_foot</code>) <bdi dir="rtl" lang="ar">أو ضبطٌ يكسر الوزن</bdi> (<code>mark_breaks_meter</code>)<bdi dir="rtl" lang="ar">؛ وغير محسوم فيما عدا ذلك</bdi> (<bdi dir="rtl" lang="ar">بيتٌ غير متيقَّن أو لم يُحسم، ولا بيت باطل</bdi>).</td></tr>
+<tr><td><code>expert_rawi</code></td><td>Every ʿajuz has the requested rawī</td><td>Any ʿajuz has another letter or none</td><td>Otherwise</td><td class="ar" dir="rtl" lang="ar"><bdi dir="rtl" lang="ar">الرويّ</bdi>: <bdi dir="rtl" lang="ar">صحيح إذا كانت الأعجاز كلّها على الرويّ المطلوب؛ وباطل إذا جاء عجزٌ على حرفٍ آخر أو بلا رويّ؛ وغير محسوم فيما عدا ذلك</bdi>.</td></tr>
+</table>
+<p>Adjudication is required when the two readers disagree on any of these per-bayt values or either marks <code>uncertain</code>. Agreements become <code>method: reader_agreement</code>.</p><p class="ar" dir="rtl" lang="ar">يلزم التحكيم إذا اختلف القارئان في أيٍّ من هذه القيم في بيتٍ ما، أو وسم أحدهما بيتًا بـ«غير متيقَّن». وما اتفقا عليه يُسجَّل اتفاقَ قرّاء (<code><bdi dir="ltr">reader_agreement</bdi></code>).</p>
+<h2 class="page">6. Questions that need your decision <bdi class="ar" dir="rtl" lang="ar">أسئلة تحتاج قرارك</bdi></h2>
+<table><tr><th></th><th>Question (reference)</th><th>السؤال</th><th>Where</th></tr>
+<tr><td>Q1</td><td>kaff (<bdi dir="rtl" lang="ar">مفاعيلُ</bdi>) in the second ḥashw foot is allowed</td><td class="ar" dir="rtl" lang="ar"><bdi dir="rtl" lang="ar">الطويل</bdi>: <bdi dir="rtl" lang="ar">هل يجوز الكفّ</bdi> (<bdi dir="rtl" lang="ar">مفاعيلُ</bdi>) <bdi dir="rtl" lang="ar">في التفعيلة الثانية من الحشو؟</bdi></td><td>rules/meters.draft.yaml: meters.taweel</td></tr>
+<tr><td>Q2</td><td>no extra constraint on the foot before ḍarb D3</td><td class="ar" dir="rtl" lang="ar"><bdi dir="rtl" lang="ar">الطويل</bdi>: <bdi dir="rtl" lang="ar">إذا جاء الضرب محذوفًا</bdi> (D3)<bdi dir="rtl" lang="ar">، أيُشترط في التفعيلة التي قبله شيء، أم لا قيد عليها؟</bdi></td><td>rules/meters.draft.yaml: meters.taweel</td></tr>
+<tr><td>Q3</td><td>whether iḍmār (<bdi dir="rtl" lang="ar">متْفا</bdi>) is also allowed in the ḥadhdhāʾ ʿarūḍ</td><td class="ar" dir="rtl" lang="ar"><bdi dir="rtl" lang="ar">الكامل</bdi>: <bdi dir="rtl" lang="ar">هل يجوز الإضمار</bdi> (<bdi dir="rtl" lang="ar">متْفا</bdi>) <bdi dir="rtl" lang="ar">في العروض الحذّاء أيضًا؟</bdi></td><td>rules/meters.draft.yaml: meters.kamil.arud.A2</td></tr>
+<tr><td>Q4</td><td>taṣrīʿ handling for single-bayt poems (not requested in the pilot)</td><td class="ar" dir="rtl" lang="ar"><bdi dir="rtl" lang="ar">التصريع</bdi>: <bdi dir="rtl" lang="ar">كيف يُعامَل في قصيدةٍ من بيتٍ واحد؟</bdi> (<bdi dir="rtl" lang="ar">لا يُطلب في التجربة الأولى</bdi>.)</td><td>rules/meters.draft.yaml: tasri</td></tr>
+<tr><td>Q5</td><td>Hamzat al-waṣl (including the article's alif) is dropped after a preceding word. At the start of a hemistich it is pronounced with its vowel. <strong>Confirm</strong> for the start of the ʿajuz.</td><td class="ar" dir="rtl" lang="ar">PW03: <bdi dir="rtl" lang="ar">همزة الوصل في أول العجز</bdi>: <bdi dir="rtl" lang="ar">أتُنطق بحركتها كما في أول الصدر، أم تُوصل بآخر الصدر فتسقط؟</bdi></td><td>03 §4, PW03</td></tr>
+<tr><td>Q6</td><td>Ṣila: the pronoun <bdi dir="rtl" lang="ar">هُ/هِ</bdi> after a mutaḥarrik is read long (<bdi dir="rtl" lang="ar">هُو، هِي</bdi>) unless a sākin follows. Mīm al-jamʿ may be read with or without ṣila; both readings are plausible. <strong>Confirm.</strong></td><td class="ar" dir="rtl" lang="ar">PW08: <bdi dir="rtl" lang="ar">هل صلة ميم الجمع وتركها جائزتان معًا في كل موضع؟ وهل قيد</bdi> «<bdi dir="rtl" lang="ar">ما لم يلِها ساكن</bdi>» <bdi dir="rtl" lang="ar">في صلة هاء الضمير صحيح؟</bdi></td><td>03 §4, PW08</td></tr>
+<tr><td>Q7</td><td>Hemistich-final lengthening: a final short vowel at the end of either half becomes long (<bdi dir="rtl" lang="ar">ـُ←ـُو، ـَ←ـَا، ـِ←ـِي</bdi>). At the end of the ʿajuz, tanwīn is not pronounced; its vowel is lengthened. <strong>Confirm</strong> for the end of the ṣadr.</td><td class="ar" dir="rtl" lang="ar">PW09: <bdi dir="rtl" lang="ar">هل تُشبَع الحركة القصيرة في آخر الصدر كما تُشبَع في آخر العجز؟</bdi></td><td>03 §4, PW09</td></tr>
+<tr><td>Q8</td><td>Consonant with a vowel + pronoun <bdi dir="rtl" lang="ar">هُ/هِ/ها</bdi> | consonant | the pronoun. <strong>Confirm.</strong></td><td class="ar" dir="rtl" lang="ar">RW07: <bdi dir="rtl" lang="ar">إذا جاء بعد الحرف المتحرّك ضميرٌ</bdi> (<bdi dir="rtl" lang="ar">هُ/هِ/ها</bdi>)<bdi dir="rtl" lang="ar">، أيكون الرويّ هو الحرف والضمير لاحقةً</bdi> (<bdi dir="rtl" lang="ar">وصلًا</bdi>) <bdi dir="rtl" lang="ar">له؟</bdi></td><td>03 §9, RW07</td></tr>
+<tr><td>Q9</td><td>PW05 covers a long vowel before a sākin across a word boundary. Two sākin consonants meeting across a word boundary (iltiqāʾ al-sākinayn, for example after PW03 drops a hamzat al-waṣl) are not covered by PW01–PW12. Should the checker give the first one a helping vowel when none is written, and which vowel?</td><td class="ar" dir="rtl" lang="ar"><bdi dir="rtl" lang="ar">التقاء الساكنين بين كلمتين</bdi> (<bdi dir="rtl" lang="ar">كأن تسقط همزة الوصل بـ</bdi> PW03 <bdi dir="rtl" lang="ar">بعد كلمةٍ آخرها ساكن</bdi>) <bdi dir="rtl" lang="ar">لا تغطّيه القواعد</bdi> PW01–PW12<bdi dir="rtl" lang="ar">، و</bdi>PW05 <bdi dir="rtl" lang="ar">خاصٌّ بحرف المدّ</bdi>. <bdi dir="rtl" lang="ar">هل يحرّك المدقّق الساكنَ الأول إذا لم تُكتب حركته؟ وبأيّ حركة؟</bdi></td><td>docs/measurements/2026-12-23-verifier-shawqi-camel-mle.md</td></tr>
+</table>
+<h2 class="page">7. Sign-off sheet <bdi class="ar" dir="rtl" lang="ar">ورقة الاعتماد</bdi></h2>
+<p class="ar" dir="rtl" lang="ar">اختر لكل أمرٍ واحدًا من الثلاثة، واكتب قرارك في كل سؤال. التعديلات تُكتب على هذه الورقة أو في ورقةٍ مرفقة.</p>
+<p>Rule set <code>classical-two-meter</code>, revision <code>draft-1</code>. This sheet signs the files below, identified by their SHA-256 digests:</p><table class="sums"><tr><th>File</th><th>SHA-256</th></tr><tr><td><code>docs/design/rules/meters.draft.yaml</code></td><td><code>10cdabe8707555b4e90d17899b8b908db3c2b25755eaa98abc921f1380e22d8d</code></td></tr><tr><td><code>docs/design/03-verifier.md</code></td><td><code>74b4c5497bad59cf0bcfce67deb0efa793f0e7f82d512dcbf0d80f0cf5dfa7fe</code></td></tr><tr><td><code>docs/design/05-evaluation-and-statistics.md</code></td><td><code>a523fa9469a6cc17266f71de2a1b3550f5b238164af3e38680e1b3d829bbddfe</code></td></tr></table>
+<table><tr><th>Item</th><th>Decision</th></tr>
+<tr><td>1. every foot, variation and (ʿarūḍ, ḍarb) family in <code>rules/meters.draft.yaml</code>, including its <code>confirm:</code> items;</td><td><span class="box"></span>Approved <bdi class="ar" dir="rtl" lang="ar">معتمد</bdi><br><span class="box"></span>Approved with the attached changes <bdi class="ar" dir="rtl" lang="ar">معتمد مع التعديلات المرفقة</bdi><br><span class="box"></span>Not approved <bdi class="ar" dir="rtl" lang="ar">غير معتمد</bdi></td></tr>
+<tr><td>2. prosodic-writing rules PW01–PW12 (§4), especially PW03 at the start of the ʿajuz, PW08 and PW09 at the end of the ṣadr;</td><td><span class="box"></span>Approved <bdi class="ar" dir="rtl" lang="ar">معتمد</bdi><br><span class="box"></span>Approved with the attached changes <bdi class="ar" dir="rtl" lang="ar">معتمد مع التعديلات المرفقة</bdi><br><span class="box"></span>Not approved <bdi class="ar" dir="rtl" lang="ar">غير معتمد</bdi></td></tr>
+<tr><td>3. rawī rules RW01–RW09 (§9), especially RW07 and RW08;</td><td><span class="box"></span>Approved <bdi class="ar" dir="rtl" lang="ar">معتمد</bdi><br><span class="box"></span>Approved with the attached changes <bdi class="ar" dir="rtl" lang="ar">معتمد مع التعديلات المرفقة</bdi><br><span class="box"></span>Not approved <bdi class="ar" dir="rtl" lang="ar">غير معتمد</bdi></td></tr>
+<tr><td>4. the expert labeling instructions (05 §2), so readers and checker share one construct.</td><td><span class="box"></span>Approved <bdi class="ar" dir="rtl" lang="ar">معتمد</bdi><br><span class="box"></span>Approved with the attached changes <bdi class="ar" dir="rtl" lang="ar">معتمد مع التعديلات المرفقة</bdi><br><span class="box"></span>Not approved <bdi class="ar" dir="rtl" lang="ar">غير معتمد</bdi></td></tr>
+</table><table><tr><th>Question</th><th>Decision <bdi class="ar" dir="rtl" lang="ar">القرار</bdi></th></tr>
+<tr><td>Q1</td><td><span class="line">&nbsp;</span></td></tr>
+<tr><td>Q2</td><td><span class="line">&nbsp;</span></td></tr>
+<tr><td>Q3</td><td><span class="line">&nbsp;</span></td></tr>
+<tr><td>Q4</td><td><span class="line">&nbsp;</span></td></tr>
+<tr><td>Q5</td><td><span class="line">&nbsp;</span></td></tr>
+<tr><td>Q6</td><td><span class="line">&nbsp;</span></td></tr>
+<tr><td>Q7</td><td><span class="line">&nbsp;</span></td></tr>
+<tr><td>Q8</td><td><span class="line">&nbsp;</span></td></tr>
+<tr><td>Q9</td><td><span class="line">&nbsp;</span></td></tr>
+</table>
+<p class="ar" dir="rtl" lang="ar">أُقرّ بأنني لن أكون من قرّاء التأهيل ولا الحَكَم بينهم.</p>
+<p>I will not be a qualification reader or adjudicator.</p>
+<p>Name (kept by the coordinator, never in the repository) — <bdi dir="rtl" lang="ar">الاسم</bdi>: <span class="line">&nbsp;</span></p>
+<p>Reviewer ID (given by the coordinator) — <bdi dir="rtl" lang="ar">رمز المراجع</bdi>: <span class="line">&nbsp;</span></p>
+<p>Signature — <bdi dir="rtl" lang="ar">التوقيع</bdi>: <span class="line">&nbsp;</span></p>
+<p>Date — <bdi dir="rtl" lang="ar">التاريخ</bdi>: <span class="line">&nbsp;</span></p>
+<h2 class="page">Appendix <bdi class="ar" dir="rtl" lang="ar">ملحق</bdi>: <code>docs/design/rules/meters.draft.yaml</code> as the code reads it</h2><pre># Two-meter prosody grammar for the initial profile.
+# STATUS: DRAFT. A prosodist who is not a qualification reader must review and sign off
+# every foot, variation, ʿarūḍ/ḍarb pair and taṣrīʿ rule before qualification (DES §5, §7).
+# Items marked `confirm:` need an explicit decision in the sign-off record.
+#
+# Notation: patterns use "1" for a mutaḥarrik (vowelled) letter and "0" for a sākin letter
+# in prosodic writing (<bdi dir="rtl" lang="ar">الكتابة العروضية</bdi>). Feet are written left to right in reading order.
+schema_version: 1
+ruleset_id: classical-two-meter
+ruleset_revision: draft-1
+status: draft_requires_prosodist_signoff
+supports_tadwir: false
+
+feet:
+  faulun:     {arabic: "<bdi dir="rtl" lang="ar">فعولن</bdi>",        pattern: "11010"}
+  faulu:      {arabic: "<bdi dir="rtl" lang="ar">فعولُ</bdi>",        pattern: "1101",    of: faulun,     variation: qabd}
+  mafailun:   {arabic: "<bdi dir="rtl" lang="ar">مفاعيلن</bdi>",      pattern: "1101010"}
+  mafailun_q: {arabic: "<bdi dir="rtl" lang="ar">مفاعِلن</bdi>",      pattern: "110110",  of: mafailun,   variation: qabd}
+  mafailu_k:  {arabic: "<bdi dir="rtl" lang="ar">مفاعيلُ</bdi>",      pattern: "110101",  of: mafailun,   variation: kaff}
+  faulun_h:   {arabic: "<bdi dir="rtl" lang="ar">فعولن</bdi> (<bdi dir="rtl" lang="ar">مفاعي</bdi>)", pattern: "11010",   of: mafailun,   variation: hadhf}
+  mutafailun: {arabic: "<bdi dir="rtl" lang="ar">متَفاعلن</bdi>",     pattern: "1110110"}
+  mutfailun:  {arabic: "<bdi dir="rtl" lang="ar">متْفاعلن</bdi>",     pattern: "1010110", of: mutafailun, variation: idmar}
+  mutafail:   {arabic: "<bdi dir="rtl" lang="ar">متَفاعلْ</bdi> (<bdi dir="rtl" lang="ar">فعِلاتن</bdi>)", pattern: "111010", of: mutafailun, variation: qat}
+  mutfail:    {arabic: "<bdi dir="rtl" lang="ar">متْفاعلْ</bdi> (<bdi dir="rtl" lang="ar">مفعولن</bdi>)",  pattern: "101010", of: mutafailun, variation: [idmar, qat]}
+  mutafa:     {arabic: "<bdi dir="rtl" lang="ar">متَفا</bdi> (<bdi dir="rtl" lang="ar">فعِلن</bdi>)", pattern: "1110",   of: mutafailun, variation: hadhadh}
+  mutfa:      {arabic: "<bdi dir="rtl" lang="ar">متْفا</bdi> (<bdi dir="rtl" lang="ar">فعْلن</bdi>)", pattern: "1010",   of: mutafailun, variation: [idmar, hadhadh]}
+
+meters:
+  taweel:
+    arabic: "<bdi dir="rtl" lang="ar">الطويل</bdi>"
+    form: full
+    # Positions 1-3 of each half (ḥashw). Position 4 is the ʿarūḍ (ṣadr) or ḍarb (ʿajuz).
+    hashw:
+      - [faulun, faulu]
+      - [mafailun, mafailun_q, mafailu_k]
+      - [faulun, faulu]
+    arud:
+      A1: {arabic: "<bdi dir="rtl" lang="ar">مقبوضة</bdi>", feet: [mafailun_q]}
+    darb:
+      D1: {arabic: "<bdi dir="rtl" lang="ar">صحيح</bdi>", feet: [mafailun]}
+      D2: {arabic: "<bdi dir="rtl" lang="ar">مقبوض</bdi>", feet: [mafailun_q]}
+      D3: {arabic: "<bdi dir="rtl" lang="ar">محذوف</bdi>", feet: [faulun_h]}
+    families:
+      TAW-A1D1: {arud: A1, darb: D1}
+      TAW-A1D2: {arud: A1, darb: D2}
+      TAW-A1D3: {arud: A1, darb: D3}
+    excluded_variations: [kharm, tharm, qabd_and_kaff_in_one_foot]
+    confirm:
+      - "kaff (<bdi dir="rtl" lang="ar">مفاعيلُ</bdi>) in the second ḥashw foot is allowed"
+      - "no extra constraint on the foot before ḍarb D3"
+
+  kamil:
+    arabic: "<bdi dir="rtl" lang="ar">الكامل</bdi>"
+    form: full
+    hashw:
+      - [mutafailun, mutfailun]
+      - [mutafailun, mutfailun]
+    arud:
+      A1: {arabic: "<bdi dir="rtl" lang="ar">صحيحة</bdi>", feet: [mutafailun, mutfailun]}
+      A2: {arabic: "<bdi dir="rtl" lang="ar">حذّاء</bdi>", feet: [mutafa], confirm: "whether iḍmār (<bdi dir="rtl" lang="ar">متْفا</bdi>) is also allowed in the ḥadhdhāʾ ʿarūḍ"}
+    darb:
+      D1: {arabic: "<bdi dir="rtl" lang="ar">صحيح</bdi>", feet: [mutafailun, mutfailun]}
+      D2: {arabic: "<bdi dir="rtl" lang="ar">مقطوع</bdi>", feet: [mutafail, mutfail]}
+      D3: {arabic: "<bdi dir="rtl" lang="ar">أحذّ مضمر</bdi>", feet: [mutfa]}
+      D4: {arabic: "<bdi dir="rtl" lang="ar">أحذّ</bdi>", feet: [mutafa]}
+      D5: {arabic: "<bdi dir="rtl" lang="ar">أحذّ مضمر</bdi>", feet: [mutfa]}
+    families:
+      KAM-A1D1: {arud: A1, darb: D1}
+      KAM-A1D2: {arud: A1, darb: D2}
+      KAM-A1D3: {arud: A1, darb: D3}
+      KAM-A2D4: {arud: A2, darb: D4}
+      KAM-A2D5: {arud: A2, darb: D5}
+    excluded_variations: [waqs, khazl, majzu_forms]
+
+# Opening convention (taṣrīʿ): in the first bayt only, the ṣadr's last foot may take any
+# foot allowed for the poem's ḍarb instead of the ʿarūḍ foot. The family is still fixed by
+# the (ʿarūḍ, ḍarb) pair of the remaining bayts.
+tasri:
+  first_bayt_arud_may_follow_darb: true
+  confirm: "taṣrīʿ handling for single-bayt poems (not requested in the pilot)"
+
+consistency:
+  # One family per poem: the reachable family sets of all bayts must intersect.
+  one_family_per_poem: true
+</pre>
+</body></html>

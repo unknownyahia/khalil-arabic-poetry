@@ -39,7 +39,7 @@ Status:
 | P-0017 | The P-0008 replay environment lost its own trigger | guarded | Claude (writing this log) |
 | P-0018 | The notebook build was not deterministic, so its check could never pass | guarded | `tools/check.py`, on its first full run |
 | P-0019 | The checks only worked in Claude's Linux workspace, not on Windows or a fresh machine | guarded | CI's first run |
-| P-0020 | Claude asked for a Kaggle run without handing over the notebook, and the wrong file was imported | fixed | Yahia (Kaggle import error) |
+| P-0020 | Claude asked for a Kaggle run without handing over the notebook, and the wrong file was imported | guarded | Yahia (Kaggle import error) |
 | P-0021 | The DDP benchmark could hang at exit and block the notebook for up to 30 minutes | guarded | Claude (a local test that never finished) |
 | P-0022 | The CLI spec gave `--role` two meanings | guarded | building the CLI (slice 1) |
 | P-0023 | Integer fields accepted `2.0`: untyped integer enums, and a validator that lost its strictness behind `$ref` | guarded | slice 1's schema tests |
@@ -366,7 +366,7 @@ Status:
 
 ## P-0020: Claude asked for a Kaggle run without handing over the notebook, and the wrong file was imported
 
-- Status: fixed
+- Status: guarded
 - Found: 23 December 2026, 06:39, by Yahia (screenshot of Kaggle's import error)
 - Area: hand-offs from Claude to Yahia
 
@@ -378,7 +378,9 @@ Status:
 
 **Push through.** At 06:41 Claude sent the notebook and four steps. The README now has the "Run the smoke test on Kaggle" section.
 
-**Never again.** Rule 13 in `CLAUDE.md`, and the Kaggle section of `README.md`.
+**Never again.** Rule 13 in `CLAUDE.md`, and the Kaggle section of `README.md`; since the recurrence below, `check:handoffs` (the register `docs/handoffs/README.md`) and `tests/test_handoffs.py`.
+
+**Recurrence, 23 December 2026, found 13:07 (the time of Yahia's message).** Claude's closing message of the previous run (about 12:09) asked Yahia for "a prosodist", "the raters", "the Shawqi permission, and a decision on who labels meter and rawī", and whether the rename was intended: four names, with no file, no steps and, for the rename, no question to answer. At 13:07 it was still not clear what to do with them. Diagnose: rule 13 lived only in memory, and the things to hand over did not exist yet (no review packet, no message, no question), so the summary at the end of the run could only name them; nothing listed the open requests with what each needs. One of the four also asked for a decision the design already makes: 04 §3 has a prosodist confirm the corpus labels. Design: every request to Yahia lives in `docs/handoffs/README.md` with its file, commands or question and numbered steps, and an agent asks only from its open entries; `check:handoffs` refuses an open entry that hands over nothing. The prosodist's request now has its packet, built from the rule sources by `tools/handoffs/prosodist_packet.py` (the rules, the PW and RW tables, the reader instructions, nine questions and a sign-off sheet, with Arabic renderings tied by digest to the English they render), and its message. Replayed: each of the four asks, as an open entry in the same words, is refused (`tests/test_handoffs.py`); the register with H-001 reduced to its name fails `check:handoffs`, and passes with the packet and the message restored.
 
 ## P-0021: The DDP benchmark could hang at exit and block the notebook for up to 30 minutes
 

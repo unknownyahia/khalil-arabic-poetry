@@ -232,6 +232,18 @@ def decision_records():
     return not errors, f"{len(records)} records" + (f"; {errors}" if errors else "")
 
 
+@check("handoffs", guards=["P-0020"])
+def handoffs():
+    """Every open request to Yahia hands over the exact thing (a file, commands or a question) with numbered steps."""
+    sys.path.insert(0, str(REPO / "tools" / "handoffs"))
+    import register
+    text = register.REGISTER.read_text(encoding="utf-8")
+    errors = register.errors(text)
+    total = len(re.findall(r"^## H-\d{3}", text, flags=re.M))
+    still_open = len(re.findall(r"^- Status: open", text, flags=re.M))
+    return not errors, f"{total} hand-offs, {still_open} open" + (f"; {errors}" if errors else "")
+
+
 @check("history-append-only", guards=["P-0015"])
 def history_append_only():
     """docs/history/HISTORY.md only grows: the committed text (HEAD, and HEAD~1 in CI) is a prefix of today's."""
