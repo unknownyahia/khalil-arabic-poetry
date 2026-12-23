@@ -182,3 +182,13 @@ Exit 1 is never used on purpose; an uncaught exception exits 1 and is treated as
 ## 10. Access scopes
 
 `access_scope` on every manifest is `public`, `project`, `controlled` or `restricted`. A command refuses (exit 2) to read an artifact whose scope or permission capability does not cover the operation, and its outputs take the most restrictive scope of their inputs. The final request file stays outside the trainer's and development runner's roots until the protocol records its digest (06 §3).
+
+## 11. Problems, changes and decisions
+
+The platform follows the project's principles (`docs/PRINCIPLES.md`) in its own behaviour, not only in its documents.
+
+1. **A failure writes its own first step.** When a command exits 3, or its top-level handler catches an uncaught exception (exit 1, a bug, §9), it writes `problem-stub.md` in the attempt directory. The stub holds the "identify" step: the command line, the resolved config digest, the environment fingerprint, the exception type and message, and the last 50 events from `events.jsonl`. Like logs, it never contains prompts, poem text or rater identities. Someone completes the other four steps as a new entry in `docs/problems/PROBLEMS.md`.
+2. **No fix without a regression case.** A defect fix lands together with a fixture case or test that fails on the original input and passes with the fix, and the problem entry names it. A verifier or parser defect becomes a negative case in the matching fixture file. A case that comes from qualification or test evidence enters the fixtures only after that evidence's decision is recorded. Requalification then draws fresh cases (DES §7), so a fixed error never counts as evidence for its own fix.
+3. **A change is a new version, never an edit.** Published packages and pointers (§7), protocol amendments (06 §4), rule tables, prompt profiles and stop policies (`_vN` names) all change by new version with a dated reason. When a `starting` value in `parameters.yaml` changes, its `note` keeps the old value, the date and the evidence.
+4. **Decisions carry their alternatives.** Each protocol freeze (06 §4) cites the decision records (`docs/decisions/`) behind its values. A `decide` parameter gets a record when it is decided.
+5. **Estimates sit next to actuals.** Where a preflight or a budget predicts time, memory or cost, the run's events record the prediction and then the measured value, so the next estimate can be calibrated against both.

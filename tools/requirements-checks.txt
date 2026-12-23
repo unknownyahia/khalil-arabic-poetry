@@ -1,0 +1,7 @@
+# Packages for the fast checks (python tools/check.py). Versions used on 23 Dec 2026.
+jsonschema==4.26.0
+referencing==0.37.0
+PyYAML==6.0.3
+fonttools==4.67.0
+nbformat==5.11.1
+scipy==1.18.1

@@ -1,0 +1,31 @@
+# Working rules for Khalīl
+
+These rules are for any agent (Claude, Codex or another) and any person working in this repository. Each one comes from a real mistake in `docs/problems/PROBLEMS.md`. The principles behind them are in `docs/PRINCIPLES.md`.
+
+## Before you start
+
+- Read `README.md`, the problem index at the top of `docs/problems/PROBLEMS.md`, and `docs/decisions/README.md`. Don't reopen a recorded decision without new evidence, and don't repeat a recorded problem.
+- Run `python tools/check.py`. Everything should pass or skip with a reason.
+
+## How to work
+
+1. **Evidence first.** Don't name a cause without the error output, the log or the measurement. If you don't have it, ask for it, or say the cause is not known yet. A confident guess cost a Kaggle round trip once (P-0009).
+2. **Count before you claim.** Any statement about data is counted in that data first, and the count goes next to the statement with its date. If it cannot be counted mechanically, say who must check it (P-0003).
+3. **Try the smallest configuration before "does not fit" or "does not work".** For memory, that means microbatch 1 (P-0012).
+4. **Test with the target's exact versions,** and make sure the test still contains whatever triggers the problem (P-0008, P-0017).
+5. **Replay the original mistake.** Every guard needs a negative test that reproduces the original mistake exactly: same file, same place, same form. Before relying on a check, see it pass with the fix and fail with the fix removed. A test written to suit the guard proves nothing (P-0016), and a check that has never been run may not be able to pass at all (P-0018).
+6. **Run the loop for every problem.** Identify, diagnose, design, push through, never again. Add the entry to `docs/problems/PROBLEMS.md` before or with the fix, including your own mistakes. An entry is closed only once its guard exists.
+7. **Record every decision that someone could reasonably question later:** context, options, decision, why, why not, and when to revisit it, in `docs/decisions/` (P-0015). Small reversible choices stay in the commit message.
+8. **Append to the history.** Add a dated line to `docs/history/HISTORY.md` for every event worth knowing later. Never edit old lines; add a correction line instead. The check refuses rewrites (P-0015).
+9. **Measure, don't estimate twice.** Write an estimate before the work and the actual after it, in `docs/measurements/estimates.md`.
+10. **Reuse before you build.** Check `docs/PRIOR_ART.md` and search for existing papers, code and data first. Record what you adopted or skipped, and why.
+11. **Right-size the work.** Make the smallest change that removes the cause, and never a fix without a guard. If something feels like a framework, it probably isn't needed yet.
+12. **Be transparent.** Say what you did, what you did not do, and what you don't know. Mark any reconstructed or retroactive record as such.
+
+## Repository facts
+
+- Files are byte-exact: `.gitattributes` turns off line-ending conversion, and the manifest and fixtures are checked by SHA-256 (D-0003). Never reformat a fixture by hand; change its generator in `tools/design/` (P-0001).
+- `Poetry/` (the Shawqi transcriptions) and the two original notebooks stay out of Git (D-0002).
+- The Kaggle notebook is generated: edit `tools/notebooks/build_kaggle_smoke.py`, then rebuild (D-0017).
+- Commits are authored as Yahia and committed by the agent that made them, so `git log --format=fuller` shows both (D-0018).
+- Run `python tools/check.py` before every commit, and add `--notebook` when the notebook or its tools change. CI runs both on every push.

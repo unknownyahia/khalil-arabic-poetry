@@ -117,7 +117,7 @@ training:
   warmup_share:              {value: 0.03, status: starting, freeze: training_preflight, where: 07 §4}
   min_lr_share:              {value: 0.10, status: starting, freeze: training_preflight, where: 07 §4}
   max_grad_norm:             {value: 1.0, status: starting, freeze: training_preflight, where: 07 §4}
-  microbatch_size:           {value: null, status: measure, freeze: training_preflight, where: 07 §3, note: "per profile; kaggle-t4x2: Qwen3-0.6B 4 while the longest example is at most 384 tokens, else 2; Qwen3-1.7B 1 (docs/measurements/2026-12-22-kaggle-t4x2-smoke.md)"}
+  microbatch_size:           {value: null, status: measure, freeze: training_preflight, where: 07 §3, note: "per profile; kaggle-t4x2: Qwen3-0.6B 4 while the longest example is at most 384 tokens, else 2 (untested until the next notebook run, P-0012); Qwen3-1.7B 1 (docs/measurements/2026-12-22-kaggle-t4x2-smoke.md)"}
   grad_accum:                {value: null, status: measure, freeze: training_preflight, where: 07 §3}
   max_train_context:         {value: 512, unit: tokens, status: starting, freeze: training_preflight, where: 07 §1, note: "longest example is 381 tokens: prompt 73 + 4 fully vocalized bayts 307 + EOS"}
   validate_every:            {value: null, unit: updates, status: decide, freeze: training_preflight, where: 07 §5}

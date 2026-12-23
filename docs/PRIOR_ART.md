@@ -1,0 +1,45 @@
+# Prior art: what already exists, and what Khalīl uses
+
+The research plan (§2, "Research review and contribution") reviews the research literature: Shaer, Instruction-Guided Poetry Generation in Arabic, Ashaar, Fanar-2-Diwan, Qawafi, Fann or Flop and others. It is refreshed at protocol freeze. This file covers the engineering side: code, data and practices that can save time. Each item has a decision and its reason. Searched 23 December 2026. Licences are as the project pages show them; confirm them again before anything is distributed.
+
+## Arabic prosody code
+
+| Project | What it is | Licence | Decision |
+| --- | --- | --- | --- |
+| [Qawafi](https://github.com/ARBML/qawafi) (ARBML), rule module `bohour` | Poetry analysis: arudi writing, rule-based feet and meters (`bohour`), plus neural meter, era and theme classifiers | MIT | **Cross-check** in slice 3. Read `bohour`'s special cases for test ideas. Do not use its classifiers (D-0021) |
+| [pyarud](https://github.com/cnemri/pyarud) | Python. All 16 meters with subforms, per-foot status (`ok`, `broken`, `missing`, `extra_bits`), deterministic | MIT | **Cross-check** candidate (D-0021). It reports a confidence score rather than abstaining, so it can point at cases but not decide them |
+| [aruudy](https://pypi.org/project/aruudy/) | Python ʿarūḍ library. Needs fully vocalized input | Apache 2.0 | **Cross-check** candidate (D-0021) |
+| [al-faraheedy-python](https://pypi.org/project/al-faraheedy-python/) | Python. Meter identification, including الطويل and الكامل and their forms. Version 1.0.0 (May 2025) | MIT | **Cross-check** candidate. Its input requirements are not documented, so test them first |
+| [arabic-prosody](https://packagist.org/packages/helturkey/arabic-prosody) | PHP, rule-based, with foot-by-foot explanations | MIT | **Skip**: PHP. Worth reading as a model of how to explain a scansion to a reader |
+| [CAMeL Tools](https://github.com/CAMeL-Lab/camel_tools) | Arabic morphology and analysis | MIT | **Adopted** already as the reading-provider candidate (03 §5). Its README says it was tested on Windows 10 and that only dialect identification is unavailable there, which matters for D-0004 |
+
+Why cross-checks and not adoption: the plan's verifier must accept a meter only when every plausible reading agrees, must abstain otherwise, and must pass blind expert qualification. No existing tool is known to do that. Two independent implementations that disagree, though, find bugs cheaply, and experts still decide every case (D-0021).
+
+## Data
+
+| Dataset | What it is | Licence | Decision |
+| --- | --- | --- | --- |
+| [MetRec](https://huggingface.co/datasets/metrec) | 55,440 verses (47,124 train and 8,316 test), 14 meter classes, from aldiwan.net | "unknown" on its card | **Local triage only**: run the verifier on الطويل and الكامل verses and send disagreements to the rule author. Never use it as evidence, and never redistribute it |
+| [Ashaar](https://huggingface.co/datasets/arbml/Ashaar_dataset) | 212,499 rows with meter (17 classes), theme, era and poet; appears diacritized | not stated | **Local triage only**, the same as MetRec. Without a licence, treat it as all rights reserved |
+| Instruction-Guided Poetry Generation in Arabic data ([mbzuai-nlp/instructpoet-ar](https://github.com/mbzuai-nlp/instructpoet-ar)) | Instruction data with meter and rhyme controls | per the repository | **As the plan says**: review prompt design, source overlap and licence before adopting anything |
+
+Website labels are not expert labels. Neither dataset can replace the plan's qualification samples.
+
+## Training and statistics
+
+| Item | Lesson or use | Decision |
+| --- | --- | --- |
+| [Hugging Face gradient-accumulation fix](https://huggingface.co/blog/gradient_accumulation) (October 2024) | Averaging per-microbatch losses weights each microbatch equally, whatever its token count. The fix divides the total loss by the token count across the whole window. A 2026 paper found the same mistake in OpenRLHF and Llama-Factory ([arXiv 2604.23747](https://arxiv.org/pdf/2604.23747)) | **Adopted**: 07 §2 already divides by the window's `n_sup`. This is one reason for the project's own loop (D-0015) |
+| PEFT LoRA | Adapters for the base models | **Adopted** (07 §4) |
+| Hugging Face `Trainer`, TRL, Unsloth | Ready-made training loops | **Skipped** (D-0015) |
+| [`krippendorff`](https://pypi.org/project/krippendorff/) (0.9.0) | Krippendorff's alpha, which 05 §6 needs | **Test-only cross-check** of the project's own alpha, if it supports the ordinal level. It is GPL-3.0-or-later, so never a runtime dependency |
+| MLflow | Local experiment tracking | **Adopted** in the plan (§8) |
+
+## Process
+
+| Practice | Decision |
+| --- | --- |
+| [MADR](https://adr.github.io/madr/) decision records | **Adopted** in compact form, with "Why not" and "Revisit when" (D-0020) |
+| Pre-registration on OSF ([van Miltenburg et al., 2021](https://arxiv.org/abs/2103.06944); [Søgaard et al., 2023](https://arxiv.org/abs/2302.10086)) | **Proposed** (D-0019) |
+| Jupytext | **Skipped** while there is one notebook (D-0017) |
+| pre-commit hooks | **Skipped**: CI runs every check on every push, including pushes from the GitHub website. Revisit if broken commits keep reaching CI |

@@ -1,0 +1,292 @@
+"""Run every repository check. Works the same on Windows, macOS and Linux.
+
+    python tools/check.py              fast checks (about 10 seconds)
+    python tools/check.py --notebook   also run the notebook tests (needs torch, transformers, peft, nbclient)
+
+A check that cannot run here (a missing package, no corpus, wrong environment) says "skip" and why.
+
+Each check names the problems (docs/problems/PROBLEMS.md) it guards, so a mistake that was fixed once
+stays fixed. Exit 0 only when every check passes; skipped parts are printed with their reason.
+"""
+import argparse, filecmp, hashlib, json, os, re, subprocess, sys, tempfile
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+DESIGN = REPO / "docs" / "design"
+CHECKS = {}          # name -> (function, problem IDs it guards)
+ARGS = argparse.Namespace(notebook=False)
+
+
+def check(name, guards=()):
+    def register(fn):
+        CHECKS[name] = (fn, tuple(guards))
+        return fn
+    return register
+
+
+def run(*args, env=None):
+    r = subprocess.run([sys.executable, *map(str, args)], cwd=REPO, capture_output=True, text=True,
+                       env={**os.environ, **(env or {})})
+    return r.returncode, (r.stdout + r.stderr).strip()
+
+
+@check("design-manifest", guards=["P-0002"])
+def design_manifest():
+    """Every file in docs/design matches docs/design/MANIFEST.sha256."""
+    bad = []
+    for line in (DESIGN / "MANIFEST.sha256").read_text(encoding="utf-8").splitlines():
+        digest, name = line.split("  ", 1)
+        if hashlib.sha256((DESIGN / name).read_bytes()).hexdigest() != digest:
+            bad.append(name)
+    listed = {ln.split("  ", 1)[1] for ln in (DESIGN / "MANIFEST.sha256").read_text(encoding="utf-8").splitlines()}
+    on_disk = {p.relative_to(DESIGN).as_posix() for p in DESIGN.rglob("*") if p.is_file() and p.name != "MANIFEST.sha256"}
+    unlisted = sorted(on_disk - listed)
+    return not bad and not unlisted, f"{len(listed)} files" + (f"; changed: {bad}" if bad else "") + (f"; not in manifest: {unlisted}" if unlisted else "")
+
+
+@check("design-consistency", guards=["P-0002", "P-0004"])
+def design_consistency():
+    """Schemas, examples, rules, cross-references, names and links in the design package."""
+    code, out = run(REPO / "tools" / "design" / "validate_design.py")
+    return code == 0 and "NO ERRORS" in out, out.splitlines()[-1] if out else "no output"
+
+
+@check("versioned-names-replay", guards=["P-0004", "P-0016"])
+def versioned_names_replay():
+    """Putting the stale stop-policy name back into the improved design makes the validator fail."""
+    code, out = run(REPO / "tools" / "design" / "test_versioned_names.py")
+    lines = [ln for ln in out.splitlines() if ln.startswith(("pass", "FAIL"))]
+    return code == 0, f"{sum(ln.startswith('pass') for ln in lines)}/{len(lines)} cases as expected" + ("" if code == 0 else f": {lines}")
+
+
+@check("spec-code", guards=["P-0002"])
+def spec_code():
+    """The code printed in 02 reproduces the boundary, parser and selection fixtures."""
+    code, out = run(REPO / "tools" / "design" / "check_spec_code.py")
+    return code == 0 and "failures: 0" in out, out.splitlines()[-1] if out else "no output"
+
+
+@check("fixtures-reproduce", guards=["P-0001"])
+def fixtures_reproduce():
+    """Regenerating every fixture from tools/design gives identical bytes (no hand-typed values)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        for script in ("make_fixtures_core.py", "make_fixtures_more.py", "make_schema_examples.py"):
+            code, out = run(REPO / "tools" / "design" / script, tmp)
+            if code != 0:
+                return False, f"{script} failed: {out[-300:]}"
+        made = sorted(Path(tmp).glob("*.json"))
+        differ = [p.name for p in made if not filecmp.cmp(p, DESIGN / "fixtures" / p.name, shallow=False)]
+        skipped = sorted({q.name for q in (DESIGN / "fixtures").glob("*.json")} - {p.name for p in made})
+    note = f"{len(made) - len(differ)}/{len(made)} identical"
+    if skipped:
+        note += f"; not regenerated without the local Shawqi corpus: {', '.join(skipped)}"
+    return not differ, note + (f"; DIFFER: {differ}" if differ else "")
+
+
+@check("notebook-build", guards=["P-0009", "P-0018"])
+def notebook_build():
+    """The committed notebook is exactly what tools/notebooks/build_kaggle_smoke.py produces, and two builds
+    are byte-identical (random cell IDs once made this check impossible to pass, P-0018)."""
+    try:
+        import nbformat  # noqa: F401
+    except ImportError:
+        return None, "skipped: nbformat is not installed (pip install nbformat)"
+    with tempfile.TemporaryDirectory() as tmp:
+        builds = []
+        for n in (1, 2):
+            out_nb = Path(tmp) / f"nb{n}.ipynb"
+            code, out = run(REPO / "tools" / "notebooks" / "build_kaggle_smoke.py", out_nb)
+            if code != 0:
+                return False, out[-300:]
+            builds.append(out_nb.read_bytes())
+    if builds[0] != builds[1]:
+        return False, "two builds differ: the builder is not deterministic"
+    same = builds[0] == (REPO / "notebooks" / "kaggle_t4x2_smoke_test.ipynb").read_bytes()
+    return same, "identical, and two builds match" if same else "the committed notebook differs from the builder's output; rebuild it"
+
+
+@check("rules-replay", guards=["P-0010", "P-0012"])
+def rules_replay():
+    """The notebook's DDP microbatch rule and memory sweep, replayed on the cases that went wrong."""
+    code, out = run(REPO / "tools" / "notebooks" / "test_rules_replay.py", REPO / "notebooks" / "kaggle_t4x2_smoke_test.ipynb")
+    lines = [ln for ln in out.splitlines() if ln.startswith(("pass", "FAIL"))]
+    return code == 0, f"{sum(ln.startswith('pass') for ln in lines)}/{len(lines)} replays pass" + ("" if code == 0 else f": {lines}")
+
+
+@check("parameters-vs-measurements", guards=["P-0011"])
+def parameters_vs_measurements():
+    """Token caps hold the longest measured texts: the Kaggle probe (4 fully vocalized bayts) and the
+    whole Shawqi corpus (docs/measurements/*-shawqi-token-lengths.json), each plus EOS."""
+    try:
+        import yaml
+    except ImportError:
+        return None, "skipped: PyYAML is not installed"
+    params = yaml.safe_load((DESIGN / "parameters.yaml").read_text(encoding="utf-8"))
+    per_slot = params["generation"]["max_new_tokens_per_slot"]["value"]
+    context = params["training"]["max_train_context"]["value"]
+    targets, examples = {}, {}
+    for path in sorted((REPO / "docs" / "measurements").glob("*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if data.get("token_probe"):
+            probe = data["token_probe"]
+            targets["probe"] = max(max(probe["vocalized_target_tokens"].values()), max(probe["plain_target_tokens"].values())) + 1
+            examples["probe"] = max(probe["example_tokens"].values())
+        for view, v in data.get("views", {}).items():
+            targets[f"corpus {view}"] = v["longest_4_bayts"] + 1
+            examples[f"corpus {view}"] = v["longest_example_tokens"]
+    if not targets:
+        return None, "skipped: no token measurements"
+    ok = per_slot >= max(targets.values()) and context >= max(examples.values())
+    return ok, (f"max_new_tokens_per_slot {per_slot} >= {max(targets.values())} ({max(targets, key=targets.get)}); "
+                f"max_train_context {context} >= {max(examples.values())} ({max(examples, key=examples.get)})")
+
+
+ID = re.compile(r"\b[PD]-\d{4}\b")
+
+
+@check("problem-log", guards=["P-0014"])
+def problem_log():
+    """Every problem has the five steps; every fixed one names a guard that exists and mentions its ID."""
+    text = (REPO / "docs" / "problems" / "PROBLEMS.md").read_text(encoding="utf-8")
+    entries = re.split(r"^## (?=P-\d{4})", text, flags=re.M)[1:]
+    errors, guarded = [], 0
+    guarded_by_checks = {pid for _, (_, ids) in CHECKS.items() for pid in ids}
+    for e in entries:
+        pid = e[:6]
+        for part in ("**Identify.**", "**Diagnose.**", "**Design.**", "**Push through.**", "**Never again.**"):
+            if part not in e:
+                errors.append(f"{pid} lacks {part}")
+        status = re.search(r"^- Status: (\w+)", e, flags=re.M)
+        if not status or status.group(1) not in ("open", "fixed", "guarded", "accepted"):
+            errors.append(f"{pid} has no valid status")
+            continue
+        if status.group(1) in ("fixed", "guarded"):
+            guards = re.findall(r"`(check:[\w-]+|[\w./-]+\.(?:py|md|ipynb|yaml|yml|json|txt))`", e.split("**Never again.**", 1)[-1])
+            if not guards:
+                errors.append(f"{pid} is {status.group(1)} but names no guard")
+            for g in guards:
+                if g.startswith("check:"):
+                    if g[6:] not in CHECKS or pid not in CHECKS[g[6:]][1]:
+                        errors.append(f"{pid}: {g} does not exist or does not list {pid}")
+                else:
+                    path = REPO / g
+                    if not path.exists() or pid not in path.read_text(encoding="utf-8", errors="replace"):
+                        errors.append(f"{pid}: guard {g} is missing or does not mention {pid}")
+            guarded += 1
+    for pid in guarded_by_checks:
+        if f"## {pid}" not in text:
+            errors.append(f"a check guards {pid}, which is not in the log")
+    return not errors, f"{len(entries)} problems, {guarded} closed with guards" + (f"; {errors}" if errors else "")
+
+
+@check("decision-records", guards=["P-0015"])
+def decision_records():
+    """Each decision record has its context, options, why, why not and revisit trigger; the index lists all."""
+    folder = REPO / "docs" / "decisions"
+    records = sorted(folder.glob("D-*.md"))
+    index = (folder / "README.md").read_text(encoding="utf-8")
+    errors = []
+    for r in records:
+        t = r.read_text(encoding="utf-8")
+        did = r.name[:6]
+        if not t.startswith(f"# {did}:"):
+            errors.append(f"{r.name}: title must start with '# {did}:'")
+        for h in ("## Context", "## Options", "## Decision", "## Why", "## Why not", "## Revisit when"):
+            if f"\n{h}" not in t:
+                errors.append(f"{did} lacks {h}")
+        status = re.search(r"^- Status: (.+)$", t, flags=re.M)
+        if not status or not re.match(r"(accepted|proposed|rejected|superseded by D-\d{4})", status.group(1)):
+            errors.append(f"{did} has no valid status")
+        if did not in index:
+            errors.append(f"{did} is missing from the index")
+    return not errors, f"{len(records)} records" + (f"; {errors}" if errors else "")
+
+
+@check("history-append-only", guards=["P-0015"])
+def history_append_only():
+    """docs/history/HISTORY.md only grows: the committed text (HEAD, and HEAD~1 in CI) is a prefix of today's."""
+    path = "docs/history/HISTORY.md"
+    now = (REPO / path).read_text(encoding="utf-8")
+    compared = []
+    for rev in ("HEAD", "HEAD~1"):
+        r = subprocess.run(["git", "show", f"{rev}:{path}"], cwd=REPO, capture_output=True)
+        if r.returncode != 0:
+            continue                      # no git, or the file did not exist at that commit
+        old = r.stdout.decode("utf-8").replace("\r\n", "\n").rstrip()
+        if not now.replace("\r\n", "\n").startswith(old):
+            return False, f"the {rev} text was changed, not appended to; add a correction entry instead"
+        compared.append(rev)
+    return True, "only appended since " + (", ".join(compared) if compared else "the file was created")
+
+
+@check("figure-icons", guards=["P-0006"])
+def figure_icons():
+    """Every icon loads into valid SVG through the figure's own loader. The committed icons carry the
+    content-credential metadata that broke the loader once, so this replays the original failure."""
+    try:
+        import fontTools  # noqa: F401  (diagram.py imports it)
+    except ImportError:
+        return None, "skipped: fontTools is not installed (pip install fonttools)"
+    import xml.etree.ElementTree as ET
+    src = REPO / "docs" / "architecture" / "source"
+    sys.path.insert(0, str(src))
+    try:
+        import diagram
+    finally:
+        sys.path.pop(0)
+    names = sorted(p.stem for p in (src / "icons").glob("*.svg"))
+    with_metadata = sum("<metadata" in (src / "icons" / f"{n}.svg").read_text(encoding="utf-8") for n in names)
+    bad = []
+    for name in names:
+        body = diagram._lucide(name)
+        try:
+            ET.fromstring(f'<svg xmlns="http://www.w3.org/2000/svg">{body}</svg>')
+        except ET.ParseError as e:
+            bad.append(f"{name}: {e}")
+    return not bad, f"{len(names)} icons, {with_metadata} with transfer metadata" + (f"; {bad}" if bad else "")
+
+
+NOTEBOOK_TESTS = ["run_local.py", "test_fp16_path_cpu.py", "test_resume_detects_broken_restore.py",
+                  "test_failure_is_reported.py", "test_kaggle_versions.py"]
+
+
+@check("notebook-tests", guards=["P-0008", "P-0009", "P-0013", "P-0017"])
+def notebook_tests():
+    """The notebook on CPU with a tiny random Qwen3, five ways. Slow (about two minutes): only with --notebook.
+    test_kaggle_versions.py runs only in an environment made from requirements-kaggle-2026-12-22.txt."""
+    if not ARGS.notebook:
+        return None, "skipped: run with --notebook (needs torch, transformers, peft, nbclient)"
+    nb = REPO / "notebooks" / "kaggle_t4x2_smoke_test.ipynb"
+    passed, notes = 0, []
+    for test in NOTEBOOK_TESTS:
+        with tempfile.TemporaryDirectory() as tmp:
+            code, out = run(REPO / "tools" / "notebooks" / test, nb, tmp)
+        if code == 0:
+            passed += 1
+        elif code == 77:
+            notes.append(f"{test} {out.splitlines()[-1]}")
+        else:
+            notes.append(f"{test} FAILED:\n{out[-1500:]}")
+    failed = [n for n in notes if "FAILED" in n]
+    return not failed, f"{passed}/{len(NOTEBOOK_TESTS)} passed" + (f"; {'; '.join(notes)}" if notes else "")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--notebook", action="store_true", help="also run the notebook tests")
+    ARGS.notebook = ap.parse_args().notebook
+    failed = 0
+    for name, (fn, guards) in CHECKS.items():
+        try:
+            ok, note = fn()
+        except Exception as e:  # noqa: BLE001 - a crashing check is a failed check
+            ok, note = False, f"{type(e).__name__}: {e}"
+        label = "pass" if ok else "skip" if ok is None else "FAIL"
+        failed += ok is False
+        print(f"  {label}  {name:28s} {note}" + (f"  [guards {', '.join(guards)}]" if guards else ""))
+    print("all checks passed" if not failed else f"{failed} check(s) failed")
+    sys.exit(1 if failed else 0)
+
+
+if __name__ == "__main__":
+    main()

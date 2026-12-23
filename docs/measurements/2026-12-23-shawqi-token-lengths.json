@@ -1,0 +1,36 @@
+{
+ "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+ "files": {
+  "b48b8467899b4a310ef716288b10e25666c757565d8f5ac9501ee1c01257fe6f": 60,
+  "de05195a658c61db1bb7e12c6e3c650794dac7189dc244f124b3f013684b7955": 35,
+  "7cc8c693728c12f7f84d3c012581f0ab38be17217af972208b837fbf2d26556a": 264,
+  "b0076f069d80053fe2b802a74b6eec3e5b19d3fcb042a927628917a40a13cef9": 260,
+  "de8a3d555e958acb18e2863d2f5eb79424af967eb5a62d1f7d2a9a71407f15df": 88
+ },
+ "views": {
+  "as_written": {
+   "bayts": 707,
+   "tokens_per_bayt": {
+    "min": 35,
+    "median": 51,
+    "p99": 63,
+    "max": 68
+   },
+   "longest_2_bayts": 135,
+   "longest_4_bayts": 258,
+   "longest_example_tokens": 332
+  },
+  "plain": {
+   "bayts": 707,
+   "tokens_per_bayt": {
+    "min": 14,
+    "median": 22,
+    "p99": 28,
+    "max": 29
+   },
+   "longest_2_bayts": 56,
+   "longest_4_bayts": 107,
+   "longest_example_tokens": 181
+  }
+ }
+}

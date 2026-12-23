@@ -119,3 +119,9 @@ Version 1 measured the same 0.6B settings 3% faster (2,060 and 2,142 tokens/s), 
 
 - **Data parallel training:** 07 specifies single-GPU training. Using both T4s (1.86×) needs a data-parallel section before the trainer is built. It must define which microbatches each rank takes in a window, the window-wide `n_sup`, the loss scaling for DDP averaging, and per-rank RNG state in checkpoints.
 - **A sensitive GPU resume test:** it could run with a deterministic attention backend, so the noise floor drops to zero and small resume errors show.
+
+## Update, 23 December 2026
+
+- **Sensitive GPU resume test:** solved another way. The notebook now compares an exact digest of the restored training state with the digest taken at save, and the example IDs of every update (P-0013, D-0010). Noise cannot hide a missed restore from that check. Version 3 of the notebook, with this change, has not run on Kaggle yet.
+- **Qwen3-0.6B above 384 tokens:** microbatch 2 is still untested. The sweep now halves the microbatch before recording "does not fit" (P-0012), so the next run measures it.
+- **Token caps on real text:** all 707 Shawqi bayts were counted with the pinned tokenizer. The longest 4-bayt span is 258 tokens as written and 107 without diacritics, below the probe's 307 (`2026-12-23-shawqi-token-lengths.json`).

@@ -1,0 +1,328 @@
+# Problem log
+
+Every mistake that produced, or could have produced, a wrong result, a wrong decision or lost time goes here, whoever made it. That includes Claude's mistakes. A typo that changes nothing is fixed without an entry.
+
+Each entry runs the loop to the end:
+
+1. **Identify.** What happened, with the evidence. Don't tolerate it, even if it looks small.
+2. **Diagnose.** The root cause: why it happened, not just what broke.
+3. **Design.** The plan that removes the cause, and the alternatives.
+4. **Push through.** What was done, and the result that shows it worked.
+5. **Never again.** The guard that makes the same mistake fail loudly next time. A guard needs a negative test that replays the original mistake, not a convenient variant of it (P-0016).
+
+Status:
+- `open`: not fixed yet.
+- `fixed`: the guard is a written rule or checklist that a person or agent follows.
+- `guarded`: an automatic check in `tools/check.py` fails if the mistake comes back.
+- `accepted`: a known limit that was kept on purpose, with the reason.
+
+`python tools/check.py` refuses an entry without all five steps. For a fixed or guarded entry, it also refuses any guard that does not exist or does not mention the entry's ID. Entries are never deleted. A wrong entry gets a dated correction inside it.
+
+| ID | Problem | Status | Found by |
+| --- | --- | --- | --- |
+| P-0001 | A digest in the design package was typed by hand, not computed | guarded | Claude, own validation |
+| P-0002 | The design documents disagreed with each other | guarded | Claude's validator |
+| P-0003 | A claim about tadwīr in the Shawqi files was not counted in the files | fixed | not recorded |
+| P-0004 | The improved design kept a stale stop-policy name | guarded | not recorded |
+| P-0005 | Figure defects were found after delivery, not before | fixed | not recorded |
+| P-0006 | Metadata added in transfer broke the figure's icon loader | guarded | the figure build |
+| P-0007 | `git clone` failed on the shared laptop | fixed | Yahia (clone output) |
+| P-0008 | The notebook failed on Kaggle: old `torchao` versus PEFT | guarded | Yahia (Kaggle traceback) |
+| P-0009 | A failed cell went unseen, and Claude misdiagnosed it | guarded | Yahia |
+| P-0010 | DDP ran out of memory: no headroom in the microbatch choice | guarded | the notebook's report |
+| P-0011 | The generation cap of 256 tokens was below the measured need | guarded | the notebook's token probe |
+| P-0012 | "Does not fit" was concluded before microbatch 1 was tried | guarded | Claude (v2 design; recurrence on 23 Dec) |
+| P-0013 | The GPU resume test could not detect a broken restore | guarded | Claude (negative control) |
+| P-0014 | The checks lived outside the repository | guarded | Claude (23 Dec review) |
+| P-0015 | Decisions, alternatives and early history were not recorded | guarded | Claude (23 Dec, prompted by Yahia's principles) |
+| P-0016 | The first P-0004 guard missed the real mistake, and its test was built to pass | guarded | Claude (replaying P-0004) |
+| P-0017 | The P-0008 replay environment lost its own trigger | guarded | Claude (writing this log) |
+| P-0018 | The notebook build was not deterministic, so its check could never pass | guarded | `tools/check.py`, on its first full run |
+
+## P-0001: A digest in the design package was typed by hand, not computed
+
+- Status: guarded
+- Found: 21–22 December 2026, before the first commit, by Claude's own validation
+- Area: `docs/design`
+
+**Identify.** A SHA-256 value in the design package was typed rather than computed from bytes. It looked like a digest but matched nothing. Which file and value it was is not recorded (P-0015).
+
+**Diagnose.** The value was written into a document by hand while the surrounding values came from code. Nothing required each expected value to be produced by a script, so a plausible-looking value could not be told apart from a real one.
+
+**Design.** Every fixture and expected value comes from a script in `tools/design/`. Changing a fixture means changing the script, regenerating, and recording a new manifest. A check regenerates everything and compares bytes. The alternative, reviewing values by eye, cannot catch a plausible fake.
+
+**Push through.** The value was replaced by a computed one before the first commit. On 23 December the generator scripts moved into the repository. Regeneration matches the committed fixtures byte for byte: 20 of 20 with the corpus, and 18 of 18 without it (the 2 corpus fixtures are skipped).
+
+**Never again.** `check:fixtures-reproduce` regenerates every fixture and fails on any byte difference.
+
+## P-0002: The design documents disagreed with each other
+
+- Status: guarded
+- Found: 21 December 2026, by the validator Claude wrote for the design package
+- Area: plan, improved design, `docs/design`
+
+**Identify.** The validator found disagreements between documents: schemas against their examples and the specs, broken cross-references, and code printed in 02 against the fixtures. Each one was fixed before the first commit. The individual findings were reported in the conversation but not kept in the repository (P-0015).
+
+**Diagnose.** About 60 files restate the same facts: names, fields, section numbers and values. A change in one place does not reach the others, and a human reader does not notice.
+
+**Design.** Machine checks for every restated fact: the manifest, schema validation of every example, cross-reference and link resolution, and running the printed code against the fixtures. A single source of truth for each fact would be stronger but would mean generating the prose, which is overengineering for a package this size.
+
+**Push through.** The validator and the spec-code harness moved into `tools/design/` on 23 December and run from `tools/check.py`. Today they report no errors, and the harness reports 30 comparisons with 0 failures.
+
+**Never again.** `check:design-manifest`, `check:design-consistency` and `check:spec-code`.
+
+## P-0003: A claim about tadwīr in the Shawqi files was not counted in the files
+
+- Status: fixed
+- Found: before the first commit (22 December 2026); the finder was not recorded
+- Area: design statements about the corpus
+
+**Identify.** A statement about tadwīr (a word split across the two halves of a bayt) in the Shawqi files was written from general knowledge without being counted in the files. The exact sentence was not kept (P-0015).
+
+**Diagnose.** The corpus was on hand and a count would have taken a minute, but nothing required a claim about data to come from the data.
+
+**Design.** A rule: any claim about a dataset is counted in that dataset first, and the count is written next to the claim with the date. A claim that cannot be counted mechanically says so and names who must check it.
+
+**Push through.** The statement was corrected before the first commit. Counted again on 23 December: the 5 files hold 707 bayts, and none has a source split marker (tatwīl or a hyphen at the edge of a half). Unmarked tadwīr cannot be counted mechanically and needs a reader.
+
+**Never again.** The evidence rule in `CLAUDE.md`.
+
+## P-0004: The improved design kept a stale stop-policy name
+
+- Status: guarded
+- Found: before the first commit (22 December 2026); the finder was not recorded
+- Area: `docs/ARABIC_POETRY_IMPROVED_DESIGN.md`
+
+**Identify.** The YAML block in the improved design named a stop policy that the design package had already replaced with `requested_lines_blank_eos_v2`. The stale name appeared as a bare word, without backticks.
+
+**Diagnose.** The package versions names (`_v1`, `_v2`), but nothing checked that every document uses the current version.
+
+**Design.** Any name the package versions must appear everywhere with a version the package defines. Bare words count as well as backticked ones.
+
+**Push through.** The YAML block was fixed. The validator now checks every versioned name across the package, the plan and the improved design (3 versioned names today).
+
+**Never again.** `check:design-consistency` runs the check, and `check:versioned-names-replay` puts the stale name back as a bare word and requires the validator to fail.
+
+## P-0005: Figure defects were found after delivery, not before
+
+- Status: fixed
+- Found: 21–22 December 2026, while the architecture figure was being built
+- Area: `docs/architecture`
+
+**Identify.** Defects in the architecture figure were found after a version had been shown, not by a check before it was shown. The individual defects were not recorded (P-0015).
+
+**Diagnose.** A figure was considered finished when it rendered. Nobody reviewed the output at print size against a list.
+
+**Design.** A short checklist run on the rendered PNG and PDF at print size before any version is shown. An automatic layout checker for overlaps and clipping is possible, but it would cost more than the figure is worth while there is one figure.
+
+**Push through.** The checklist is in the architecture README. The figure in the first commit was produced after these defects were fixed.
+
+**Never again.** The "Before delivering a figure" checklist in `docs/architecture/README.md`.
+
+## P-0006: Metadata added in transfer broke the figure's icon loader
+
+- Status: guarded
+- Found: 22 December 2026, by the figure build
+- Area: `docs/architecture/source/diagram.py`
+
+**Identify.** After the source folder was transferred, the 24 Lucide icons carried a `<metadata>` block with content credentials (C2PA). The loader pasted each icon's inner SVG into the figure, so the metadata went with it and broke the output.
+
+**Diagnose.** The loader assumed that the icon files were exactly as published. A transfer step can change a file's bytes without changing what it shows.
+
+**Design.** Make the loader strip metadata, and read files as UTF-8 on every platform. Re-downloading clean icons would only fix it until the next transfer.
+
+**Push through.** `diagram.py` strips the metadata and reads with `encoding="utf-8"`. All 24 icons load into valid SVG.
+
+**Never again.** `check:figure-icons` loads every committed icon through the real loader. The committed icons still carry the metadata, so the check replays the original failure on every run.
+
+## P-0007: `git clone` failed on the shared laptop
+
+- Status: fixed
+- Found: 22 December 2026, by Yahia (PowerShell output)
+- Area: setup on Windows
+
+**Identify.** `git clone https://github.com/unknownyahia/khalil.git` on the Windows laptop said "Repository not found" for a private repository that exists.
+
+**Diagnose.** Git Credential Manager on the shared laptop offered a stored login for a different GitHub account. That account cannot see the private repository, and GitHub answers "not found" rather than "forbidden".
+
+**Design.** Put the username in the URL, so the credential manager picks Yahia's account. Removing the other stored login would break that account's owner.
+
+**Push through.** `git clone https://unknownyahia@github.com/unknownyahia/khalil.git C:\nlp` worked, and the manifest check printed "all 58 files OK".
+
+**Never again.** The setup section of `README.md` gives the clone command with the username.
+
+## P-0008: The notebook failed on Kaggle: old `torchao` versus PEFT
+
+- Status: guarded
+- Found: 22 December 2026, by Yahia (Kaggle traceback)
+- Area: `notebooks/kaggle_t4x2_smoke_test.ipynb`
+
+**Identify.** The first run on Kaggle failed when PEFT built the LoRA layers. The Kaggle image ships `torchao` 0.10.0, and PEFT 0.19–0.21 refuse to work while an older `torchao` is installed. The local tests had passed.
+
+**Diagnose.** The local tests ran with newer packages (PEFT 0.22, no `torchao`) than the target. A test environment that differs from the target tests something else.
+
+**Design.** Remove `torchao` before importing PEFT, because nothing in the notebook uses it, and record the removal in the report. Alternatives are in D-0011. To make local tests meaningful, pin Kaggle's exact versions in a requirements file and run the notebook in that environment.
+
+**Push through.** Version 1 ran on Kaggle with the fix and listed `torchao==0.10.0` under removed packages. The behaviour was reproduced locally: PEFT 0.19–0.21 fail with `torchao` 0.10.0, 0.18 works, 0.22 only warns.
+
+**Never again.** `tools/notebooks/requirements-kaggle-2026-12-22.txt` pins Kaggle's versions. `check:notebook-tests` runs `tools/notebooks/test_kaggle_versions.py`, which shows that the trigger still breaks PEFT and that the notebook removes it and passes (see P-0017).
+
+## P-0009: A failed cell went unseen, and Claude misdiagnosed it
+
+- Status: guarded
+- Found: 22 December 2026, by Yahia
+- Area: notebook design, and Claude's diagnosis
+
+**Identify.** The P-0008 error stopped "Run All". Yahia saw an idle session and sent the last cell that had output. Claude said the run had probably stopped quietly or been interrupted by the browser, and advised "Save Version", which would have failed on the same error. Yahia then found the traceback himself.
+
+**Diagnose.** Two causes. In the notebook, an exception in one cell stopped all later cells, and no final cell reported what had happened. In Claude's reasoning, a diagnosis was given without the evidence (the error output). It should have asked for the traceback first, or said that the cause was not yet known.
+
+**Design.** Each notebook section runs inside a guard that records its error and continues. Sections that depend on a failed one are skipped with the reason. The last cell always prints every section's status and every error. For Claude, an evidence-first rule: get the error output or logs before naming a cause, and say "not known yet" otherwise.
+
+**Push through.** The notebook builder wraps all ten sections (`guard`, `section`, `require`). A local test injects a failure into the training core. The report records the error, skips the four dependent sections with reasons, and is still written.
+
+**Never again.** `check:notebook-build`, `check:notebook-tests` (`tools/notebooks/test_failure_is_reported.py`), and the evidence rule in `CLAUDE.md`.
+
+## P-0010: DDP ran out of memory: no headroom in the microbatch choice
+
+- Status: guarded
+- Found: 22 December 2026, by the version 1 report (DDP check `check`)
+- Area: notebook, two-GPU section
+
+**Identify.** Version 1 ran DDP at microbatch 8 and ran out of memory. On one T4, microbatch 8 at 256 tokens peaked at 14.4 GB, 92% of the GPU.
+
+**Diagnose.** The microbatch was the largest that fitted one GPU alone. DDP adds gradient buckets, and the notebook kernel still held 788 MiB on GPU 0. The rule left no headroom for either.
+
+**Design.** Pick the largest microbatch whose single-GPU peak is at most 70% of the GPU, and turn on PyTorch's expandable memory segments. Gradient checkpointing would fit more but costs about a third of the speed. A fixed microbatch would stop adapting to the model.
+
+**Push through.** Version 2 picked microbatch 4 (58% of the GPU), and DDP passed at 3,718 tokens/s, 1.86 times one T4.
+
+**Never again.** `check:rules-replay` feeds version 1's measured rows to the notebook's own `pick_ddp_microbatch` and requires headroom. With the old rule restored, the replay fails.
+
+## P-0011: The generation cap of 256 tokens was below the measured need
+
+- Status: guarded
+- Found: 22 December 2026, by the notebook's token probe
+- Area: `docs/design/parameters.yaml`
+
+**Identify.** The Qwen3 tokenizer needs 307 tokens for 4 fully vocalized bayts, plus 1 for EOS. The cap per candidate was 256, so every 4-bayt vocalized poem would have been cut off and counted as a format failure.
+
+**Diagnose.** The cap was set before anything was measured with the real tokenizer.
+
+**Design.** Set the cap from the measurement with margin: 384 per slot and 1,536 per request (3,072 at K = 8). A check ties the parameters to the latest measurement.
+
+**Push through.** `parameters.yaml` holds 384 and 1,536, with the old values and the evidence in the notes. `max_train_context` was checked the same way: 512 holds the longest example (381 tokens).
+
+**Never again.** `check:parameters-vs-measurements` fails if a cap drops below the longest measured text.
+
+## P-0012: "Does not fit" was concluded before microbatch 1 was tried
+
+- Status: guarded
+- Found: 22 December 2026, by Claude while designing version 2; a near-recurrence was found on 23 December
+- Area: notebook speed sweep, compute decisions
+
+**Identify.** After version 1, Claude concluded that Qwen3-1.7B does not fit a T4 for training at 512 tokens. Version 1 had tried only microbatch 2 at 512. Version 2 tried microbatch 1, and it fits: 964 tokens/s at 13.2 GiB. On 23 December the same pattern turned up for Qwen3-0.6B. At 512 tokens the sweep started at microbatch 4, ran out of memory and stopped, in both runs. `parameters.yaml` then said "else 2" for that case, which had never been measured.
+
+**Diagnose.** A negative result was drawn from a configuration that was not the smallest. The version 2 fix changed one model's grid instead of the rule, so the same gap stayed open for the other model.
+
+**Design.** A general rule in the sweep: at a length where nothing has fitted yet, halve the microbatch down to 1 before recording "does not fit". The same rule holds for any negative conclusion: try the smallest configuration first. Trying every microbatch on every model would cost Kaggle time for no information.
+
+**Push through.** The sweep follows the rule (notebook builder, `sweep`). The "else 2" note in `parameters.yaml` is now marked untested until the next notebook run.
+
+**Never again.** `check:rules-replay` runs the notebook's own `sweep` on a fake device. At 512 tokens it must step down to the microbatch that fits, and it must try microbatch 1 before giving up. With the old rule restored, the replay fails. The general rule is in `CLAUDE.md`.
+
+## P-0013: The GPU resume test could not detect a broken restore
+
+- Status: guarded
+- Found: 23 December 2026, by Claude while adding a negative control
+- Area: notebook resume test (07 §7)
+
+**Identify.** On the T4s, two identical runs differ by up to 2.8e-4 (fp16 kernel noise), so the resume tolerance is 3e-3. With the RNG restore skipped on purpose, the parameters differed by only 1.1e-4. Skipping the optimizer restore gave 4.0e-4. Both are far inside the GPU tolerance, so the GPU test would have passed a broken resume.
+
+**Diagnose.** The test compared outputs, and noise covers a whole class of bugs in outputs. A missed restore is a fact about the state, and the test never looked at the state.
+
+**Design.** Make the primary check exact and independent of noise. A SHA-256 over everything a resume must restore (LoRA weights, optimizer, scheduler, scaler, every RNG and the data cursor), taken at save and again after restore, must match. The example IDs of every update must match too. The parameter tolerance stays as a second check. A tighter tolerance cannot work, because the noise is larger than the bug.
+
+**Push through.** The notebook's resume test reports `state_equal`, `example_ids_equal` and `within_tolerance`, and it passes only when all three hold. With either deliberate bug, `state_equal` is false and the test reports `check`. In both cases the old tolerance-only check would have passed. On CPU the correct resume stays exact (difference 0.0). 07 §7 already requires identical example IDs. The state digest should be added there when the trainer is built.
+
+**Never again.** `check:notebook-tests` runs `tools/notebooks/test_resume_detects_broken_restore.py`, which plants both bugs and requires the test to catch each one.
+
+## P-0014: The checks lived outside the repository
+
+- Status: guarded
+- Found: 23 December 2026, by Claude
+- Area: tooling
+
+**Identify.** The design validator, the spec-code harness, the fixture generators and the notebook tests lived in Claude's scratch folders. Nobody else could run them, and they would have been lost with the workspace.
+
+**Diagnose.** Checks were written to answer "is this right now?", not to keep it right. Nothing ran them after the moment they were written.
+
+**Design.** All checks go in `tools/`, one runner (`tools/check.py`) that works on Windows, macOS and Linux, and a CI workflow that runs it on every push. A pre-commit hook was considered, but CI also covers pushes made from the GitHub website and other machines.
+
+**Push through.** On 23 December everything moved into `tools/`, and `tools/check.py` runs it all. The CI workflow is in `.github/workflows/checks.yml`.
+
+**Never again.** `check:problem-log` keeps this log honest, and `.github/workflows/checks.yml` runs every check on every push.
+
+## P-0015: Decisions, alternatives and early history were not recorded
+
+- Status: guarded
+- Found: 23 December 2026, by Claude, prompted by Yahia's principles
+- Area: process
+
+**Identify.** Many decisions were made in conversation and only their outcome survives. Examples: the other names offered before Yahia chose Khalīl, the timings behind choosing the Windows laptop over the Mac, the individual design and figure defects, and the exact stale text of P-0004. Several entries in this log say "not recorded" because of it.
+
+**Diagnose.** There was no place to put a decision or an event, so they stayed in the chat, which is not part of the project.
+
+**Design.** Decision records in `docs/decisions/` (context, options, decision, why, why not, revisit trigger) and an append-only timeline in `docs/history/HISTORY.md`. Retroactive records say they are retroactive and which parts could not be recovered. GitHub Issues were considered, but they live outside the repository and need the network (D-0020).
+
+**Push through.** 21 decision records and the history from the first review to today were written on 23 December. What was lost stays marked as lost.
+
+**Never again.** `check:decision-records` requires every section in every record. `check:history-append-only` refuses any edit to existing history text.
+
+## P-0016: The first P-0004 guard missed the real mistake, and its test was built to pass
+
+- Status: guarded
+- Found: 23 December 2026, by Claude
+- Area: `tools/design/validate_design.py`
+
+**Identify.** The first versioned-name check matched only names in backticks. P-0004 was a bare word in a YAML block, so the check would not have caught it. Its negative test planted a backticked name, so the test passed and the gap stayed hidden.
+
+**Diagnose.** The guard was written from a memory of the mistake, not from the mistake itself, and the test was chosen to suit the guard.
+
+**Design.** A guard's negative test replays the original mistake exactly: same file, same place, same form. Where the exact text was lost, replay every form it could have had.
+
+**Push through.** The check matches bare words as well. The replay puts the stale name back into the improved design's YAML line in three forms (unversioned, version 1, and version 1 in backticks), and the validator fails on each. The unchanged design passes, so the replay can tell a pass from a fail.
+
+**Never again.** `check:versioned-names-replay` and the replay rule in `CLAUDE.md`. The same rule was applied on 23 December to the guards of P-0010 and P-0012: each replay was run with the old rule restored, and each failed.
+
+## P-0017: The P-0008 replay environment lost its own trigger
+
+- Status: guarded
+- Found: 23 December 2026, by Claude while writing this log
+- Area: `tools/notebooks`
+
+**Identify.** The local environment pinned to Kaggle's versions included `torchao` 0.10.0 so that it would reproduce P-0008. The notebook removes `torchao`, though, so the first local run deleted the trigger. Every later run passed without testing anything. On 23 December the environment no longer had `torchao`.
+
+**Diagnose.** The test depended on a piece of state that the code under test destroys, and nothing checked that the state was still there.
+
+**Design.** Before each replay, reinstall the trigger and prove that it still breaks PEFT. Only then run the notebook and require that it removes the trigger and passes. A throwaway environment per run would also work but takes minutes.
+
+**Push through.** `test_kaggle_versions.py` reinstalls `torchao==0.10.0`, shows that PEFT fails with it, runs the notebook, and confirms the removal. It passes in the pinned environment and skips, with the reason, anywhere else.
+
+**Never again.** `check:notebook-tests` runs `tools/notebooks/test_kaggle_versions.py`. CI builds the pinned environment fresh on every push.
+
+## P-0018: The notebook build was not deterministic, so its check could never pass
+
+- Status: guarded
+- Found: 23 December 2026, by the first full run of `tools/check.py`, before any of it was committed
+- Area: `tools/notebooks/build_kaggle_smoke.py`, `tools/check.py`
+
+**Identify.** `check:notebook-build` compares the committed notebook with a fresh build. nbformat gives every new cell a random ID, so two builds never match, and the check could never pass. It had been written earlier the same day but not yet run.
+
+**Diagnose.** The check was written on the assumption that the builder's output is deterministic, and it was not run before it was relied on.
+
+**Design.** Give cells fixed IDs (`cell-00`, `cell-01` and so on), and make the check build twice and require identical bytes before comparing with the committed file. Comparing while ignoring IDs would also pass, but it would hide any other source of nondeterminism.
+
+**Push through.** Builds are byte-identical, including between the two local environments, and the check passes. With the random IDs put back, it fails with "two builds differ".
+
+**Never again.** `check:notebook-build` builds twice. The rule to see every check both pass and fail before relying on it is in `CLAUDE.md`.

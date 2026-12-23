@@ -103,10 +103,10 @@ METRICS = Metrics()
 
 # --------------------------------------------------------------------------- icons
 def _lucide(name: str) -> str:
-    raw = (LUCIDE_DIR / f"{name}.svg").read_text()
+    raw = (LUCIDE_DIR / f"{name}.svg").read_text(encoding="utf-8")
     body = raw[raw.index(">", raw.index("<svg")) + 1: raw.rindex("</svg>")]
     body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
-    body = re.sub(r"<metadata\b.*?</metadata>", "", body, flags=re.S)   # e.g. content-credential manifests added in transit
+    body = re.sub(r"<metadata\b.*?</metadata>", "", body, flags=re.S)   # content-credential manifests added in transit (P-0006)
     body = re.sub(r"\s+", " ", body).strip()
     return body.replace(" />", "/>")
 

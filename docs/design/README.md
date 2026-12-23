@@ -1,6 +1,6 @@
 # Khalīl: detailed design package
 
-**Implements** the [improved design](../ARABIC_POETRY_IMPROVED_DESIGN.md) (Revision 4) and the [research plan](../../ARABIC_POETRY_RESEARCH_IMPROVEMENT_PLAN.md) (Revision 5) · 21 December 2026 · `kaggle-t4x2` profile added 22 December 2026
+**Implements** the [improved design](../ARABIC_POETRY_IMPROVED_DESIGN.md) (Revision 4) and the [research plan](../../ARABIC_POETRY_RESEARCH_IMPROVEMENT_PLAN.md) (Revision 5) · 21 December 2026 · `kaggle-t4x2` profile added 22 December 2026 · problem and change rules (01 §11) added 23 December 2026
 
 The design documents say what the platform does. This package says exactly how: byte formats, algorithms, state tables, configuration and the test vectors the code must reproduce. An implementer should not need to invent a format, an ordering, a tie-break or a threshold. Where a value cannot be known yet, `parameters.yaml` names who sets it and at which freeze point.
 
@@ -8,7 +8,7 @@ The design documents say what the platform does. This package says exactly how: 
 
 | File | What it fixes |
 | --- | --- |
-| [01-contracts.md](01-contracts.md) | IDs, canonical JSON, seeds, enumerations, file publication, path resolution, exit codes, access scopes |
+| [01-contracts.md](01-contracts.md) | IDs, canonical JSON, seeds, enumerations, file publication, path resolution, exit codes, access scopes, problem stubs and change rules |
 | [02-generation-and-selection.md](02-generation-and-selection.md) | Prompt bytes, generation loop, output boundary, parser, likelihood, selectors, attempt inclusion |
 | [03-verifier.md](03-verifier.md) | Prosodic writing, reading provider adapter, meter and rawī algorithms, vocalization share, qualification displays |
 | [04-data-pipeline.md](04-data-pipeline.md) | Source registry, Shawqi adapter, text views, eligibility, training subjects, clustering, split, indexes, takedown |

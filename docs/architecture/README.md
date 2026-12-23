@@ -43,6 +43,17 @@ The inset shows why every arm reads the same pool. With one request (الطوي�
 - Historical notebook replay appears only as the `baseline` command.
 - The demo's job queue and clearance worker sit behind "Controlled demo" in Outputs.
 
+## Before delivering a figure
+
+Defects in this figure were once found after a version had been shown, not before (P-0005). Check every version against this list before showing it:
+
+1. Render all outputs (`python render.py all`) and open the 600 dpi PNG and the PDF at 100% print size, not scaled to the window.
+2. Nothing overlaps, and no text is clipped or touches a box edge. Arrows start and end on the boxes they connect.
+3. The Arabic is shaped and joined correctly and reads right to left, in the PNG, the PDF and the outlined SVG alike.
+4. Labels match the design documents: module names, phase names, the inset's example (الطويل, rawī ب, two bayts, K = 4).
+5. The smallest text is at least 5.9 pt at print size, and the figure fits an A4 landscape page.
+6. `python tools/check.py` passes, which includes the icon loader (P-0006).
+
 ## Editing and regenerating
 
 - Small text edits: edit the live-text SVG.
