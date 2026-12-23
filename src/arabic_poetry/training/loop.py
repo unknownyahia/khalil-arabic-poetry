@@ -70,8 +70,21 @@ def precision(dtype: str, device: str):
     return autocast, torch.amp.GradScaler(device, enabled=(dtype == "float16"))
 
 
+def hide_unused_torchao() -> bool:
+    """Kaggle's image ships torchao 0.10.0, older than PEFT accepts, and PEFT then refuses to build LoRA layers
+    (P-0008, P-0037). Nothing in this package uses torchao, so a copy that is installed but not imported yet is
+    hidden from this process: `importlib.util.find_spec("torchao")` then returns None. Returns whether it hid one."""
+    import importlib.util
+    import sys
+    if "torchao" not in sys.modules and importlib.util.find_spec("torchao") is not None:
+        sys.modules["torchao"] = None
+        return True
+    return False
+
+
 def wrap_lora(base, lora: dict):
     """LoRA over the target modules, resolved against `named_modules()` and recorded (07 §4)."""
+    hide_unused_torchao()
     from peft import LoraConfig, get_peft_model
     targets = tuple(lora.get("targets", TARGETS))
     matched = sorted(n for n, _ in base.named_modules() if n.rsplit(".", 1)[-1] in targets)

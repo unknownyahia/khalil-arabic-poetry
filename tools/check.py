@@ -30,6 +30,29 @@ def run(*args, env=None):
     return r.returncode, (r.stdout + r.stderr).strip()
 
 
+@check("environment-pins", guards=["P-0037"])
+def environment_pins():
+    """With --notebook, every package pinned for Kaggle is installed at its pinned version, before any test runs.
+    The smoke notebook's test removes torchao from the environment it runs in (P-0008), so a local copy of CI's
+    environment drifts after one run; this says so instead of letting later runs pass without torchao (P-0037)."""
+    if not ARGS.notebook:
+        return None, "skipped: only with --notebook"
+    from importlib import metadata
+    pins = REPO / "tools" / "notebooks" / "requirements-kaggle-2026-12-22.txt"
+    wrong = []
+    for line in pins.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"^([A-Za-z0-9_.-]+)==([^\s#]+)", line)
+        if not m:
+            continue
+        try:
+            got = metadata.version(m[1])
+        except metadata.PackageNotFoundError:
+            got = None
+        if got is None or got.split("+")[0] != m[2].split("+")[0]:
+            wrong.append(f"{m[1]} {got or 'missing'} (pinned {m[2]})")
+    return not wrong, "as pinned" if not wrong else f"{wrong}; reinstall: pip install -r {pins.relative_to(REPO)}"
+
+
 @check("design-manifest", guards=["P-0002"])
 def design_manifest():
     """Every file in docs/design matches docs/design/MANIFEST.sha256."""

@@ -33,5 +33,5 @@ These rules are for any agent (Claude, Codex or another) and any person working 
 - Commits are authored as Yahia and committed by the agent that made them, so `git log --format=fuller` shows both (D-0018).
 - Run `python tools/check.py` before every commit, and add `--notebook` when the notebook or its tools change. CI runs both on every push.
 - Enable the pre-commit hook once per clone, `git config core.hooksPath tools/hooks`: it refuses a commit while `tools/check.py` fails (P-0035).
-- A test that needs torch runs only in CI's notebook job, on Kaggle's pins. Run it in a local copy of that environment (`pip install -r tools/requirements-checks.txt -r tools/notebooks/requirements-kaggle-2026-12-22.txt`) before pushing (P-0034).
+- A test that needs torch runs only in CI's notebook job, on Kaggle's pins. Run it in a local copy of that environment (`pip install -r tools/requirements-checks.txt -r tools/notebooks/requirements-kaggle-2026-12-22.txt`) before pushing (P-0034). The smoke notebook's test uninstalls torchao from the environment it runs in, so reinstall the pins whenever `check:environment-pins` says the copy drifted (P-0037).
 - When `gh run view` is refused after the repository's rename, read a job's log with `gh api repos/unknownyahia/khalil/actions/jobs/<job id>/logs`; the job IDs come from `.../commits/<sha>/check-runs`.

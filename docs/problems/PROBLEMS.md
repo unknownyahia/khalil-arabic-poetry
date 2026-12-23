@@ -56,6 +56,7 @@ Status:
 | P-0034 | The ranker test emulated the Hugging Face cache offline, which huggingface_hub 2.8.0 here accepts and Kaggle's 1.33.0 refuses; it was pushed without running in the pinned environment | guarded | CI's notebook job for `3473f51`, 23 Dec |
 | P-0035 | A commit went through with `check:problem-log` failing, because the command piped the checks' output into `grep` and `tail`, whose exit status hid the failure | guarded | Claude, reading the output after the commit, 23 Dec |
 | P-0036 | 08 §2 had `evaluate qualify` refuse a protocol that is not `qualification_frozen` while giving it no protocol option, and left `verify`'s `--fixture` out of the options; nothing compared the table with the CLI | guarded | Claude, implementing `evaluate qualify`, 23 Dec |
+| P-0037 | The training code imported PEFT with Kaggle's torchao 0.10.0 installed, which PEFT 0.21.2 refuses; the local copy of CI's environment had lost torchao to an earlier notebook test, so the run before pushing passed | guarded | CI's notebook job for `4863e22`, 23 Dec |
 
 ## P-0001: A digest in the design package was typed by hand, not computed
 
@@ -644,3 +645,19 @@ Correction, 23 December 2026, 07:20: the first fix had a Windows fallback that k
 **Push through.** Both rows fixed in slice 5c. Replayed: with the original qualify row put back, the test fails; with the fix, it passes.
 
 **Never again.** `tests/test_cli.py::test_the_command_table_matches_08` (P-0036), under `check:unit-tests`.
+
+## P-0037: The training code imported PEFT with Kaggle's torchao 0.10.0 installed, which PEFT 0.21.2 refuses; the local copy of CI's environment had lost torchao to an earlier notebook test, so the run before pushing passed
+
+- Status: guarded
+- Found: 23 December 2026, after 11:04 (the slice 5c commit, when `gh run list` showed it), by CI: the notebook job for commit `4863e22` failed `check:unit-tests` at 10:58 (07:58 UTC in its log) with six training tests failing
+- Area: `src/arabic_poetry/training/loop.py`, `tools/check.py`, the local copy of CI's notebook environment
+
+**Identify.** The job log, read through `gh api .../actions/jobs/<id>/logs`, shows `ImportError: Found an incompatible version of torchao. Found version 0.10.0+cpu, but only versions above 0.16.0 are supported`, raised by PEFT 0.21.2 while building LoRA layers. The same tests had passed in Claude's local copy of that environment, which turned out to have no torchao at all.
+
+**Diagnose.** Two causes. First, P-0008's class in a new place: the Kaggle image's torchao makes PEFT refuse LoRA, and only the smoke notebook handled it, by uninstalling torchao; the package's training code did nothing. Second, the smoke notebook's local test runs that uninstall against the interpreter that runs the checks, so after the first `check.py --notebook` run the local copy no longer matched the pins, and every later run passed without torchao. P-0034's guard (run in a copy of CI's environment) was only as good as the copy. Reproduced here after reinstalling torchao 0.10.0: the same `ImportError` in `tests/training/`.
+
+**Design.** `wrap_lora` hides an installed torchao that nothing has imported yet (`sys.modules["torchao"] = None`, so `importlib.util.find_spec` returns None and PEFT sees no torchao); nothing in the package uses it, and on Kaggle this removes the need to uninstall it. `check:environment-pins` runs first with `--notebook` and fails when any pinned package is missing or at another version, naming the reinstall command. Rejected: uninstalling torchao from library code (a side effect on the user's environment) and pinning PEFT below 0.21 (Kaggle's image has 0.21.2).
+
+**Push through.** With torchao 0.10.0 reinstalled locally, the training tests fail without the fix and pass with it; `check.py --notebook` passes on the pinned copy, and a second run right after reports `torchao missing` from `check:environment-pins` (replayed 23 Dec).
+
+**Never again.** The training tests run in CI's notebook job with torchao 0.10.0 installed, which is the original failure; `check:environment-pins` refuses a drifted copy of that environment (P-0037).
