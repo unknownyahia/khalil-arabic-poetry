@@ -1,6 +1,6 @@
 # D-0033: Take the calibration and qualification poems from Arabic Wikisource, checked against scanned editions, and keep AlDiwan-derived text out
 
-- Status: proposed (waiting for Yahia, as rights reviewer: H-004 in `docs/handoffs/README.md`)
+- Status: proposed, and deferred by D-0034 until something is published (H-004 in `docs/handoffs/README.md`)
 - Date: 23 December 2026
 - Decided by: pending Yahia; proposed by Claude from the published terms read on 23 Dec 2026. This record reads terms; it is not legal advice.
 - Recorded: 23 December 2026

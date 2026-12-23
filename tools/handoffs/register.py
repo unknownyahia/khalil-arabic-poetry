@@ -2,6 +2,7 @@
 
 Every open request to Yahia must hand over the exact thing: an existing file (`- Files:`), a block of commands, or
 a question to answer (`- Question: ...?`), with numbered steps. A request that only names a task is refused.
+A request that is no longer needed is `dropped`, with the reason on its status line.
 
     python tools/handoffs/register.py [register.md]
 """
@@ -13,7 +14,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 REGISTER = REPO / "docs" / "handoffs" / "README.md"
-STATUSES = ("open", "done", "preparing")
+STATUSES = ("open", "done", "preparing", "dropped")
 
 
 def errors(text: str, root: Path = REPO) -> list[str]:

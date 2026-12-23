@@ -62,6 +62,11 @@ def test_an_entry_being_prepared_says_by_whom():
     assert any("by whom" in e for e in register.errors("## H-004: Sources\n\n- Status: preparing\n"))
 
 
+def test_a_dropped_request_no_longer_needs_its_file():
+    entry = "## H-001: Review\n\n- Status: dropped, 23 Dec: no longer needed (D-0034)\n- Files: `missing.pdf`\n"
+    assert register.errors(entry) == []
+
+
 def test_the_packet_is_rebuilt_byte_for_byte(tmp_path):
     out = tmp_path / "packet.html"
     packet.main(["prosodist_packet.py", str(out)])
