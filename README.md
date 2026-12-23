@@ -34,6 +34,15 @@ Khalīl is a research platform for controllable classical Arabic poetry. A reque
 3. With Python 3.10 or newer: `pip install -r tools/requirements-checks.txt`, then `python tools/check.py`. Every check should pass, or skip with its reason.
 4. To run the notebook tests as well: create an environment from `tools/notebooks/requirements-kaggle-2026-12-22.txt` and run `python tools/check.py --notebook`.
 
+## Run the smoke test on Kaggle
+
+Import the notebook, not the results write-up. The names are similar, and the wrong one was picked once (P-0020).
+
+1. Get `notebooks/kaggle_t4x2_smoke_test.ipynb`: run `git pull` in the clone, or download the file from GitHub.
+2. In Kaggle, go to **Create**, **Import notebook**, **File**, choose `kaggle_t4x2_smoke_test.ipynb`, then **Import**. Kaggle accepts only `.ipynb` and `.py`; a rejected file also shows a misleading "1 MB limit" message.
+3. Under Session options, set **Accelerator: GPU T4 x2** and **Internet: On**. Internet needs a phone-verified account.
+4. **Run All** (about 4 minutes). The last cell lists every problem. Download `smoke_report.json` from the Output panel and keep it in `docs/measurements/`.
+
 ## Kept out of Git
 
 - `Poetry/` holds the Ahmed Shawqi transcriptions. Permission to use them is still pending, so they stay on the machines that already hold them (D-0002).

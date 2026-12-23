@@ -39,6 +39,7 @@ Status:
 | P-0017 | The P-0008 replay environment lost its own trigger | guarded | Claude (writing this log) |
 | P-0018 | The notebook build was not deterministic, so its check could never pass | guarded | `tools/check.py`, on its first full run |
 | P-0019 | The checks only worked in Claude's Linux workspace, not on Windows or a fresh machine | guarded | CI's first run |
+| P-0020 | Claude asked for a Kaggle run without handing over the notebook, and the wrong file was imported | fixed | Yahia (Kaggle import error) |
 
 ## P-0001: A digest in the design package was typed by hand, not computed
 
@@ -343,3 +344,19 @@ Status:
 **Push through.** Reads and writes in `tools/` now name their encoding and newlines, and the figure's fonts load lazily. The figure's layout files are byte-identical to before. All checks pass locally with no Inter font present. The CI result is in the history.
 
 **Never again.** `.github/workflows/checks.yml` runs every check on Windows and Linux from a fresh checkout, on every push. `CLAUDE.md` rule 4 now covers the platform as well as versions, and a new rule asks for the class of a mistake to be guarded, not just the instance.
+
+## P-0020: Claude asked for a Kaggle run without handing over the notebook, and the wrong file was imported
+
+- Status: fixed
+- Found: 23 December 2026, 06:39, by Yahia (screenshot of Kaggle's import error)
+- Area: hand-offs from Claude to Yahia
+
+**Identify.** Claude's summary said the version 3 notebook should run on Kaggle next, but it did not send the notebook or name the file. Yahia picked `2026-12-22-kaggle-t4x2-smoke.md`, the results write-up, whose name is close to `kaggle_t4x2_smoke_test.ipynb`. Kaggle rejected it as "Invalid file extension", with a misleading "exceeds our 1 MB limit" message for a 7.86 KB file. The clone on the laptop was also still at the first commit, which has no notebook at all.
+
+**Diagnose.** The request named a task instead of handing over the thing needed to do it. With two similar names and an old clone, guessing was the only option left.
+
+**Design.** Every hand-off carries the exact file, sent directly, and numbered steps. The README gets a section on running the notebook on Kaggle. Renaming the files was considered and rejected: the names are accurate, and the history, decisions and problems refer to them.
+
+**Push through.** At 06:41 Claude sent the notebook and four steps. The README now has the "Run the smoke test on Kaggle" section.
+
+**Never again.** Rule 13 in `CLAUDE.md`, and the Kaggle section of `README.md`.

@@ -21,6 +21,7 @@ These rules are for any agent (Claude, Codex or another) and any person working 
 10. **Reuse before you build.** Check `docs/PRIOR_ART.md` and search for existing papers, code and data first. Record what you adopted or skipped, and why.
 11. **Right-size the work.** Make the smallest change that removes the cause, and never a fix without a guard. If something feels like a framework, it probably isn't needed yet.
 12. **Be transparent.** Say what you did, what you did not do, and what you don't know. Mark any reconstructed or retroactive record as such.
+13. **Hand over the exact thing.** When you ask Yahia to do something, give him the exact file (send it) and the exact steps. Never just name the task (P-0020).
 
 ## Repository facts
 
