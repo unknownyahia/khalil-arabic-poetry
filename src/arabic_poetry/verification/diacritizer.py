@@ -33,22 +33,33 @@ from .readings import segment, strip_marks
 class WithDiacritizer:
     """A provider plus a diacritizer: `diacritize(texts) -> texts`, one diacritized text per bare text."""
 
-    def __init__(self, base, diacritize, name: str):
-        self.base, self.diacritize, self.name = base, diacritize, name
-        self.profile = f"{getattr(base, 'profile', 'fixture')}+{name}"
+    def __init__(self, base, diacritize, name: str, alternatives: int = 1):
+        self.base, self.diacritize, self.name, self.k = base, diacritize, name, alternatives
+        self.profile = f"{getattr(base, 'profile', 'fixture')}+{name}" + (f"x{alternatives}" if alternatives > 1 else "")
 
     def analyses(self, words: list[str], top: int):
         return self.base.analyses(words, top)
 
-    def context_readings(self, words: list[str]) -> list[str | None]:
+    def context_readings(self, words: list[str]) -> list:
+        """Per word: the diacritizer's reading, or None; with alternatives > 1, a list of its readings, best first."""
         bare = [strip_marks(w) for w in words]
         if not bare:
             return []
-        out = unicodedata.normalize("NFC", self.diacritize([" ".join(bare)])[0])
-        got = [w for w, _ in segment(out)]
-        if len(got) != len(bare):
-            return [None] * len(bare)
-        return [g if strip_marks(g) == b else None for g, b in zip(got, bare)]
+        if self.k > 1:
+            texts = self.diacritize.alternatives([" ".join(bare)], self.k)[0]
+        else:
+            texts = [self.diacritize([" ".join(bare)])[0]]
+        per_word = [[] for _ in bare]
+        for out in texts:
+            got = [w for w, _ in segment(unicodedata.normalize("NFC", out))]
+            if len(got) != len(bare):
+                continue
+            for j, (g, b) in enumerate(zip(got, bare)):
+                if strip_marks(g) == b and g not in per_word[j]:
+                    per_word[j].append(g)
+        if self.k > 1:
+            return [ws or None for ws in per_word]
+        return [ws[0] if ws else None for ws in per_word]
 
 
 def _sha256(path: Path) -> str:
@@ -123,3 +134,37 @@ class CattEO:
 
     def __call__(self, texts: list[str]) -> list[str]:
         return [unicodedata.normalize("NFC", t) for t in self.model.do_tashkeel_batch(texts, verbose=False)]
+
+    def alternatives(self, texts: list[str], k: int, floor: float = 0.15) -> list[list[str]]:
+        """Up to k readings of each text, the model's best first: the others change one or two of the letters where
+        the model was least sure (a second mark with probability at least `floor`) to that second mark."""
+        import itertools
+        import numpy as np
+        m, out = self.model, []
+        for text in texts:
+            ids = m._prepare_batch_input([m._preprocess_text(text)])
+            logits = m._run_decoder(m._run_encoder(ids[:, 1:-1]))[0]
+            probs = np.exp(logits - logits.max(-1, keepdims=True))
+            probs /= probs.sum(-1, keepdims=True)
+            best = m._apply_space_mask(np.argmax(logits, -1)[None], ids[:, 1:-1])[0]
+            order = np.argsort(-probs, -1)
+            spaces = ids[0, 1:-1] == m.tokenizer.letters_map[" "]
+            unsure = sorted((probs[i, order[i, 0]] - probs[i, order[i, 1]], i) for i in range(len(best))
+                            if not spaces[i] and probs[i, order[i, 1]] >= floor)
+            flips = [i for _, i in unsure[:3]]
+            seen, readings = set(), []
+            for n in range(0, 3):
+                for group in itertools.combinations(flips, n):
+                    pred = best.copy()
+                    for i in group:
+                        pred[i] = order[i, 1]
+                    t = unicodedata.normalize("NFC", m.tokenizer.decode(ids, pred[None])[0])
+                    if t not in seen:
+                        seen.add(t)
+                        readings.append(t)
+                    if len(readings) == k:
+                        break
+                if len(readings) == k:
+                    break
+            out.append(readings)
+        return out

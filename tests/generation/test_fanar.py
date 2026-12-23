@@ -177,3 +177,19 @@ def test_temperature_adds_a_step_only_below_one(tiny):
     names = lambda s: [type(p).__name__ for p in fanar.Writer(model, st, s, [st.eos]).process]   # noqa: E731
     assert "TemperatureLogitsWarper" not in names(fanar.Settings())
     assert names(fanar.Settings(temperature=0.55))[-2:] == ["TemperatureLogitsWarper", "TopPLogitsWarper"]
+
+
+def test_a_prime_is_context_only(tiny):
+    """A real bayt fed first (Shaer's prompt) changes what follows but is never part of the poem: not in the lines, the
+    raw text or the token count; without a prime the seed gives the poem it always gave."""
+    model, tok = tiny
+    st = fanar.Structure.of(tok)
+    head = [st.id(t) for t in ("[الطويل]", "[الحديث]", "[عام]", "[poet_1154]")]
+    plain = fanar.write_poem(model, tok, st, fanar.Settings(), head, st.id("[ب]"), 2, seed=5)
+    again = fanar.write_poem(model, tok, st, fanar.Settings(), head, st.id("[ب]"), 2, seed=5, prime=None)
+    assert {k: v for k, v in again.items() if k != "seconds"} == {k: v for k, v in plain.items() if k != "seconds"}
+    primed = fanar.write_poem(model, tok, st, fanar.Settings(), head, st.id("[ب]"), 2, seed=5,
+                              prime=[("قفا نبك من ذكرى حبيب ومنزل", "بسقط اللوى بين الدخول فحومل")])
+    assert primed["prime"] == [["قفا نبك من ذكرى حبيب ومنزل", "بسقط اللوى بين الدخول فحومل"]]
+    assert len(primed["lines"]) == 2 and "قفا نبك" not in primed["raw"]
+    assert primed["tokens"] == len(tok.encode(primed["raw"], add_special_tokens=False))

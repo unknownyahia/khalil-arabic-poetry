@@ -4,13 +4,17 @@ Markdown table, both from the assessments and the runs, nothing typed.
 
 Usage:
     python tools/measurements/fanar_trials2_report.py <out.json> <out.md> <name>=<run.jsonl>:<assessment.json> [...]
+        [--title=<heading>]
 The first name is the baseline: each run is also compared with it poem by poem.
 """
 import json
 import sys
 from pathlib import Path
 
-OUT_JSON, OUT_MD, PAIRS = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3:]
+ARGS = [a for a in sys.argv[1:] if not a.startswith("--title=")]
+TITLE = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--title=")),
+             "Fanar-2-Diwan trials, second round (23 December 2026, D-0041, D-0042)")
+OUT_JSON, OUT_MD, PAIRS = Path(ARGS[0]), Path(ARGS[1]), ARGS[2:]
 FINAL_RUN = Path(__file__).resolve().parents[2] / "docs" / "measurements" / "2026-12-23-fanar-poems.jsonl"
 
 
@@ -52,6 +56,9 @@ def main():
                "copied": c["bayts"].get("a half found in the Shawqi files", 0),
                "seconds": round(sum(p["seconds"] for p in poems), 1),
                "settings": poems[0].get("settings") if poems else None, "text": text_stats(poems)}
+        primed = sum(bool(p.get("prime")) for p in poems)
+        if primed:
+            row["primed_poems"] = primed
         tries = [a2["tries"] for p in poems for a2 in p.get("bayt_attempts", [])]
         if tries:
             row["tries"] = {"bayts": len(tries), "total": sum(tries), "stopped_early": sum(t < max(tries) for t in tries)}
@@ -67,7 +74,7 @@ def main():
         rows.append(row)
     OUT_JSON.write_text(json.dumps({"rows": rows}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     g = lambda d, k: d.get(k, 0)                                                       # noqa: E731
-    lines = ["# Fanar-2-Diwan trials, second round (23 December 2026, D-0041, D-0042)", "",
+    lines = ["# " + TITLE, "",
              "The eight readiness requests, four draws each (32 poems, 96 bayts), with the final run's seeds, on this "
              "workspace's two CPU cores (`tools/measurements/fanar_trials.py`). Every bayt is assessed as the studio "
              "checks it: `verifier.verify` under `configs/verification/personal-two-meter.yaml`, with CATT's reading "
@@ -77,6 +84,7 @@ def main():
              "- **" + rows[0]["run"] + "**: D-0038's settings (temperature 1.0); it wrote the same poems as the final run, "
              + str(rows[0].get("same_poems_as_final_run", "?")) + " of " + str(rows[0]["poems"]),
              *[f"- **{r['run']}**: {', '.join(f'{k} {v}' for k, v in sorted((r['settings'] or {}).items()) if k in ('temperature', 'bayt_tries'))}"
+               + (f"; a real first bayt as a hidden prime in {r['primed_poems']} of {r['poems']} poems" if r.get("primed_poems") else "")
                + (f"; {r['tries']['total']} attempts for {r['tries']['bayts']} bayts, {r['tries']['stopped_early']} stopped "
                   "early on a bayt that passed both checks in the poem's family" if r.get("tries") else "")
                for r in rows[1:]], "",

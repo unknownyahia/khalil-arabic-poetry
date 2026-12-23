@@ -48,5 +48,7 @@ A decision is never edited away. To change one, write a new record and set the o
 | [D-0040](D-0040-diacritizer-readings.md) | Add CATT's reading of each bare word beside CAMeL Tools' readings in the personal profile | accepted |
 | [D-0041](D-0041-studio-bayt-choice.md) | In the studio, write each bayt up to four times and keep the attempt the verifier rates best | accepted |
 | [D-0042](D-0042-fanar-temperature.md) | Sample Fanar-2-Diwan at temperature 0.55 | accepted |
+| [D-0043](D-0043-function-word-readings.md) | Read function words as verse reads them, in the personal profile | accepted |
+| [D-0044](D-0044-real-first-bayt.md) | Start each studio poem from a real bayt in its meter and rawī, and prefer new rhyme words | accepted |
 
 Decisions recorded before this folder existed live in the research plan and the improved design: the study's arms, gates, freeze points and statistics. Those documents give their reasons, and this folder does not repeat them.

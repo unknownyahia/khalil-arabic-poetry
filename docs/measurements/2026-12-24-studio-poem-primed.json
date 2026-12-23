@@ -1,0 +1,246 @@
+{
+ "request": {
+  "meter_id": "kamil",
+  "rawi": "م",
+  "topic": "شوق",
+  "bayt_count": 3,
+  "seed": 11,
+  "tries": 4
+ },
+ "poem": {
+  "bayts": [
+   {
+    "sadr": "ما زلت من طرب إلى الندمان من",
+    "ajuz": "أحد إلى ندماننا بملام",
+    "meter": "pass",
+    "meter_reasons": [],
+    "rawi": "pass",
+    "rawi_reasons": [],
+    "endings": [
+     "م"
+    ],
+    "reading": [
+     "مَا زِلْتُ مِنْ طَرَبٍ إِلَى النَّدْمَانُ مِنْ",
+     "أَحَدٌ إِلَى نَدْمَانَنَا بِمَلَامً"
+    ],
+    "feet": [
+     [
+      {
+       "id": "mutfailun",
+       "name": "متْفاعلن",
+       "marks": "– – ∪ –"
+      },
+      {
+       "id": "mutafailun",
+       "name": "متَفاعلن",
+       "marks": "∪ ∪ – ∪ –"
+      },
+      {
+       "id": "mutfailun",
+       "name": "متْفاعلن",
+       "marks": "– – ∪ –"
+      }
+     ],
+     [
+      {
+       "id": "mutafailun",
+       "name": "متَفاعلن",
+       "marks": "∪ ∪ – ∪ –"
+      },
+      {
+       "id": "mutfailun",
+       "name": "متْفاعلن",
+       "marks": "– – ∪ –"
+      },
+      {
+       "id": "mutafail",
+       "name": "متَفاعلْ (فعِلاتن)",
+       "marks": "∪ ∪ – –"
+      }
+     ]
+    ],
+    "families": [
+     "KAM-A1D2"
+    ],
+    "shown": [
+     "مَا زِلْتُ مِنْ طَرَبٍ إِلَى النَّدْمَانُ مِنْ",
+     "أَحَدٌ إِلَى نَدْمَانَنَا بِمَلَامً"
+    ],
+    "attempts": {
+     "tries": 2,
+     "chosen": 2,
+     "verdicts": [
+      {
+       "meter": "uncertain",
+       "rawi": "pass"
+      },
+      {
+       "meter": "pass",
+       "rawi": "pass"
+      }
+     ]
+    }
+   },
+   {
+    "sadr": "حتى إذا صار الندامى كلهم",
+    "ajuz": "من كل ساق في الهوى ومقام",
+    "meter": "pass",
+    "meter_reasons": [],
+    "rawi": "pass",
+    "rawi_reasons": [],
+    "endings": [
+     "م"
+    ],
+    "reading": [
+     "حَتَّى إِذَا صَارَ النَّدَامَى كُلُّهُم",
+     "مِنْ كُلِّ سَاقٌ فِي الْهَوَى وَمُقَامَ"
+    ],
+    "feet": [
+     [
+      {
+       "id": "mutfailun",
+       "name": "متْفاعلن",
+       "marks": "– – ∪ –"
+      },
+      {
+       "id": "mutfailun",
+       "name": "متْفاعلن",
+       "marks": "– – ∪ –"
+      },
+      {
+       "id": "mutfailun",
+       "name": "متْفاعلن",
+       "marks": "– – ∪ –"
+      }
+     ],
+     [
+      {
+       "id": "mutfailun",
+       "name": "متْفاعلن",
+       "marks": "– – ∪ –"
+      },
+      {
+       "id": "mutfailun",
+       "name": "متْفاعلن",
+       "marks": "– – ∪ –"
+      },
+      {
+       "id": "mutafail",
+       "name": "متَفاعلْ (فعِلاتن)",
+       "marks": "∪ ∪ – –"
+      }
+     ]
+    ],
+    "families": [
+     "KAM-A1D2"
+    ],
+    "shown": [
+     "حَتَّى إِذَا صَارَ النَّدَامَى كُلُّهُم",
+     "مِنْ كُلِّ سَاقٌ فِي الْهَوَى وَمُقَامَ"
+    ],
+    "attempts": {
+     "tries": 2,
+     "chosen": 2,
+     "verdicts": [
+      {
+       "meter": "fail",
+       "rawi": "pass"
+      },
+      {
+       "meter": "pass",
+       "rawi": "pass"
+      }
+     ]
+    }
+   },
+   {
+    "sadr": "أصبحت من سكر الصبا في راحة",
+    "ajuz": "من بعد ما عذبتني بكلام",
+    "meter": "pass",
+    "meter_reasons": [],
+    "rawi": "pass",
+    "rawi_reasons": [],
+    "endings": [
+     "م"
+    ],
+    "reading": [
+     "أَصْبَحْتِ مِنْ سُكْرَ الصَّبَا فِي رَاحَةِ",
+     "مِنْ بُعْدَ مَا عَذَّبْتَنِي بِكَلَامٍ"
+    ],
+    "feet": [
+     [
+      {
+       "id": "mutfailun",
+       "name": "متْفاعلن",
+       "marks": "– – ∪ –"
+      },
+      {
+       "id": "mutfailun",
+       "name": "متْفاعلن",
+       "marks": "– – ∪ –"
+      },
+      {
+       "id": "mutfailun",
+       "name": "متْفاعلن",
+       "marks": "– – ∪ –"
+      }
+     ],
+     [
+      {
+       "id": "mutfailun",
+       "name": "متْفاعلن",
+       "marks": "– – ∪ –"
+      },
+      {
+       "id": "mutfailun",
+       "name": "متْفاعلن",
+       "marks": "– – ∪ –"
+      },
+      {
+       "id": "mutafail",
+       "name": "متَفاعلْ (فعِلاتن)",
+       "marks": "∪ ∪ – –"
+      }
+     ]
+    ],
+    "families": [
+     "KAM-A1D2"
+    ],
+    "shown": [
+     "أَصْبَحْتِ مِنْ سُكْرَ الصَّبَا فِي رَاحَةِ",
+     "مِنْ بُعْدَ مَا عَذَّبْتَنِي بِكَلَامٍ"
+    ],
+    "attempts": {
+     "tries": 2,
+     "chosen": 2,
+     "verdicts": [
+      {
+       "meter": "pass",
+       "rawi": "fail"
+      },
+      {
+       "meter": "pass",
+       "rawi": "pass"
+      }
+     ]
+    }
+   }
+  ],
+  "meter": "pass",
+  "rawi": "pass",
+  "passed": {
+   "meter": 3,
+   "rawi": 3
+  }
+ },
+ "tries": 1,
+ "prime": {
+  "poet": "عنترة بن شداد",
+  "pageid": 64983,
+  "bayt": "(Wikisource text, kept out of Git)"
+ },
+ "seconds": {
+  "write": 25.35,
+  "check": 0.39
+ }
+}

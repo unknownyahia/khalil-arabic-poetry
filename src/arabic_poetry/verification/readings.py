@@ -19,6 +19,31 @@ from .prosody import (DAMMA, FATHA, KASRA, MARKS, START, SUKUN, TATWEEL, Junctio
 # (P-0054)
 CLASSICAL = {"بن": ("بْنُ", "بْنَ", "بْنِ")}
 
+# Function words read as verse reads them, in place of the analyzer's homographs («قَدُّ» stature, «فِلْمُ» film, «آنَ»,
+# «تَكَّ»), which let wrong readings scan. Used when the profile sets function_words; also after وَ or فَ.
+FUNCTION_WORDS = {
+    "قد": ("قَدْ",), "لقد": ("لَقَدْ",), "لو": ("لَوْ",), "لم": ("لَمْ", "لِمَ"), "لن": ("لَنْ",), "بلا": ("بِلَا",),
+    "تك": ("تَكُ",), "يك": ("يَكُ",), "أك": ("أَكُ",), "نك": ("نَكُ",), "هل": ("هَلْ",), "بل": ("بَلْ",),
+    "عن": ("عَنْ",), "على": ("عَلَى",), "إلى": ("إِلَى",), "في": ("فِي", "فِيَّ"), "ثم": ("ثُمَّ", "ثَمَّ"),
+    "إذا": ("إِذَا", "إِذًا"), "إذ": ("إِذْ",), "كم": ("كَمْ",), "كي": ("كَيْ",), "حتى": ("حَتَّى",), "أو": ("أَوْ",),
+    "إن": ("إِنْ", "إِنَّ"), "أن": ("أَنْ", "أَنَّ"), "هو": ("هُوَ", "هْوَ"), "هي": ("هِيَ", "هْيَ"),
+}
+
+
+def function_word(word: str) -> tuple | None:
+    """The readings FUNCTION_WORDS gives a bare word, also after a proclitic وَ or فَ; None for other words. «هْوَ»
+    and «هْيَ» only after the proclitic, as verse reads «وَهْوَ» and «فَهْيَ»."""
+    if word in FUNCTION_WORDS:
+        return tuple(r for r in FUNCTION_WORDS[word] if not r.startswith(("هْ",)))
+    if len(word) > 1 and word[0] in "وف" and word[1:] in FUNCTION_WORDS and word not in AMBIGUOUS_WITH_PROCLITIC:
+        return tuple(word[0] + FATHA + r for r in FUNCTION_WORDS[word[1:]])
+    return None
+
+
+# Words that read as a proclitic and a function word but are often a word of their own: «فَقَدَ» lost and «فَقْدُ»
+# loss beside «فَقَدْ», «وَبْلُ» heavy rain beside «وَبَلْ». They keep the analyzer's readings.
+AMBIGUOUS_WITH_PROCLITIC = {"فقد", "وبل"}
+
 SPELLING_MAP_V1 = {"ا": set("اأإآٱ"), "ى": set("ىي")}
 END_ONLY_V1 = {"ي": set("يى"), "ه": set("هة")}          # accepted only at the end of a word
 BINDING = ("vowel", "tanwin", "sukun", "shadda")
@@ -40,13 +65,16 @@ class Profile:
     spelling_map: str = "spelling-map-v1"
     decision_rule: str = UNANIMOUS          # EXISTENTIAL: the personal project's lenient rule (D-0036)
     expand_unmarked: int = 0                # mark-led readings for a word with none and at most this many unmarked letters
+    function_words: bool = False            # FUNCTION_WORDS' readings in place of the provider's
+    diacritizer_expand: bool = False        # a diacritizer reading with letters left unmarked is expanded, not dropped
 
 
 def profile_from(config: dict, provider_profile: str) -> Profile:
     """The Profile a verifier config describes (configs/verification/*.yaml): its search settings and its rule."""
     s = config["search"]
     return Profile(s["window_per_token"], s["retrieval_bound"], s["paths_per_half"], provider_profile,
-                   decision_rule=config.get("decision_rule", UNANIMOUS), expand_unmarked=s.get("expand_unmarked", 0))
+                   decision_rule=config.get("decision_rule", UNANIMOUS), expand_unmarked=s.get("expand_unmarked", 0),
+                   function_words=s.get("function_words", False), diacritizer_expand=s.get("diacritizer_expand", False))
 
 
 @dataclass(frozen=True)
@@ -209,6 +237,9 @@ def propose_readings(half: str, provider: Provider, profile: Profile) -> list[Wo
     for (w, start), analyses, beside in zip(words, ranked, extra):
         if strip_marks(w) in CLASSICAL:
             analyses = [(d, 0.0) for d in CLASSICAL[strip_marks(w)]]
+        fixed = function_word(strip_marks(w)) if profile.function_words else None
+        if fixed:
+            analyses, beside = [(d, 0.0) for d in fixed], None
         if fully_marked(w):
             out.append(WordCandidates(w, start, [Form(unicodedata.normalize("NFC", w), 0, 1.0)], True))
             continue
@@ -234,13 +265,23 @@ def propose_readings(half: str, provider: Provider, profile: Profile) -> list[Wo
             if window:
                 complete, reason = True, None
         if beside:
-            d = unicodedata.normalize("NFC", beside)
-            if (fully_marked(d) and same_letters(d, w) and agrees_with_marks(d, w)
-                    and all(f.diac != d for f in window)):
+            # the diacritizer's reading (or readings, best first) when fully marked; with diacritizer_expand, also a
+            # reading with letters it left unmarked, filled as the mark-led expansion fills a written word
+            # («سَاءَتْك» → «سَاءَتْكِ»)
+            tries = []
+            for d in ([beside] if isinstance(beside, str) else beside):
+                d = unicodedata.normalize("NFC", d)
+                tries += [d] if fully_marked(d) else \
+                    (expansions(d, profile.expand_unmarked) if profile.diacritizer_expand else [])
+            new = []
+            for c in tries:
+                if c not in new and same_letters(c, w) and agrees_with_marks(c, w) and all(f.diac != c for f in window):
+                    new.append(c)
+            if new:
                 only = not window
                 if only:
                     complete, reason = False, None
-                window = window + [Form(d, profile.window_per_token, float("-inf"))]
+                window = window + [Form(c, profile.window_per_token, float("-inf")) for c in new]
                 out.append(WordCandidates(w, start, window, complete and bool(window), reason, only))
                 continue
         out.append(WordCandidates(w, start, window, complete and bool(window), reason))

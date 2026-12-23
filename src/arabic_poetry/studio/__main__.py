@@ -18,6 +18,7 @@ def main(argv=None) -> int:
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--config", default="configs/external/fanar-2-diwan.yaml")
     ap.add_argument("--profile", default="configs/verification/personal-two-meter.yaml")
+    ap.add_argument("--prime-bank", default=None, help="real first bayts (D-0044); default ~/.cache/khalil/prime-bank.json")
     args = ap.parse_args(argv)
     for path in (args.config, args.profile):
         if not Path(path).is_file():
@@ -41,7 +42,11 @@ def main(argv=None) -> int:
             print(f"fetching {dcfg['name']} into {D.folder_of(dcfg)} (about 72 MB, checked by digest)")
             D.fetch(dcfg)
         provider = D.WithDiacritizer(provider, D.CattEO(dcfg), dcfg["name"])
-    studio = Studio(cfg, profile_cfg, lambda: fanar.load_pinned(cfg, device), provider, device)
+    from ..generation import primes
+    bank = primes.load_bank(args.prime_bank)
+    if bank is None:
+        print("no prime bank: poems start without a real bayt (D-0044; build one with tools/corpus/build_prime_bank.py)")
+    studio = Studio(cfg, profile_cfg, lambda: fanar.load_pinned(cfg, device), provider, device, bank)
     server = serve(studio, args.host, args.port)
     print(f"Khalīl studio: http://{args.host}:{server.server_address[1]}/  (loading the model; Ctrl+C to stop)")
     try:

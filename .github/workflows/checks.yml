@@ -6,6 +6,7 @@ name: checks
 
 on:
   push:
+    branches: [main]      # the working branch is pushed with the same commit; one run is enough (P-0059)
   pull_request:
   workflow_dispatch:
 

@@ -68,3 +68,35 @@ def test_a_utc_time_is_quoted_as_qatar_time_whatever_the_machines_zone(monkeypat
         time.tzset()
     with pytest.raises(SystemExit, match="followed by Z"):
         stamp.qatar("18:04")                                     # a time without its zone is refused
+
+
+def test_an_estimate_written_before_midnight_is_filled_after_it(tmp_path, monkeypatch):
+    """P-0058 replay: two rows written on 23 Dec at 23:30 and 23:31 were still pending after midnight, and `actual`
+    looked only for rows dated today, so it could not fill them; minutes now run across midnight."""
+    est = tmp_path / "estimates.md"
+    est.write_text("| 23 Dec | Fewer passes: x | 90 minutes (Claude, written at 23:31): y | pending | — | — |\n",
+                   encoding="utf-8")
+    monkeypatch.setitem(stamp.FILES, "estimate", est)
+    row = stamp.actual("Fewer passes", ["{minutes} minutes ({since:Fewer passes} to {now})", "{ratio}", "z"],
+                       dt.datetime(2026, 12, 24, 0, 31))
+    assert row.endswith("| 60 minutes (23:31 to 00:31) | 0.67 | z |")
+    assert stamp.fill("from 23 Dec 23:31 to {now}", dt.datetime(2026, 12, 24, 0, 31)) == "from 23 Dec 23:31 to 00:31"
+    with pytest.raises(SystemExit, match="23:31 is later than the clock"):
+        stamp.fill("from 23:31 to {now}", dt.datetime(2026, 12, 24, 0, 31))          # a typed time needs its date
+
+
+def test_the_history_opens_a_new_day_and_takes_yesterdays_events_only_before_it(tmp_path, monkeypatch):
+    """P-0058: after midnight, the evening's last events go under the evening's date (their times from evidence),
+    then the new day's section opens by itself; once it is open, the day before is closed (append-only)."""
+    hist = tmp_path / "HISTORY.md"
+    hist.write_text("# History\n\n## 23 December 2026\n\n- 22:45 an event\n", encoding="utf-8")
+    monkeypatch.setitem(stamp.FILES, "history", hist)
+    monkeypatch.setattr(stamp, "now", lambda: dt.datetime(2026, 12, 24, 0, 15))
+    assert stamp.main(["history", "--yesterday", "- 23:26 the commit"]) == 0
+    with pytest.raises(SystemExit, match="evidence"):
+        stamp.main(["history", "--yesterday", "- {now} no"])
+    assert stamp.main(["history", "- 00:09–{now} a run"]) == 0
+    assert hist.read_text(encoding="utf-8").endswith(
+        "## 23 December 2026\n\n- 22:45 an event\n- 23:26 the commit\n\n## 24 December 2026\n\n- 00:09–00:15 a run\n")
+    with pytest.raises(SystemExit, match="moved on"):
+        stamp.main(["history", "--yesterday", "- 23:40 too late"])

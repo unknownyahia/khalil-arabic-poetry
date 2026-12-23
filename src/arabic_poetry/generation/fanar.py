@@ -181,17 +181,25 @@ def load_pinned(cfg: dict, device="cpu", cache_dir=None):
 
 
 def write_poem(model, tok, structure: Structure, settings: Settings, head: list[int], rawi: int, bayt_count: int,
-               seed: int, device="cpu", choose=None, bayt_tries: int = 1) -> dict:
+               seed: int, device="cpu", choose=None, bayt_tries: int = 1, prime: list | None = None) -> dict:
     """head: the tag ids forced after each first half, in the model's order; rawi: the rawī tag id.
 
     choose(i, pair, logprob, before) -> {"key": sortable, "done": bool, ...}: with bayt_tries > 1, each bayt is written
     up to bayt_tries times from the same point, and the attempt with the highest key is kept; "done" stops early
     (D-0041). logprob is the model's mean log-probability of the bayt's sampled tokens; before is the bayts kept so far.
-    Without choose, nothing changes: the same seed gives the same poem as before."""
+    Without choose, nothing changes: the same seed gives the same poem as before.
+
+    prime: (ṣadr, ʿajuz) pairs of real verse fed first, each with the same tags as the bayts that follow, as Shaer
+    prompted Fanar-2-Diwan with a poem's first bayt; they are context only, never part of the poem written."""
     torch.manual_seed(seed)
     start = [structure.eos] if settings.start == "eos" else list(structure.newline)
     t0 = time.time()
     w = Writer(model, structure, settings, start, device)
+    for s, a in prime or []:
+        for ids in (tok.encode(s, add_special_tokens=False), head, tok.encode(a, add_special_tokens=False),
+                    [rawi, *structure.newline]):
+            w.feed(ids)
+    primed = len(w.ids)
     letter = rawi_letter(structure, rawi)
     lines, stops, tries, attempts = [], [], [], []
     for i in range(bayt_count):
@@ -218,8 +226,10 @@ def write_poem(model, tok, structure: Structure, settings: Settings, head: list[
             attempts.append({"tries": len(seen), "chosen": chosen + 1, "attempts": seen})
         lines.append(pair)
         stops.append(kinds)
-    out = {"lines": lines, "stops": stops, "raw": tok.decode(w.ids[len(start):], skip_special_tokens=False),
-           "tokens": len(w.ids) - len(start), "seconds": round(time.time() - t0, 2)}
+    out = {"lines": lines, "stops": stops, "raw": tok.decode(w.ids[primed:], skip_special_tokens=False),
+           "tokens": len(w.ids) - primed, "seconds": round(time.time() - t0, 2)}
+    if prime:
+        out["prime"] = [list(pair) for pair in prime]
     if tries:
         out["first_rawi_tries"] = tries[0]
     if attempts:

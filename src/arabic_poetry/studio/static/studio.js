@@ -99,7 +99,9 @@
     $("score-rawi").textContent = "الرويّ " + ar(p.passed.rawi) + " من " + ar(n);
     $("scores").hidden = false;
     $("credits").textContent = "الشعر من Fanar‑2‑Diwan (معهد قطر لبحوث الحوسبة، رخصة Apache‑2.0)، والوزن والرويّ من ميزان خليل. البذرة "
-      + q.seed + "، الكتابة " + secs(r.seconds.write) + " والوزن " + secs(r.seconds.check) + ". «لم يقطع» تعني أن خليل لم يجد قراءةً يحكم بها.";
+      + q.seed + "، الكتابة " + secs(r.seconds.write) + " والوزن " + secs(r.seconds.check) + ". «لم يقطع» تعني أن خليل لم يجد قراءةً يحكم بها."
+      + (r.prime ? " بدأ النموذج بعد بيتٍ حقيقي لـ" + r.prime.poet + " على البحر والرويّ نفسيهما (ويكي مصدر، الصفحة " + r.prime.pageid
+        + ")، لا يدخل في القصيدة: «" + r.prime.bayt[0] + " ... " + r.prime.bayt[1] + "»." : "");   // D-0044
     renderBayts(); renderMizan(); renderHistory();
   }
 

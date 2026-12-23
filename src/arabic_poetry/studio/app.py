@@ -7,7 +7,9 @@
 - `GET /api/health`: whether the model has loaded;
 - `POST /api/poem`: `{"meter_id", "rawi", "topic", "bayt_count", "seed"?, "tries"?}` to a poem and its verdicts.
   Each bayt is written up to `tries` times (default 4) and the best attempt kept: meter and rawī passed, in a family
-  the poem's earlier bayts share, then the model's own likelihood (D-0041).
+  the poem's earlier bayts share, then a rhyme word not used before, then the model's own likelihood (D-0041). When
+  the studio has a prime bank, the poem is written after a real bayt in its meter and rawī, which the answer names
+  and which is not part of the poem (D-0044).
 
 One poem at a time: a second request while one is being written gets 429. Bodies over 4 KB get 413. The server binds
 127.0.0.1 unless told otherwise, and every response says `Cache-Control: no-store`.
@@ -42,6 +44,12 @@ class Invalid(Exception):
     """A request the studio refuses (422)."""
 
 
+def ending(half: str) -> str:
+    """A half's last word without marks, tatweel or a final alif of prolongation: the rhyme word, for īṭāʾ."""
+    words = R.strip_marks(half).replace("\u0640", "").split()
+    return words[-1].rstrip("ا") if words else ""
+
+
 def marks(pattern: str) -> str:
     """A foot's ʿarūḍ pattern (1 a moving letter, 0 a still one) as syllables: – long, ∪ short."""
     out, i = [], 0
@@ -59,9 +67,9 @@ class Studio:
     """writer: a callable that loads the model on first use and returns (model, tokenizer, report);
     provider: the reading provider (CAMeL Tools in use, a fixed table in tests)."""
 
-    def __init__(self, cfg: dict, profile_cfg: dict, writer, provider, device="cpu"):
+    def __init__(self, cfg: dict, profile_cfg: dict, writer, provider, device="cpu", prime_bank: dict | None = None):
         from ..generation import fanar
-        self.fanar, self.cfg, self.device = fanar, cfg, device
+        self.fanar, self.cfg, self.device, self.bank = fanar, cfg, device, prime_bank
         self.profile = R.profile_from(profile_cfg, getattr(provider, "profile", "fixture"))
         self.provider, self.grammar = provider, M.load()
         self.feet = self.grammar.rules["feet"]
@@ -121,12 +129,14 @@ class Studio:
             raise Invalid(f"tries is a whole number from {TRIES[0]} to {TRIES[1]}")
         return {"meter_id": meter, "rawi": rawi, "topic": topic, "bayt_count": count, "seed": seed, "tries": tries}
 
-    def chooser(self, meter_id: str, rawi: str):
+    def chooser(self, meter_id: str, rawi: str, prime: list | None = None):
         """The studio's choice among a bayt's attempts (D-0041), as fanar.write_poem's `choose`. Its key, highest
         first: the meter passed in a family every earlier passing bayt shares (3), passed in another family (2),
-        uncertain (1), failed (0); then the rawī (passed 2, uncertain 1, failed 0); then the model's mean
-        log-probability of the bayt. A bayt that passes both in the poem's family stops the tries."""
+        uncertain (1), failed (0); then the rawī (passed 2, uncertain 1, failed 0); then a rhyme word that no earlier
+        bayt, nor the prime, ended on (īṭāʾ avoided, D-0044); then the model's mean log-probability of the bayt. A
+        bayt that passes both in the poem's family on a new rhyme word stops the tries."""
         cache = {}
+        primed_ends = {ending(a) for _, a in (prime or [])}
 
         def judged(i: int, pair) -> tuple:
             k = (i == 0, tuple(pair))
@@ -142,7 +152,7 @@ class Studio:
 
         def choose(i: int, pair, logprob: float, before) -> dict:
             if not pair[0] or not pair[1]:
-                return {"key": (-1, -1, logprob), "done": False, "meter": "uncertain", "rawi": "uncertain"}
+                return {"key": (-1, -1, -1, logprob), "done": False, "meter": "uncertain", "rawi": "uncertain"}
             shared = None
             for j, b in enumerate(before):
                 f = judged(j, b)[2]
@@ -151,8 +161,11 @@ class Studio:
             meter, rawi_out, fams = judged(i, pair)
             in_family = meter == "pass" and (shared is None or bool(fams & shared))
             m = 3 if in_family else (2 if meter == "pass" else OUTCOME_SCORE[meter])
-            return {"key": (m, OUTCOME_SCORE[rawi_out], logprob), "done": in_family and rawi_out == "pass",
-                    "meter": meter, "rawi": rawi_out, "in_family": in_family, "logprob": round(logprob, 3)}
+            new_end = ending(pair[1]) not in primed_ends | {ending(b[1]) for b in before}
+            return {"key": (m, OUTCOME_SCORE[rawi_out], int(new_end), logprob),
+                    "done": in_family and rawi_out == "pass" and new_end,
+                    "meter": meter, "rawi": rawi_out, "in_family": in_family, "new_rhyme_word": new_end,
+                    "logprob": round(logprob, 3)}
 
         return choose
 
@@ -166,15 +179,19 @@ class Studio:
             tags = {"meter": f"[{METERS[req['meter_id']]}]", "era": f"[{t['era']}]", "topic": f"[{req['topic']}]",
                     "poet": f"[{t['poet']}]"}
             head = [st.id(tags[k]) for k in t["default_order"]]
-            choose = self.chooser(req["meter_id"], req["rawi"]) if req["tries"] > 1 else None
+            from ..generation import primes
+            entry = primes.pick(self.bank, req["meter_id"], req["rawi"], req["seed"])
+            prime = [entry["bayt"]] if entry else None
+            choose = self.chooser(req["meter_id"], req["rawi"], prime) if req["tries"] > 1 else None
             poem = self.fanar.write_poem(model, tok, st, self.settings, head, st.id(f"[{req['rawi']}]"),
-                                         req["bayt_count"], req["seed"], self.device, choose, req["tries"])
+                                         req["bayt_count"], req["seed"], self.device, choose, req["tries"], prime=prime)
             t_write = time.time() - t0
             checked = self.check(poem["lines"], req["meter_id"], req["rawi"])
             for b, a in zip(checked["bayts"], poem.get("bayt_attempts", [])):
                 b["attempts"] = {"tries": a["tries"], "chosen": a["chosen"],
                                  "verdicts": [{"meter": x["meter"], "rawi": x["rawi"]} for x in a["attempts"]]}
             return {"request": req, "poem": checked, "tries": poem.get("first_rawi_tries"),
+                    "prime": {k: entry[k] for k in ("poet", "pageid", "bayt")} if entry else None,
                     "seconds": {"write": round(t_write, 2), "check": round(time.time() - t0 - t_write, 2)}}
         finally:
             self._busy.release()

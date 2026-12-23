@@ -1,0 +1,91 @@
+{
+ "what": "Stricter readings for bare text (D-0043): reading windows of 1 and 3 analyses per word, and the function-word table, against the personal profile of commit a99cc9d. Wikisource: bare text with CATT, odd bayts of the poems as labelled in 2026-12-23-wikisource-verifier-own-labels.json; Shawqi: try_diacritizer.py's package path; the friend: his 47 marked bayts of the final Fanar run.",
+ "wikisource": {
+  "profile of a99cc9d (window 8)": {
+   "taweel pass": 825,
+   "taweel uncertain": 356,
+   "taweel fail": 176,
+   "kamil pass": 282,
+   "kamil uncertain": 79,
+   "kamil fail": 52,
+   "taweel bayts passing kamil": 2,
+   "kamil bayts passing taweel": 0,
+   "taweel passes in poems of other meters (hand reading)": 2,
+   "seconds (slowest process)": 790.4,
+   "run": "two processes, marked and bare"
+  },
+  "window 3": {
+   "taweel pass": 747,
+   "taweel uncertain": 356,
+   "taweel fail": 254,
+   "kamil pass": 265,
+   "kamil uncertain": 84,
+   "kamil fail": 64,
+   "taweel bayts passing kamil": 1,
+   "kamil bayts passing taweel": 0,
+   "taweel passes in poems of other meters (hand reading)": 1,
+   "seconds (slowest process)": 1526.9,
+   "run": "one process, bare only, beside other runs"
+  },
+  "window 1": {
+   "taweel pass": 633,
+   "taweel uncertain": 386,
+   "taweel fail": 338,
+   "kamil pass": 218,
+   "kamil uncertain": 96,
+   "kamil fail": 99,
+   "taweel bayts passing kamil": 0,
+   "kamil bayts passing taweel": 0,
+   "taweel passes in poems of other meters (hand reading)": 0,
+   "seconds (slowest process)": 1304.7,
+   "run": "one process, bare only, beside other runs"
+  },
+  "window 8 and function words": {
+   "taweel pass": 848,
+   "taweel uncertain": 335,
+   "taweel fail": 174,
+   "kamil pass": 284,
+   "kamil uncertain": 78,
+   "kamil fail": 51,
+   "taweel bayts passing kamil": 2,
+   "kamil bayts passing taweel": 0,
+   "taweel passes in poems of other meters (hand reading)": 0,
+   "seconds (slowest process)": 548.5,
+   "run": "one process, bare only"
+  }
+ },
+ "shawqi": {
+  "profile of a99cc9d": {
+   "Ahmed02 taweel": {
+    "pass": 193,
+    "fail": 32,
+    "uncertain": 35
+   },
+   "wrong-meter passes": 1,
+   "wrong-meter checks": 1154
+  },
+  "function words": {
+   "Ahmed02 taweel": {
+    "pass": 194,
+    "fail": 33,
+    "uncertain": 33
+   },
+   "wrong-meter passes": 1,
+   "wrong-meter checks": 1154
+  }
+ },
+ "friend": {
+  "profile of a99cc9d": {
+   "scans: pass": 6,
+   "scans: total": 11,
+   "broken: pass": 3,
+   "broken: total": 36
+  },
+  "function words": {
+   "scans: pass": 6,
+   "scans: total": 11,
+   "broken: pass": 2,
+   "broken: total": 36
+  }
+ }
+}

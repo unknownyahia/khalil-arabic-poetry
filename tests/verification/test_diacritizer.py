@@ -185,3 +185,38 @@ def test_a_wrong_meter_pass_is_blamed_on_the_reading_that_scans():
     table = {k: v for k, v in TABLE.items() if k != "أغلب"}
     needed = attributed(table, {R.strip_marks(SADR): SADR})
     assert needed == {"words read only by the diacritizer": 1, "diacritizer readings in the passing reading": 1}
+
+
+def test_a_reading_with_its_last_letter_unmarked_is_expanded_only_when_the_profile_says_so():
+    """«سَاءَتْك»: CATT leaves the suffix's vowel off. Dropped as before by default; with diacritizer_expand its
+    unmarked letter is filled as the mark-led expansion fills a written word."""
+    table = {k: v for k, v in TABLE.items() if k != "أغلب"}
+    half = SADR.replace("أَغْلَبُ", "أَغْلَب")
+    provider = D.WithDiacritizer(Fixed(table), reader({R.strip_marks(SADR): half}), "fake")
+    assert R.propose_readings(R.strip_marks(SADR), provider, LENIENT)[-1].forms == []
+    expand = R.Profile(8, 32, 256, decision_rule=R.EXISTENTIAL, expand_unmarked=2, diacritizer_expand=True)
+    got = [f.diac for f in R.propose_readings(R.strip_marks(SADR), provider, expand)[-1].forms]
+    assert "أَغْلَبُ" in got and all(g.startswith("أَغْلَب") for g in got)
+
+
+class Alternatives:
+    """A diacritizer with ranked readings of a half, as CattEO.alternatives gives them."""
+
+    def __init__(self, readings):
+        self.readings = readings
+
+    def __call__(self, texts):
+        return [self.readings[0] for _ in texts]
+
+    def alternatives(self, texts, k):
+        return [self.readings[:k] for _ in texts]
+
+
+def test_the_diacritizers_alternatives_are_offered_best_first():
+    table = {k: v for k, v in TABLE.items() if k != "أغلب"}
+    first, second = SADR.replace("أَغْلَبُ", "أُغَلِّبُ"), SADR
+    one = D.WithDiacritizer(Fixed(table), Alternatives([first, second]), "fake")
+    two = D.WithDiacritizer(Fixed(table), Alternatives([first, second]), "fake", alternatives=2)
+    assert one.context_readings(R.strip_marks(SADR).split())[-1] == "أُغَلِّبُ"
+    assert two.context_readings(R.strip_marks(SADR).split())[-1] == ["أُغَلِّبُ", "أَغْلَبُ"]
+    assert [f.diac for f in R.propose_readings(R.strip_marks(SADR), two, LENIENT)[-1].forms] == ["أُغَلِّبُ", "أَغْلَبُ"]

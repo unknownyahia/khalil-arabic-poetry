@@ -1,6 +1,7 @@
 """Append a time-stamped line to the history or the estimates, with the time read from the clock (P-0024).
 
-    python tools/stamp.py history  "- 09:58–{now} Slice 4e: ..."
+    python tools/stamp.py history  "- 09:58–{now} Slice 4e: ..."   # opens a new day's section when the day is new
+    python tools/stamp.py history --yesterday "- 23:26 ..."     # an event of yesterday, its time from evidence
     python tools/stamp.py estimate "| 23 Dec | Slice 5a ... | 35 minutes (Claude, written at {now}): ... | pending | — | — |"
     python tools/stamp.py actual   "Slice 5a" "<actual cell>" "<ratio cell>" "<lesson cell>"   # {now}, {minutes}, {ratio}
     python tools/stamp.py problem  < entry.md      # a problem entry; its "Found" line says {now} or a time from evidence
@@ -41,13 +42,37 @@ def since(what: str) -> str:
 
 
 def fill(text: str, clock: dt.datetime) -> str:
-    text = re.sub(r"\{since:([^}]+)\}", lambda m: since(m[1]), text)
+    """{now} and {since:<What>} filled; any other HH:MM later than the clock refused. A time from {since:} comes from
+    evidence, and a time written after its date («23 Dec 23:31») names its day, so neither is checked against
+    today's clock: both may be from the day before, after midnight (P-0058)."""
+    sinces = []
+
+    def hold(m):
+        sinces.append(since(m[1]))
+        return f"\x00{len(sinces) - 1}\x00"
+
+    text = re.sub(r"\{since:([^}]+)\}", hold, text)
     out = text.replace("{now}", f"{clock:%H:%M}")
-    late = [t for t in re.findall(r"\b(\d{2}):(\d{2})\b", out) if (int(t[0]), int(t[1])) > (clock.hour, clock.minute)]
+    late = [t for t in re.findall(r"(?<!\d{2} [A-Z][a-z]{2} )\b(\d{2}):(\d{2})\b", out)
+            if (int(t[0]), int(t[1])) > (clock.hour, clock.minute)]
     if late:
         raise SystemExit(f"refused: {', '.join(':'.join(t) for t in late)} is later than the clock ({clock:%H:%M}); "
                          "write {now} instead of typing the time")
-    return out
+    return re.sub(r"\x00(\d+)\x00", lambda m: sinces[int(m[1])], out)
+
+
+def history(line: str, day: dt.date) -> None:
+    """Append a line to the day's section of the history, opening the section when the day is new. An event of an
+    earlier day goes in only while that day's section is still the last one (append-only, P-0015)."""
+    path = FILES["history"]
+    heads = re.findall(r"^## (\d{1,2} \w+ \d{4})$", path.read_text(encoding="utf-8"), flags=re.M)
+    title = f"{day.day} {day:%B %Y}"
+    if heads and heads[-1] != title:
+        last = dt.datetime.strptime(heads[-1], "%d %B %Y").date()
+        if last > day:
+            raise SystemExit(f"refused: the history has moved on to {heads[-1]}; {title} can no longer be appended to")
+        line = f"\n## {title}\n\n{line}"
+    append(path, line)
 
 
 def append(path: Path, line: str) -> None:
@@ -59,12 +84,16 @@ def actual(what: str, cells: list[str], clock: dt.datetime) -> str:
     row's own `written at HH:MM`, and {ratio} is {minutes} over the row's estimate in minutes."""
     path = FILES["estimate"]
     lines = path.read_text(encoding="utf-8").splitlines()
-    hits = [i for i, ln in enumerate(lines) if ln.startswith(f"| {clock:%d %b} | {what}") and ln.endswith("| pending | — | — |")]
+    # the row may have been written the day before: work past midnight finishes on the next day (P-0058)
+    days = (clock.date(), clock.date() - dt.timedelta(days=1))
+    hits = [(i, d) for i, ln in enumerate(lines) for d in days
+            if ln.startswith(f"| {d:%d %b} | {what}") and ln.endswith("| pending | — | — |")]
     if len(hits) != 1:
         raise SystemExit(f"refused: {len(hits)} pending rows start with {what!r}")
-    i = hits[0]
+    i, day = hits[0]
     start = re.search(r"written at (\d{2}):(\d{2})", lines[i])
-    minutes = clock.hour * 60 + clock.minute - (int(start[1]) * 60 + int(start[2])) if start else None
+    began = dt.datetime.combine(day, dt.time(int(start[1]), int(start[2]))) if start else None
+    minutes = int((clock - began).total_seconds() // 60) if began else None
     guess = re.search(r"\| (\d+) minutes \(", lines[i])
     ratio = f"{minutes / int(guess[1]):.2f}" if guess and minutes is not None else "—"
     filled = [fill(c.replace("{minutes}", str(minutes)).replace("{ratio}", ratio), clock) for c in cells]
@@ -88,9 +117,22 @@ def main(argv: list[str]) -> int:
     if argv[:1] == ["now"] and len(argv) <= 2:              # P-0044: times quoted in prose come from here too
         print(qatar(argv[1]) if len(argv) == 2 else clock.strftime("%H:%M"))
         return 0
-    if len(argv) == 2 and argv[0] in ("history", "estimate"):
+    if len(argv) == 2 and argv[0] == "history":
         line = fill(argv[1], clock)
-        append(FILES[argv[0]], line)
+        history(line, clock.date())
+        print(line)
+        return 0
+    if len(argv) == 3 and argv[:2] == ["history", "--yesterday"]:   # an event of the evening before (P-0058)
+        if "{now}" in argv[2]:
+            raise SystemExit("refused: {now} is today's clock; an event of yesterday takes its times from evidence")
+        day = clock.date() - dt.timedelta(days=1)
+        line = fill(argv[2], dt.datetime.combine(day, dt.time(23, 59)))
+        history(line, day)
+        print(line)
+        return 0
+    if len(argv) == 2 and argv[0] == "estimate":
+        line = fill(argv[1], clock)
+        append(FILES["estimate"], line)
         print(line)
         return 0
     if len(argv) == 1 and argv[0] == "problem":             # the entry's text on stdin; appended after one blank line

@@ -7,6 +7,6 @@ ruleset: {path: src/arabic_poetry/rules/meters.draft.yaml}
 decision_rule: existential_plausible_readings_v1
 parser: bayt_lines_v1
 provider: {kind: camel_mle, model: calima-msa-r13, package_version: 1.6.0}
-search: {window_per_token: 8, retrieval_bound: 32, paths_per_half: 256, expand_unmarked: 2}
+search: {window_per_token: 8, retrieval_bound: 32, paths_per_half: 256, expand_unmarked: 2, function_words: true}   # D-0043
 diacritizer: configs/external/catt-eo.yaml   # its reading of each bare word beside CAMeL's (D-0040)
 spelling_map: spelling-map-v1

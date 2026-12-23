@@ -191,3 +191,29 @@ def test_a_model_without_a_needed_tag_is_refused():
     with pytest.raises(RuntimeError, match="no tag"):
         studio.load()
     assert "no tag" in studio.health()["error"]
+
+
+def test_the_chooser_prefers_a_rhyme_word_not_used_before():
+    """D-0044: a bayt ending on a rhyme word an earlier bayt or the prime ended on (īṭāʾ) ranks below one that does
+    not, and does not stop the tries."""
+    good = (R.strip_marks(SADR), R.strip_marks(AJUZ))
+    studio = A.Studio(CFG, PROFILE, tiny, PROVIDER)
+    fresh = studio.chooser("taweel", "ب")(1, list(good), -2.0, [["x", "قول يضرب"]])
+    again = studio.chooser("taweel", "ب")(1, list(good), -2.0, [["x", "قول تضرب"]])
+    primed = studio.chooser("taweel", "ب", prime=[["x", "حتى تضربا"]])(0, list(good), -2.0, [])
+    assert fresh["new_rhyme_word"] and fresh["done"] and fresh["key"][2] == 1
+    assert not again["new_rhyme_word"] and not again["done"] and again["key"][2] == 0 and again["key"] < fresh["key"]
+    assert not primed["new_rhyme_word"] and not primed["done"]
+
+
+def test_a_poem_starts_from_a_real_bayt_when_there_is_a_bank():
+    from arabic_poetry.generation import primes
+    bank = {"meters": {"kamil": {"م": [{"pageid": 1, "poet": "شاعر", "bayt": ["قفا نبك من ذكرى حبيب", "بسقط اللوى بين الدخول"]}]}}}
+    assert primes.pick(bank, "kamil", "م", 5)["pageid"] == 1 and primes.pick(bank, "kamil", "ن", 5) is None
+    assert primes.pick(None, "kamil", "م", 5) is None
+    req = {"meter_id": "kamil", "rawi": "م", "topic": "شوق", "bayt_count": 2, "seed": 7, "tries": 1}
+    plain = A.Studio(CFG, PROFILE, tiny, PROVIDER).write(req)
+    primed = A.Studio(CFG, PROFILE, tiny, PROVIDER, prime_bank=bank).write(req)
+    assert plain["prime"] is None and primed["prime"] == {"poet": "شاعر", "pageid": 1, "bayt": bank["meters"]["kamil"]["م"][0]["bayt"]}
+    assert len(primed["poem"]["bayts"]) == 2
+    assert all("قفا نبك" not in b["sadr"] + b["ajuz"] for b in primed["poem"]["bayts"])

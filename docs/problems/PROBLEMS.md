@@ -76,6 +76,9 @@ Status:
 | P-0054 | «بن» between two names read «بِن», and a word-initial sukūn written as it stands | guarded | Claude, reading a poem bayt by bayt |
 | P-0055 | The mark-led expansion gave a consonant before a long ā a mark other than fatha | guarded | Claude, reading a poem bayt by bayt |
 | P-0056 | Every bayt checked alone was taken for the poem's first bayt, so taṣrīʿ was allowed in every bayt | guarded | Claude, asking why wāfir bayts passed ṭawīl |
+| P-0057 | A Fanar run started beside two measurement runs on two cores, and wrote nothing in 28 minutes | guarded | Claude, checking a run |
+| P-0058 | The stamp tool could not cross midnight | guarded | Claude, filling estimates after midnight |
+| P-0059 | CI stopped running on 23 December, and eight hours of pushes went unchecked by it | guarded | Claude, listing CI runs |
 
 ## P-0001: A digest in the design package was typed by hand, not computed
 
@@ -988,3 +991,51 @@ Correction, 23 December 2026, 07:20: the first fix had a Windows fallback that k
 **Push through.** `meter.py`, `verifier.py`, `studio/app.py` and the seven tools.
 
 **Never again.** `tests/verification/test_meter.py` (`test_tasri_counts_only_in_the_poems_first_bayt` and, for the class of the mistake, `test_every_single_bayt_check_says_whether_the_bayt_starts_the_poem`, which fails on any call in `src/` or `tools/` that checks a one-bayt list without `starts_poem`; both run by `check:unit-tests`). Each failed with the fix removed.
+
+## P-0057: A Fanar run started beside two measurement runs on two cores, and wrote nothing in 28 minutes
+
+- Status: guarded
+- Found: 23 December 2026, by Claude, at 23:57, checking the four-attempt trial started at 23:27
+- Area: running torch on this workspace (`tools/measurements/fanar_trials.py`)
+
+**Identify.** The trial was started while two `verify_wikisource.py` runs held the two cores (load average 7.45). In 28 minutes it used 27 minutes of CPU and wrote no poem; alone, the same run writes a poem every 81 seconds on average (2,600 seconds for 32). It was stopped by its recorded PID.
+
+**Diagnose.** Torch was set to two threads, one per core; beside other busy processes its threads wait for each other and spin, so the CPU it used did almost no work. Starting it then was a scheduling mistake: the cost of sharing the cores was assumed to be a slowdown in proportion, not a near stop.
+
+**Design.** A run that uses torch refuses to start while the load average is above the cores less a half, unless told `--share-cpu`, which runs it on one thread.
+
+**Push through.** `tools/measurements/cpu_guard.py`, called by `fanar_trials.py`.
+
+**Never again.** `tests/test_cpu_guard.py` (run by `check:unit-tests`) replays the load and cores of the stopped run; it fails without the guard.
+
+## P-0058: The stamp tool could not cross midnight
+
+- Status: guarded
+- Found: 24 December 2026, by Claude, at 00:08, about to fill the two estimates written the evening before (their rows say when)
+- Area: `tools/stamp.py` (rule 15), the estimates' actuals and the history
+
+**Identify.** `stamp.py actual` looked only for a pending row dated today, and its minutes were today's clock less the row's `written at`, so a row written before midnight could not be filled after it, or would have had negative minutes. Its clock check also refused any time of the evening before written after midnight: a bare 23 Dec 23:31 read as later than 24 Dec 00:31. The history had the same gap: `history` appended under the last day's heading whatever the date, and refused the evening's last events, because their times of day were later than the clock's.
+
+**Diagnose.** The tool compared times of day without their dates; work overnight had never crossed midnight before.
+
+**Design.** `actual` also finds a pending row dated yesterday and counts minutes from that row's date and time. A time filled from the since placeholder (the row's own `written at`) comes from evidence, and a time written after its day and month names its day, so neither is checked against today's clock; a bare typed time still is. `history` opens a new day's section by itself, and `history --yesterday` appends an event of the evening before, its times from evidence, while that day's section is still the last.
+
+**Push through.** `tools/stamp.py` (`actual`, `fill`, `history`).
+
+**Never again.** `tests/test_stamp.py` (`test_an_estimate_written_before_midnight_is_filled_after_it`, run by `check:unit-tests`) replays a 23 December row filled at 24 Dec 00:31, and keeps refusing a bare time of the evening before; `test_the_history_opens_a_new_day_and_takes_yesterdays_events_only_before_it` replays the history after midnight. Both fail without the fix.
+
+## P-0059: CI stopped running on 23 Dec 16:56, and eight hours of pushes went unchecked by it
+
+- Status: guarded
+- Found: 24 December 2026, by Claude, at 00:13, listing the CI runs of the last push
+- Area: CI (`.github/workflows/checks.yml`), every push since commit 57e661f
+
+**Identify.** Every CI run since commit 57e661f (23 Dec 13:56 UTC, 23 Dec 16:56 in Qatar) failed within ten seconds: thirty runs, among them a99cc9d's. Each run's annotation says "The job was not started because recent account payments have failed or your spending limit needs to be increased". The commits were checked only locally, on Linux, so tonight's changes have not been tested on Windows (rule 4, P-0019). The last successful run is 03f4113's (23 Dec 12:05 UTC).
+
+**Diagnose.** The pushes never looked at CI's result: a failure that took seconds looked the same as no news. Each commit was also pushed to two branches, and each push ran the whole matrix, so the account's minutes went twice as fast (cause of the limit not shown; the account's billing page would say).
+
+**Design.** `tools/ci_status.py <commit>` waits, bounded, for the commit's check runs and prints each conclusion with the annotation of any failure; CLAUDE.md says to run it after every push. CI runs on pushes to `main` only, since the working branch is pushed with the same commit. The account's limit is Yahia's to change (H-012).
+
+**Push through.** `tools/ci_status.py`, `CLAUDE.md`, `.github/workflows/checks.yml`, and hand-off H-012.
+
+**Never again.** `tests/test_ci_status.py` (run by `check:unit-tests`) replays the response for a99cc9d, whose runs never started, and checks the reason is reported.

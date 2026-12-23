@@ -66,7 +66,8 @@ def test_expansion_stops_past_its_limit():
 def test_profiles_come_from_the_verifier_configs():
     personal = yaml.safe_load((REPO / "configs" / "verification" / "personal-two-meter.yaml").read_text(encoding="utf-8"))
     strict = yaml.safe_load((REPO / "configs" / "verification" / "two-meter.yaml").read_text(encoding="utf-8"))
-    assert R.profile_from(personal, "p") == R.Profile(8, 32, 256, "p", decision_rule=R.EXISTENTIAL, expand_unmarked=2)
+    assert R.profile_from(personal, "p") == R.Profile(8, 32, 256, "p", decision_rule=R.EXISTENTIAL, expand_unmarked=2,
+                                                      function_words=True)      # D-0043
     assert R.profile_from(strict, "p") == R.Profile(4, 32, 16, "p")
 
 
@@ -124,3 +125,21 @@ def test_a_consonant_before_a_long_a_takes_fatha_in_the_expansion():
     has; before a letter that may start sākin the alif may be hamzat al-waṣl, so «باسْمِ» keeps its kasra."""
     assert R.expansions("فَتُخاءٌ", 2) == ["فَتُخَاءٌ"]
     assert "بِاسْمِ" in R.expansions("باسْمِ", 2)
+
+
+class Homographs:
+    """Reads «قد» with the homographs CAMeL Tools gives (the particle first, then «قَدُّ» stature and the rest)."""
+    profile = "homographs"
+
+    def analyses(self, words, top):
+        return [[("قَدْ", 0.0), ("قَدُّ", -1.0), ("قُدِّ", -2.0)] if w == "قد" else [] for w in words]
+
+
+def test_function_words_are_read_as_verse_reads_them_when_the_profile_says_so():
+    on = R.Profile(8, 32, 256, decision_rule=R.EXISTENTIAL, expand_unmarked=2, function_words=True)
+    off = R.Profile(8, 32, 256, decision_rule=R.EXISTENTIAL, expand_unmarked=2)
+    assert [f.diac for f in R.propose_readings("قد", Homographs(), on)[0].forms] == ["قَدْ"]
+    assert len(R.propose_readings("قد", Homographs(), off)[0].forms) == 3
+    assert R.function_word("وهو") == ("وَهُوَ", "وَهْوَ") and R.function_word("هو") == ("هُوَ",)
+    assert R.function_word("فقد") is None and R.function_word("وبل") is None      # «فَقَدَ» lost, «وَبْلُ» rain
+    assert R.function_word("قَدِ") is None                                          # only bare letters are looked up

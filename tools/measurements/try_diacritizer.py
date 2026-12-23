@@ -14,6 +14,7 @@ retrieval 32, paths 256, mark-led expansion of up to two letters. Prints counts 
 
 Usage (an environment with camel_tools and its data, onnxruntime and catt-tashkeel 1.0.2 installed --no-deps):
     PYTHONPATH=src python tools/measurements/try_diacritizer.py <Shawqi corpus dir> <CATT eo model dir> > out.json
+        [--endings] [--function-words]
 """
 import json
 import sys
@@ -25,7 +26,8 @@ from pathlib import Path
 from arabic_poetry.verification import camel, meter as M, readings as R
 
 PROFILE = R.Profile(window_per_token=8, retrieval_bound=32, paths_per_half=256,
-                    provider_profile=camel.CamelMLE.profile, decision_rule=R.EXISTENTIAL, expand_unmarked=2)
+                    provider_profile=camel.CamelMLE.profile, decision_rule=R.EXISTENTIAL, expand_unmarked=2,
+                    function_words="--function-words" in sys.argv[3:])     # FUNCTION_WORDS' readings (D-0043)
 TAWEEL_POEM = "Ahmed02"
 
 
