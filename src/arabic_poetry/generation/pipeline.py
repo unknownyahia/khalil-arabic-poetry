@@ -20,7 +20,7 @@ from ..verification.parser import parse_payload
 from ..verification.readings import Profile
 from ..verification.verifier import verify
 from . import selection, worker
-from .prompts import PROFILES
+from .prompts import renderer
 
 SELECTOR_VERSION = "selectors-02-v1"
 PARSER_VERSION = "parser-02-v1"
@@ -128,7 +128,8 @@ def artifacts_json(pool_dir: Path, ref: dict):
 
 def run(config: dict, manifest_rows: list[dict], checkpoints: list[Checkpoint], provider, profile: Profile,
         subject_fn, out: Path, run_id: str, protocol_sha256: str, deadline_ms: int, deadline_profile: str = "pilot",
-        clock=time.monotonic, generate_kwargs: dict | None = None) -> dict:
+        clock=time.monotonic, generate_kwargs: dict | None = None, remedy_record: dict | None = None) -> dict:
+    """remedy_record: the frozen remedy record, which the one-example prompt takes its example from (02 §1)."""
     out = Path(out)
     (out / "pools").mkdir(parents=True)
     (out / "reports").mkdir()
@@ -142,11 +143,12 @@ def run(config: dict, manifest_rows: list[dict], checkpoints: list[Checkpoint], 
     gp = sha256_hex(canonical_bytes(generator_profile(config)))
     by_request = {r["request_id"]: r for r in manifest_rows}
     by_role = {ck.role: ck for ck in checkpoints}
+    render = renderer(g["prompt_profile"], remedy_record)
     pools, views, displays, assessments = {}, {}, {}, []
     for key in sorted({s["pool_key"] for s in schedule}):
         first = next(s for s in schedule if s["pool_key"] == key)
         ck, req = by_role[first["checkpoint_role"]], by_request[first["request_id"]]["request"]
-        prompt = PROFILES[g["prompt_profile"]](Request(**req))
+        prompt = render(Request(**req))
         pool_dir = out / "pools" / key
         pool = worker.generate_pool(ck.model, ck.tokenizer, prompt, request_id=first["request_id"],
                                     replicate=first["replicate"], k=g["slots"], experiment_seed=seeds["experiment_seed"],
