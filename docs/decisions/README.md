@@ -40,5 +40,6 @@ A decision is never edited away. To change one, write a new record and set the o
 | [D-0032](D-0032-subject-generator-license.md) | Use the instruction checkpoint Qwen/Qwen3-1.7B as the local subject generator under its Apache-2.0 license | accepted |
 | [D-0033](D-0033-poem-sources.md) | Take the calibration and qualification poems from Arabic Wikisource, checked against scanned editions, and keep AlDiwan-derived text out | proposed, deferred by D-0034 |
 | [D-0034](D-0034-personal-project.md) | Run Khalīl as a personal project: no formal sign-off, independent panels or consent workflow; Yahia's friend checks the results informally | accepted |
+| [D-0035](D-0035-one-example-format-check.md) | Check the format now with the one-example prompt on the survey's requests, using two bayts of Shawqi's «دمشق» as the example | accepted |
 
 Decisions recorded before this folder existed live in the research plan and the improved design: the study's arms, gates, freeze points and statistics. Those documents give their reasons, and this folder does not repeat them.

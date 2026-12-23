@@ -4,7 +4,10 @@ T4x2 (DES §6–7, 05 §1, design README slice 4).
 The arabic_poetry package is embedded as a deterministic zip, so Kaggle never needs the private repository. The
 notebook generates only (the survey "needs only the generation path of the model runner", DES §7): verification
 and ranking run afterwards on the downloaded pools.
-Usage: python build_kaggle_survey.py [output.ipynb]   (default: notebooks/kaggle_vocalization_survey.ipynb)
+Usage: python build_kaggle_survey.py [output.ipynb] [experiment config]
+    default config: configs/experiments/vocalization-survey.yaml, built to notebooks/kaggle_vocalization_survey.ipynb
+    configs/experiments/one-example-survey.yaml builds notebooks/kaggle_one_example_survey.ipynb: the same requests
+    and draws with the one-example prompt (D-0035), whose example comes from its frozen record, never from code
 """
 import base64, hashlib, io, sys, textwrap, zipfile
 from pathlib import Path
@@ -37,7 +40,16 @@ ZIP_B64 = base64.b64encode(ZIP).decode("ascii")
 REQUESTS = (REPO / "data" / "requests" / "readiness.jsonl").read_text(encoding="utf-8")
 MODELS = {k: yaml.safe_load((REPO / "configs" / "models" / f"{k}.yaml").read_text(encoding="utf-8"))
           for k in ("qwen3-06b-base", "qwen3-17b-base")}
-SURVEY = yaml.safe_load((REPO / "configs" / "experiments" / "vocalization-survey.yaml").read_text(encoding="utf-8"))
+CONFIG = REPO / (sys.argv[2] if len(sys.argv) > 2 else "configs/experiments/vocalization-survey.yaml")
+VARIANTS = {   # per experiment config: the notebook's name, its output files and, for a remedy, its frozen record
+    "vocalization-survey": {"name": "kaggle_vocalization_survey", "report": "survey_report.json",
+                            "pools": "survey_pools.zip", "remedy": None},
+    "one-example-survey": {"name": "kaggle_one_example_survey", "report": "one_example_report.json",
+                           "pools": "one_example_pools.zip", "remedy": "data/remedies/one-example-v1.yaml"},
+}
+VARIANT = VARIANTS[CONFIG.stem]
+SURVEY = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
+REMEDY = yaml.safe_load((REPO / VARIANT["remedy"]).read_text(encoding="utf-8")) if VARIANT["remedy"] else None
 HARDWARE = yaml.safe_load((REPO / "configs" / "hardware" / "kaggle-t4x2.yaml").read_text(encoding="utf-8"))
 
 cells = []
@@ -50,33 +62,54 @@ def guarded(name, body, needs=()):
     code(f'with section("{name}"):\n' + req + textwrap.indent(textwrap.dedent(body).strip("\n"), "    "))
 
 
-md("""
-# Khalīl · readiness check and vocalization survey (Kaggle T4×2)
+if REMEDY is None:
+    md("""
+    # Khalīl · readiness check and vocalization survey (Kaggle T4×2)
+    
+    For each pilot checkpoint, `Qwen/Qwen3-0.6B-Base` and then `Qwen/Qwen3-1.7B-Base`, pinned by revision and file digest:
+    
+    1. **Readiness** (DES §6): one warm-up, then the eight readiness requests as one-slot pools. Records each terminal status, worker errors, out-of-memory events, deadline events and peak GPU memory against 80% of capacity.
+    2. **Vocalization survey** (05 §1, DES §7): the same eight requests with four draws each. Classifies every nonempty payload as unvocalized, partial or full (03 §8), and computes the pooled shares, gated conditions and display allocation.
+    3. **Format diagnostic**: how many payloads parse with the right number of bayts (02 §4).
+    
+    It only generates. The pools are saved so the verifier and the ranker can run on them afterwards, outside Kaggle.
+    
+    **Steps**
+    
+    1. In Kaggle: **Create → Import notebook → File**, choose `kaggle_vocalization_survey.ipynb`, then **Import**.
+    2. Session options: **Accelerator: GPU T4 x2**, **Internet: On**.
+    3. **Run All**. Expected time: about 20–40 minutes (generation speed on a T4 has not been measured yet).
+    4. From the **Output** panel (`/kaggle/working`), download `survey_report.json` and `survey_pools.zip` and send both back.
+    """)
+else:
+    md(f"""
+# Khalīl · one-example prompt check (Kaggle T4×2)
 
-For each pilot checkpoint, `Qwen/Qwen3-0.6B-Base` and then `Qwen/Qwen3-1.7B-Base`, pinned by revision and file digest:
-
-1. **Readiness** (DES §6): one warm-up, then the eight readiness requests as one-slot pools. Records each terminal status, worker errors, out-of-memory events, deadline events and peak GPU memory against 80% of capacity.
-2. **Vocalization survey** (05 §1, DES §7): the same eight requests with four draws each. Classifies every nonempty payload as unvocalized, partial or full (03 §8), and computes the pooled shares, gated conditions and display allocation.
-3. **Format diagnostic**: how many payloads parse with the right number of bayts (02 §4).
-
-It only generates. The pools are saved so the verifier and the ranker can run on them afterwards, outside Kaggle.
+The zero-shot survey of 23 Dec found no well-formed payload in 64: the base models leave out the ` || ` between the
+halves of a bayt. This notebook repeats that survey with one change, the one-example prompt `arabic_one_example_v1`
+(D-0035): two example bayts from Ahmed Shawqi's «دمشق», taken from Arabic Wikisource by
+`tools/remedies/make_one_example.py`, sit before `الأبيات:`. Requests, draws, decoding and checkpoints are the
+survey's own. It reports the same counts, plus how many payloads copy a half of the example.
 
 **Steps**
 
-1. In Kaggle: **Create → Import notebook → File**, choose `kaggle_vocalization_survey.ipynb`, then **Import**.
+1. In Kaggle: **Create → Import notebook → File**, choose `{VARIANT['name']}.ipynb`, then **Import**.
 2. Session options: **Accelerator: GPU T4 x2**, **Internet: On**.
-3. **Run All**. Expected time: about 20–40 minutes (generation speed on a T4 has not been measured yet).
-4. From the **Output** panel (`/kaggle/working`), download `survey_report.json` and `survey_pools.zip` and send both back.
+3. **Run All**. Expected time: about 10 minutes (the zero-shot survey took 5.8 minutes on 23 Dec; the longer prompt
+   and longer, well-formed answers add some).
+4. From the **Output** panel (`/kaggle/working`), download `{VARIANT['report']}` and `{VARIANT['pools']}` and send both back.
 """)
 
+code("NOTEBOOK = " + repr(VARIANT["name"]) + "\nREPORT_FILE = " + repr(VARIANT["report"]) + "\nPOOLS_FILE = " + repr(VARIANT["pools"]))
+
 code(r'''
-import base64, gc, hashlib, io, json, os, platform, subprocess, sys, time, traceback, zipfile
+import base64, gc, hashlib, io, json, os, platform, re, subprocess, sys, time, traceback, zipfile
 from contextlib import contextmanager
 
 LOCAL_TEST = os.environ.get("KHALIL_SURVEY_LOCAL_TEST") == "1"   # tiny random model on CPU, only for testing this notebook
 WORK = os.environ.get("KHALIL_SURVEY_WORKDIR", "/kaggle/working")
 os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
-REPORT = {"notebook": "kaggle_vocalization_survey", "local_test": LOCAL_TEST, "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+REPORT = {"notebook": NOTEBOOK, "local_test": LOCAL_TEST, "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
           "sections": {}, "errors": {}, "checkpoints": {}}
 DONE = set()
 
@@ -140,7 +173,7 @@ from arabic_poetry import records, runtime
 from arabic_poetry.data.text import marked_share, vocalization_condition
 from arabic_poetry.evaluation import qualification as Q
 from arabic_poetry.generation import worker
-from arabic_poetry.generation.prompts import PROFILES
+from arabic_poetry.generation.prompts import renderer
 from arabic_poetry.domain import run_id
 from arabic_poetry.requests import Request
 from arabic_poetry.verification.parser import parse_payload
@@ -149,7 +182,7 @@ REPORT["package"] = {"zip_sha256": PACKAGE_ZIP_SHA256, "version": arabic_poetry.
 REPORT["run_id"] = RUN_ID
 ''', needs=["dependencies"])
 
-code("REQUESTS_JSONL = " + repr(REQUESTS) + "\nMODELS = " + repr(MODELS) + "\nSURVEY = " + repr(SURVEY) + "\nHARDWARE = " + repr(HARDWARE))
+code("REQUESTS_JSONL = " + repr(REQUESTS) + "\nMODELS = " + repr(MODELS) + "\nSURVEY = " + repr(SURVEY) + "\nHARDWARE = " + repr(HARDWARE) + "\nREMEDY = " + repr(REMEDY))
 
 guarded("requests", r'''
 ROWS = [json.loads(x) for x in REQUESTS_JSONL.splitlines()]
@@ -157,6 +190,8 @@ for r in ROWS:
     records.validate(r, "request-manifest-row")
     records.validate(MODELS["qwen3-06b-base"], "model-config")
 REPORT["requests"] = {"count": len(ROWS), "meters": sorted({r["request"]["meter_id"] for r in ROWS})}
+RENDER = renderer(SURVEY["generation"]["prompt_profile"], REMEDY)   # the example comes from its frozen record (02 §1)
+REPORT["prompt"] = {"profile": SURVEY["generation"]["prompt_profile"], "remedy_id": REMEDY["remedy_id"] if REMEDY else None}
 ''', needs=["package"])
 
 code(r'''
@@ -188,7 +223,7 @@ def run_pools(key, model, tokenizer, k, label, rows=None):
         pool_dir = os.path.join(WORK, "pools", key, label, r["request_id"])
         t0 = time.time()
         try:
-            pool = worker.generate_pool(model, tokenizer, PROFILES[g["prompt_profile"]](Request(**req)),
+            pool = worker.generate_pool(model, tokenizer, RENDER(Request(**req)),
                                         request_id=r["request_id"], replicate=0, k=k,
                                         experiment_seed=SURVEY["seeds"]["experiment_seed"], budgets=budgets,
                                         decoding=decoding, n_required=req["bayt_count"], pool_dir=pool_dir,
@@ -203,8 +238,16 @@ def run_pools(key, model, tokenizer, k, label, rows=None):
     return out
 
 
+def bare(text):
+    return " ".join(re.sub("[\u064B-\u0652\u0670]", "", text).split())
+
+
+EXAMPLE_HALVES = [bare(h) for b in (REMEDY or {}).get("example", {}).get("bayts", []) for h in b]
+
+
 def summarize(key, label, pools):
     statuses, conditions, formats, tokens, no_arabic = {}, {}, {"structure_ok": 0, "length_ok": 0, "payloads": 0}, 0, 0
+    copies = 0
     for p in pools:
         for row in p["rows"]:
             statuses[row["terminal_status"]] = statuses.get(row["terminal_status"], 0) + 1
@@ -218,6 +261,7 @@ def summarize(key, label, pools):
                 no_arabic += 1
             else:
                 conditions[c] = conditions.get(c, 0) + 1
+            copies += any(h in bare(text) for h in EXAMPLE_HALVES)
             parsed = parse_payload(text, p["request"]["request"]["bayt_count"])
             formats["payloads"] += 1
             formats["structure_ok"] += int(parsed.structure_ok)
@@ -226,7 +270,7 @@ def summarize(key, label, pools):
     return {"pools": len(pools), "worker_errors": sum(p["error"] == "worker_error" for p in pools),
             "out_of_memory": sum(p["error"] == "out_of_memory" for p in pools), "terminal_status": statuses,
             "vocalization": conditions, "no_arabic_letters": no_arabic, "format": formats,
-            "generated_tokens": tokens, "seconds": round(seconds, 1),
+            "generated_tokens": tokens, "seconds": round(seconds, 1), "example_copies": copies if REMEDY else None,
             "tokens_per_second": round(tokens / seconds, 1) if seconds else None}
 ''')
 
@@ -279,7 +323,7 @@ print(json.dumps(REPORT["mix"], indent=1))
 
 guarded("save", r'''
 REPORT["finished_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-with zipfile.ZipFile(os.path.join(WORK, "survey_pools.zip"), "w", compression=zipfile.ZIP_DEFLATED) as z:
+with zipfile.ZipFile(os.path.join(WORK, POOLS_FILE), "w", compression=zipfile.ZIP_DEFLATED) as z:
     for root, _, files in os.walk(os.path.join(WORK, "pools")):
         for f in sorted(files):
             full = os.path.join(root, f)
@@ -287,21 +331,21 @@ with zipfile.ZipFile(os.path.join(WORK, "survey_pools.zip"), "w", compression=zi
 ''')
 
 code(r'''
-path = os.path.join(WORK, "survey_report.json")
+path = os.path.join(WORK, REPORT_FILE)
 with open(path, "w", encoding="utf-8") as f:
     json.dump(REPORT, f, ensure_ascii=False, indent=1)
 problems = {k: v for k, v in REPORT["sections"].items() if v != "ok"}
 for key, c in REPORT.get("checkpoints", {}).items():
     problems.update({f"{key} readiness {g}": "fail" for g, ok in c["readiness"]["gate"].items() if ok is False})
 print("PROBLEMS:", json.dumps(problems, indent=1) if problems else "none")
-print("Download", path, "and", os.path.join(WORK, "survey_pools.zip"))
+print("Download", path, "and", os.path.join(WORK, POOLS_FILE))
 ''')
 
 for i, c in enumerate(cells):
     c["id"] = f"cell-{i:02d}"                       # fixed IDs: two builds must be byte-identical (P-0018)
 nb = new_notebook(cells=cells, metadata={"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"},
                                          "language_info": {"name": "python"}})
-out = Path(sys.argv[1]) if len(sys.argv) > 1 else REPO / "notebooks" / "kaggle_vocalization_survey.ipynb"
+out = Path(sys.argv[1]) if len(sys.argv) > 1 else REPO / "notebooks" / (VARIANT["name"] + ".ipynb")
 with open(out, "w", encoding="utf-8", newline="\n") as f:
     nbformat.write(nb, f)
 print(out, len(cells), "cells; package zip", ZIP_SHA[:12], len(ZIP), "bytes")

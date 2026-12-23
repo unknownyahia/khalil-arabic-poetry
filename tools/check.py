@@ -116,12 +116,12 @@ def notebook_build():
     except ImportError:
         return None, "skipped: nbformat is not installed (pip install nbformat)"
     stale = []
-    for builder, committed in NOTEBOOKS:
+    for builder, committed, extra in NOTEBOOKS:
         with tempfile.TemporaryDirectory() as tmp:
             builds = []
             for n in (1, 2):
                 out_nb = Path(tmp) / f"nb{n}.ipynb"
-                code, out = run(REPO / "tools" / "notebooks" / builder, out_nb)
+                code, out = run(REPO / "tools" / "notebooks" / builder, out_nb, *extra)
                 if code != 0:
                     return False, f"{builder}: {out[-300:]}"
                 builds.append(out_nb.read_bytes())
@@ -385,25 +385,27 @@ def figure_icons():
     return not bad, f"{len(names)} icons, {with_metadata} with transfer metadata" + (f"; {bad}" if bad else "")
 
 
-NOTEBOOKS = [("build_kaggle_smoke.py", "kaggle_t4x2_smoke_test.ipynb"),
-             ("build_kaggle_survey.py", "kaggle_vocalization_survey.ipynb")]
-NOTEBOOK_TESTS = [(t, "kaggle_t4x2_smoke_test.ipynb") for t in
+NOTEBOOKS = [("build_kaggle_smoke.py", "kaggle_t4x2_smoke_test.ipynb", ()),
+             ("build_kaggle_survey.py", "kaggle_vocalization_survey.ipynb", ()),
+             ("build_kaggle_survey.py", "kaggle_one_example_survey.ipynb", ("configs/experiments/one-example-survey.yaml",))]
+NOTEBOOK_TESTS = [(t, "kaggle_t4x2_smoke_test.ipynb", ()) for t in
                   ["run_local.py", "test_fp16_path_cpu.py", "test_resume_detects_broken_restore.py",
                    "test_failure_is_reported.py", "test_kaggle_versions.py"]] + \
-                 [("run_survey_local.py", "kaggle_vocalization_survey.ipynb")]
+                 [("run_survey_local.py", "kaggle_vocalization_survey.ipynb", ()),
+                  ("run_survey_local.py", "kaggle_one_example_survey.ipynb", ("one_example_report.json", "one_example_pools.zip"))]
 
 
 @check("notebook-tests", guards=["P-0008", "P-0009", "P-0013", "P-0017"])
 def notebook_tests():
-    """The smoke notebook on CPU with a tiny random Qwen3, five ways, and the survey notebook once. Slow (about two
+    """The smoke notebook on CPU with a tiny random Qwen3, five ways, and each survey notebook once. Slow (a few
     minutes): only with --notebook.
     test_kaggle_versions.py runs only in an environment made from requirements-kaggle-2026-12-22.txt."""
     if not ARGS.notebook:
         return None, "skipped: run with --notebook (needs torch, transformers, peft, nbclient)"
     passed, notes = 0, []
-    for test, notebook in NOTEBOOK_TESTS:
+    for test, notebook, extra in NOTEBOOK_TESTS:
         with tempfile.TemporaryDirectory() as tmp:
-            code, out = run(REPO / "tools" / "notebooks" / test, REPO / "notebooks" / notebook, tmp)
+            code, out = run(REPO / "tools" / "notebooks" / test, REPO / "notebooks" / notebook, tmp, *extra)
         if code == 0:
             passed += 1
         elif code == 77:

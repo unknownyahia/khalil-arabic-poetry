@@ -1,0 +1,16 @@
+# Written by tools/remedies/make_one_example.py; never edit by hand (P-0001).
+remedy: one_example
+remedy_id: one-example-v1
+example:
+  bayts:
+  - - سَلامٌ مِن صَبا بَرَدى أَرَقُّ
+    - وَدَمعٌ لا يُكَفكَفُ يا دِمَشقُ
+  - - وَمَعذِرَةُ اليَراعَةِ وَالقَوافي
+    - جَلالُ الرُزءِ عَن وَصفٍ يَدِقُّ
+source:
+  url: https://ar.wikisource.org/wiki/%D8%AF%D9%85%D8%B4%D9%82
+  raw: https://ar.wikisource.org/w/index.php?title=%D8%AF%D9%85%D8%B4%D9%82&action=raw
+  fetched_on: '2026-12-23'
+  raw_sha256: 02b10ee01e6cebd3fed63a034247fa361a7f60c1fdd0bcad5425e67d1cc4c66e
+  license: public domain poem (Ahmed Shawqi, died 1932); transcription under CC BY-SA 4.0 (Wikisource)
+  decision: D-0035

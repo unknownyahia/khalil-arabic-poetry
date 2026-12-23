@@ -1,0 +1,24 @@
+# The one-example format check (D-0035): the vocalization survey's eight readiness requests and four draws, with
+# the one-example prompt in place of the zero-shot one. Everything else is the survey's own, so the two runs differ
+# only in the prompt. The example comes from data/remedies/one-example-v1.yaml (tools/notebooks/build_kaggle_survey.py
+# embeds it). Development seeds, as in the survey.
+schema_version: 1
+purpose: vocalization_survey
+models: {initial: configs/models/qwen3-06b-base.yaml}
+generation:
+  slots: 4
+  max_prompt_tokens: 256
+  max_new_tokens_per_slot: 384
+  max_new_tokens_total: 1536
+  line_guard_offset: 0
+  stop_policy: requested_lines_blank_eos_v2
+  prompt_profile: arabic_one_example_v1
+  sampling: {kind: top_p, temperature: 0.8, top_p: 0.95, top_k: 0, repetition_penalty: 1.0}
+selection:
+  arms: [single_draw, likelihood, verified]
+  verifier_profile: configs/verification/two-meter.yaml
+  subject_ranker: configs/models/multilingual-e5-small-fixed.yaml
+  copy_policy: null
+budget_profile: configs/hardware/kaggle-t4x2.yaml
+evidence_profile: none
+seeds: {experiment_seed: 1, protocol_seed: 1}
