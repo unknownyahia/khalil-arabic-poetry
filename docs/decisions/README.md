@@ -34,5 +34,7 @@ A decision is never edited away. To change one, write a new record and set the o
 | [D-0026](D-0026-external-index-exclusions.md) | The external reference index drops only clusters joined to training by an accepted edge | accepted |
 | [D-0027](D-0027-reading-fully-marked-words.md) | Read a fully marked word as written, and complete provider readings from the analysis | accepted |
 | [D-0028](D-0028-model-and-data-licenses.md) | Download models and data pinned, never ship them; licenses as read on 23 Dec | accepted |
+| [D-0029](D-0029-subject-score-at-the-gates.md) | Give every candidate that reaches the gates a subject score | accepted |
+| [D-0030](D-0030-private-rater-roster.md) | Keep the rater roster in a private file that the evaluation protocol names | accepted |
 
 Decisions recorded before this folder existed live in the research plan and the improved design: the study's arms, gates, freeze points and statistics. Those documents give their reasons, and this folder does not repeat them.

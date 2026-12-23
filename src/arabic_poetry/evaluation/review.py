@@ -76,6 +76,8 @@ def import_rating(existing: list[dict], rating: dict, assignments: dict, rubric_
     assigned = assignments.get(rating["blind_id"], {})
     if rating["rater_id"] not in assigned.get("raters", []) + [assigned.get("reserve"), assigned.get("adjudicator")]:
         raise ImportRefused(f"{rating['rater_id']} is not assigned to {rating['blind_id']}")
+    if "role" in assigned and rating["role"] != assigned["role"]:
+        raise ImportRefused(f"{rating['blind_id']} is a {assigned['role']} item, not {rating['role']}")
     if rating["rubric_version"] != rubric_version:
         raise ImportRefused(f"rubric {rating['rubric_version']} differs from {rubric_version}")
     mine = [r for r in existing if r["blind_id"] == rating["blind_id"] and r["rater_id"] == rating["rater_id"]]

@@ -90,7 +90,10 @@ EXPECTED_FAILURES = ("OSError", "DigestMismatch", "ManifestError", "PublishConfl
 def _plans():
     from .data.commands import PLANS as data_plans   # imported only when a command runs
     from .generation.commands import plan_generate
-    return {**data_plans, ("generate", None): plan_generate}
+    from .generation.evaluate_cmds import plan_select, plan_verify
+    from .evaluation.commands import plan_export_review, plan_import_review
+    return {**data_plans, ("generate", None): plan_generate, ("select", None): plan_select, ("verify", None): plan_verify,
+            ("evaluate", "export-review"): plan_export_review, ("evaluate", "import-review"): plan_import_review}
 
 
 def main(argv=None) -> int:

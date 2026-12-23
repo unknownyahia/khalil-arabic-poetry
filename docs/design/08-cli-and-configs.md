@@ -117,7 +117,7 @@ license_decision_ref: <sha256 of the decision record>
 prompt_adapter: arabic_zero_shot_v1
 ```
 
-Verifier profile (`verification/two-meter.yaml`; `evaluate qualify` copies it to `qualified-two-meter.yaml` with the qualified scope and evidence digests):
+Verifier profile (`verification/two-meter.yaml`; `evaluate qualify` copies it to `qualified-two-meter.yaml` with the qualified scope and evidence digests in a `qualification: {scope, evidence}` block, and `verify` treats only a profile with that block as frozen for scored use):
 
 ```yaml
 schema_version: 1
@@ -134,6 +134,8 @@ deadlines_ms: {verifier: <measured>, ranker: <measured>}
 ```
 
 Evaluation protocol fields (`evaluation/final.yaml`): arms; panel sample sizes per stratum; stratum weights; raters per role and reserve; reserve and scoring cutoffs; score rules revision; thresholds with units (05 §6); bootstrap B and `analysis_seed`; `min_usable_pairs`; OC simulation seed and table digest; originality thresholds and investigation margin.
+
+The `review` block of an evaluation protocol drives `evaluate export-review` (05 §4): `rubrics` (role → rubric version), `review_seed` (frozen at the pilot freeze), `batch_id`, `arms` (whose served rows are reviewed), an optional `panel: {n_per_stratum}`, an optional `item_kind` (default `panel`, matched against each rater's exclusions) and `roster`, the path of the private rater roster (D-0030). The roster lists pseudonymous `rater_id`s with their `roles`, `excluded` item kinds and a `consent` block; a rater is dispatched only when all four consent fields (`recorded_at`, `access_terms`, `retention`, `withdrawal_contact`) are filled. `import-review` reads the roster again, so a withdrawal stops later imports. Imports are numbered under `<store>/reviews/<packet run>/import-NNNN/`, each naming the one before by digest.
 
 Hardware profile: device kind, dtype, memory capacity in bytes, readiness deadline in seconds, concurrency (1 for the reference profile), `generator_time_ms`, per-arm `deadline_ms`, storage root.
 

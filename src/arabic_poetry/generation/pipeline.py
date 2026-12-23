@@ -24,6 +24,10 @@ from .prompts import renderer
 
 SELECTOR_VERSION = "selectors-02-v1"
 PARSER_VERSION = "parser-02-v1"
+LIKELIHOOD_VERSION = "likelihood-02-v1"
+VERIFIER_VERSION = "verifier-03-draft-1"
+RANKER_VERSION = "e5-small-fixed"
+VERIFIABLE = ("eos", "line_guard", "blank_line")
 
 
 @dataclass
@@ -66,9 +70,11 @@ def build_schedule(config: dict, manifest_rows: list[dict], checkpoints: list[Ch
     return sorted(rows, key=lambda x: x["schedule_id"])
 
 
-def _assess(pool: dict, pool_dir: Path, slot: dict, request: dict, ck: Checkpoint, prompt_ids, provider, profile,
-            subject_fn, reports_dir: Path):
-    """Assessment rows and the selector's view of one slot."""
+def _assess(pool: dict, pool_dir: Path, slot: dict, request: dict, ck: Checkpoint | None, prompt_ids, provider, profile,
+            subject_fn, reports_dir: Path, grammar: M.Grammar | None = None):
+    """Assessment rows and the selector's view of one slot: parse, likelihood (only with a checkpoint), verifier
+    report, and the subject score of an eligible candidate (03 §2). `generate` and `verify` both call this."""
+    g = grammar or M.load()
     base = {"schema_version": 1, "pool_id": pool["pool_id"], "slot": slot["slot"]}
     status = slot["terminal_status"]
     payload_text = worker.read_payload(pool_dir, slot)
@@ -82,20 +88,20 @@ def _assess(pool: dict, pool_dir: Path, slot: dict, request: dict, ck: Checkpoin
                                "reasons": parse.reasons, "malformed_lines": parse.malformed_lines}})
     logp, n = None, 0
     scorable = nonempty and status in ("eos", "line_guard", "blank_line", "token_limit")
-    if scorable:
+    if scorable and ck is not None:
         ids = artifacts_json(pool_dir, slot["token_ids"])
         a, b = slot["payload"]["scored_token_span"]
         if b > a:
             logp, n = worker.score_tokens(ck.model, prompt_ids, ids[a:b])
-            rows.append({**base, "assessor": "likelihood", "assessor_version": "likelihood-02-v1",
+            rows.append({**base, "assessor": "likelihood", "assessor_version": LIKELIHOOD_VERSION,
                          "likelihood": {"logprob_sum": logp, "token_count": n, "mean": logp / n,
                                         "permissive_only": status == "token_limit"}})
     checks, subject = {}, None
-    if parse is not None and parse.structure_ok and parse.length_ok and status in ("eos", "line_guard", "blank_line"):
-        v = verify(parse.halves, request["meter_id"], request["rawi"], provider, profile)
+    if parse is not None and parse.structure_ok and parse.length_ok and status in VERIFIABLE:
+        v = verify(parse.halves, request["meter_id"], request["rawi"], provider, profile, g)
         report = {"schema_version": 1, "pool_id": pool["pool_id"], "slot": slot["slot"],
                   "request_sha256": sha256_hex(canonical_bytes(request)), "parser_version": PARSER_VERSION,
-                  "ruleset_id": M.load().rules["ruleset_id"], "ruleset_revision": M.load().rules["ruleset_revision"],
+                  "ruleset_id": g.rules["ruleset_id"], "ruleset_revision": g.rules["ruleset_revision"],
                   "provider_profile": profile.provider_profile, "decision_rule": "unanimous_plausible_readings_v1",
                   "structure_ok": True, "length_ok": True, "meter": v["meter"], "rawi": v["rawi"], "copy": None,
                   "eligible": v["eligible"], "families_reachable": v["families_reachable"], "bayts": v["bayts"],
@@ -104,14 +110,14 @@ def _assess(pool: dict, pool_dir: Path, slot: dict, request: dict, ck: Checkpoin
         data = canonical_bytes(report)
         rel = f"{pool['pool_id']}-{slot['slot']}.json"
         artifacts.write_fsync(reports_dir / rel, data)
-        rows.append({**base, "assessor": "verifier", "assessor_version": "verifier-03-draft-1",
+        rows.append({**base, "assessor": "verifier", "assessor_version": VERIFIER_VERSION,
                      "verification_report": {"path": f"reports/{rel}", "sha256": sha256_hex(data)},
                      "eligible": v["eligible"]})
         checks = {"meter": v["meter"]["outcome"], "rawi": v["rawi"]["outcome"]}
-        if v["eligible"] == "yes":
-            subject = float(subject_fn(request["subject"], display_text(parse.halves)))
-            rows.append({**base, "assessor": "subject_ranker", "assessor_version": "e5-small-fixed",
-                         "subject_score": subject})
+        # Every candidate that reaches the gates gets a subject score, not only the eligible ones: the ablation
+        # arms rank candidates that the full gates reject (02 §6, D-0029).
+        subject = float(subject_fn(request["subject"], display_text(parse.halves)))
+        rows.append({**base, "assessor": "subject_ranker", "assessor_version": RANKER_VERSION, "subject_score": subject})
     for r in rows:
         records.validate(r, "candidate-assessment")
     view = selection.SlotView(slot["slot"], status, nonempty, bool(parse and parse.structure_ok),

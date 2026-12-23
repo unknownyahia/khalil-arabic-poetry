@@ -51,6 +51,8 @@ Status:
 | P-0029 | The verifier was designed and tested only on full, hand-written readings; the real provider's readings leave positions unmarked | guarded | the first run with CAMeL Tools (slice 3b) |
 | P-0030 | The `.gitignore` rule `models/` also hid `configs/models/`, so the model configs would never have been committed | guarded | Claude, checking `git status` after a restart |
 | P-0031 | The survey notebook embedded a DEFLATE zip, whose bytes depend on the zlib build, so CI's builds differed from the committed notebook | guarded | CI (`check:notebook-build` on all three jobs) |
+| P-0032 | The selectors read scores that the assessment step did not always write, and crashed on the gap instead of completing the row as `selector_input_failure` | guarded | slice 4e's `verify` and `select` test, 23 Dec |
+| P-0033 | Command tests wrote their runs into the working copy's `store/`, because the CPU test profile named it as the store root | guarded | Claude, listing `store/` while writing the review commands, 23 Dec |
 
 ## P-0001: A digest in the design package was typed by hand, not computed
 
@@ -555,3 +557,35 @@ Correction, 23 December 2026, 07:20: the first fix had a Windows fallback that k
 **Push through.** The builder is changed and the notebook rebuilt. Confirmed at 09:31: with only this change, `check:notebook-build` passed on all three CI machines for `c104f9a`, so the zip was the difference.
 
 **Never again.** `tests/test_survey_notebook.py` checks that every entry of the embedded zip is stored, Unix-made and fixed in time, and that the zip holds exactly the package's files; with the DEFLATE builder restored, it fails (replayed 23 Dec). `check:notebook-build` compares the committed notebook with a fresh build on every CI machine.
+
+## P-0032: The selectors read scores that the assessment step did not always write, and crashed on the gap instead of completing the row as `selector_input_failure`
+
+- Status: guarded
+- Found: 23 December 2026, between 09:58 (the slice's estimate) and 10:06 (the next clock reading; the clock was not read at the failure), by slice 4e's first `select` test, which exited 1 with `TypeError: bad operand type for unary -: 'NoneType'`
+- Area: `src/arabic_poetry/generation/selection.py`, `pipeline._assess`, `generation/evaluate_cmds.py`
+
+**Identify.** The `select` command ran the `verified` arm over a pool whose eligible candidate had no subject score. `verified()` ranked by `-subject_score`, so it raised `TypeError` and the command exited 1 with a traceback. `likelihood()` had the same gap: a candidate with tokens but no likelihood score divides `None` in `mean_logprob`. Reading the code for the class found a third case that no test had reached: `pipeline._assess` gave a subject score only to candidates that pass every gate, but the ablation arms (02 §6) rank candidates that fail the gate they leave out, so `ablation_no_meter` would have crashed on the first candidate that fails only the meter.
+
+**Diagnose.** 06 §3 says a selector whose required input is absent completes the row as `selector_input_failure`. `missing_assessment` checked only the gate outcomes, not the two scores the selectors rank by, and the assessment step was written from the `verified` arm's needs alone (03 §2 said "subject score for eligible candidates"). The class: a reader that assumes every input it needs exists because the one writer it was tested with always wrote it.
+
+**Design.** The selectors check every input they rank by: an eligible candidate without a subject score, or a scorable candidate without its likelihood score, completes the row as `selector_input_failure`. The assessment step scores every candidate that reaches the gates (D-0029). `select` takes the scored span from the slot row, so an absent likelihood row stays absent instead of looking like an empty span, and it refuses a likelihood row over a different span. Rejected: skipping candidates without a score (it would serve a lower-ranked poem and hide the gap).
+
+**Push through.** Fixed in slice 4e. With the fixes removed, four tests fail (replayed 23 Dec): the two selector tests below, `test_pipeline` (`TypeError` in the ablation arm) and the command test that drops the subject rows; with them, all pass.
+
+**Never again.** `tests/generation/test_selection.py` replays both crashes (`test_an_eligible_candidate_without_a_subject_score_is_selector_input_failure`, `test_a_likelihood_candidate_without_its_score_is_selector_input_failure`). `tests/generation/test_pipeline.py` runs `ablation_no_meter` on a candidate that fails only the meter. `tests/generation/test_select_verify_commands.py` removes the subject rows from a real `verify` output and expects `selector_input_failure`. All run under `check:unit-tests` (P-0032).
+
+## P-0033: Command tests wrote their runs into the working copy's `store/`, because the CPU test profile named it as the store root
+
+- Status: guarded
+- Found: 23 December 2026, between 10:09 and 10:20 (clock readings before and after), by Claude, checking where the review commands would find a run
+- Area: `configs/hardware/cpu-test.yaml`, `tests/conftest.py`
+
+**Identify.** The working copy's `store/runs/` held 53 runs (counted 23 Dec), all `select` and `verify` runs from this slice's tests. Git ignores `store/`, so nothing was committed, but every test run left runs behind, and the review commands look runs up in the store.
+
+**Diagnose.** `cpu-test.yaml` set `store_root: store`, a path relative to wherever the tests run, and the store root from `--env` wins over `KHALIL_STORE`. The data command tests set `KHALIL_STORE` to a temporary folder and pass no `--env`, so they never met it; the slice 4e tests were the first to pass `--env cpu-test.yaml` to commands that create runs. The class: test state that outlives the test, where a later test can read a leftover instead of what it made.
+
+**Design.** `cpu-test.yaml` names no store root, and `tests/conftest.py` sets `KHALIL_STORE` to a fresh temporary folder before any test module builds its subprocess environment. Rejected: deleting `store/` after each session (a crashed session still leaves state, and tests could still read each other's runs within one).
+
+**Push through.** Done in slice 4e; `store/` and its 53 runs were deleted (all test output, every one a `select` or `verify` run). With `store_root: store` restored, the guard fails (replayed 23 Dec); without it, it passes.
+
+**Never again.** `tests/test_runtime.py::test_test_runs_go_to_a_temporary_store` checks that the CPU test profile's store root is the temporary `KHALIL_STORE` and lies outside the working copy, under `check:unit-tests` (P-0033).

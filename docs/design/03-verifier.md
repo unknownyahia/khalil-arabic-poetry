@@ -18,10 +18,10 @@ After sign-off the file is renamed `rules/meters.yaml`, its status becomes `sign
 ```
 parse (02 §4) → for each bayt: boundary check → readings per half (§5) → prosodic patterns (§4, §6)
 → meter evaluation over the poem (§7) → rawī evaluation per ʿajuz (§9) → copy policy (full profile, §11)
-→ eligibility yes/maybe/no (02 §6) → subject score for eligible candidates (§10)
+→ eligibility yes/maybe/no (02 §6) → subject score for every candidate that reaches the gates (§10, D-0029)
 ```
 
-A malformed payload stops after parsing with `meter` and `rawi` = `not_run`. Provider errors and timeouts become `verifier.unavailable` or `verifier.deadline`; they are execution outcomes, never `uncertain`.
+A malformed payload stops after parsing with `meter` and `rawi` = `not_run`. A candidate the gates reject still gets its subject score, because the ablation arms rank candidates that fail the gate they leave out (02 §6). Provider errors and timeouts become `verifier.unavailable` or `verifier.deadline`; they are execution outcomes, never `uncertain`.
 
 ## 3. Boundaries
 

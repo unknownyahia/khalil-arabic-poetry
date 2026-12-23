@@ -1,9 +1,21 @@
 """Pinned downloads and the subject ranker (08 §4, 03 §10). The ranker test needs torch (CI's notebook job)."""
 import hashlib
+import os
+from pathlib import Path
 
 import pytest
 
-from arabic_poetry import runtime
+from arabic_poetry import runner, runtime
+
+REPO = Path(__file__).resolve().parents[1]
+
+
+def test_test_runs_go_to_a_temporary_store():
+    """P-0033 replayed: cpu-test.yaml named `store` as its store root, so every command a test ran wrote its run
+    into the working copy, where a later test could read it."""
+    store = runner.store_root(str(REPO / "configs/hardware/cpu-test.yaml"))
+    assert store == Path(os.environ["KHALIL_STORE"])
+    assert REPO not in store.resolve().parents
 
 
 def test_verify_files_refuses_a_changed_file(tmp_path):

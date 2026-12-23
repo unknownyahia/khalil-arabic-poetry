@@ -53,6 +53,8 @@ def slot_failure(s: SlotView) -> str | None:
 def likelihood(pool: list[SlotView], permissive: bool = False) -> Outcome:
     c = [s for s in pool if s.content_tokens > 0 and ((s.status in NORMAL_STOPS and s.payload_nonempty)
                                                      or (permissive and s.status == "token_limit"))]
+    if any(s.logp_sum is None for s in c):
+        return Outcome("selector_input_failure")         # a candidate's score is absent (06 §3, P-0032)
     if not c:
         return Outcome("no_normal_completion")
     best = min(c, key=lambda s: (-s.mean_logprob, s.slot))
@@ -70,9 +72,12 @@ def eligibility(s: SlotView, gates) -> str:
 
 
 def missing_assessment(pool: list[SlotView], gates) -> bool:
-    """A slot that reaches the gates lacks a required check: the row completes as selector_input_failure (06 §3)."""
-    return any(s.status in NORMAL_STOPS and s.payload_nonempty and s.structure_ok and s.length_ok
-               and any(g not in s.checks for g in gates) for s in pool)
+    """A slot that reaches the gates lacks a required check, or an eligible slot lacks the subject score that ranks
+    it: the row completes as selector_input_failure (06 §3, P-0032)."""
+    reaches = [s for s in pool if s.status in NORMAL_STOPS and s.payload_nonempty and s.structure_ok and s.length_ok]
+    if any(g not in s.checks for s in reaches for g in gates):
+        return True
+    return any(s.subject_score is None for s in reaches if all(s.checks[g] == "pass" for g in gates))
 
 
 def verified(pool: list[SlotView], gates=("meter", "rawi", "copy")) -> Outcome:
