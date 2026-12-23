@@ -1,0 +1,19 @@
+# Anchor LoRA training (07). Starting values from parameters.yaml (training); null values are measured or decided at
+# the training preflight, and `train` refuses to start while any is null.
+schema_version: 1
+base_model: configs/models/qwen3-06b-base.yaml
+lora: {r: 8, alpha: 16, dropout: 0.05, bias: none,
+       targets: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]}
+optimizer: {lr: 1.0e-4, betas: [0.9, 0.999], eps: 1.0e-8, weight_decay: 0.0}
+schedule: {warmup_share: 0.03, min_lr_share: 0.10}
+max_grad_norm: 1.0
+max_train_context: 512        # longest example 381 tokens (parameters.yaml)
+patience: 3                   # validations without improvement
+microbatch: null              # measure: kaggle-t4x2, Qwen3-0.6B: 4 up to 384 tokens, else 2
+grad_accum: null              # measure
+total_updates: null           # decide
+validate_every: null          # decide (updates)
+checkpoint_every: null        # decide (updates); a lost Kaggle session should cost less than an hour
+training_seed: null           # decide
+subjects: null                # an approved excerpt-subject file (04 §5): JSONL rows with poem_id, record_version,
+                              # bayt_range, subject and approval (batch_approved, human_authored, editorial_reviewed)

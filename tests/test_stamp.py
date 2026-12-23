@@ -25,9 +25,9 @@ def test_a_typed_time_later_than_the_clock_is_refused():
 
 def test_actual_fills_the_pending_row(tmp_path, monkeypatch):
     est = tmp_path / "estimates.md"
-    est.write_text("| 23 Dec | Slice 5a: training | 35 minutes (Claude, written at 10:00) | pending | — | — |\n", encoding="utf-8")
+    est.write_text("| 23 Dec | Slice 5a: training | 24 minutes (Claude, written at 10:00) | pending | — | — |\n", encoding="utf-8")
     monkeypatch.setitem(stamp.FILES, "estimate", est)
-    row = stamp.actual("Slice 5a", ["{minutes} minutes (10:00 to {now})", "x", "lesson"], CLOCK)
-    assert row.endswith("| 36 minutes (10:00 to 10:36) | x | lesson |")
+    row = stamp.actual("Slice 5a", ["{minutes} minutes (10:00 to {now})", "{ratio}", "lesson"], CLOCK)
+    assert row.endswith("| 36 minutes (10:00 to 10:36) | 1.50 | lesson |")
     with pytest.raises(SystemExit):
         stamp.actual("Slice 5a", ["a", "b", "c"], CLOCK)                    # no pending row is left

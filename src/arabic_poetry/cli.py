@@ -92,8 +92,10 @@ def _plans():
     from .generation.commands import plan_generate
     from .generation.evaluate_cmds import plan_select, plan_verify
     from .evaluation.commands import plan_export_review, plan_import_review
+    from .training.commands import plan_train
     return {**data_plans, ("generate", None): plan_generate, ("select", None): plan_select, ("verify", None): plan_verify,
-            ("evaluate", "export-review"): plan_export_review, ("evaluate", "import-review"): plan_import_review}
+            ("evaluate", "export-review"): plan_export_review, ("evaluate", "import-review"): plan_import_review,
+            ("train", None): plan_train}
 
 
 def main(argv=None) -> int:

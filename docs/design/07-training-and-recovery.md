@@ -4,7 +4,7 @@ Implements DES §8, §11 and §17. Schema: `training-example`. State machine: 06
 
 ## 1. Examples
 
-Inputs: published `train` and `validation` assignments, eligible poem versions (04 §4), approved excerpt subjects (04 §5), the model config's tokenizer and the inference prompt profile.
+Inputs: published `train` and `validation` assignments, eligible poem versions (04 §4), approved excerpt subjects (04 §5), the model config's tokenizer and the inference prompt profile. A poem version enters when its `training` eligibility row fails nothing but `subject_label`, because the subject comes per excerpt: from a JSONL file named by the training config's `subjects`, with `poem_id`, `record_version`, `bayt_range`, `subject` and `approval`, of which only `batch_approved`, `human_authored` and `editorial_reviewed` rows are used (until `data subjects` writes this file). An excerpt without one is omitted as `subject_missing`.
 
 **Excerpt policy `excerpt-v1`** (starting choice; one subject label per excerpt):
 

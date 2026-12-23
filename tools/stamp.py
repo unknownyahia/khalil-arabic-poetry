@@ -37,7 +37,7 @@ def append(path: Path, line: str) -> None:
 
 def actual(what: str, cells: list[str], clock: dt.datetime) -> str:
     """Fill the pending actual of the estimate row whose What starts with `what`. {minutes} is the time since the
-    row's own `written at HH:MM`."""
+    row's own `written at HH:MM`, and {ratio} is {minutes} over the row's estimate in minutes."""
     path = FILES["estimate"]
     lines = path.read_text(encoding="utf-8").splitlines()
     hits = [i for i, ln in enumerate(lines) if ln.startswith(f"| {clock:%d %b} | {what}") and ln.endswith("| pending | — | — |")]
@@ -46,7 +46,9 @@ def actual(what: str, cells: list[str], clock: dt.datetime) -> str:
     i = hits[0]
     start = re.search(r"written at (\d{2}):(\d{2})", lines[i])
     minutes = clock.hour * 60 + clock.minute - (int(start[1]) * 60 + int(start[2])) if start else None
-    filled = [fill(c.replace("{minutes}", str(minutes)), clock) for c in cells]
+    guess = re.search(r"\| (\d+) minutes \(", lines[i])
+    ratio = f"{minutes / int(guess[1]):.2f}" if guess and minutes is not None else "—"
+    filled = [fill(c.replace("{minutes}", str(minutes)).replace("{ratio}", ratio), clock) for c in cells]
     lines[i] = lines[i][: -len("| pending | — | — |")] + "| " + " | ".join(filled) + " |"
     path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     return lines[i]
