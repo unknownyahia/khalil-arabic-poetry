@@ -84,16 +84,54 @@ def _emit(summary: bytes) -> None:
     sys.stdout.flush()
 
 
+EXPECTED_FAILURES = ("OSError", "DigestMismatch", "ManifestError", "PublishConflict", "RecordError", "LockHeld")
+
+
+def _plans():
+    from .data.commands import PLANS as data_plans   # imported only when a command runs
+    return {**data_plans}
+
+
 def main(argv=None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     command = " ".join(a for a in argv[:2] if not a.startswith("-")) or "arabic-poetry"
     try:
         args = build_parser().parse_args(argv)
-        command = args.group + (f" {args.command}" if getattr(args, "command", None) else "")
-        raise Refused("command.unavailable", f"`{command}` is not implemented yet")
+        key = (args.group, getattr(args, "command", None))
+        command = args.group + (f" {args.command}" if key[1] else "")
+        planner = _plans().get(key)
+        if planner is None:
+            raise Refused("command.unavailable", f"`{command}` is not implemented yet")
+        from .data.commands import Refused as DataRefused
+        try:
+            plan = planner(args)                        # loads and validates inputs: nothing written yet
+        except DataRefused as r:
+            raise Refused(r.code, r.text) from r
     except Refused as r:
         _emit(terminal_summary(command, "refused", 2, [{"code": r.code, "text": r.text}]))
         return 2
+    return _execute(command, args, plan, argv)
+
+
+def _execute(command, args, plan, argv) -> int:
+    from . import artifacts, runner
+    run = runner.Run(command, runner.store_root(args.env), list(argv))
+    run.start(plan.resolved_config)
+    try:
+        with artifacts.WriterLock(run.dir):
+            run.event("run_attempt", "writer_lock_taken")
+            digest = plan.work(run)
+            run.event("run_attempt", "all_stages_published", manifest_sha256=digest)
+    except Exception as e:  # noqa: BLE001 - every failure after work started is recorded first
+        stub = run.fail(e)
+        if type(e).__name__ not in EXPECTED_FAILURES and not isinstance(e, (OSError, RuntimeError)):
+            raise                                       # a bug: exit 1 with the traceback, stub already written
+        _emit(terminal_summary(command, "failed", 3, [{"code": "run.failed", "text": f"{type(e).__name__}; see {stub}"}],
+                               run_id=run.run_id))
+        return 3
+    artifact = {"path": str(plan.out / "manifest.json"), "sha256": digest}
+    _emit(terminal_summary(command, "completed", 0, [], run_id=run.run_id, artifact=artifact))
+    return 0
 
 
 if __name__ == "__main__":

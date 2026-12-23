@@ -137,6 +137,26 @@ def read_package(package_dir: Path, expected_manifest_sha256: str | None = None)
     return manifest, out
 
 
+def find_packages(root: Path) -> dict[str, tuple[Path, dict, str]]:
+    """artifact_id -> (directory, manifest, manifest digest) for every published package under the store root.
+    Staging directories and run directories are skipped; an artifact ID found twice is an error."""
+    out = {}
+    root = Path(root)
+    if not root.is_dir():
+        return out
+    for mpath in sorted(root.rglob("manifest.json")):
+        rel = mpath.relative_to(root).parts
+        if rel[0] == "runs" or any(".staging-" in part for part in rel):
+            continue
+        mbytes = mpath.read_bytes()
+        manifest = records.strict_loads(mbytes.decode("utf-8"))
+        records.validate(manifest, "manifest")
+        if manifest["artifact_id"] in out:
+            raise ManifestError(f"artifact {manifest['artifact_id']} is published twice under {root}")
+        out[manifest["artifact_id"]] = (mpath.parent, manifest, sha256_hex(mbytes))
+    return out
+
+
 class WriterLock:
     """One writer per run (runs/<run_id>/.writer.lock). A held lock refuses the command (exit 2)."""
 

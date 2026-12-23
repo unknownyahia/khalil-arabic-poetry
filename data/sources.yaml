@@ -1,0 +1,20 @@
+# Source registry (04 §2). Every permission stays `pending` until the rights reviewer decides.
+- source_id: shawqi-local
+  kind: file_tree
+  title: Local Ahmed Shawqi transcriptions
+  url: null
+  edition: null
+  acquired_on: "2026-12-21"
+  revision: local-2026-12-21
+  terms_evidence: []
+  files:
+    - {spelling: "Poetry/AhmedShawqi/Ahmed01 همت الفلك.txt", display_name: "Ahmed01 همت الفلك.txt", sha256: 7cc8c693728c12f7f84d3c012581f0ab38be17217af972208b837fbf2d26556a, bytes: 33036}
+    - {spelling: "Poetry/AhmedShawqi/Ahmed02 بسيفك يعلو.txt", display_name: "Ahmed02 بسيفك يعلو.txt", sha256: b0076f069d80053fe2b802a74b6eec3e5b19d3fcb042a927628917a40a13cef9, bytes: 37897}
+    - {spelling: "Poetry/AhmedShawqi/Ahmed03 كم في الفتح.txt", display_name: "Ahmed03 كم في الفتح.txt", sha256: de8a3d555e958acb18e2863d2f5eb79424af967eb5a62d1f7d2a9a71407f15df, bytes: 13059}
+    - {spelling: "Poetry/AhmedShawqi/Ahmed 04 أنادي الرسم.txt", display_name: "Ahmed 04 أنادي الرسم.txt", sha256: b48b8467899b4a310ef716288b10e25666c757565d8f5ac9501ee1c01257fe6f, bytes: 7511}
+    - {spelling: "Poetry/AhmedShawqi/Ahmed 07 أعدت.txt", display_name: "Ahmed 07 أعدت.txt", sha256: de05195a658c61db1bb7e12c6e3c650794dac7189dc244f124b3f013684b7955, bytes: 5179}
+  permitted_uses: {acquisition: pending, internal_indexing: pending, training: pending, evaluation: pending, reviewer_access: pending, hosted_judge: pending, excerpt_publication: pending, adapter_release: pending, serving: pending}
+  attribution: Ahmed Shawqi
+  owner: data steward
+  restrictions: ["permission pending; local fixtures only"]
+  status: pending_review

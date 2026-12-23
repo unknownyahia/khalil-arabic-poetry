@@ -1,0 +1,9 @@
+# `data split` (04 §6). split_seed and holdout_poets are `decide` values in docs/design/parameters.yaml: they
+# are fixed when the split is frozen, and `data split` refuses (config.undecided) while either is null.
+# split_targets is the starting proposal from parameters.yaml, also `decide`. Paths are relative to the
+# directory the command runs in, like the command's own arguments.
+split_seed: null
+split_targets: {train: 0.90, validation: 0.05, test: 0.05}
+holdout_poets: null
+matching_config: configs/data/matching.yaml
+poet_aliases: data/poet_aliases.yaml

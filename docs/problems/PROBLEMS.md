@@ -44,6 +44,9 @@ Status:
 | P-0022 | The CLI spec gave `--role` two meanings | guarded | building the CLI (slice 1) |
 | P-0023 | Integer fields accepted `2.0`: untyped integer enums, and a validator that lost its strictness behind `$ref` | guarded | slice 1's schema tests |
 | P-0024 | Times were typed into the records instead of read from the clock, twice in minutes | guarded | Claude (reading the clock before committing) |
+| P-0025 | The Shawqi adapter derived every poem ID from `shawqi-local`, whatever the source | guarded | slice 2's end-to-end CLI test |
+| P-0026 | 04 §3 and 08 §2 gave a digest mismatch in `data prepare` different exit codes | guarded | Claude (reading 08 §2 while wiring the command) |
+| P-0027 | A half trimmed at both ends got one repair row whose spans covered the whole half | guarded | slice 2's prepare test |
 
 ## P-0001: A digest in the design package was typed by hand, not computed
 
@@ -432,3 +435,53 @@ Correction, 23 December 2026, 07:20: the first fix had a Windows fallback that k
 **Push through.** The times were corrected from the clock before the commit. The check runs on every push, and it refused the original entries when they were put back.
 
 **Never again.** `check:times-not-in-future` (dates and times in the history and in the problem log's "Found" lines must not be later than now, in Qatar time), and rule 15 in `CLAUDE.md`.
+
+**Recurrence, 23 December 2026, 08:32.** Claude wrote slice 2's end time into the history as 08:33 before the work had ended, at 08:32 by the clock. `check:times-not-in-future` failed on that run; the only change before the next run, which passed, was replacing that time with a clock reading. A replay with a future end time fails the check in the same way. Cause: the end time was written ahead of the event, so rule 15 alone did not stop it. Design: an end time is written by the same command that reads the clock (for example `$(date)` substituted into the line), never typed beforehand. Rule 15 in `CLAUDE.md` now says so.
+
+## P-0025: The Shawqi adapter derived every poem ID from `shawqi-local`, whatever the source
+
+- Status: guarded
+- Found: 23 December 2026, during slice 2 (between 08:17 and 08:28; the exact minute was not read), by slice 2's end-to-end CLI test
+- Area: `src/arabic_poetry/data/shawqi.py`, `docs/design/04-data-pipeline.md` §3
+
+**Identify.** The end-to-end test looked up a poem of the test source `authored-fixture` by its expected ID and found nothing. The adapter computed `poem_id("shawqi-local", name)` for every file it read. Any other source using the same adapter got IDs in the Shawqi namespace, and two sources holding a file with the same name would have produced the same poem ID for different poems.
+
+**Diagnose.** 04 §3 says "`poem_id` uses `source_id = "shawqi-local"`", which is true for the Shawqi files. The code turned that sentence into a constant instead of reading the source ID from the registry entry it was given. The same class as P-0001 and P-0024: a value typed where it should come from its source.
+
+**Design.** The adapter takes the source ID from the registry entry. The spec sentence now says so, with `shawqi-local` as the value for these files. Alternatives: a separate adapter per source (more code, same bug possible), or a check that refuses a second source using this adapter (hides the bug instead of removing it).
+
+**Push through.** `split_file` takes `source_id`, and `prepare` passes the entry's. The Shawqi fixture test still gives the expected IDs for all five files (run on the files on 23 Dec). The end-to-end test passes.
+
+**Never again.** `tests/data/test_prepare.py` (`test_two_sources_with_the_same_file_name_get_different_poem_ids`), run by `check:unit-tests`. With the constant put back, it fails; with the fix, it passes (replayed 23 Dec). Where else the cause could strike: every place an ID is derived. Request, cluster, pool and schedule IDs are computed from their fields in the package's domain module, and the seed and schema fixtures check them. Searching `src/` for `shawqi-local` now finds only the adapter's docstring, which explains this entry.
+
+## P-0026: 04 §3 and 08 §2 gave a digest mismatch in `data prepare` different exit codes
+
+- Status: guarded
+- Found: 23 December 2026, during slice 2 (between 08:17 and 08:28; the exact minute was not read), by Claude, reading 08 §2 while wiring the command
+- Area: `docs/design/04-data-pipeline.md` §3, `src/arabic_poetry/data/commands.py`
+
+**Identify.** 04 §3's pseudocode fails a file whose digest differs with exit 3. 08 §2 lists "a file digest differs" among the reasons `data prepare` refuses with exit 2, and 08 §1 says digests are checked before work. Code following 04 alone would create a run directory and a problem stub for what is only a bad input.
+
+**Diagnose.** 04 described the check where the bytes are read, inside the work. 08 was written from the command's point of view, where inputs are checked first. Neither document named the other's case, and the design validator compares names and values, not exit codes.
+
+**Design.** Both checks. The preflight reads every file and refuses a differing one with exit 2 before a run directory exists. The check inside the work stays, for a file that changes after the preflight, and that is exit 3. Rejected: only the preflight (a file can change between the two reads), or only the in-work check (contradicts 08 and 01 §9).
+
+**Push through.** `plan_prepare` checks every digest first, and 04 §3 now describes both cases. The design manifest is refreshed.
+
+**Never again.** `tests/data/test_data_cli.py` (`test_prepare_refuses_a_changed_file_before_any_run`: exit 2, no run directory) and `tests/data/test_prepare.py` (`test_digest_change_after_preflight_is_exit_3_material`), run by `check:unit-tests`. With the preflight check removed, the first test fails with exit 3 (replayed 23 Dec).
+
+## P-0027: A half trimmed at both ends got one repair row whose spans covered the whole half
+
+- Status: guarded
+- Found: 23 December 2026, during slice 2 (between 08:17 and 08:28; the exact minute was not read), by slice 2's prepare test
+- Area: `src/arabic_poetry/data/text.py`, `docs/design/04-data-pipeline.md` §3
+
+**Identify.** The prepare test expected three repairs for a half with spaces at both ends and a run of spaces inside, and got two. The trim was one row, with the before span set to the whole half and the after span to the whole result. The row did not say which end was trimmed or how much, so canonical text could not be mapped back to the raw spans it came from.
+
+**Diagnose.** 04 §3 asks for "before/after code-point spans" for each change, which only makes sense if the span is the changed text. The first implementation recorded where the operation applied (the whole half) instead of what changed. The slice 2 text test had been written to that implementation and checked kinds only, not spans, so it could not see the gap (the P-0016 pattern: a test fitted to the code).
+
+**Design.** One row per trimmed end, with the removed span in the text just before that change and an empty span where it was. 04 §3 now says this. Rejected: a whole-half row plus offsets in another field (two ways to say one thing).
+
+**Push through.** `canonical_half` records each end separately. The text test now checks exact spans, counted from the code points of the test string (18 code points; spaces at 0, 1, 6, 7, 8 and 17).
+
+**Never again.** `tests/data/test_text.py` (`test_canonical_trims_collapses_and_records_repairs`) and `tests/data/test_prepare.py` (`test_poems_repairs_and_reconciliation`), run by `check:unit-tests`. With the single-row trim put back, both fail (replayed 23 Dec).

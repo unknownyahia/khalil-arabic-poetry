@@ -34,15 +34,17 @@ def test_parser_builds_with_every_command():
 
 
 @pytest.mark.parametrize("group,command", sorted(cli.COMMANDS, key=str))
-def test_unimplemented_command_refuses_with_a_summary(group, command):
+def test_every_command_refuses_bogus_inputs_with_a_summary(group, command, tmp_path):
     required, _ = cli.COMMANDS[(group, command)]
     args = [group] + ([command] if command else [])
     for opt in required:
-        args += [opt, "training" if opt == "--role" else "x"]
+        args += [opt, "training" if opt == "--role" else str(tmp_path / "missing")]
     code, out, _ = run_cli(*args)
     summary = json.loads(out.splitlines()[-1])
     records.validate(summary, "terminal-summary")
-    assert code == 2 and summary["status"] == "refused" and summary["messages"][0]["code"] == "command.unavailable"
+    assert code == 2 and summary["status"] == "refused"
+    if (group, command) not in cli._plans():
+        assert summary["messages"][0]["code"] == "command.unavailable"
 
 
 def test_bad_arguments_refuse_with_a_summary():

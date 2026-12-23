@@ -1,0 +1,3 @@
+# Canonical poet ID -> the spellings sources use for that poet (04 §6). `data split` maps each record's
+# poet label through this table. Maintained by the data steward; one spelling may not name two poets.
+ahmed-shawqi: ["Ahmed Shawqi", "أحمد شوقي"]

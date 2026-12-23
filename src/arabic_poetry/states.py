@@ -40,7 +40,16 @@ SELECTION_ROW = {
     ("retrying", "external_interruption"): "completed:service_unavailable",   # a second interruption
 }
 
-MACHINES = {"run_attempt": RUN_ATTEMPT, "slot": SLOT, "pool": POOL, "selection_row": SELECTION_ROW}
+FINAL_REQUEST_CUSTODY = {   # 06 §9; a refreshed file starts a new chain with a new custody record
+    (None, "authored"): "authored",
+    ("authored", "custodian_committed_digest"): "committed",
+    ("committed", "protocol_frozen"): "frozen_in_protocol",
+    ("frozen_in_protocol", "evaluation_access_granted"): "access_granted",
+    ("access_granted", "first_open_logged"): "opened",
+}
+
+MACHINES = {"run_attempt": RUN_ATTEMPT, "slot": SLOT, "pool": POOL, "selection_row": SELECTION_ROW,
+            "final_request_custody": FINAL_REQUEST_CUSTODY}
 
 
 def transition(machine: str, state: str | None, event: str) -> str:

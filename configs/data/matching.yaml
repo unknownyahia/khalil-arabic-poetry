@@ -1,0 +1,16 @@
+# Matching profile match-v1 (04 §3, §6). These are the `data:` values of docs/design/parameters.yaml, all
+# `starting` until calibration freezes them with the split. check:design-copies compares this file with
+# parameters.yaml, so change both together (with a dated note there).
+matching: match-v1
+shingle_length: 5
+minhash_permutations: 128
+minhash_bands: 32
+minhash_rows: 4
+rare_bayt_max_df: 5
+max_candidates_per_record: 200
+accept_alternate_edition: 0.90
+accept_excerpt_run: 3
+accept_excerpt_share: 0.5
+bayt_match_similarity: 0.85
+review_similarity_floor: 0.60
+bridge_review_component: 50

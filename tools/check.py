@@ -223,17 +223,25 @@ def history_append_only():
 @check("design-copies", guards=["P-0002"])
 def design_copies():
     """The package's schemas and the tests' fixtures are byte-identical to the design package (01: slice 1
-    copies both directories unchanged)."""
+    copies both directories unchanged), and the configs' copies of parameters.yaml values are equal to it."""
+    import yaml
     pairs = [(DESIGN / "schemas", REPO / "src" / "arabic_poetry" / "schemas"), (DESIGN / "fixtures", REPO / "tests" / "fixtures")]
     differ = []
     for src, dst in pairs:
         names = {p.name for p in src.glob("*.json")} | {p.name for p in dst.glob("*.json")}
         differ += [f"{dst.relative_to(REPO).as_posix()}/{n}" for n in sorted(names)
                    if not (src / n).exists() or not (dst / n).exists() or (src / n).read_bytes() != (dst / n).read_bytes()]
+    params = yaml.safe_load((DESIGN / "parameters.yaml").read_text(encoding="utf-8"))["data"]
+    copies = {"configs/data/matching.yaml": None, "configs/data/split.yaml": ["split_targets"]}
+    for rel, keys in copies.items():
+        cfg = yaml.safe_load((REPO / rel).read_text(encoding="utf-8"))
+        for k in keys or cfg:
+            if k not in params or params[k].get("value") != cfg.get(k):
+                differ.append(f"{rel}:{k}")
     return not differ, "identical" if not differ else f"differ from docs/design: {differ}"
 
 
-@check("unit-tests", guards=["P-0022", "P-0023"])
+@check("unit-tests", guards=["P-0022", "P-0023", "P-0025", "P-0026", "P-0027"])
 def unit_tests():
     """The package's tests (python -m pytest): contracts, generation, evaluation, states and CLI."""
     try:

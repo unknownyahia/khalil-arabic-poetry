@@ -13,6 +13,7 @@ dependencies = [
   "referencing==0.37.0",
   "PyYAML==6.0.3",
   "filelock==4.7.0",
+  "rapidfuzz==4.0.1",
 ]
 
 [project.optional-dependencies]

@@ -39,7 +39,7 @@ def prepare(source, adapter):
     for f in source.files:                                  # manifest order
         path = resolve(snapshot_root, f.spelling)           # 01 §8
         data = path.read_bytes()
-        if len(data) != f.bytes or sha256(data) != f.sha256: fail("digest_mismatch")   # exit 3
+        if len(data) != f.bytes or sha256(data) != f.sha256: fail("digest_mismatch")   # exit 3 here; see below
         try: text = data.decode("utf-8", errors="strict")
         except UnicodeDecodeError as e: quarantine(f, "decode_error", byte_offset=e.start); continue
         for unit in adapter.units(f, data, text):            # SourceRecord or QuarantineRecord
@@ -47,12 +47,14 @@ def prepare(source, adapter):
     reconcile()   # input units == poems + quarantined units, per file and in total; otherwise exit 3
 ```
 
+Every file's digest is also checked in the preflight, before a run directory exists, so a file that differs from the registry is refused with exit 2 (`input.digest_mismatch`, 08 §2). The check inside the loop catches a file that changes after work has started, and that is exit 3 (P-0026).
+
 ### Shawqi adapter `shawqi-lines-v1`
 
 1. Physical lines are separated by exactly `b"\r\n"`. A lone CR or LF anywhere quarantines the whole file (`unexpected_line_ending`). A missing terminal CRLF is normal for these files.
 2. A line that is empty or only spaces quarantines the whole file (`blank_line`). An odd number of lines quarantines the whole file (`odd_line_count`), because one missing half would shift every later pair.
 3. Lines 2i−1 and 2i become bayt i: ṣadr then ʿajuz. Record `source_lines` (1-based) and `source_bytes` per half, excluding the CRLF.
-4. One file is one poem. `record_locator` is the NFC display name; `poem_id` uses `source_id = "shawqi-local"`.
+4. One file is one poem. `record_locator` is the NFC display name; `poem_id` uses the registry entry's `source_id`, which is `shawqi-local` for these files (P-0025).
 5. Every bayt gets `boundary_kind: unknown`, `boundary_source: line_pairing`; the poem gets `pairing_status: pending_edition_check`.
 6. Labels: meter and rawī are `null` with `method: alias_table` evidence pointing at the plan's provisional list, `confidence: questionable`, until a prosodist confirms them.
 
@@ -63,7 +65,7 @@ Expected values for all five files (bytes, lines, pairs, first spans, NFC-change
 | View | ID | Rule |
 | --- | --- | --- |
 | Raw | — | Original bytes and spans. Never modified. |
-| Canonical | `nfc-v1` | NFC. Trim U+0020 at both ends of each half, collapse internal runs of U+0020 to one. Each change is a row in `repairs.jsonl` with before/after code-point spans. Any other whitespace, any Cc or Cf character, or U+FFFD in a half quarantines the poem (`illegal_character`). Hamza forms, tāʾ marbūṭa, alif maqṣūra, U+064B–U+0652, U+0670 and tatwīl are kept. |
+| Canonical | `nfc-v1` | NFC. Trim U+0020 at both ends of each half, collapse internal runs of U+0020 to one. Each change is a row in `repairs.jsonl` with before/after code-point spans, each span in the text just before that change; a half trimmed at both ends gives two rows (P-0027). Any other whitespace, any Cc or Cf character, or U+FFFD in a half quarantines the poem (`illegal_character`). Hamza forms, tāʾ marbūṭa, alif maqṣūra, U+064B–U+0652, U+0670 and tatwīl are kept. |
 | Matching | `match-v1` | From canonical: delete U+064B–U+0652, U+0670 and U+0640; replace every Unicode punctuation character (category P*) with a space; collapse and trim spaces. No letter folds. |
 | Matching with folds | `match-v1-fold` | `match-v1`, then أ إ آ ٱ → ا, ى → ي, ة → ه, ؤ ئ → ء. Use only if calibration shows higher recall without lower precision; it is a separate profile ID. |
 
@@ -168,4 +170,4 @@ def assign(clusters, cfg):
 
 ## 8. Takedown
 
-A takedown record names the source and version, affected record IDs, evidence, scope and status. `data takedown` walks manifest `inputs` from those records through partitions, indexes, training examples, checkpoints, review packets and bundles, and writes the affected list. Affected packages are suspended: commands refuse them even when their file digests still verify (DES §10 revocation fixture). Rebuild from the superseding snapshot and re-clear before any new release.
+A takedown record (YAML) names `takedown_id`, `source_id`, `revision`, `record_ids` (empty for the whole source), `evidence`, `scope` and `status`. `data takedown` walks manifest `inputs` from those records through partitions, indexes, training examples, checkpoints, review packets and bundles, and writes the affected list. Affected packages are suspended: commands refuse them (exit 2, `input.suspended`) even when their file digests still verify (DES §10 revocation fixture). Commands find an input's own inputs in the store by artifact ID and manifest digest (D-0025). Rebuild from the superseding snapshot and re-clear before any new release.
