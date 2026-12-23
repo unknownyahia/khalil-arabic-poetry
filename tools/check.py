@@ -83,7 +83,7 @@ def fixtures_reproduce():
     return not differ, note + (f"; DIFFER: {differ}" if differ else "")
 
 
-@check("notebook-build", guards=["P-0009", "P-0018"])
+@check("notebook-build", guards=["P-0009", "P-0018", "P-0031"])
 def notebook_build():
     """Each committed notebook is exactly what its builder produces, and two builds are byte-identical (random cell
     IDs once made this check impossible to pass, P-0018). The survey notebook embeds the package, so any change
@@ -267,7 +267,7 @@ def no_ignored_sources():
     return not hidden, "none hidden" if not hidden else f"ignored by .gitignore: {hidden[:8]}"
 
 
-@check("unit-tests", guards=["P-0022", "P-0023", "P-0025", "P-0026", "P-0027", "P-0028", "P-0029"])
+@check("unit-tests", guards=["P-0022", "P-0023", "P-0025", "P-0026", "P-0027", "P-0028", "P-0029", "P-0031"])
 def unit_tests():
     """The package's tests (python -m pytest): contracts, generation, evaluation, states and CLI."""
     try:

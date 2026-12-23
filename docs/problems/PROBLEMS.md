@@ -50,6 +50,7 @@ Status:
 | P-0028 | Two fixtures said their values were computed, but the scansion segments and rawī answers were typed by hand, and two rule lists broke their own convention | guarded | building the prosodic writer (slice 3) |
 | P-0029 | The verifier was designed and tested only on full, hand-written readings; the real provider's readings leave positions unmarked | guarded | the first run with CAMeL Tools (slice 3b) |
 | P-0030 | The `.gitignore` rule `models/` also hid `configs/models/`, so the model configs would never have been committed | guarded | Claude, checking `git status` after a restart |
+| P-0031 | The survey notebook embedded a DEFLATE zip, whose bytes depend on the zlib build, so CI's builds differed from the committed notebook | guarded | CI (`check:notebook-build` on all three jobs) |
 
 ## P-0001: A digest in the design package was typed by hand, not computed
 
@@ -538,3 +539,19 @@ Correction, 23 December 2026, 07:20: the first fix had a Windows fallback that k
 **Push through.** With the anchored rule, the check reports nothing hidden and `git status` lists the model configs.
 
 **Never again.** `check:no-ignored-sources`, run on every push. With the old rule restored, it fails and names all three model configs (replayed 23 Dec).
+
+## P-0031: The survey notebook embedded a DEFLATE zip, whose bytes depend on the zlib build, so CI's builds differed from the committed notebook
+
+- Status: guarded
+- Found: 23 December 2026, 09:26 (clock), by CI: `check:notebook-build` failed on Linux, on Windows and in the notebook job for commit `2b86d90`
+- Area: `tools/notebooks/build_kaggle_survey.py`, `notebooks/kaggle_vocalization_survey.ipynb`
+
+**Identify.** In Claude's workspace two builds of the survey notebook were byte-identical and equal to the committed file; on all three CI machines the build differed from it. CI's log names only the notebook, not the bytes that differ.
+
+**Diagnose.** Most likely the embedded package zip, the only part of the notebook that depends on the machine. It was compressed with DEFLATE, and the workspace's Python uses zlib-ng (`zlib.ZLIB_RUNTIME_VERSION` is `1.3.1.zlib-ng`), whose compressed output differs from classic zlib's. On Windows, `zipfile` also marks each entry as made on Windows. Not yet confirmed by comparing the bytes from CI; the fix removes both causes, so a green CI run after it is the confirmation. The class: a generated file whose bytes depend on the build machine, which P-0018 met once already as random cell IDs.
+
+**Design.** Store the files uncompressed, mark them as made on Unix, and sort them by their POSIX path, so the zip depends only on the package's bytes. The notebook grows from 166 to 398 kB, which Kaggle accepts. Rejected: pinning one zlib (CI and Kaggle cannot be made to share it) and dropping the check (it found the problem).
+
+**Push through.** The builder is changed and the notebook rebuilt.
+
+**Never again.** `tests/test_survey_notebook.py` checks that every entry of the embedded zip is stored, Unix-made and fixed in time, and that the zip holds exactly the package's files; with the DEFLATE builder restored, it fails (replayed 23 Dec). `check:notebook-build` compares the committed notebook with a fresh build on every CI machine.
