@@ -72,8 +72,16 @@ TEMPLATE = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>خليل · قصائد فنار ديوان للمراجعة</title>
+<meta name="claude:search" content="A marking sheet for short Arabic poems written by a language model. A reader who knows Arabic prosody marks each verse as metrical or broken and its rhyme letter as right or wrong, then copies the marks as text to send back. A right-to-left page with one card per poem, the two half-lines of each verse side by side, and pill buttons. Also a review form, verse checklist or prosody worksheet.">
 <style>
-  :root { --ink: #1f2328; --muted: #5d6670; --line: #d9dee3; --paper: #fbfaf7; --accent: #8a5a19; --ok: #1d7a46; --no: #a33a2c; }
+  :root { color-scheme: light dark; --ink: #1f2328; --muted: #5d6670; --line: #d9dee3; --paper: #fbfaf7; --card: #fff;
+          --accent: #8a5a19; --ok: #1d7a46; --no: #a33a2c; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { --ink: #e8e6e1; --muted: #a5acb4; --line: #3a4048;
+          --paper: #14171b; --card: #1d2127; --accent: #d9a55b; --ok: #2f9e66; --no: #c8543f; } }
+  :root[data-theme=dark] { color-scheme: dark; --ink: #e8e6e1; --muted: #a5acb4; --line: #3a4048; --paper: #14171b;
+          --card: #1d2127; --accent: #d9a55b; --ok: #2f9e66; --no: #c8543f; }
+  :root[data-theme=light] { color-scheme: light; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--paper); color: var(--ink);
          font: 17px/1.7 "Amiri", "Noto Naskh Arabic", "Geeza Pro", "Traditional Arabic", serif; }
@@ -81,7 +89,7 @@ TEMPLATE = """<!DOCTYPE html>
   h1 { font-size: 1.6em; margin: 0 0 8px; color: var(--accent); }
   h2 { font-size: 1.15em; margin: 0 0 4px; }
   .intro p { margin: 0 0 10px; }
-  .poem { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 18px 0; }
+  .poem { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 18px 0; }
   .request { margin: 0 0 12px; color: var(--muted); }
   .request b { color: var(--ink); }
   .aside { font-size: .85em; }
@@ -93,18 +101,19 @@ TEMPLATE = """<!DOCTYPE html>
   .group { display: flex; gap: 6px; align-items: center; }
   .label { color: var(--muted); font-size: .9em; margin-left: 4px; }
   button { font: inherit; font-size: .9em; padding: 2px 12px; border: 1px solid var(--line); border-radius: 999px;
-           background: #fff; color: var(--ink); cursor: pointer; }
+           background: var(--card); color: var(--ink); cursor: pointer; min-height: 36px; }
   button.on[data-value="ok"] { background: var(--ok); border-color: var(--ok); color: #fff; }
   button.on[data-value="broken"], button.on[data-value="wrong"] { background: var(--no); border-color: var(--no); color: #fff; }
   button.on[data-value="unsure"] { background: var(--muted); border-color: var(--muted); color: #fff; }
   .machine { width: 100%; color: var(--muted); font-size: .9em; }
   textarea { width: 100%; min-height: 3em; margin-top: 10px; font: inherit; font-size: .95em; padding: 6px 8px;
-             border: 1px solid var(--line); border-radius: 8px; }
-  footer { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--line);
+             border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
+  footer { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 1px solid var(--line);
            padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; }
   footer button { padding: 6px 16px; }
   #copy { background: var(--accent); border-color: var(--accent); color: #fff; }
   #out { width: 100%; max-width: 860px; min-height: 6em; direction: ltr; font: 13px/1.4 monospace; display: none; }
+  button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .provenance { color: var(--muted); font-size: .8em; }
 </style>
 </head>
@@ -128,8 +137,11 @@ TEMPLATE = """<!DOCTYPE html>
 <script>
 (function () {
   var KEY = "khalil-fanar-review-{{DIGEST}}", TOTAL = {{TOTAL}};
+  var hot = window.claude && window.claude.hot;   // on claude.ai: keeps the marks across a new version of the page
   var state = { marks: {}, notes: {} };
   try { var saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved && saved.marks) state = saved; } catch (e) {}
+  if (hot && hot.data && hot.data.marks) state = hot.data;
+  if (hot && hot.snapshot) hot.snapshot(function () { return state; });
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
   function digits(n) { return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); }
   function count() {
