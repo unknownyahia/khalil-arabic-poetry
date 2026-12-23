@@ -14,7 +14,8 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 POEMS, ASSESSMENT, OUT = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
-DRAWS = int(sys.argv[4]) if len(sys.argv) > 4 else 2
+DRAWS = int(sys.argv[4]) if len(sys.argv) > 4 and not sys.argv[4].startswith("--") else 2
+TASHKIL = "--tashkil" in sys.argv[1:]          # each half shown with CATT's marks (D-0040): the friend asked for them
 METER = {"taweel": "الطويل", "kamil": "الكامل"}
 SIGN = {"pass": ("✓", "يوافق"), "fail": ("✗", "لا يوافق"), "uncertain": ("؟", "لم يقطع")}
 AR_DIGITS = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
@@ -22,6 +23,23 @@ AR_DIGITS = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
 
 def ar(n) -> str:
     return str(n).translate(AR_DIGITS)
+
+
+_CATT = []
+
+
+def marked(text: str) -> str:
+    """The half as the model wrote it, or with CATT's marks when --tashkil is given (the same reading for every bayt,
+    whatever the verifier found, so the marks do not lead his judgement)."""
+    if not TASHKIL or not text:
+        return text
+    if not _CATT:
+        import yaml
+        sys.path.insert(0, str(REPO / "src"))
+        from arabic_poetry.verification import diacritizer as D
+        cfg = yaml.safe_load((REPO / "configs" / "external" / "catt-eo.yaml").read_text(encoding="utf-8"))
+        _CATT.append(D.CattEO(cfg))
+    return _CATT[0]([text])[0]
 
 
 def main():
@@ -42,7 +60,7 @@ def main():
             ms, rs = SIGN[b["meter"]], SIGN[b["rawi"]]
             rows.append(f"""
       <div class="bayt" data-key="{key}">
-        <div class="verse"><span class="half">{html.escape(s) or '—'}</span><span class="half">{html.escape(a) or '—'}</span></div>
+        <div class="verse"><span class="half">{html.escape(marked(s)) or '—'}</span><span class="half">{html.escape(marked(a)) or '—'}</span></div>
         <div class="marks">
           <div class="group" data-field="meter"><span class="label">الوزن</span>
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
@@ -61,7 +79,8 @@ def main():
     </section>""")
     digest = hashlib.sha256(raw).hexdigest()
     page = TEMPLATE.replace("{{CARDS}}", "".join(cards)).replace("{{TOTAL}}", str(total)).replace("{{TOTAL_AR}}", ar(total)) \
-        .replace("{{DIGEST}}", digest[:12])
+        .replace("{{DIGEST}}", digest[:12]) \
+        .replace("{{NOTE}}", "\n    <p>التشكيل آليّ وقد يخطئ، فاحكم على أحسن قراءةٍ تراها للبيت.</p>" if TASHKIL else "")
     OUT.write_text(page, encoding="utf-8", newline="\n")
     print(OUT, len(chosen), "poems,", total, "bayts; poems file", digest[:12])
 
@@ -120,7 +139,7 @@ TEMPLATE = """<!DOCTYPE html>
 <body>
 <main>
   <div class="intro">
-    <h1>خليل</h1>
+    <h1>خليل</h1>{{NOTE}}
   </div>
   {{CARDS}}
   <p class="provenance">Fanar-2-Diwan (QCRI, Apache-2.0) · Khalīl · poems file {{DIGEST}}</p>

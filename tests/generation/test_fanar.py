@@ -136,3 +136,44 @@ def test_first_rawi_tries_only_change_the_first_ajuz(tiny):
     assert many["lines"][0][0] == one["lines"][0][0]               # the first ṣadr is written before any try
     if many["first_rawi_tries"] < 12:
         assert "ب" in fanar.rawi_candidates(many["lines"][0][1])
+
+
+def test_bayt_tries_keep_the_best_attempt_and_stop_when_told(tiny):
+    """D-0041: each bayt written up to N times from the same point; the highest key is kept, "done" stops early, and
+    without a chooser the poem is the one the seed always gave."""
+    model, tok = tiny
+    st = fanar.Structure.of(tok)
+    head = [st.id(t) for t in ("[الطويل]", "[الحديث]", "[عام]", "[poet_1154]")]
+    plain = fanar.write_poem(model, tok, st, fanar.Settings(), head, st.id("[ب]"), 2, seed=5)
+    assert "bayt_attempts" not in plain
+    calls = []
+
+    def longest(i, pair, logprob, before):               # prefers the longest bayt; never done
+        calls.append((i, pair, logprob, before))
+        return {"key": len("".join(pair)), "done": False, "length": len("".join(pair))}
+
+    r = fanar.write_poem(model, tok, st, fanar.Settings(), head, st.id("[ب]"), 2, seed=5, choose=longest, bayt_tries=4)
+    assert [a["tries"] for a in r["bayt_attempts"]] == [4, 4] and len(calls) == 8
+    for i, a in enumerate(r["bayt_attempts"]):
+        lengths = [x["length"] for x in a["attempts"]]
+        assert a["attempts"][a["chosen"] - 1]["pair"] == r["lines"][i]
+        assert lengths[a["chosen"] - 1] == max(lengths) and lengths.index(max(lengths)) == a["chosen"] - 1
+    assert all(lp < 0 for _, _, lp, _ in calls)          # a mean log-probability of sampled tokens
+    assert [len(b) for _, _, _, b in calls] == [0, 0, 0, 0, 1, 1, 1, 1] and calls[4][3] == [r["lines"][0]]
+    lines = r["raw"].split("\n")                         # the kept attempts' tokens are the poem's
+    assert len(lines) == 3 and all("[الطويل][الحديث][عام][poet_1154]" in ln for ln in lines[:2])
+
+    def first_is_fine(i, pair, logprob, before):
+        return {"key": 0, "done": True}
+
+    r = fanar.write_poem(model, tok, st, fanar.Settings(), head, st.id("[ب]"), 2, seed=5, choose=first_is_fine,
+                         bayt_tries=4)
+    assert [a["tries"] for a in r["bayt_attempts"]] == [1, 1] and r["lines"] == plain["lines"]
+
+
+def test_temperature_adds_a_step_only_below_one(tiny):
+    model, tok = tiny
+    st = fanar.Structure.of(tok)
+    names = lambda s: [type(p).__name__ for p in fanar.Writer(model, st, s, [st.eos]).process]   # noqa: E731
+    assert "TemperatureLogitsWarper" not in names(fanar.Settings())
+    assert names(fanar.Settings(temperature=0.55))[-2:] == ["TemperatureLogitsWarper", "TopPLogitsWarper"]

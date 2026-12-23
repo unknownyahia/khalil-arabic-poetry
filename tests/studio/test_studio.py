@@ -78,6 +78,21 @@ def test_words_read_only_by_the_diacritizer_are_named_when_the_bayt_is_left_open
         ("uncertain", ["vocalization.search_limit"], ["أغلب"], [])
 
 
+def test_the_chooser_prefers_the_poems_family_then_the_rawi_then_likelihood():
+    studio = A.Studio(CFG, PROFILE, tiny, PROVIDER)
+    good = (R.strip_marks(SADR), R.strip_marks(AJUZ))
+    choose = studio.chooser("taweel", "ب")
+    first = choose(0, list(good), -2.0, [])
+    assert first["meter"] == "pass" and first["rawi"] == "pass" and first["done"] and first["key"][:2] == (3, 2)
+    assert choose(1, list(good), -2.0, [list(good)])["key"][0] == 3          # shares the first bayt's family
+    wrong = studio.chooser("taweel", "ر")(0, list(good), -2.0, [])          # the rawī is not the requested one
+    assert wrong["key"][:2] == (3, 0) and not wrong["done"]
+    kamil = studio.chooser("kamil", "ب")(0, list(good), -2.0, [])           # a ṭawīl bayt asked as kāmil
+    assert kamil["meter"] == "fail" and kamil["key"][0] == 0
+    assert choose(0, ["", R.strip_marks(AJUZ)], -1.0, [])["key"][0] == -1   # an empty half is the last choice
+    assert choose(0, list(good), -1.0, [])["key"] > choose(0, list(good), -3.0, [])["key"]
+
+
 @pytest.fixture()
 def server():
     studio = A.Studio(CFG, PROFILE, tiny, PROVIDER)
@@ -113,8 +128,12 @@ def test_a_poem_end_to_end(server):
     assert options["rawi"] == A.RAWI and len(options["topics"]) == 21 and options["bayts"] == [2, 8]
     status, _, body = call(base + "/api/poem", {"meter_id": "kamil", "rawi": "م", "topic": "شوق", "bayt_count": 3, "seed": 7})
     out = json.loads(body)
-    assert status == 200 and out["request"] == {"meter_id": "kamil", "rawi": "م", "topic": "شوق", "bayt_count": 3, "seed": 7}
+    assert status == 200 and out["request"] == {"meter_id": "kamil", "rawi": "م", "topic": "شوق", "bayt_count": 3,
+                                                "seed": 7, "tries": A.DEFAULT_TRIES}
     assert len(out["poem"]["bayts"]) == 3 and set(out["poem"]["passed"]) == {"meter", "rawi"}
+    for b in out["poem"]["bayts"]:                       # D-0041: each bayt written up to four times, one kept
+        a = b["attempts"]
+        assert 1 <= a["chosen"] <= a["tries"] <= A.DEFAULT_TRIES and len(a["verdicts"]) == a["tries"]
     assert all(b["meter"] in ("pass", "fail", "uncertain") for b in out["poem"]["bayts"])
     again = json.loads(call(base + "/api/poem", {"meter_id": "kamil", "rawi": "م", "topic": "شوق", "bayt_count": 3, "seed": 7})[2])
     assert [(b["sadr"], b["ajuz"]) for b in again["poem"]["bayts"]] == [(b["sadr"], b["ajuz"]) for b in out["poem"]["bayts"]]
@@ -128,6 +147,8 @@ def test_a_poem_end_to_end(server):
     ({"meter_id": "kamil", "rawi": "م", "topic": "شوق", "bayt_count": 9}, 422),
     ({"meter_id": "kamil", "rawi": "م", "topic": "شوق", "bayt_count": True}, 422),
     ({"meter_id": "kamil", "rawi": "م", "topic": "شوق", "bayt_count": 2, "seed": -1}, 422),
+    ({"meter_id": "kamil", "rawi": "م", "topic": "شوق", "bayt_count": 2, "tries": 9}, 422),
+    ({"meter_id": "kamil", "rawi": "م", "topic": "شوق", "bayt_count": 2, "tries": 0}, 422),
     (b"{not json", 400),
     (b"x" * 5000, 413),
 ])

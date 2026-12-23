@@ -1,0 +1,205 @@
+{
+ "rows": [
+  {
+   "run": "final",
+   "poems": 32,
+   "bayts": 96,
+   "meter": {
+    "fail": 49,
+    "pass": 10,
+    "uncertain": 37
+   },
+   "rawi": {
+    "fail": 51,
+    "pass": 36,
+    "uncertain": 9
+   },
+   "wrong_meter": {
+    "fail": 57,
+    "uncertain": 39
+   },
+   "poem_meter": {
+    "fail": 27,
+    "uncertain": 5
+   },
+   "poem_rawi": {
+    "fail": 26,
+    "pass": 4,
+    "uncertain": 2
+   },
+   "cut_at_limit": 0,
+   "copied": 0,
+   "seconds": 677.1,
+   "settings": {
+    "top_p": 0.92,
+    "repetition_penalty": 1.0,
+    "penalize_structure": false,
+    "no_repeat_ngram_size": 6,
+    "max_half_tokens": 40,
+    "start": "eos",
+    "first_rawi_tries": 8
+   },
+   "text": {
+    "words": 945,
+    "distinct_words": 722,
+    "words_reused_within_a_poem": 54,
+    "bayts_ending_on_a_word_already_ending_a_bayt": 4,
+    "bayts": 96
+   },
+   "same_poems_as_final_run": 32
+  },
+  {
+   "run": "final-t0.7",
+   "poems": 32,
+   "bayts": 96,
+   "meter": {
+    "fail": 50,
+    "pass": 11,
+    "uncertain": 35
+   },
+   "rawi": {
+    "fail": 51,
+    "pass": 42,
+    "uncertain": 3
+   },
+   "wrong_meter": {
+    "fail": 54,
+    "uncertain": 42
+   },
+   "poem_meter": {
+    "fail": 25,
+    "uncertain": 7
+   },
+   "poem_rawi": {
+    "fail": 24,
+    "pass": 8
+   },
+   "cut_at_limit": 0,
+   "copied": 0,
+   "seconds": 748.8,
+   "settings": {
+    "top_p": 0.92,
+    "repetition_penalty": 1.0,
+    "penalize_structure": false,
+    "no_repeat_ngram_size": 6,
+    "max_half_tokens": 40,
+    "start": "eos",
+    "first_rawi_tries": 8,
+    "temperature": 0.7
+   },
+   "text": {
+    "words": 1065,
+    "distinct_words": 621,
+    "words_reused_within_a_poem": 108,
+    "bayts_ending_on_a_word_already_ending_a_bayt": 6,
+    "bayts": 96
+   },
+   "same_poems_as_final": 0
+  },
+  {
+   "run": "final-t0.55",
+   "poems": 32,
+   "bayts": 96,
+   "meter": {
+    "fail": 44,
+    "pass": 17,
+    "uncertain": 35
+   },
+   "rawi": {
+    "fail": 41,
+    "pass": 52,
+    "uncertain": 3
+   },
+   "wrong_meter": {
+    "fail": 58,
+    "uncertain": 38
+   },
+   "poem_meter": {
+    "fail": 24,
+    "uncertain": 8
+   },
+   "poem_rawi": {
+    "fail": 21,
+    "pass": 10,
+    "uncertain": 1
+   },
+   "cut_at_limit": 0,
+   "copied": 0,
+   "seconds": 732.6,
+   "settings": {
+    "top_p": 0.92,
+    "repetition_penalty": 1.0,
+    "penalize_structure": false,
+    "no_repeat_ngram_size": 6,
+    "max_half_tokens": 40,
+    "start": "eos",
+    "first_rawi_tries": 8,
+    "temperature": 0.55
+   },
+   "text": {
+    "words": 1064,
+    "distinct_words": 586,
+    "words_reused_within_a_poem": 148,
+    "bayts_ending_on_a_word_already_ending_a_bayt": 3,
+    "bayts": 96
+   },
+   "same_poems_as_final": 0
+  },
+  {
+   "run": "final-t0.55-tries4",
+   "poems": 32,
+   "bayts": 96,
+   "meter": {
+    "fail": 12,
+    "pass": 41,
+    "uncertain": 43
+   },
+   "rawi": {
+    "fail": 25,
+    "pass": 66,
+    "uncertain": 5
+   },
+   "wrong_meter": {
+    "fail": 33,
+    "uncertain": 63
+   },
+   "poem_meter": {
+    "fail": 9,
+    "pass": 1,
+    "uncertain": 22
+   },
+   "poem_rawi": {
+    "fail": 16,
+    "pass": 13,
+    "uncertain": 3
+   },
+   "cut_at_limit": 0,
+   "copied": 0,
+   "seconds": 2600.2,
+   "settings": {
+    "top_p": 0.92,
+    "repetition_penalty": 1.0,
+    "penalize_structure": false,
+    "no_repeat_ngram_size": 6,
+    "max_half_tokens": 40,
+    "start": "eos",
+    "first_rawi_tries": 8,
+    "temperature": 0.55,
+    "bayt_tries": 4
+   },
+   "text": {
+    "words": 1075,
+    "distinct_words": 565,
+    "words_reused_within_a_poem": 187,
+    "bayts_ending_on_a_word_already_ending_a_bayt": 8,
+    "bayts": 96
+   },
+   "tries": {
+    "bayts": 96,
+    "total": 323,
+    "stopped_early": 27
+   },
+   "same_poems_as_final": 0
+  }
+ ]
+}

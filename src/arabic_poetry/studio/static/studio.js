@@ -69,7 +69,7 @@
     state.busy = true; $("write").disabled = true;
     var started = Date.now(), st = $("state");
     st.className = "state"; st.hidden = false; clear($("bayts")); $("mizan").hidden = true; $("scores").hidden = true;
-    var tick = function () { st.textContent = "يكتب فنار ديوان القصيدة، ثم يزنها خليل… " + ar(Math.round((Date.now() - started) / 1000)) + " ث"; };
+    var tick = function () { st.textContent = "يكتب فنار ديوان كل بيتٍ حتى أربع مرات، ويزنها خليل ليختار أفضلها… " + ar(Math.round((Date.now() - started) / 1000)) + " ث"; };
     tick(); var timer = setInterval(tick, 1000);
     var title = $("title").value.trim();
     api("/api/poem", { meter_id: state.meter, rawi: state.rawi, topic: state.topic, bayt_count: state.count }).then(function (r) {
@@ -166,6 +166,13 @@
     $("rawi-line").textContent = b.rawi === "pass" ? "الرويّ: ينتهي البيت على «" + q.rawi + "» كما طُلب."
       : b.rawi === "fail" ? "الرويّ: ينتهي البيت على «" + (endings || "؟") + "»، والمطلوب «" + q.rawi + "»."
       : "الرويّ: لم يقطع خليل في حرف الرويّ لهذا البيت.";
+    var a = b.attempts, tl = $("tries-line");             // D-0041: how many times the bayt was written
+    tl.hidden = !(a && a.tries > 1);
+    if (a && a.tries > 1) {
+      var passed = a.verdicts.filter(function (v) { return v.meter === "pass"; }).length;
+      tl.textContent = "كُتب هذا البيت " + (a.tries === 2 ? "مرتين" : ar(a.tries) + " مرات") + " واختار خليل المحاولة " + ar(a.chosen)
+        + (passed ? "؛ استقام الوزن في " + ar(passed) + " منها." : "؛ لم يستقم الوزن في أيٍّ منها، فاختار أقربها.");
+    }
   }
 
   function renderHistory() {

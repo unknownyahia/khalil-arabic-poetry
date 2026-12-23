@@ -46,5 +46,7 @@ A decision is never edited away. To change one, write a new record and set the o
 | [D-0038](D-0038-fanar-decoding.md) | Decoding for Fanar-2-Diwan: start at the end-of-text token, sample with top-p 0.92 and no repetition penalty, and resample the first ʿajuz until it can end on the rawī | accepted |
 | [D-0039](D-0039-studio.md) | The studio: the approved poem-studio design as a local web app that writes with Fanar-2-Diwan and weighs every bayt with the personal profile | accepted |
 | [D-0040](D-0040-diacritizer-readings.md) | Add CATT's reading of each bare word beside CAMeL Tools' readings in the personal profile | accepted |
+| [D-0041](D-0041-studio-bayt-choice.md) | In the studio, write each bayt up to four times and keep the attempt the verifier rates best | accepted |
+| [D-0042](D-0042-fanar-temperature.md) | Sample Fanar-2-Diwan at temperature 0.55 | accepted |
 
 Decisions recorded before this folder existed live in the research plan and the improved design: the study's arms, gates, freeze points and statistics. Those documents give their reasons, and this folder does not repeat them.

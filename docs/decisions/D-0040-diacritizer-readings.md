@@ -40,8 +40,8 @@ checks them by digest. The formal profiles are unchanged.
 - **Precision held almost everywhere:** 1 wrong-meter pass in 1,154 checks of real verse (0 before), 0 in the 96
   generated bayts checked against the other meter (0 before).
 - **The friend's marks:** passes among the bayts he scans went from 1 to 3 of 11. One bayt he marks broken now
-  passes, 06.0.2: the verifier reads it as kāmil with the ḍarb aḥadhdh muḍmar (فَعْلُن), a ḍarb kāmil allows. Why he
-  marks it broken is not known yet (H-009 asks him).
+  passes, 06.0.2: the verifier reads it as kāmil with the ḍarb aḥadhdh muḍmar (فَعْلُن), a ḍarb kāmil allows. Asked
+  again, he says it is broken (H-009, 20:53); where it breaks is the next question (H-011).
 - **The rawī improved too:** abstentions fell from 23 to 9 of 96; passes he agrees with rose from 11 to 14 of 16, and
   fails he agrees with from 18 to 22 of 29.
 - **Fully marked only:** CATT leaves letters unmarked in 341 words, and the prosodic writer would read each as sākin,
@@ -60,7 +60,7 @@ checks them by digest. The formal profiles are unchanged.
 
 ## Revisit when
 
-- The friend answers H-009, or marks more bayts: if broken bayts pass more often, restrict the diacritizer to words
-  with no CAMeL reading.
+- The friend says where 06.0.2 breaks (H-011), or marks more bayts (H-010): if broken bayts pass more often,
+  restrict the diacritizer to words with no CAMeL reading.
 - The rule checks families across a whole poem when it chooses bayts (D-0041 does that for the studio).
 - The studio runs on the Windows laptop (H-008): `onnxruntime` there is not yet tested.

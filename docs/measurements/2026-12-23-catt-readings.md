@@ -68,7 +68,7 @@ Against Yahia's friend's marks (`2026-12-23-friend-vs-verifier-studio.md`, `2026
   kāmil with the ʿarūḍ ṣaḥīḥa and the ḍarb aḥadhdh muḍmar (فَعْلُن, family KAM-A1D3), reading the ʿajuz «وَأَظُنُّهُو
   إِنْ لَمْ يَكُنْ عِنْدِي» and the ṣadr «بَلْ مَا أَقَلٌّ مِنْهُ عِنْدَ كَرَامَةِ». Kāmil does pair that ʿarūḍ with that ḍarb.
   He left no note on this bayt; his note on the poem names the first ṣadr, «ما مثله إن كان حظي نافعي», as the only part
-  that scans. Whether he rejects the ḍarb, the reading «أَقَلٌّ», or something else is not known, so the question is
-  with him (H-009).
+  that scans. Asked about it, he said it is broken (H-009, 20:53), without saying where; the follow-up is H-011.
+  Whether he rejects the ḍarb, the reading «أَقَلٌّ», or something else is not known yet.
 - The rawī disagreements that remain (3 passes he calls wrong) end on the requested letter. His notes suggest he
   judges the whole rhyme, its vowel included, where the check looks at the letter.

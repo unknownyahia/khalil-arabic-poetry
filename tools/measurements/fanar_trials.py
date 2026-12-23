@@ -34,6 +34,27 @@ VARIANTS = {                                   # each changes one thing from the
     "spare-1.2": {**CARD, "start": "eos", "penalize_structure": False, "repetition_penalty": 1.2},  # a line break
     "spare-1.0": {**CARD, "start": "eos", "penalize_structure": False, "repetition_penalty": 1.0},  # start gave
 }                                                                                                # word soup
+FINAL = {**{k: v for k, v in CFG["decoding"].items() if k not in ("do_sample", "draws", "seed")},
+         "temperature": 1.0}                   # D-0038's settings, the final run of 23 Dec (D-0042 lowered it later)
+VARIANTS.update({                              # the literature review: Shaer sampled every system at temperature 0.55
+    "final": FINAL,
+    "final-t0.7": {**FINAL, "temperature": 0.7},
+    "final-t0.55": {**FINAL, "temperature": 0.55},
+    "final-tries4": {**FINAL, "bayt_tries": 4},       # D-0041: the studio's choice among up to four tries per bayt
+    "final-t0.55-tries4": {**FINAL, "temperature": 0.55, "bayt_tries": 4},
+})
+
+
+def studio_chooser():
+    """The studio's chooser (D-0041) with its real readings: CAMeL Tools and CATT under the personal profile. Needs
+    CAMELTOOLS_DATA, onnxruntime and catt-tashkeel, as the studio does."""
+    from arabic_poetry.studio.app import Studio
+    from arabic_poetry.verification import diacritizer as D
+    from arabic_poetry.verification.camel import CamelMLE
+    profile_cfg = yaml.safe_load((REPO / "configs" / "verification" / "personal-two-meter.yaml").read_text(encoding="utf-8"))
+    dcfg = yaml.safe_load((REPO / profile_cfg["diacritizer"]).read_text(encoding="utf-8"))
+    provider = D.WithDiacritizer(CamelMLE(top=profile_cfg["search"]["retrieval_bound"]), D.CattEO(dcfg), dcfg["name"])
+    return Studio(CFG, profile_cfg, lambda: None, provider).chooser
 
 
 def sha256(path):
@@ -56,8 +77,10 @@ def main():
     st = fanar.Structure.of(tok)
     T, order = CFG["tags"], CFG["tags"]["default_order"]
     OUT.mkdir(parents=True, exist_ok=True)
+    chooser = studio_chooser() if any(VARIANTS[n].get("bayt_tries", 1) > 1 for n in NAMES) else None
     for name in NAMES:
         settings = fanar.Settings.from_dict(VARIANTS[name])
+        tries = VARIANTS[name].get("bayt_tries", 1)
         t0, n = time.time(), 0
         with open(OUT / f"{name}.jsonl", "w", encoding="utf-8") as f:
             for index, row in enumerate(ROWS):
@@ -68,8 +91,9 @@ def main():
                     if LIMIT is not None and n >= LIMIT:
                         break
                     seed = CFG["decoding"]["seed"] + 1000 * draw + index
+                    choose = chooser(rq["meter_id"], rq["rawi"]) if tries > 1 else None
                     r = fanar.write_poem(model, tok, st, settings, [st.id(tags[k]) for k in order], st.id(tags["rawi"]),
-                                         rq["bayt_count"], seed)
+                                         rq["bayt_count"], seed, choose=choose, bayt_tries=tries)
                     record = {"request_id": rid, "request": rq, "draw": draw, "seed": seed, "order": order, "tags": tags,
                               "variant": name, "settings": VARIANTS[name], **r,
                               "payload": "\n".join(f"{a} || {b}" for a, b in r["lines"])}

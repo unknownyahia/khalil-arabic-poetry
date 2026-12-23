@@ -5,7 +5,9 @@
 - `GET /` and its static files: the poem-studio page, ported from the approved design;
 - `GET /api/options`: the meters, rawī letters and topics a request may use, with the poet and era tags;
 - `GET /api/health`: whether the model has loaded;
-- `POST /api/poem`: `{"meter_id", "rawi", "topic", "bayt_count", "seed"?}` to a poem and its verdicts.
+- `POST /api/poem`: `{"meter_id", "rawi", "topic", "bayt_count", "seed"?, "tries"?}` to a poem and its verdicts.
+  Each bayt is written up to `tries` times (default 4) and the best attempt kept: meter and rawī passed, in a family
+  the poem's earlier bayts share, then the model's own likelihood (D-0041).
 
 One poem at a time: a second request while one is being written gets 429. Bodies over 4 KB get 413. The server binds
 127.0.0.1 unless told otherwise, and every response says `Cache-Control: no-store`.
@@ -27,6 +29,8 @@ from ..verification import verifier as V
 METERS = {"taweel": "الطويل", "kamil": "الكامل"}      # the two meters the verifier's rules cover
 RAWI = ["ب", "د", "ر", "س", "ع", "ل", "م", "ن"]       # the rawī letters of the study's scope (rawi.PILOT_INVENTORY)
 BAYTS = (2, 8)
+TRIES, DEFAULT_TRIES = (1, 8), 4                     # attempts per bayt (D-0041)
+OUTCOME_SCORE = {"pass": 2, "uncertain": 1, "fail": 0}
 MAX_BODY = 4096
 STATIC = {"/": ("index.html", "text/html; charset=utf-8"), "/studio.css": ("studio.css", "text/css; charset=utf-8"),
           "/studio.js": ("studio.js", "text/javascript; charset=utf-8")}
@@ -112,7 +116,44 @@ class Studio:
             seed = secrets.randbelow(2 ** 31)
         if not isinstance(seed, int) or isinstance(seed, bool) or not 0 <= seed < 2 ** 31:
             raise Invalid("seed is a whole number from 0 to 2^31 - 1")
-        return {"meter_id": meter, "rawi": rawi, "topic": topic, "bayt_count": count, "seed": seed}
+        tries = req.get("tries", DEFAULT_TRIES)
+        if not isinstance(tries, int) or isinstance(tries, bool) or not TRIES[0] <= tries <= TRIES[1]:
+            raise Invalid(f"tries is a whole number from {TRIES[0]} to {TRIES[1]}")
+        return {"meter_id": meter, "rawi": rawi, "topic": topic, "bayt_count": count, "seed": seed, "tries": tries}
+
+    def chooser(self, meter_id: str, rawi: str):
+        """The studio's choice among a bayt's attempts (D-0041), as fanar.write_poem's `choose`. Its key, highest
+        first: the meter passed in a family every earlier passing bayt shares (3), passed in another family (2),
+        uncertain (1), failed (0); then the rawī (passed 2, uncertain 1, failed 0); then the model's mean
+        log-probability of the bayt. A bayt that passes both in the poem's family stops the tries."""
+        cache = {}
+
+        def judged(i: int, pair) -> tuple:
+            k = (i == 0, tuple(pair))
+            if k not in cache:
+                v = V.verify([tuple(pair)], meter_id, rawi, self.provider, self.profile, self.grammar)
+                fams = set()
+                for m in v["bayts"][0]["matches"]:               # the bayt's place decides whether taṣrīʿ counts
+                    fams |= M.bayt_families(self.grammar, meter_id, m["sadr_pattern"], m["ajuz_pattern"], i == 0)
+                meter = "pass" if fams else ("fail" if v["meter"]["outcome"] == "fail" else "uncertain")
+                cache[k] = (meter, v["rawi"]["outcome"], frozenset(fams))
+            return cache[k]
+
+        def choose(i: int, pair, logprob: float, before) -> dict:
+            if not pair[0] or not pair[1]:
+                return {"key": (-1, -1, logprob), "done": False, "meter": "uncertain", "rawi": "uncertain"}
+            shared = None
+            for j, b in enumerate(before):
+                f = judged(j, b)[2]
+                if f:
+                    shared = f if shared is None else (shared & f or shared)
+            meter, rawi_out, fams = judged(i, pair)
+            in_family = meter == "pass" and (shared is None or bool(fams & shared))
+            m = 3 if in_family else (2 if meter == "pass" else OUTCOME_SCORE[meter])
+            return {"key": (m, OUTCOME_SCORE[rawi_out], logprob), "done": in_family and rawi_out == "pass",
+                    "meter": meter, "rawi": rawi_out, "in_family": in_family, "logprob": round(logprob, 3)}
+
+        return choose
 
     def write(self, req: dict) -> dict:
         req = self.validate(req)
@@ -124,10 +165,14 @@ class Studio:
             tags = {"meter": f"[{METERS[req['meter_id']]}]", "era": f"[{t['era']}]", "topic": f"[{req['topic']}]",
                     "poet": f"[{t['poet']}]"}
             head = [st.id(tags[k]) for k in t["default_order"]]
+            choose = self.chooser(req["meter_id"], req["rawi"]) if req["tries"] > 1 else None
             poem = self.fanar.write_poem(model, tok, st, self.settings, head, st.id(f"[{req['rawi']}]"),
-                                         req["bayt_count"], req["seed"], self.device)
+                                         req["bayt_count"], req["seed"], self.device, choose, req["tries"])
             t_write = time.time() - t0
             checked = self.check(poem["lines"], req["meter_id"], req["rawi"])
+            for b, a in zip(checked["bayts"], poem.get("bayt_attempts", [])):
+                b["attempts"] = {"tries": a["tries"], "chosen": a["chosen"],
+                                 "verdicts": [{"meter": x["meter"], "rawi": x["rawi"]} for x in a["attempts"]]}
             return {"request": req, "poem": checked, "tries": poem.get("first_rawi_tries"),
                     "seconds": {"write": round(t_write, 2), "check": round(time.time() - t0 - t_write, 2)}}
         finally:

@@ -16,7 +16,7 @@ from collections import Counter
 from dataclasses import dataclass, fields
 
 import torch
-from transformers import LogitsProcessorList, NoRepeatNGramLogitsProcessor, TopPLogitsWarper
+from transformers import LogitsProcessorList, NoRepeatNGramLogitsProcessor, TemperatureLogitsWarper, TopPLogitsWarper
 
 KINDS = ("meter", "era", "topic", "poet")
 
@@ -24,6 +24,7 @@ KINDS = ("meter", "era", "topic", "poet")
 @dataclass(frozen=True)
 class Settings:
     top_p: float = 0.92
+    temperature: float = 1.0             # below 1 sharpens the distribution before top-p; 1.0 adds no step (D-0038)
     repetition_penalty: float = 3.0
     no_repeat_ngram_size: int = 6
     max_half_tokens: int = 40
@@ -95,9 +96,12 @@ class Writer:
                                            () if settings.penalize_structure else structure.stop))
         if settings.no_repeat_ngram_size:
             steps.append(NoRepeatNGramLogitsProcessor(settings.no_repeat_ngram_size))
+        if settings.temperature != 1.0:
+            steps.append(TemperatureLogitsWarper(settings.temperature))     # as generate() orders them: before top-p
         steps.append(TopPLogitsWarper(settings.top_p))
         self.process = LogitsProcessorList(steps)
         self.ids, self.past, self.logits = [], None, None
+        self.logprob, self.sampled = 0.0, 0         # the model's own log-probability of the tokens write() sampled
         self.feed(ids)
 
     @torch.no_grad()
@@ -125,6 +129,8 @@ class Writer:
             token = self.next_token()
             if token in self.structure.stop:
                 return new, token
+            self.logprob += float(torch.log_softmax(self.logits, -1)[token])
+            self.sampled += 1
             self.feed([token])
             new.append(token)
         return new, None
@@ -175,38 +181,72 @@ def load_pinned(cfg: dict, device="cpu", cache_dir=None):
 
 
 def write_poem(model, tok, structure: Structure, settings: Settings, head: list[int], rawi: int, bayt_count: int,
-               seed: int, device="cpu") -> dict:
-    """head: the tag ids forced after each first half, in the model's order; rawi: the rawī tag id."""
+               seed: int, device="cpu", choose=None, bayt_tries: int = 1) -> dict:
+    """head: the tag ids forced after each first half, in the model's order; rawi: the rawī tag id.
+
+    choose(i, pair, logprob, before) -> {"key": sortable, "done": bool, ...}: with bayt_tries > 1, each bayt is written
+    up to bayt_tries times from the same point, and the attempt with the highest key is kept; "done" stops early
+    (D-0041). logprob is the model's mean log-probability of the bayt's sampled tokens; before is the bayts kept so far.
+    Without choose, nothing changes: the same seed gives the same poem as before."""
     torch.manual_seed(seed)
     start = [structure.eos] if settings.start == "eos" else list(structure.newline)
     t0 = time.time()
     w = Writer(model, structure, settings, start, device)
     letter = rawi_letter(structure, rawi)
-    lines, stops, tries = [], [], []
+    lines, stops, tries, attempts = [], [], [], []
     for i in range(bayt_count):
-        pair, kinds = [], []
-        for half, forced in enumerate((head, [rawi, *structure.newline])):
-            n = settings.first_rawi_tries if (i == 0 and half == 1) else 1
-            base = w.fork() if n > 1 else None
-            for attempt in range(n):
-                if base is not None:
-                    w = base.fork()
-                new, stop = w.write(settings.max_half_tokens)
-                text = tok.decode(new, skip_special_tokens=True).strip()
-                if base is None or letter in rawi_candidates(text):
-                    break
-            if base is not None:
-                tries.append(attempt + 1)
-            pair.append(text)
-            kinds.append(structure.kind(stop))
-            w.feed(forced)
+        here = w.fork() if choose is not None and bayt_tries > 1 else None
+        best, seen = None, []
+        for attempt in range(bayt_tries if here is not None else 1):
+            if here is not None:
+                w = here.fork()
+            lp0, n0 = w.logprob, w.sampled
+            w, pair, kinds, first = _write_bayt(w, tok, structure, settings, head, rawi, letter, i == 0)
+            if here is None:
+                best = (None, w, pair, kinds, first, 0)
+                break
+            verdict = choose(i, pair, (w.logprob - lp0) / max(1, w.sampled - n0), list(lines))
+            seen.append({"pair": pair, **{k: v for k, v in verdict.items() if k != "key"}})
+            if best is None or verdict["key"] > best[0]:
+                best = (verdict["key"], w, pair, kinds, first, attempt)
+            if verdict.get("done"):
+                break
+        _, w, pair, kinds, first, chosen = best
+        if first is not None:
+            tries.append(first)
+        if here is not None:
+            attempts.append({"tries": len(seen), "chosen": chosen + 1, "attempts": seen})
         lines.append(pair)
         stops.append(kinds)
     out = {"lines": lines, "stops": stops, "raw": tok.decode(w.ids[len(start):], skip_special_tokens=False),
            "tokens": len(w.ids) - len(start), "seconds": round(time.time() - t0, 2)}
     if tries:
         out["first_rawi_tries"] = tries[0]
+    if attempts:
+        out["bayt_attempts"] = attempts
     return out
+
+
+def _write_bayt(w: "Writer", tok, structure: Structure, settings: Settings, head, rawi, letter, first_bayt: bool):
+    """One bayt from w's state: the first half, the forced tags, the second half (resampled up to first_rawi_tries
+    times in the first bayt until it can end on the rawī), the rawī tag and a line break."""
+    pair, kinds, tries = [], [], None
+    for half, forced in enumerate((head, [rawi, *structure.newline])):
+        n = settings.first_rawi_tries if (first_bayt and half == 1) else 1
+        base = w.fork() if n > 1 else None
+        for attempt in range(n):
+            if base is not None:
+                w = base.fork()
+            new, stop = w.write(settings.max_half_tokens)
+            text = tok.decode(new, skip_special_tokens=True).strip()
+            if base is None or letter in rawi_candidates(text):
+                break
+        if base is not None:
+            tries = attempt + 1
+        pair.append(text)
+        kinds.append(structure.kind(stop))
+        w.feed(forced)
+    return w, pair, kinds, tries
 
 
 def rawi_letter(structure: Structure, tag_id: int) -> str:

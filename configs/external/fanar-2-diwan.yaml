@@ -37,6 +37,7 @@ runtime:                                      # the remote code imports modules 
 decoding:                                     # D-0038, from the trials of 23 Dec (docs/measurements/2026-12-23-fanar-trials.md)
   do_sample: true                             # sampling one token at a time; the card adds beam search (num_beams 5)
   top_p: 0.92                                 # the card's
+  temperature: 0.55                           # D-0042: Shaer's setting; rawī passes 36 -> 52 of 96, meter 10 -> 17
   repetition_penalty: 1.0                     # off: the card's 3.0 gave fewer passes (2 against 6 of 96 bayts)
   penalize_structure: false                   # if a penalty is set, it spares the tags and line breaks
   no_repeat_ngram_size: 6                     # the card's
