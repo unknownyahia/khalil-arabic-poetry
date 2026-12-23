@@ -15,7 +15,7 @@ from `2026-12-23-friend-marks.json`, which is his text as Yahia pasted it.
 | not marked | 0 | 1 | 0 |
 
 - **Verifier passes:** 1, of which 0 he marked broken and 1 he marked as scanning.
-- **Bayts he marked as scanning:** 11. The verifier failed 5 of them and abstained on the rest.
+- **Bayts he marked as scanning:** 11. The verifier passed 1, failed 5 and abstained on 5.
 - **Bayts he marked broken:** 36. The verifier failed 18 of them.
 
 His notes show that "scans" sometimes meant the first half only. For example: «(his words, kept private)» (06.0),
@@ -36,6 +36,7 @@ a whole bayt.
 ## His notes
 
 They are kept word for word in the JSON. Among them:
-- He corrected some first halves so that they scan. For example: «(his words, kept private)» (05.1), «ما مثله إن كان حظي نافعي» (06.0) and «(his words, kept private)» (08.1).
+- Halves he rewrote so that they scan: «(his words, kept private)» (05.1) and «(his words, kept private)» (08.1).
+- Halves he quoted as the model wrote them, as the part that scans: «ما مثله إن كان حظي نافعي» (06.0).
 - The second bayt of 01.0 is "close to المتقارب but broken, very far from الطويل".
 - The rhymes in 01.1 depend on reading «الحمامهْ / البسامهْ».

@@ -154,8 +154,9 @@ class Studio:
                               for f in m[f"{h}_feet"]] for h in ("sadr", "ajuz")]
                 b["families"] = m["families"]
             elif b["meter"] == "uncertain":
-                b["unread"] = [w.text for h in (s, a) for w in R.propose_readings(h, self.provider, self.profile)
-                               if w.reason]
+                words = [w for h in (s, a) for w in R.propose_readings(h, self.provider, self.profile)]
+                b["unread"] = [w.text for w in words if w.reason]
+                b["guessed"] = [w.text for w in words if w.only_diacritizer]     # read only by the diacritizer
             bayts.append(b)
         full = [(b["sadr"], b["ajuz"]) for b in bayts if b["sadr"] and b["ajuz"]]
         whole = V.verify(full, meter_id, rawi, self.provider, self.profile, self.grammar) if len(full) == len(bayts) \

@@ -2,7 +2,8 @@
 
 Run from the repository root, in an environment from tools/studio/requirements-studio.txt with CAMeL Tools' data
 installed (see the README). The first start downloads the model (about 3.2 GB) and checks it against its pinned
-digests; later starts read it from the Hugging Face cache.
+digests; later starts read it from the Hugging Face cache. It also fetches CATT's diacritizer (72 MB, D-0040) into
+the folder configs/external/catt-eo.yaml names, checked by digest.
 """
 import argparse
 import sys
@@ -31,6 +32,15 @@ def main(argv=None) -> int:
     from .app import Studio, serve
     device = "cuda" if torch.cuda.is_available() else "cpu"
     provider = CamelMLE(top=profile_cfg["search"]["retrieval_bound"])
+    if profile_cfg.get("diacritizer"):                        # D-0040: CATT's reading beside CAMeL's
+        from ..verification import diacritizer as D
+        dcfg = yaml.safe_load(Path(profile_cfg["diacritizer"]).read_text(encoding="utf-8"))
+        try:
+            D.check_files(dcfg, D.folder_of(dcfg))
+        except RuntimeError:
+            print(f"fetching {dcfg['name']} into {D.folder_of(dcfg)} (about 72 MB, checked by digest)")
+            D.fetch(dcfg)
+        provider = D.WithDiacritizer(provider, D.CattEO(dcfg), dcfg["name"])
     studio = Studio(cfg, profile_cfg, lambda: fanar.load_pinned(cfg, device), provider, device)
     server = serve(studio, args.host, args.port)
     print(f"Khalīl studio: http://{args.host}:{server.server_address[1]}/  (loading the model; Ctrl+C to stop)")

@@ -31,6 +31,24 @@
   "08.0": "(his words, kept private) ",
   "08.1": "(his words, kept private) \n(his words, kept private) "
  },
+ "note_halves": {
+  "quoted": [
+   [
+    "06.0",
+    "ما مثله إن كان حظي نافعي"
+   ]
+  ],
+  "rewritten": [
+   [
+    "05.1",
+    "(his words, kept private)"
+   ],
+   [
+    "08.1",
+    "(his words, kept private)"
+   ]
+  ]
+ },
  "rows": [
   {
    "key": "01.0.1",

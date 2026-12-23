@@ -67,6 +67,17 @@ def test_a_bayt_that_scans_comes_with_its_reading_and_feet():
     assert (wrong["meter"], wrong["rawi"], wrong["endings"]) == ("fail", "fail", ["ب"])
 
 
+def test_words_read_only_by_the_diacritizer_are_named_when_the_bayt_is_left_open():
+    from arabic_poetry.verification.diacritizer import WithDiacritizer
+    table = {k: v for k, v in PROVIDER.table.items() if k != "أغلب"}
+    broken = SADR.replace("أَغْلَبُ", "أُغَلِّبُ")                  # its one reading breaks the last foot
+    guesses = {R.strip_marks(SADR): broken, R.strip_marks(AJUZ): AJUZ}
+    provider = WithDiacritizer(Fixed(table), lambda texts: [guesses.get(t, t) for t in texts], "fake")
+    b = A.Studio(CFG, PROFILE, tiny, provider).check([(R.strip_marks(SADR), R.strip_marks(AJUZ))], "taweel", "ب")["bayts"][0]
+    assert (b["meter"], b["meter_reasons"], b["guessed"], b["unread"]) == \
+        ("uncertain", ["vocalization.search_limit"], ["أغلب"], [])
+
+
 @pytest.fixture()
 def server():
     studio = A.Studio(CFG, PROFILE, tiny, PROVIDER)

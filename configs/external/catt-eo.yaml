@@ -1,0 +1,16 @@
+# CATT's encoder-only diacritizer (Abjad AI, Apache 2.0) as one more reading of bare words (D-0040). The release zip
+# and the two files inside it were downloaded from the official GitHub release on 23 Dec 2026 and hashed here.
+# The model is ONNX, so loading it runs no code from the download. Fetched on first use into the folder below.
+schema_version: 1
+name: catt_eo_v2
+package: {name: catt-tashkeel, version: 1.0.2, install: "pip install --no-deps catt-tashkeel==1.0.2"}   # its metadata asks for onnxruntime-gpu
+license: apache-2.0
+release:
+  url: https://github.com/abjadai/catt/releases/download/v2/eo_model_onnx.zip
+  sha256: 5343bfdfda70c981b587811b79348b8dde91f65c0a551ca98f232ea5cb62ceac
+  bytes: 72109998
+files:
+  - {path: encoder.onnx, sha256: 437a99c032ec7de4249280efbc4dce2d0532f95c9fe8356debf24ce05a34ba6a}
+  - {path: decoder.onnx, sha256: e6575bdba8623bf51a6d459fc4955e8a98aa3c6c2ffc5abffac26e883792bc80}
+folder: ~/.cache/khalil/catt-eo-v2        # where the two files live once fetched
+fetch_timeout_seconds: 300                # the whole download (rule 14): 1.6 s in the workspace on 23 Dec; ten times a 30-second home download

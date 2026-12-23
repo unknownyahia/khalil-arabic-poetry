@@ -2,6 +2,7 @@
 # Install from the repository root, CPU wheels for torch:
 #   pip install -r tools/studio/requirements-studio.txt --extra-index-url https://download.pytorch.org/whl/cpu
 #   pip install -e . --no-deps
+#   pip install --no-deps catt-tashkeel==1.0.2   # CATT's code (D-0040); its metadata would pull onnxruntime-gpu
 # then CAMeL Tools' data (GPL v2, downloaded by you, never committed here):
 #   camel_data -i morphology-db-msa-r13
 #   camel_data -i disambig-mle-calima-msa-r13
@@ -16,3 +17,5 @@ referencing==0.37.0
 PyYAML==6.0.3
 filelock==4.7.0
 rapidfuzz==4.0.1
+onnxruntime==1.23.2         # runs CATT's ONNX files (D-0040)
+tqdm==4.70.2                # imported by catt-tashkeel

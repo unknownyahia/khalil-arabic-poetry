@@ -1,0 +1,123 @@
+{
+ "provider": "camel_mle_calima_msa_r13",
+ "profile": {
+  "window_per_token": 8,
+  "retrieval_bound": 32,
+  "paths_per_half": 256,
+  "provider_profile": "camel_mle_calima_msa_r13",
+  "spelling_map": "spelling-map-v1",
+  "decision_rule": "existential_plausible_readings_v1",
+  "expand_unmarked": 2
+ },
+ "diacritizer": "catt-tashkeel 1.0.2, eo_model v2",
+ "variants": {
+  "camel": {
+   "Ahmed02 taweel": {
+    "pass": 88,
+    "fail": 82,
+    "uncertain": 90
+   },
+   "wrong-meter checks": 1154,
+   "wrong-meter passes": 0,
+   "wrong-meter passes, each": [],
+   "stats": {}
+  },
+  "camel+catt as-is": {
+   "Ahmed02 taweel": {
+    "pass": 149,
+    "fail": 58,
+    "uncertain": 53
+   },
+   "wrong-meter checks": 1154,
+   "wrong-meter passes": 1,
+   "wrong-meter passes, each": [
+    {
+     "file": "Ahmed 04",
+     "bayt": 47,
+     "meter": "taweel",
+     "words read only by the diacritizer": 0,
+     "diacritizer readings in the passing reading": 2
+    }
+   ],
+   "stats": {
+    "diacritizer words already among the readings": 4899,
+    "diacritizer words added": 1842,
+    "diacritizer words added where there was no reading": 204
+   }
+  },
+  "camel+catt full": {
+   "Ahmed02 taweel": {
+    "pass": 151,
+    "fail": 60,
+    "uncertain": 49
+   },
+   "wrong-meter checks": 1154,
+   "wrong-meter passes": 1,
+   "wrong-meter passes, each": [
+    {
+     "file": "Ahmed 04",
+     "bayt": 47,
+     "meter": "taweel",
+     "words read only by the diacritizer": 0,
+     "diacritizer readings in the passing reading": 2
+    }
+   ],
+   "stats": {
+    "diacritizer words already among the readings": 4859,
+    "diacritizer words added": 1541,
+    "diacritizer words added where there was no reading": 188,
+    "diacritizer words not fully marked, dropped": 341
+   }
+  },
+  "camel+catt expand": {
+   "Ahmed02 taweel": {
+    "pass": 151,
+    "fail": 58,
+    "uncertain": 51
+   },
+   "wrong-meter checks": 1154,
+   "wrong-meter passes": 1,
+   "wrong-meter passes, each": [
+    {
+     "file": "Ahmed 04",
+     "bayt": 47,
+     "meter": "taweel",
+     "words read only by the diacritizer": 0,
+     "diacritizer readings in the passing reading": 2
+    }
+   ],
+   "stats": {
+    "diacritizer words already among the readings": 4860,
+    "diacritizer words added": 1881,
+    "diacritizer words added where there was no reading": 204,
+    "diacritizer words not fully marked, expanded": 341
+   }
+  },
+  "package": {
+   "Ahmed02 taweel": {
+    "pass": 151,
+    "fail": 60,
+    "uncertain": 49
+   },
+   "wrong-meter checks": 1154,
+   "wrong-meter passes": 1,
+   "wrong-meter passes, each": [
+    {
+     "file": "Ahmed 04",
+     "bayt": 47,
+     "meter": "taweel",
+     "words read only by the diacritizer": 1,
+     "diacritizer readings in the passing reading": 2
+    }
+   ],
+   "stats": {}
+  }
+ },
+ "marks": {
+  "poet-marked words": 6347,
+  "CATT agrees with every mark": 4296
+ },
+ "diacritizer_seconds": 15.1,
+ "halves": 1414,
+ "seconds": 117.7
+}

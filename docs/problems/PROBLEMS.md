@@ -60,6 +60,9 @@ Status:
 | P-0038 | Stopping a run by a process pattern matched the shell that ran the stop command | guarded | Claude (the stop command's exit status 143) |
 | P-0039 | The tag-order probe read kinds only from the example line's own tags, so it could not find an order | guarded | Claude (the first CPU run's report) |
 | P-0040 | Told Yahia the verifier's fails were reliable, from four hand-checked bayts, against a recorded count that says otherwise | guarded | Claude (Yahia's friend's marks, H-006) |
+| P-0041 | Blamed a wrong-meter pass on one suspicious reading without looking at the reading that passed | guarded | Claude, rerunning a measurement |
+| P-0042 | Reported a half the friend quoted as a half he had corrected | guarded | Claude, reading the whole poem |
+| P-0043 | A notebook builder wrote a notebook over an experiment config | guarded | Claude, `git status` before a commit |
 
 ## P-0001: A digest in the design package was typed by hand, not computed
 
@@ -716,3 +719,51 @@ Correction, 23 December 2026, 07:20: the first fix had a Windows fallback that k
 **Push through.** `fanar_trials_report.py` now reads the 88, 82 and 90 from `2026-12-23-reading-rules-shawqi.json`. Its guidance says a fail is weak evidence, and it gives the friend's counts. The README's results say the same. Claude corrected its message to Yahia.
 
 **Never again.** `tests/test_fanar_outputs.py` (`test_reports_give_the_measured_rates_with_the_verdicts`, run by `check:unit-tests`) rebuilds the trials report from its committed counts. It fails if the guidance explains a fail without the false-rejection count read from D-0036's measurement, and it replays the original sentence to show that sentence alone fails.
+
+## P-0041: Blamed a wrong-meter pass on one suspicious reading without looking at the reading that passed
+
+- Status: guarded
+- Found: 23 December 2026, by Claude, a few minutes after 19:00 (the rerun's report file is stamped 19:00; the entry was written at 19:20), rerunning the measurement with CATT's unmarked readings dropped
+- Area: measurements of the diacritizer (D-0040)
+
+**Identify.** In the first CATT run, one wāfir bayt by Shawqi (bayt 47 of «أنادي الرسم») passed as ṭawīl. CATT had left the final kāf of «عبادك» without a mark, and the prosodic writer reads an unmarked letter as sākin. Claude took that for the cause and wrote it into a test docstring as the replay of the mistake. Dropping CATT's unmarked readings left the pass in place: it came from other readings. The docstring was corrected before any commit.
+
+**Diagnose.** A cause was named from a plausible mechanism, not from the reading that actually scanned (rule 1). The measurement reported only counts, so the evidence that would have shown the cause was never printed.
+
+**Design.** For every wrong-meter pass, the measurement reports how the diacritizer took part: the words it alone could read, and how many of its readings are inside the reading that scans. Rejected: printing the passing text, because the Shawqi files stay out of Git (D-0002).
+
+**Push through.** `try_diacritizer.attribution()` adds both counts to each pass in `2026-12-23-catt-readings-shawqi.json`. For bayt 47: one word read only by CATT, and two of CATT's readings in the reading that scans. So CATT took part, and the unmarked kāf did not. The measurement report and D-0040 say so.
+
+**Never again.** `tests/verification/test_diacritizer.py` (`test_a_wrong_meter_pass_is_blamed_on_the_reading_that_scans`, run by `check:unit-tests`) builds a pass with a suspect diacritizer reading present but unused and checks that it is not blamed, then one where the diacritizer supplies the scanning word and checks that it is counted.
+
+## P-0042: Reported a half the friend quoted as a half he had corrected
+
+- Status: guarded
+- Found: 23 December 2026, by Claude, at 19:22, reading the whole poem around bayt 06.0.2 for D-0040
+- Area: reports of Yahia's friend's marks (H-006)
+
+**Identify.** The friend-vs-verifier report said he "corrected some first halves so that they scan", and listed «ما مثله إن كان حظي نافعي» (06.0) with two real corrections. That half is the model's own first half of bayt 06.0.1, letter for letter. His note names it as the only part of that poem that scans. The same misreading was about to go into D-0040 and H-009, as "a full ʿajuz offered in place of" bayt 06.0.2.
+
+**Diagnose.** The notes were read and sorted by eye, and the quotes were not compared with the poems they came from (rule 2: count before you claim).
+
+**Design.** The comparison tool sorts every line of his notes by comparing it with the halves of that poem: the same letters is a quote, at least 0.6 similar is a rewrite, anything else is a comment. The report prints both lists from that.
+
+**Push through.** `compare_friend_marks.note_halves()` writes them into the JSON and the report. It finds two rewrites, 05.1 and 08.1, and one quote, 06.0. The three friend reports were rebuilt, and the history has a correction line.
+
+**Never again.** `tests/test_friend_notes.py` (run by `check:unit-tests`) replays the original claim against the committed marks and poems: the 06.0 half must come out as a quote, not a correction, and the rebuilt report must list it as a quote.
+
+## P-0043: A notebook builder wrote a notebook over an experiment config
+
+- Status: guarded
+- Found: 23 December 2026, by Claude, at 19:25, in `git status` before a commit
+- Area: the notebook builders (D-0017)
+
+**Identify.** To rebuild the one-example notebook, Claude ran `build_kaggle_survey.py configs/experiments/one-example-survey.yaml`. The builder's usage is `[output.ipynb] [config]`, so it wrote the notebook over the config (446 lines changed). `git status` showed the change before any commit, and `git checkout` restored the file.
+
+**Diagnose.** The builders took any first argument as the output path and wrote to it without a check. A positional output path that can silently overwrite a tracked file is the cause; the slip in the arguments only triggered it.
+
+**Design.** Every builder takes its output path from one helper that refuses anything not ending in `.ipynb`, before writing. Rejected: named arguments, because `tools/check.py` and the runbooks call the builders positionally and would all change.
+
+**Push through.** `tools/notebooks/nb_output.py` (`output_path`) is used by the survey, Fanar and smoke builders. The same command now exits with "refusing to write a notebook" and leaves the file as it was. All four notebooks were rebuilt the right way.
+
+**Never again.** `tests/test_notebook_output.py` (run by `check:unit-tests`) runs each builder with a copy of the one-example survey's config as its only argument, the exact mistake, and checks that it is refused and the copy unchanged.

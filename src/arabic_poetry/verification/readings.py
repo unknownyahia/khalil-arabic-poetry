@@ -58,6 +58,7 @@ class WordCandidates:
     forms: list
     complete: bool
     reason: str | None = None       # vocalization.no_analysis | vocalization.conflicting_marks
+    only_diacritizer: bool = False  # its one reading is a diacritizer's (D-0040), so its coverage is incomplete
 
 
 def strip_marks(text: str) -> str:
@@ -187,11 +188,16 @@ def expansions(word: str, limit: int) -> list[str]:
 
 def propose_readings(half: str, provider: Provider, profile: Profile) -> list[WordCandidates]:
     """Readings per word. A fully marked word is read as written: its marks are binding and fix every position,
-    so the provider is not needed for it (D-0027). Other words take the provider's agreeing analyses."""
+    so the provider is not needed for it (D-0027). Other words take the provider's agreeing analyses. A provider
+    with `context_readings` (a diacritizer, D-0040) adds its reading of each word beside the window: only a fully
+    marked reading that agrees with the written letters and marks, and with the word's coverage left incomplete
+    when it is the word's only reading."""
     words = segment(unicodedata.normalize("NFC", half))
     ranked = provider.analyses([strip_marks(w) for w, _ in words], profile.retrieval_bound)
+    context = getattr(provider, "context_readings", None)
+    extra = context([w for w, _ in words]) if context else [None] * len(words)
     out = []
-    for (w, start), analyses in zip(words, ranked):
+    for (w, start), analyses, beside in zip(words, ranked, extra):
         if fully_marked(w):
             out.append(WordCandidates(w, start, [Form(unicodedata.normalize("NFC", w), 0, 1.0)], True))
             continue
@@ -216,6 +222,16 @@ def propose_readings(half: str, provider: Provider, profile: Profile) -> list[Wo
                       if same_letters(d, w) and agrees_with_marks(d, w)]
             if window:
                 complete, reason = True, None
+        if beside:
+            d = unicodedata.normalize("NFC", beside)
+            if (fully_marked(d) and same_letters(d, w) and agrees_with_marks(d, w)
+                    and all(f.diac != d for f in window)):
+                only = not window
+                if only:
+                    complete, reason = False, None
+                window = window + [Form(d, profile.window_per_token, float("-inf"))]
+                out.append(WordCandidates(w, start, window, complete and bool(window), reason, only))
+                continue
         out.append(WordCandidates(w, start, window, complete and bool(window), reason))
     return out
 

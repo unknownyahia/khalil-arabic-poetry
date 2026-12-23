@@ -135,6 +135,7 @@
     if (r === "meter.boundary_uncertain") return "قد تتمّ كلمةٌ من آخر الصدر في أول العجز، فلم يقطع خليل.";
     if (r === "vocalization.no_analysis") return "لم يجد خليل قراءةً لبعض كلمات البيت" + (b.unread && b.unread.length ? ": " + words(b.unread) : "") + "، فلم يقطع بحكم.";
     if (r === "vocalization.conflicting_marks") return "تعارضت قراءات كلمةٍ مع ما كُتب عليها" + (b.unread && b.unread.length ? ": " + words(b.unread) : "") + "، فلم يقطع خليل.";
+    if (r === "vocalization.search_limit" && b.guessed && b.guessed.length) return "لم يجد خليل في معجمه قراءةً لبعض الكلمات فقرأها بالمشكِّل الآلي قراءةً واحدة: " + words(b.guessed) + "، ولم يستقم بها البيت، فلم يقطع بكسره.";
     if (r === "vocalization.search_limit") return "كثرت القراءات الممكنة حتى تجاوزت حدّ البحث، فلم يقطع خليل.";
     if (r === "parse.empty_half") return "أحد الشطرين فارغ.";
     return b.meter === "fail" ? "لم تستقم أيّ قراءةٍ على " + meter + "." : "لم يقطع خليل بحكم.";

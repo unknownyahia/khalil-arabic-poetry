@@ -1,0 +1,582 @@
+{
+ "page": "khalil-fanar-review-b6729a39af18",
+ "bayts_on_page": 48,
+ "bayts_marked": 48,
+ "meter": {
+  "friend broken / verifier fail": 18,
+  "friend broken / verifier uncertain": 18,
+  "friend not marked / verifier fail": 1,
+  "friend scans / verifier fail": 5,
+  "friend scans / verifier pass": 1,
+  "friend scans / verifier uncertain": 5
+ },
+ "rawi": {
+  "friend not marked / verifier fail": 1,
+  "friend not marked / verifier pass": 2,
+  "friend right / verifier fail": 1,
+  "friend right / verifier pass": 11,
+  "friend right / verifier uncertain": 4,
+  "friend wrong / verifier fail": 18,
+  "friend wrong / verifier pass": 3,
+  "friend wrong / verifier uncertain": 8
+ },
+ "notes": {
+  "01.0": "الأدبِ\n\n(his words, kept private) \n\n(his words, kept private) \n(his words, kept private) ",
+  "01.1": "(his words, kept private) ",
+  "02.0": "(his words, kept private)",
+  "02.1": "(his words, kept private)",
+  "05.1": "(his words, kept private) \n(his words, kept private)",
+  "06.0": "(his words, kept private) \nما مثله إن كان حظي نافعي",
+  "07.1": "(his words, kept private) ",
+  "08.0": "(his words, kept private) ",
+  "08.1": "(his words, kept private) \n(his words, kept private) "
+ },
+ "note_halves": {
+  "quoted": [
+   [
+    "06.0",
+    "ما مثله إن كان حظي نافعي"
+   ]
+  ],
+  "rewritten": [
+   [
+    "05.1",
+    "(his words, kept private)"
+   ],
+   [
+    "08.1",
+    "(his words, kept private)"
+   ]
+  ]
+ },
+ "rows": [
+  {
+   "key": "01.0.1",
+   "meter_id": "taweel",
+   "rawi_requested": "ب",
+   "sadr": "المصر لا تسأل",
+   "ajuz": "أين مصطفى أين ذاك الأدب",
+   "meter_friend": "broken",
+   "meter_verifier": "fail",
+   "rawi_friend": "wrong",
+   "rawi_verifier": "pass"
+  },
+  {
+   "key": "01.0.2",
+   "meter_id": "taweel",
+   "rawi_requested": "ب",
+   "sadr": "قلبي  الرئيس المفدى فما",
+   "ajuz": "أراه يجيب الا الوطن العربي",
+   "meter_friend": "broken",
+   "meter_verifier": "fail",
+   "rawi_friend": "right",
+   "rawi_verifier": "fail"
+  },
+  {
+   "key": "01.1.1",
+   "meter_id": "taweel",
+   "rawi_requested": "ب",
+   "sadr": "اورق وسجع من حمامه",
+   "ajuz": "وكاد يرف غصنا من حمامه",
+   "meter_friend": "broken",
+   "meter_verifier": "uncertain",
+   "rawi_friend": "wrong",
+   "rawi_verifier": "uncertain"
+  },
+  {
+   "key": "01.1.2",
+   "meter_id": "taweel",
+   "rawi_requested": "ب",
+   "sadr": "كأن خفوق الطير في وكره",
+   "ajuz": "تشير إليه بالدموع البسامه",
+   "meter_friend": "broken",
+   "meter_verifier": "uncertain",
+   "rawi_friend": "wrong",
+   "rawi_verifier": "uncertain"
+  },
+  {
+   "key": "02.0.1",
+   "meter_id": "taweel",
+   "rawi_requested": "ر",
+   "sadr": "تكفل بالآباء الصالحين",
+   "ajuz": "وصن ماء شؤون بعد ما كدرا",
+   "meter_friend": "broken",
+   "meter_verifier": "fail",
+   "rawi_friend": "right",
+   "rawi_verifier": "pass"
+  },
+  {
+   "key": "02.0.2",
+   "meter_id": "taweel",
+   "rawi_requested": "ر",
+   "sadr": "وما كان هذا الدمع يطفي حر واله",
+   "ajuz": "ولكنه يحيي الأسى ويكلأ الأورا",
+   "meter_friend": "broken",
+   "meter_verifier": "uncertain",
+   "rawi_friend": "right",
+   "rawi_verifier": "uncertain"
+  },
+  {
+   "key": "02.1.1",
+   "meter_id": "taweel",
+   "rawi_requested": "ر",
+   "sadr": "نيح وقل يا خليلي واسلا",
+   "ajuz": "فأنت من وجدي بها متطول",
+   "meter_friend": "broken",
+   "meter_verifier": "uncertain",
+   "rawi_friend": "wrong",
+   "rawi_verifier": "uncertain"
+  },
+  {
+   "key": "02.1.2",
+   "meter_id": "taweel",
+   "rawi_requested": "ر",
+   "sadr": "ولي برهة شوق الشباب كأنني",
+   "ajuz": "جعلت سلامي طاب واسألا",
+   "meter_friend": "broken",
+   "meter_verifier": "fail",
+   "rawi_friend": "wrong",
+   "rawi_verifier": "fail"
+  },
+  {
+   "key": "03.0.1",
+   "meter_id": "taweel",
+   "rawi_requested": "د",
+   "sadr": "تهم بغضاء ما يأتي به الرقى",
+   "ajuz": "وأكبر ما فيه ولو تكلموا أظمأوا",
+   "meter_friend": "broken",
+   "meter_verifier": "fail",
+   "rawi_friend": "not marked",
+   "rawi_verifier": "fail"
+  },
+  {
+   "key": "03.0.2",
+   "meter_id": "taweel",
+   "rawi_requested": "د",
+   "sadr": "وما أمهلتهم لو استطاعوا تكلما",
+   "ajuz": "وهل ينطق الحجر الذي هو أصمعوا",
+   "meter_friend": "broken",
+   "meter_verifier": "uncertain",
+   "rawi_friend": "wrong",
+   "rawi_verifier": "uncertain"
+  },
+  {
+   "key": "03.0.3",
+   "meter_id": "taweel",
+   "rawi_requested": "د",
+   "sadr": "ولو خلقوا بشرا على الدهر شملهم",
+   "ajuz": "لما مال به عنهم الأقوام أو شدوا",
+   "meter_friend": "not marked",
+   "meter_verifier": "fail",
+   "rawi_friend": "right",
+   "rawi_verifier": "uncertain"
+  },
+  {
+   "key": "03.0.4",
+   "meter_id": "taweel",
+   "rawi_requested": "د",
+   "sadr": "وهل عيب في صحف الشفاء تطالع",
+   "ajuz": "وفيها عن البلسم الشافي المذمم",
+   "meter_friend": "broken",
+   "meter_verifier": "uncertain",
+   "rawi_friend": "wrong",
+   "rawi_verifier": "uncertain"
+  },
+  {
+   "key": "03.1.1",
+   "meter_id": "taweel",
+   "rawi_requested": "د",
+   "sadr": "ذهبت شرتي وافتضحت بكم",
+   "ajuz": "وأصبحت في الأرض الشقية وحدي",
+   "meter_friend": "broken",
+   "meter_verifier": "fail",
+   "rawi_friend": "wrong",
+   "rawi_verifier": "fail"
+  },
+  {
+   "key": "03.1.2",
+   "meter_id": "taweel",
+   "rawi_requested": "د",
+   "sadr": "ولم يك لي غير الإله وسيلة",
+   "ajuz": "فأنجدني بالصدق في السر والجهر",
+   "meter_friend": "broken",
+   "meter_verifier": "fail",
+   "rawi_friend": "wrong",
+   "rawi_verifier": "fail"
+  },
+  {
+   "key": "03.1.3",
+   "meter_id": "taweel",
+   "rawi_requested": "د",
+   "sadr": "لي الله مولى قد تدبرت أمره",
+   "ajuz": "وعلمت أن الغيب في قلب عبد الصمد",
+   "meter_friend": "broken",
+   "meter_verifier": "uncertain",
+   "rawi_friend": "wrong",
+   "rawi_verifier": "pass"
+  },
+  {
+   "key": "03.1.4",
+   "meter_id": "taweel",
+   "rawi_requested": "د",
+   "sadr": "فراقبني واختاره دون غيره",
+   "ajuz": "وولي عليه دون آخر الأبد",
+   "meter_friend": "broken",
+   "meter_verifier": "fail",
+   "rawi_friend": "right",
+   "rawi_verifier": "pass"
+  },
+  {
+   "key": "04.0.1",
+   "meter_id": "taweel",
+   "rawi_requested": "ل",
+   "sadr": "استقبل الدهر بين احتمالك",
+   "ajuz": "وهات فاستزفر للضحى وتمهل",
+   "meter_friend": "broken",
+   "meter_verifier": "fail",
+   "rawi_friend": "right",
+   "rawi_verifier": "pass"
+  },
+  {
+   "key": "04.0.2",
+   "meter_id": "taweel",
+   "rawi_requested": "ل",
+   "sadr": "فما الردى والموت المحقق وحده",
+   "ajuz": "إذا لم تصادف في العناء الأول",
+   "meter_friend": "broken",
+   "meter_verifier": "fail",
+   "rawi_friend": "right",
+   "rawi_verifier": "pass"
+  },
+  {
+   "key": "04.0.3",
+   "meter_id": "taweel",
+   "rawi_requested": "ل",
+   "sadr": "لقد ضرم البركان بينك نارها",
+   "ajuz": "وروى حواشيها دفاع من الشم",
+   "meter_friend": "scans",
+   "meter_verifier": "fail",
+   "rawi_friend": "wrong",
+   "rawi_verifier": "fail"
+  },
+  {
+   "key": "04.0.4",
+   "meter_id": "taweel",
+   "rawi_requested": "ل",
+   "sadr": "وذاع حديث في البرية ذاعه",
+   "ajuz": "إليك قوي السبك لا يتفل",
+   "meter_friend": "scans",
+   "meter_verifier": "uncertain",
+   "rawi_friend": "wrong",
+   "rawi_verifier": "pass"
+  },
+  {
+   "key": "04.1.1",
+   "meter_id": "taweel",
+   "rawi_requested": "ل",
+   "sadr": "بازل فطأ إلى التناهي",
+   "ajuz": "فإما شهيد أو قتيل",
+   "meter_friend": "broken",
+   "meter_verifier": "uncertain",
+   "rawi_friend": "not marked",
+   "rawi_verifier": "pass"
+  },
+  {
+   "key": "04.1.2",
+   "meter_id": "taweel",
+   "rawi_requested": "ل",
+   "sadr": "ولا تخش يا بنت المثاك جريرة",
+   "ajuz": "فما من قتيل في النضال قتيل",
+   "meter_friend": "scans",
+   "meter_verifier": "uncertain",
+   "rawi_friend": "right",
+   "rawi_verifier": "pass"
+  },
+  {
+   "key": "04.1.3",
+   "meter_id": "taweel",
+   "rawi_requested": "ل",
+   "sadr": "وما كان أول الشهداء مصرعه",
+   "ajuz": "إذا كان مثواه في المجد جميل",
+   "meter_friend": "broken",
+   "meter_verifier": "fail",
+   "rawi_friend": "right",
+   "rawi_verifier": "pass"
+  },
+  {
+   "key": "04.1.4",
+   "meter_id": "taweel",
+   "rawi_requested": "ل",
+   "sadr": "وما مات إلا سيد قل حيله",
+   "ajuz": "ويطويه من أخرى قرير جميل",
+   "meter_friend": "scans",
+   "meter_verifier": "fail",
+   "rawi_friend": "not marked",
+   "rawi_verifier": "pass"
+  },
+  {
+   "key": "05.0.1",
+   "meter_id": "kamil",
+   "rawi_requested": "م",
+   "sadr": "الأرض ظهرها فاهتدت به",
+   "ajuz": "من عاصفات الريح أوتزانا",
+   "meter_friend": "broken",
+   "meter_verifier": "uncertain",
+   "rawi_friend": "wrong",
+   "rawi_verifier": "uncertain"
+  },
+  {
+   "key": "05.0.2",
+   "meter_id": "kamil",
+   "rawi_requested": "م",
+   "sadr": "كففت لهتك أستارها مبطئا",
+   "ajuz": "ألقت لغمته الأرض إكراما",
+   "meter_friend": "broken",
+   "meter_verifier": "uncertain",
+   "rawi_friend": "right",
+   "rawi_verifier": "pass"
+  },
+  {
+   "key": "05.1.1",
+   "meter_id": "kamil",
+   "rawi_requested": "م",
+   "sadr": "عيد لأعتاب الحبيب وليد",
+   "ajuz": "أختال تحت ظلاله ويجيد",
+   "meter_friend": "scans",
+   "meter_verifier": "pass",
+   "rawi_friend": "wrong",
+   "rawi_verifier": "fail"
+  },
+  {
+   "key": "05.1.2",
+   "meter_id": "kamil",
+   "rawi_requested": "م",
+   "sadr": "يا زهرة بشراها تكامل وجهها",
+   "ajuz": "والشمس يستحيى من الإثمد الأديم",
+   "meter_friend": "scans",
+   "meter_verifier": "fail",
+   "rawi_friend": "right",
+   "rawi_verifier": "pass"
+  },
+  {
+   "key": "06.0.1",
+   "meter_id": "kamil",
+   "rawi_requested": "ن",
+   "sadr": "ما مثله إن كان حظي نافعي",
+   "ajuz": "نفسي وأغلى ما لدي وما عندي",
+   "meter_friend": "scans",
+   "meter_verifier": "uncertain",
+   "rawi_friend": "wrong",
+   "rawi_verifier": "fail"
+  },
+  {
+   "key": "06.0.2",
+   "meter_id": "kamil",
+   "rawi_requested": "ن",
+   "sadr": "بل ما أقل منه عند كرامة",
+   "ajuz": "وأظنه إن لم يكن عندي",
+   "meter_friend": "broken",
+   "meter_verifier": "fail",
+   "rawi_friend": "wrong",
+   "rawi_verifier": "fail"
+  },
+  {
+   "key": "06.1.1",
+   "meter_id": "kamil",
+   "rawi_requested": "ن",
+   "sadr": "نيطت بيسرى حول مجنه",
+   "ajuz": "وفضت ختانة حوذانه",
+   "meter_friend": "broken",
+   "meter_verifier": "uncertain",
+   "rawi_friend": "right",
+   "rawi_verifier": "uncertain"
+  },
+  {
+   "key": "06.1.2",
+   "meter_id": "kamil",
+   "rawi_requested": "ن",
+   "sadr": "فتحت له فرجة ورونق خبئها",
+   "ajuz": "ثم اتقدت بشناعه",
+   "meter_friend": "broken",
+   "meter_verifier": "uncertain",
+   "rawi_friend": "wrong",
+   "rawi_verifier": "uncertain"
+  },
+  {
+   "key": "07.0.1",
+   "meter_id": "kamil",
+   "rawi_requested": "ع",
+   "sadr": "ما كذا عهد المحبين الأقدمينا",
+   "ajuz": "وودادهم فإذا تمنوا فدينا",
+   "meter_friend": "broken",
+   "meter_verifier": "uncertain",
+   "rawi_friend": "wrong",
+   "rawi_verifier": "fail"
+  },
+  {
+   "key": "07.0.2",
+   "meter_id": "kamil",
+   "rawi_requested": "ع",
+   "sadr": "خير القلوب مواثق نسوانها",
+   "ajuz": "ما كان أطيبها وأملحها فينا",
+   "meter_friend": "broken",
+   "meter_verifier": "uncertain",
+   "rawi_friend": "wrong",
+   "rawi_verifier": "fail"
+  },
+  {
+   "key": "07.0.3",
+   "meter_id": "kamil",
+   "rawi_requested": "ع",
+   "sadr": "أنبل بهن على النساء وإنها",
+   "ajuz": "لعلى الفضائل من سقام ملينا",
+   "meter_friend": "scans",
+   "meter_verifier": "fail",
+   "rawi_friend": "wrong",
+   "rawi_verifier": "fail"
+  },
+  {
+   "key": "07.0.4",
+   "meter_id": "kamil",
+   "rawi_requested": "ع",
+   "sadr": "أخذنني عنكن شطر أهلة",
+   "ajuz": "وعرفنني حيا ولا عرفن مصونا",
+   "meter_friend": "broken",
+   "meter_verifier": "fail",
+   "rawi_friend": "wrong",
+   "rawi_verifier": "fail"
+  },
+  {
+   "key": "07.1.1",
+   "meter_id": "kamil",
+   "rawi_requested": "ع",
+   "sadr": "اء الندى هذا الندى فسمى",
+   "ajuz": "كافا وخيم روضة مخصوصة",
+   "meter_friend": "broken",
+   "meter_verifier": "uncertain",
+   "rawi_friend": "wrong",
+   "rawi_verifier": "uncertain"
+  },
+  {
+   "key": "07.1.2",
+   "meter_id": "kamil",
+   "rawi_requested": "ع",
+   "sadr": "هذى المدارس نبتها فالأولياء",
+   "ajuz": "في ظلهن عصبة المقتنى",
+   "meter_friend": "broken",
+   "meter_verifier": "fail",
+   "rawi_friend": "wrong",
+   "rawi_verifier": "fail"
+  },
+  {
+   "key": "07.1.3",
+   "meter_id": "kamil",
+   "rawi_requested": "ع",
+   "sadr": "أهدت إليه ملأها إلاهها",
+   "ajuz": "لما تقاضاه حقها وأخته",
+   "meter_friend": "scans",
+   "meter_verifier": "uncertain",
+   "rawi_friend": "wrong",
+   "rawi_verifier": "fail"
+  },
+  {
+   "key": "07.1.4",
+   "meter_id": "kamil",
+   "rawi_requested": "ع",
+   "sadr": "وسرى النور في جوانبها فشمل",
+   "ajuz": "الغبراء مرتعها والأغبر قيعه",
+   "meter_friend": "broken",
+   "meter_verifier": "uncertain",
+   "rawi_friend": "right",
+   "rawi_verifier": "uncertain"
+  },
+  {
+   "key": "08.0.1",
+   "meter_id": "kamil",
+   "rawi_requested": "س",
+   "sadr": "أيها المصر",
+   "ajuz": "إني عهدتك منهل خيرك",
+   "meter_friend": "broken",
+   "meter_verifier": "fail",
+   "rawi_friend": "wrong",
+   "rawi_verifier": "fail"
+  },
+  {
+   "key": "08.0.2",
+   "meter_id": "kamil",
+   "rawi_requested": "س",
+   "sadr": "لا تخلفن لمصر عهدا",
+   "ajuz": "إن الوفاء هو أول عهدك",
+   "meter_friend": "broken",
+   "meter_verifier": "fail",
+   "rawi_friend": "wrong",
+   "rawi_verifier": "fail"
+  },
+  {
+   "key": "08.0.3",
+   "meter_id": "kamil",
+   "rawi_requested": "س",
+   "sadr": "وستلقى كل العالم نورا",
+   "ajuz": "إن الذي يكبت نورك خلك",
+   "meter_friend": "broken",
+   "meter_verifier": "fail",
+   "rawi_friend": "wrong",
+   "rawi_verifier": "fail"
+  },
+  {
+   "key": "08.0.4",
+   "meter_id": "kamil",
+   "rawi_requested": "س",
+   "sadr": "سيبث كل الخير في ظل",
+   "ajuz": "الزهر ثم سيجمع كل شدك",
+   "meter_friend": "scans",
+   "meter_verifier": "fail",
+   "rawi_friend": "wrong",
+   "rawi_verifier": "fail"
+  },
+  {
+   "key": "08.1.1",
+   "meter_id": "kamil",
+   "rawi_requested": "س",
+   "sadr": "اني وإن كنت لا أغدو جليسا",
+   "ajuz": "متقطع الأسباب للفظ واحد",
+   "meter_friend": "broken",
+   "meter_verifier": "uncertain",
+   "rawi_friend": "wrong",
+   "rawi_verifier": "fail"
+  },
+  {
+   "key": "08.1.2",
+   "meter_id": "kamil",
+   "rawi_requested": "س",
+   "sadr": "ما كنت بواعثه على ظمإ ولا",
+   "ajuz": "في حاجة الى الجليس الأحلس",
+   "meter_friend": "scans",
+   "meter_verifier": "uncertain",
+   "rawi_friend": "right",
+   "rawi_verifier": "pass"
+  },
+  {
+   "key": "08.1.3",
+   "meter_id": "kamil",
+   "rawi_requested": "س",
+   "sadr": "أكذاك الحبيب يهم بالإنصات أو",
+   "ajuz": "يبدي لعاذل منه صدفا مؤنس",
+   "meter_friend": "broken",
+   "meter_verifier": "uncertain",
+   "rawi_friend": "right",
+   "rawi_verifier": "pass"
+  },
+  {
+   "key": "08.1.4",
+   "meter_id": "kamil",
+   "rawi_requested": "س",
+   "sadr": "هيهات قد رثى الصديق لفقده",
+   "ajuz": "ومشى الجليس بلا رفيق مؤنس",
+   "meter_friend": "broken",
+   "meter_verifier": "fail",
+   "rawi_friend": "right",
+   "rawi_verifier": "pass"
+  }
+ ]
+}

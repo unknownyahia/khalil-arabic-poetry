@@ -9,6 +9,8 @@ from pathlib import Path
 
 import nbformat
 from nbformat.v4 import new_code_cell, new_markdown_cell, new_notebook
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from nb_output import output_path  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 DESIGN = REPO / "docs" / "design"
@@ -867,7 +869,7 @@ nb = new_notebook(cells=cells)
 nb.metadata["kernelspec"] = {"name": "python3", "display_name": "Python 3", "language": "python"}
 nb.metadata["language_info"] = {"name": "python"}
 nb.metadata["kaggle"] = {"accelerator": "nvidiaTeslaT4", "dataSources": [], "isInternetEnabled": True, "isGpuEnabled": True, "language": "python", "sourceType": "notebook"}
-out = Path(sys.argv[1]) if len(sys.argv) > 1 else REPO / "notebooks" / "kaggle_t4x2_smoke_test.ipynb"
+out = output_path(REPO / "notebooks" / "kaggle_t4x2_smoke_test.ipynb")           # P-0043
 out.parent.mkdir(parents=True, exist_ok=True)
 nbformat.validate(nb)
 with open(out, "w", encoding="utf-8", newline="\n") as f:

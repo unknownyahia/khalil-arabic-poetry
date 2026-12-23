@@ -19,6 +19,7 @@ from nbformat.v4 import new_code_cell, new_markdown_cell, new_notebook
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from package_zip import package_zip  # noqa: E402  (the same zip for every notebook that embeds the package)
+from nb_output import output_path  # noqa: E402
 
 
 ZIP = package_zip()
@@ -332,7 +333,7 @@ for i, c in enumerate(cells):
     c["id"] = f"cell-{i:02d}"                       # fixed IDs: two builds must be byte-identical (P-0018)
 nb = new_notebook(cells=cells, metadata={"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"},
                                          "language_info": {"name": "python"}})
-out = Path(sys.argv[1]) if len(sys.argv) > 1 else REPO / "notebooks" / (VARIANT["name"] + ".ipynb")
+out = output_path(REPO / "notebooks" / (VARIANT["name"] + ".ipynb"))           # P-0043
 with open(out, "w", encoding="utf-8", newline="\n") as f:
     nbformat.write(nb, f)
 print(out, len(cells), "cells; package zip", ZIP_SHA[:12], len(ZIP), "bytes")
