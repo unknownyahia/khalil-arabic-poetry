@@ -5,7 +5,8 @@
     python tools/stamp.py actual   "Slice 5a" "<actual cell>" "<ratio cell>" "<lesson cell>"   # {now}, {minutes}, {ratio}
     python tools/stamp.py problem  < entry.md      # a problem entry; its "Found" line says {now} or a time from evidence
 
-`{now}` becomes the Qatar clock's HH:MM at the moment of writing. Any other HH:MM in the line must not be later than
+`{now}` becomes the Qatar clock's HH:MM at the moment of writing, and `{since:<What>}` the `written at` time of
+that estimate row, so a start time also comes from evidence. Any other HH:MM in the line must not be later than
 that: a typed time is caught while it is still in the future, which is the only moment it can be caught.
 """
 from __future__ import annotations
@@ -24,7 +25,18 @@ def now() -> dt.datetime:
     return dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).replace(tzinfo=None, second=0, microsecond=0)
 
 
+def since(what: str) -> str:
+    """The `written at` time of the latest estimate row whose What starts with `what`: a start time from evidence."""
+    rows = [ln for ln in FILES["estimate"].read_text(encoding="utf-8").splitlines() if ln.split("|")[2:3]
+            and ln.split("|")[2].strip().startswith(what)]
+    found = re.search(r"written at (\d{2}:\d{2})", rows[-1]) if rows else None
+    if not found:
+        raise SystemExit(f"refused: no estimate row for {what!r} says when it was written")
+    return found[1]
+
+
 def fill(text: str, clock: dt.datetime) -> str:
+    text = re.sub(r"\{since:([^}]+)\}", lambda m: since(m[1]), text)
     out = text.replace("{now}", f"{clock:%H:%M}")
     late = [t for t in re.findall(r"\b(\d{2}):(\d{2})\b", out) if (int(t[0]), int(t[1])) > (clock.hour, clock.minute)]
     if late:

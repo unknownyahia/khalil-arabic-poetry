@@ -454,6 +454,8 @@ Correction, 23 December 2026, 07:20: the first fix had a Windows fallback that k
 
 **Recurrence, 23 December 2026, 11:00.** P-0036's "Found" line said "between 11:01 and 11:12" when the clock, read in the same command that ran the checks, said 11:00. The entry was written by a script, not through `tools/stamp.py`, and `check:times-not-in-future` read only a time placed right after the date, so "between ..." slipped past it. Corrected from the evidence before any commit. Design: `tools/stamp.py problem` appends a problem entry with `{now}` filled from the clock and refuses any later time, and the check now reads every time in a "Found" line. Replayed: the check fails with the typed line put back (`tests/test_stamp.py` covers the tool).
 
+**Recurrence, 23 December 2026, 11:25.** Slice 5d's history line started at a typed 11:20; its estimate row says it was written at 11:19. A typed time in the past passes every check, so Claude compared the two before committing and corrected the line. Design: `{since:<What>}` in `tools/stamp.py` takes a start time from the estimate row, so no time in a line needs typing.
+
 ## P-0025: The Shawqi adapter derived every poem ID from `shawqi-local`, whatever the source
 
 - Status: guarded

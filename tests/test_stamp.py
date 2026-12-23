@@ -41,3 +41,12 @@ def test_a_problem_entry_is_appended_with_the_clock(tmp_path, monkeypatch):
     assert stamp.fill(entry, CLOCK).endswith("10:36, by a test")
     with pytest.raises(SystemExit, match="11:12 is later than the clock"):
         stamp.fill(entry.replace("{now}", "between 11:01 and 11:12"), CLOCK)         # the recurrence of 11:00, replayed
+
+
+def test_a_start_time_comes_from_the_estimate_row(tmp_path, monkeypatch):
+    est = tmp_path / "estimates.md"
+    est.write_text("| 23 Dec | Slice 5d: score | 40 minutes (Claude, written at 11:19): x | pending | — | — |\n", encoding="utf-8")
+    monkeypatch.setitem(stamp.FILES, "estimate", est)
+    assert stamp.fill("- {since:Slice 5d}–{now} Slice 5d", CLOCK.replace(hour=11, minute=25)) == "- 11:19–11:25 Slice 5d"
+    with pytest.raises(SystemExit, match="no estimate row"):
+        stamp.fill("- {since:Slice 9}–{now}", CLOCK)

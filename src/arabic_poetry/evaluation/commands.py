@@ -70,6 +70,8 @@ def completed_run(store: Path, run_id: str) -> tuple[dict, Path, dict, str]:
         raise Refused("run.not_completed", f"{run_id} is {state}, not completed")
     digest = next(e["manifest_sha256"] for e in reversed(events) if e["event"] == "all_stages_published")
     out = _arg(run["argv"], "--out")
+    if out is None:                                        # a command without --out publishes inside the store
+        out = next((d for d, _, sha in artifacts.find_packages(Path(store)).values() if sha == digest), None)
     try:
         manifest, _ = artifacts.read_package(Path(out), digest)
     except (TypeError, OSError, artifacts.ManifestError) as e:
@@ -77,9 +79,9 @@ def completed_run(store: Path, run_id: str) -> tuple[dict, Path, dict, str]:
     return run, Path(out), manifest, digest
 
 
-def _served(run: dict, pkg: Path, manifest: dict, r: dict, store: Path) -> list[dict]:
+def _served(run: dict, pkg: Path, manifest: dict, r: dict, store: Path) -> tuple[list[dict], set]:
     """The served rows of the review arms, each with its request's subject and its display text recomputed from the
-    sealed pool and checked against the recorded digest."""
+    sealed pool and checked against the recorded digest, and the panel's request IDs."""
     from ..generation.commands import _requests
     from ..generation.evaluate_cmds import _display, load_pools
     req_path = _arg(run["argv"], "--requests")
@@ -112,7 +114,7 @@ def _served(run: dict, pkg: Path, manifest: dict, r: dict, store: Path) -> list[
                 raise Refused("input.digest_mismatch", f"{s['schedule_id']}: the display text differs from its digest")
             served.append({"request_id": s["request_id"], "schedule_id": s["schedule_id"], "subject": req["subject"],
                            "display_text": text, "display_sha256": s["display_sha256"]})
-    return served
+    return served, chosen
 
 
 def plan_export_review(args) -> Plan:
@@ -122,7 +124,7 @@ def plan_export_review(args) -> Plan:
     run, pkg, manifest, run_sha256 = completed_run(store, args.run)
     if run["command"] not in ("generate", "select"):
         raise Refused("run.wrong_kind", f"{args.run} is `{run['command']}`; review reads a generate or select run")
-    served = _served(run, pkg, manifest, r, store)
+    served, panel = _served(run, pkg, manifest, r, store)
     if not served:
         raise Refused("review.nothing_served", f"{args.run} served nothing in {r['arms']}")
     items, mapping = [], {}
@@ -151,7 +153,8 @@ def plan_export_review(args) -> Plan:
                  "coordinator/map.json": canonical_bytes(mapping),      # blind ID -> schedule IDs: never to raters
                  "review.json": canonical_bytes({"run_id": args.run, "rubrics": r["rubrics"], "review_seed": r["review_seed"],
                                                  "batch_id": r["batch_id"], "arms": r["arms"], "roster": str(r["roster"]),
-                                                 "roster_sha256": roster_sha256, "consented_at_export": sorted(consented)})}
+                                                 "roster_sha256": roster_sha256, "consented_at_export": sorted(consented),
+                                                 "panel_requests": sorted(panel)})}
         for rid, blind_ids in sorted(per_rater.items()):
             files[f"raters/{rid}.jsonl"] = canonical_jsonl(
                 [by_id[b] for b in review.order(blind_ids, r["review_seed"], r["batch_id"], rid)])
