@@ -3,9 +3,8 @@ training package.
 
 Preflight refuses an undecided config value, a split that fails its recheck, and a resume whose checkpoint was made
 from other inputs. The work builds the examples (07 §1), trains LoRA (07 §2–4) with checkpoints in the run directory
-(07 §6), and publishes the selected adapter with its evidence. Selection takes the lowest validation loss; the
-development-task condition of 07 §5 (delivery at least the base model's) is not implemented yet, and the package
-says so in `selection.json`.
+(07 §6), and publishes the selected adapter with its evidence. Selection follows 07 §5: the lowest validation loss
+among validated steps whose development-task delivery is at least the base model's.
 """
 from __future__ import annotations
 
@@ -17,7 +16,8 @@ from ..domain import canonical_bytes, canonical_jsonl, sha256_hex
 from ..runner import store_root
 
 REQUIRED = ("base_model", "lora", "optimizer", "schedule", "max_grad_norm", "microbatch", "grad_accum", "total_updates",
-            "validate_every", "checkpoint_every", "patience", "max_train_context", "training_seed", "subjects")
+            "validate_every", "checkpoint_every", "patience", "max_train_context", "training_seed", "subjects", "dev_task")
+DEV_TASK = ("requests", "max_new_tokens", "temperature", "top_p", "seed")
 SUBJECT_OK = ("batch_approved", "human_authored", "editorial_reviewed")     # 04 §5
 
 
@@ -64,13 +64,15 @@ def recheck_split(split_files: dict, corpus_files: dict) -> dict:
     return {"assignments": assignments, "ineligible": ineligible, "poems": poems}
 
 
-def train_inputs(cfg: dict, subjects_sha256: str, model_cfg: dict, split_sha256: str, hw) -> tuple[dict, dict]:
+def train_inputs(cfg: dict, subjects_sha256: str, model_cfg: dict, split_sha256: str, hw,
+                 dev_sha256: str | None = None) -> tuple[dict, dict]:
     from ..runtime import checkpoint_ref
     from .loop import environment_digest
     ref = checkpoint_ref(model_cfg)
     env_sha, env = environment_digest(hw.device, hw.dtype)
     return ({"base": ref["model_sha256"], "tokenizer": ref["tokenizer_sha256"], "split": split_sha256,
-             "config": sha256_hex(canonical_bytes({"config": cfg, "subjects_sha256": subjects_sha256})),
+             "config": sha256_hex(canonical_bytes({"config": cfg, "subjects_sha256": subjects_sha256,
+                                                   "dev_requests_sha256": dev_sha256})),
              "environment": env_sha}, env)
 
 
@@ -105,7 +107,13 @@ def plan_train(args) -> Plan:
     _, corpus_files, _ = _input_by_ref(split_manifest, "corpus", packages)
     checked = recheck_split(split_files, corpus_files)
     subjects, subjects_sha256 = load_subjects(cfg["subjects"])
-    inputs, env = train_inputs(cfg, subjects_sha256, model_cfg, split_sha256, hw)
+    dev = cfg["dev_task"]
+    if not isinstance(dev, dict) or [k for k in DEV_TASK if dev.get(k) is None]:
+        raise Refused("config.undecided", f"dev_task needs {list(DEV_TASK)} (07 §5: the selection rule depends on it)")
+    from ..generation.commands import _requests
+    dev_rows = _requests(dev["requests"])
+    inputs, env = train_inputs(cfg, subjects_sha256, model_cfg, split_sha256, hw,
+                               sha256_hex(Path(dev["requests"]).read_bytes()))
     pointer = None
     if args.resume:
         pointer = Path(store) / "runs" / args.resume / "checkpoints" / "LATEST"
@@ -154,12 +162,17 @@ def plan_train(args) -> Plan:
         base = {"schema_version": 1, "artifact_type": "checkpoint_package", "artifact_id": "train-" + run.run_id,
                 "producer": runner_producer(), "run_id": run.run_id, "protocol_ref": None,
                 "access_scope": "restricted", "permissions_ref": split_manifest["permissions_ref"]}
+        def dev_eval(m):
+            return L.dev_task(m, tokenizer, dev_rows, add_special_tokens=tok["add_special_tokens"],
+                              max_new_tokens=dev["max_new_tokens"], temperature=dev["temperature"], top_p=dev["top_p"],
+                              seed=dev["seed"])
         summary = L.run(model, train, validation, L.Settings.from_config(cfg), pad_id=tok["pad_id"], device=hw.device,
                         dtype=hw.dtype, ckpt_dir=ckpt, inputs=inputs, manifest_base=base, metrics_path=metrics,
-                        resume_from=pointer)
+                        resume_from=pointer, dev_eval=dev_eval)
         best = summary["best"]
         if best is None:
-            raise L.TrainingStopped("no validated step: the validation set is empty or every loss was non-finite")
+            raise L.TrainingStopped("no validated step reached the base model's development delivery rate with a "
+                                    "finite validation loss (07 §5); the run keeps its metrics and checkpoints")
         found = next((d / f"step-{best['optimizer_step']:06d}" for d in [ckpt, *(_resume_chain(store, args.resume) if args.resume else [])]
                       if (d / f"step-{best['optimizer_step']:06d}").is_dir()), None)
         if found is None:
@@ -169,8 +182,8 @@ def plan_train(args) -> Plan:
                  "examples.jsonl": canonical_jsonl(rows), "examples.npz": E.npz_bytes(arrays),
                  "omitted.jsonl": canonical_jsonl(omitted), "examples_report.json": canonical_bytes(E.report(rows, omitted)),
                  "metrics.jsonl": metrics.read_bytes(), "lora.json": canonical_bytes({**info, "config": cfg["lora"]}),
-                 "selection.json": canonical_bytes({"rule": "lowest_validation_loss", "selected": best,
-                                                    "pending": "07 §5 development-task delivery condition (slice 5b)",
+                 "selection.json": canonical_bytes({"rule": "lowest_validation_loss_with_delivery_at_least_base",
+                                                    "selected": best, "base_dev": summary["base_dev"],
                                                     "stopped_early": summary["stopped_early"],
                                                     "last_step": summary["optimizer_step"]})}
         m = _manifest("training_run", "train-" + run.run_id, run,

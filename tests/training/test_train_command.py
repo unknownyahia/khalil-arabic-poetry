@@ -21,7 +21,9 @@ def _config(tmp, subjects, model_cfg, **change):
     cfg = yaml.safe_load((REPO / "configs/training/anchor-lora.yaml").read_text(encoding="utf-8"))
     cfg.update({"base_model": str(model_cfg), "lora": {**cfg["lora"], "r": 4, "alpha": 8}, "microbatch": 2,
                 "grad_accum": 1, "total_updates": 4, "validate_every": 2, "checkpoint_every": 2, "patience": 5,
-                "training_seed": 7, "max_train_context": 4096, "subjects": str(subjects), **change})
+                "training_seed": 7, "max_train_context": 4096, "subjects": str(subjects),
+                "dev_task": {"requests": str(REPO / "data/requests/readiness.jsonl"), "max_new_tokens": 12,
+                             "temperature": 0.8, "top_p": 0.95, "seed": 3}, **change})
     p = tmp / f"train-{len(change)}.yaml"
     p.write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
     return p
@@ -102,9 +104,11 @@ def test_train_then_resume(tmp_path, packages):
                 for x in split_files["split_assignments.jsonl"].decode().splitlines()}
     assert all(parts_of[r["poem_id"]] == r["partition"] for r in rows)        # no test poem in the examples
     metrics = [json.loads(x) for x in files["metrics.jsonl"].decode().splitlines()]
-    assert [r["optimizer_step"] for r in metrics] == [1, 2, 3, 4] and "validation_loss" in metrics[1]
+    assert [r["optimizer_step"] for r in metrics] == [0, 1, 2, 3, 4] and metrics[0]["dev"]["n"] == 8   # base first
+    assert "validation_loss" in metrics[2] and "dev" in metrics[2] and "dev" not in metrics[1]
     selection = json.loads(files["selection.json"])
-    assert selection["selected"]["optimizer_step"] in (2, 4) and selection["rule"] == "lowest_validation_loss"
+    assert selection["selected"]["optimizer_step"] in (2, 4)
+    assert selection["rule"] == "lowest_validation_loss_with_delivery_at_least_base" and selection["base_dev"]["n"] == 8
     ckpts = STORE / "runs" / run_id / "checkpoints"
     assert sorted(p.name for p in ckpts.iterdir()) == ["LATEST", "step-000002", "step-000004"]
     assert files["adapter_model.safetensors"] == (ckpts / f"step-{selection['selected']['optimizer_step']:06d}" /

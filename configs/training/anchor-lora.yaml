@@ -17,3 +17,5 @@ checkpoint_every: null        # decide (updates); a lost Kaggle session should c
 training_seed: null           # decide
 subjects: null                # an approved excerpt-subject file (04 §5): JSONL rows with poem_id, record_version,
                               # bayt_range, subject and approval (batch_approved, human_authored, editorial_reviewed)
+dev_task: null                # decide (07 §5): {requests: <dev request rows>, max_new_tokens, temperature, top_p, seed},
+                              # the inference settings of the experiment the adapter is for

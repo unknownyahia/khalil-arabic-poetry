@@ -141,3 +141,35 @@ def test_resume_refuses_other_inputs_and_changed_files(tmp_path):
     (tmp_path / "step-000003" / "adapter_model.safetensors").write_bytes(b"changed")
     with pytest.raises(artifacts.ManifestError):
         L.load_checkpoint(tmp_path / "LATEST", model, opt, sched, scaler, INPUTS, ids)
+
+
+def test_a_step_below_the_base_delivery_is_never_selected(tmp_path):
+    """07 §5: the validated step with the lower validation loss delivers less than the base model, so the other one
+    is selected. The runs are identical (the development task leaves the random state alone), so the losses are too."""
+    def train(name, dev_eval=None):
+        (tmp_path / name).mkdir()
+        model, _ = fresh(123)
+        return L.run(model, synth(12), list(synth(4, seed=9).values()), SETTINGS, pad_id=1, device="cpu",
+                     dtype="float32", ckpt_dir=tmp_path / name, inputs=INPUTS, manifest_base=manifest_base(),
+                     metrics_path=tmp_path / f"{name}.jsonl", dev_eval=dev_eval)
+    by_loss = train("plain")["best"]["optimizer_step"]                       # 10 or 20
+    rates = iter([{"n": 4, "delivery": 0.5}] + [{"n": 4, "delivery": 0.25 if step == by_loss else 0.75}
+                                                 for step in (10, 20)])
+    summary = train("dev", lambda m: next(rates))
+    assert summary["base_dev"]["delivery"] == 0.5 and summary["best"]["optimizer_step"] == {10: 20, 20: 10}[by_loss]
+
+
+def test_the_development_task_leaves_the_random_state_alone():
+    """Generating the development slots must not change what training draws next (dropout, data order)."""
+    tok = pytest.importorskip("tokenizers")
+    from tokenizers import Regex, Tokenizer, models, pre_tokenizers
+    vocab = {c: i for i, c in enumerate(["<unk>", "<eos>", *"اكتب شعرا\n|:بحرالطويلروي"])}
+    t = Tokenizer(models.WordLevel(vocab, unk_token="<unk>"))
+    t.pre_tokenizer = pre_tokenizers.Split(Regex(r"[\s\S]"), behavior="isolated")
+    tokenizer = transformers.PreTrainedTokenizerFast(tokenizer_object=t, unk_token="<unk>", eos_token="<eos>")
+    model, _ = fresh(1)
+    rows = [{"request_id": "dev-x-01", "request": {"subject": "رحلة", "meter_id": "taweel", "rawi": "ب", "bayt_count": 2}}]
+    torch.manual_seed(42)
+    before = L.get_rng()
+    got = L.dev_task(model, tokenizer, rows, add_special_tokens=False, max_new_tokens=5, temperature=1.0, top_p=1.0, seed=3)
+    assert got["n"] == 1 and torch.equal(L.get_rng()["torch"], before["torch"]) and model.training

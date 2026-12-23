@@ -351,10 +351,14 @@ def state_digest(model, opt, sched, scaler, cursor: dict) -> str:
 
 def run(model, examples: dict[str, dict], validation: list[dict], s: Settings, *, pad_id: int, device, dtype: str,
         ckpt_dir: Path, inputs: dict[str, str], manifest_base: dict, metrics_path: Path, resume_from: Path | None = None,
-        stop_after: int | None = None, log=lambda row: None) -> dict:
+        stop_after: int | None = None, log=lambda row: None, dev_eval=None) -> dict:
     """Train from the start or from a checkpoint until `total_updates`, early stopping or `stop_after` updates in
     this attempt. Metric rows are keyed by optimizer step and appended durably; a validated step is always
-    checkpointed, so the best one can be published. Returns the attempt's summary."""
+    checkpointed, so the best one can be published. Returns the attempt's summary.
+
+    `dev_eval(model)` runs the development task (07 §5) and returns its rates; it must leave the random state as it
+    found it. With it, a step is selectable only when its delivery rate is at least the base model's, measured once
+    before the first update; without it, selection is the lowest validation loss alone."""
     import os
 
     import torch
@@ -362,12 +366,17 @@ def run(model, examples: dict[str, dict], validation: list[dict], s: Settings, *
     params, opt, sched = make_optimizer(model, s)
     ids = sorted(examples)
     cursor, step, best = {"epoch": 0, "index": 0}, 0, None
+    base_dev = None
     if resume_from is not None:
         cursor, progress, _ = load_checkpoint(resume_from, model, opt, sched, scaler, inputs, ids)
-        step, best = progress["optimizer_step"], progress.get("best")
+        step, best, base_dev = progress["optimizer_step"], progress.get("best"), progress.get("base_dev")
+    elif dev_eval is not None:
+        base_dev = dev_eval(model)                         # LoRA's B starts at zero, so this is the base model
+        with open(metrics_path, "ab") as f:
+            f.write(canonical_bytes({"optimizer_step": 0, "dev": base_dev}) + b"\n")
     model.train()
     since_best, done_here = 0, 0
-    if best is not None:
+    if resume_from is not None:
         since_best = progress.get("validations_since_best", 0)
     while step < s.total_updates and (stop_after is None or done_here < stop_after):
         windows = [take(ids, s.training_seed, cursor, s.microbatch) for _ in range(s.grad_accum)]
@@ -380,8 +389,13 @@ def run(model, examples: dict[str, dict], validation: list[dict], s: Settings, *
         validate = step % s.validate_every == 0 or step == s.total_updates
         if validate:
             row["validation_loss"] = validation_loss(model, validation, pad_id, s.microbatch, autocast, device)
-            if row["validation_loss"] is not None and (best is None or row["validation_loss"] < best["validation_loss"]):
-                best, since_best = {"optimizer_step": step, "validation_loss": row["validation_loss"]}, 0
+            selectable = row["validation_loss"] is not None
+            if dev_eval is not None:
+                row["dev"] = dev_eval(model)
+                selectable = selectable and row["dev"]["delivery"] >= base_dev["delivery"]      # 07 §5
+            if selectable and (best is None or row["validation_loss"] < best["validation_loss"]):
+                best, since_best = {"optimizer_step": step, "validation_loss": row["validation_loss"],
+                                    **({"dev_delivery": row["dev"]["delivery"]} if dev_eval else {})}, 0
             else:
                 since_best += 1
         with open(metrics_path, "ab") as f:
@@ -393,11 +407,46 @@ def run(model, examples: dict[str, dict], validation: list[dict], s: Settings, *
         if validate or step % s.checkpoint_every == 0 or stopping:
             sampler = {"training_seed": s.training_seed, "order_digest": order_digest(ids, s.training_seed, cursor["epoch"])}
             progress = {"optimizer_step": step, "best": best, "validations_since_best": since_best,
-                        "examples_seen": step * s.microbatch * s.grad_accum}
+                        "examples_seen": step * s.microbatch * s.grad_accum, "base_dev": base_dev}
             save_checkpoint(ckpt_dir, model, opt, sched, scaler, cursor, progress, sampler, inputs, manifest_base)
         if stopping:
             break
-    return {"optimizer_step": step, "best": best, "stopped_early": step < s.total_updates and since_best >= s.patience}
+    return {"optimizer_step": step, "best": best, "base_dev": base_dev,
+            "stopped_early": step < s.total_updates and since_best >= s.patience}
+
+
+def dev_task(model, tokenizer, requests: list[dict], *, add_special_tokens: bool, max_new_tokens: int,
+             temperature: float, top_p: float, seed: int) -> dict:
+    """07 §5: one slot per development request with fixed seeds and the inference settings (zero-shot prompt,
+    the boundary policy, sampling), scored automatically. Delivery is what the single-draw arm would serve: a normal
+    stop with a nonempty payload that parses (02 §6). The training random state is restored afterwards."""
+    from ..domain import NORMAL_STOPS
+    from ..generation import worker
+    from ..generation.prompts import render_zero_shot_v1
+    from ..requests import Request
+    from ..verification.parser import parse_payload
+    saved, was_training = get_rng(), model.training
+    model.eval()
+    n, delivered, structure, length = 0, 0, 0, 0
+    try:
+        for r in sorted(requests, key=lambda x: x["request_id"]):
+            req = r["request"]
+            worker.set_all_seeds(derive_seed("slot", experiment_seed=seed, request_id=r["request_id"], replicate=0, slot=0))
+            prompt_ids = tokenizer(render_zero_shot_v1(Request(**req)), add_special_tokens=add_special_tokens)["input_ids"]
+            one = worker.generate_one(model, tokenizer, prompt_ids, max_new_tokens, req["bayt_count"],
+                                      worker.Decoding(temperature, top_p), deadline=float("inf"))
+            b = one["boundary"]
+            parsed = parse_payload(b.payload, req["bayt_count"]) if b.payload_nonempty else None
+            n += 1
+            structure += bool(parsed and parsed.structure_ok)
+            length += bool(parsed and parsed.length_ok)
+            delivered += bool(b.stop in NORMAL_STOPS and b.payload_nonempty and parsed and parsed.structure_ok)
+    finally:
+        set_rng(saved)
+        if was_training:
+            model.train()
+    return {"n": n, "delivery": delivered / n if n else 0.0, "structure": structure / n if n else 0.0,
+            "length": length / n if n else 0.0}
 
 
 def environment_digest(hw_device: str, hw_dtype: str) -> tuple[str, dict]:
