@@ -61,7 +61,7 @@ def main():
     </section>""")
     digest = hashlib.sha256(raw).hexdigest()
     page = TEMPLATE.replace("{{CARDS}}", "".join(cards)).replace("{{TOTAL}}", str(total)).replace("{{TOTAL_AR}}", ar(total)) \
-        .replace("{{POEMS_AR}}", ar(len(chosen))).replace("{{DIGEST}}", digest[:12])
+        .replace("{{DIGEST}}", digest[:12])
     OUT.write_text(page, encoding="utf-8", newline="\n")
     print(OUT, len(chosen), "poems,", total, "bayts; poems file", digest[:12])
 
@@ -71,8 +71,8 @@ TEMPLATE = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>خليل · قصائد فنار ديوان للمراجعة</title>
-<meta name="claude:search" content="A marking sheet for short Arabic poems written by a language model. A reader who knows Arabic prosody marks each verse as metrical or broken and its rhyme letter as right or wrong, then copies the marks as text to send back. A right-to-left page with one card per poem, the two half-lines of each verse side by side, and pill buttons. Also a review form, verse checklist or prosody worksheet.">
+<title>خليل</title>
+<meta name="claude:search" content="A marking sheet for short Arabic poems. A reader who knows Arabic prosody marks each verse as metrical or broken and its rhyme letter as right or wrong, then copies the marks as text to send back. A right-to-left page with one card per poem, the two half-lines of each verse side by side, and pill buttons. Also a review form, verse checklist or prosody worksheet.">
 <style>
   :root { color-scheme: light dark; --ink: #1f2328; --muted: #5d6670; --line: #d9dee3; --paper: #fbfaf7; --card: #fff;
           --accent: #8a5a19; --ok: #1d7a46; --no: #a33a2c; }
@@ -120,10 +120,7 @@ TEMPLATE = """<!DOCTYPE html>
 <body>
 <main>
   <div class="intro">
-    <h1>خليل · قصائد «فنار ديوان» للمراجعة</h1>
-    <p>هذه {{POEMS_AR}} قصيدة قصيرة كتبها نموذج <b>فنار ديوان</b> من معهد قطر لبحوث الحوسبة. طلبنا منه لكل قصيدة بحرًا ورويًّا، والنص بلا تشكيل كما كتبه.</p>
-    <p>نريد رأيك أنت في كل بيت: هل هو <b>موزون على البحر المطلوب</b>؟ وهل ينتهي على <b>الرويّ المطلوب</b>؟ إن كان البيت مكسورًا فاختر «مكسور» ولا داعي للتفصيل، وإن أحببت فاكتب ملاحظة تحت القصيدة.</p>
-    <p>المدقّق الآلي فحص الأبيات أيضًا، وأخفينا حكمه حتى لا يؤثر في رأيك. إجاباتك تُحفظ في هذا المتصفح، وفي الأسفل زرّ لنسخها وإرسالها ليحيى.</p>
+    <h1>خليل</h1>
   </div>
   {{CARDS}}
   <p class="provenance">Fanar-2-Diwan (QCRI, Apache-2.0) · Khalīl · poems file {{DIGEST}}</p>
