@@ -107,7 +107,7 @@ accepted = [p for p in sample if final_score(p) >= 4 and not p.unsupported_speci
 decision = "batch_approved" if len(accepted) >= 0.90 * len(sample) else "batch_quarantined"
 ```
 
-A batch groups one source revision, generator, prompt and declared sampling mix. Rejected proposals go to human rewrite or exclusion. Publish counts, sample precision and attrition.
+A batch groups one source revision, generator, prompt and declared sampling mix. Rejected proposals go to human rewrite or exclusion. Publish counts, sample precision and attrition. `data subjects` runs twice per batch. The first run writes `proposals.jsonl`, `review_sample.jsonl` (with the double reads marked) and a `batch_decision.json` awaiting review. The second names that package in the subjects config's `proposals`, and the reviewers' results in `reviews` (rows with `proposal_id`, `reviewer_id`, `stage` `first`, `second` or `adjudication`, `score` 1–5 and `unsupported_specifics`); it decides the batch and writes `approved.jsonl`, the file the training config's `subjects` names, and `rewrite.jsonl`.
 
 ## 6. Clusters and split
 

@@ -1,0 +1,7 @@
+# `data subjects` (04 §5). The first run proposes subjects (proposals: null); the second names that package and the
+# reviewers' results. batch_id is decided per batch: one source revision, generator, prompt and sampling mix.
+generator: configs/models/qwen3-17b-instruct.yaml
+max_new_tokens: 32
+batch_id: null
+proposals: null
+reviews: null

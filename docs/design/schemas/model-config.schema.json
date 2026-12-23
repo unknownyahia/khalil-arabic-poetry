@@ -29,6 +29,6 @@
     "max_context": {"type": "integer", "minimum": 1},
     "adapter": {"oneOf": [{"type": "null"}, {"type": "object", "required": ["path", "sha256", "base_model_id"], "properties": {"path": {"type": "string"}, "sha256": {"$ref": "common.schema.json#/$defs/sha256"}, "base_model_id": {"type": "string"}}}]},
     "license_decision_ref": {"$ref": "common.schema.json#/$defs/sha256"},
-    "prompt_adapter": {"enum": ["arabic_zero_shot_v1", "arabic_one_example_v1", "fanar_native_v1", "legacy_prefix"]}
+    "prompt_adapter": {"enum": ["arabic_zero_shot_v1", "arabic_one_example_v1", "fanar_native_v1", "legacy_prefix", "subject_chat_v1"]}
   }
 }

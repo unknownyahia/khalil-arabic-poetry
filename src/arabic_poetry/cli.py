@@ -92,13 +92,14 @@ def _plans():
     from .generation.commands import plan_generate
     from .generation.evaluate_cmds import plan_select, plan_verify
     from .evaluation.commands import plan_export_review, plan_import_review
+    from .data.subjects_cmd import plan_subjects
     from .evaluation.qualify import plan_qualify
     from .evaluation.scoring import plan_report, plan_score
     from .training.commands import plan_train
     return {**data_plans, ("generate", None): plan_generate, ("select", None): plan_select, ("verify", None): plan_verify,
             ("evaluate", "export-review"): plan_export_review, ("evaluate", "import-review"): plan_import_review,
             ("evaluate", "qualify"): plan_qualify, ("evaluate", "score"): plan_score, ("report", None): plan_report,
-            ("train", None): plan_train}
+            ("train", None): plan_train, ("data", "subjects"): plan_subjects}
 
 
 def main(argv=None) -> int:

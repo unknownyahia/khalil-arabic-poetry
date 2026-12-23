@@ -1,0 +1,23 @@
+# The local subject generator (04 §5): the instruction checkpoint, not the base generator; used with
+# enable_thinking=False, greedy decoding and 32 new tokens. Revision, digests (LFS sha256 for the weights, the
+# downloaded files for the rest), token IDs and the license (apache-2.0, D-0032) read from the Hugging Face API
+# and the files on 23 Dec 2026.
+schema_version: 1
+model_id: qwen3-17b-instruct
+hf_repo: Qwen/Qwen3-1.7B
+revision: 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e
+files:
+  - {path: model-00001-of-00002.safetensors, sha256: 169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5}
+  - {path: model-00002-of-00002.safetensors, sha256: 912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9}
+  - {path: model.safetensors.index.json, sha256: 0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d}
+  - {path: tokenizer.json, sha256: aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4}
+  - {path: config.json, sha256: 1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197}
+  - {path: tokenizer_config.json, sha256: d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101}
+loader: AutoModelForCausalLM
+trust_remote_code: false
+tokenizer: {revision: 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e, add_special_tokens: false, eos_ids: [151645], pad_id: 151643}
+precision: bfloat16
+max_context: 40960
+adapter: null
+license_decision_ref: "b1fb6b83f24166d2e3e23d8988c405df2b983ec5dff47a71633e5d10afcc3897"   # sha256 of docs/decisions/D-0032-subject-generator-license.md as written on 23 Dec
+prompt_adapter: subject_chat_v1
