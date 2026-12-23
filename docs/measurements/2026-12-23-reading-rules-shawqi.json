@@ -1,0 +1,1678 @@
+{
+ "marked, paths 16, window 4": {
+  "provider": "camel_mle_calima_msa_r13",
+  "profile": {
+   "window_per_token": 4,
+   "retrieval_bound": 32,
+   "paths_per_half": 16,
+   "provider_profile": "camel_mle_calima_msa_r13",
+   "spelling_map": "spelling-map-v1"
+  },
+  "files": {
+   "Ahmed 04 أنادي الرسم.txt": {
+    "bayts": 60,
+    "E0 universal taweel": {
+     "pass": 0,
+     "fail": 14,
+     "uncertain": 46
+    },
+    "E0 existential taweel": {
+     "pass": 0,
+     "fail": 14,
+     "uncertain": 46
+    },
+    "E0 universal kamil": {
+     "pass": 0,
+     "fail": 14,
+     "uncertain": 46
+    },
+    "E0 existential kamil": {
+     "pass": 0,
+     "fail": 14,
+     "uncertain": 46
+    },
+    "E1 universal taweel": {
+     "pass": 0,
+     "fail": 17,
+     "uncertain": 43
+    },
+    "E1 existential taweel": {
+     "pass": 0,
+     "fail": 17,
+     "uncertain": 43
+    },
+    "E1 universal kamil": {
+     "pass": 0,
+     "fail": 17,
+     "uncertain": 43
+    },
+    "E1 existential kamil": {
+     "pass": 0,
+     "fail": 17,
+     "uncertain": 43
+    },
+    "E2 universal taweel": {
+     "pass": 0,
+     "fail": 40,
+     "uncertain": 20
+    },
+    "E2 existential taweel": {
+     "pass": 0,
+     "fail": 40,
+     "uncertain": 20
+    },
+    "E2 universal kamil": {
+     "pass": 0,
+     "fail": 40,
+     "uncertain": 20
+    },
+    "E2 existential kamil": {
+     "pass": 0,
+     "fail": 40,
+     "uncertain": 20
+    }
+   },
+   "Ahmed 07 أعدت.txt": {
+    "bayts": 35,
+    "E0 universal taweel": {
+     "pass": 0,
+     "fail": 2,
+     "uncertain": 33
+    },
+    "E0 existential taweel": {
+     "pass": 0,
+     "fail": 2,
+     "uncertain": 33
+    },
+    "E0 universal kamil": {
+     "pass": 0,
+     "fail": 2,
+     "uncertain": 33
+    },
+    "E0 existential kamil": {
+     "pass": 0,
+     "fail": 2,
+     "uncertain": 33
+    },
+    "E1 universal taweel": {
+     "pass": 0,
+     "fail": 16,
+     "uncertain": 19
+    },
+    "E1 existential taweel": {
+     "pass": 0,
+     "fail": 16,
+     "uncertain": 19
+    },
+    "E1 universal kamil": {
+     "pass": 0,
+     "fail": 16,
+     "uncertain": 19
+    },
+    "E1 existential kamil": {
+     "pass": 0,
+     "fail": 16,
+     "uncertain": 19
+    },
+    "E2 universal taweel": {
+     "pass": 0,
+     "fail": 20,
+     "uncertain": 15
+    },
+    "E2 existential taweel": {
+     "pass": 0,
+     "fail": 20,
+     "uncertain": 15
+    },
+    "E2 universal kamil": {
+     "pass": 0,
+     "fail": 20,
+     "uncertain": 15
+    },
+    "E2 existential kamil": {
+     "pass": 0,
+     "fail": 20,
+     "uncertain": 15
+    }
+   },
+   "Ahmed01 همت الفلك.txt": {
+    "bayts": 264,
+    "E0 universal taweel": {
+     "pass": 0,
+     "fail": 87,
+     "uncertain": 177
+    },
+    "E0 existential taweel": {
+     "pass": 0,
+     "fail": 87,
+     "uncertain": 177
+    },
+    "E0 universal kamil": {
+     "pass": 0,
+     "fail": 87,
+     "uncertain": 177
+    },
+    "E0 existential kamil": {
+     "pass": 0,
+     "fail": 87,
+     "uncertain": 177
+    },
+    "E1 universal taweel": {
+     "pass": 0,
+     "fail": 148,
+     "uncertain": 116
+    },
+    "E1 existential taweel": {
+     "pass": 0,
+     "fail": 148,
+     "uncertain": 116
+    },
+    "E1 universal kamil": {
+     "pass": 0,
+     "fail": 148,
+     "uncertain": 116
+    },
+    "E1 existential kamil": {
+     "pass": 0,
+     "fail": 148,
+     "uncertain": 116
+    },
+    "E2 universal taweel": {
+     "pass": 0,
+     "fail": 183,
+     "uncertain": 81
+    },
+    "E2 existential taweel": {
+     "pass": 0,
+     "fail": 183,
+     "uncertain": 81
+    },
+    "E2 universal kamil": {
+     "pass": 0,
+     "fail": 183,
+     "uncertain": 81
+    },
+    "E2 existential kamil": {
+     "pass": 0,
+     "fail": 183,
+     "uncertain": 81
+    }
+   },
+   "Ahmed02 بسيفك يعلو.txt": {
+    "bayts": 260,
+    "E0 universal taweel": {
+     "pass": 2,
+     "fail": 28,
+     "uncertain": 230
+    },
+    "E0 existential taweel": {
+     "pass": 58,
+     "fail": 28,
+     "uncertain": 174
+    },
+    "E0 universal kamil": {
+     "pass": 0,
+     "fail": 72,
+     "uncertain": 188
+    },
+    "E0 existential kamil": {
+     "pass": 0,
+     "fail": 72,
+     "uncertain": 188
+    },
+    "E1 universal taweel": {
+     "pass": 2,
+     "fail": 67,
+     "uncertain": 191
+    },
+    "E1 existential taweel": {
+     "pass": 98,
+     "fail": 67,
+     "uncertain": 95
+    },
+    "E1 universal kamil": {
+     "pass": 0,
+     "fail": 141,
+     "uncertain": 119
+    },
+    "E1 existential kamil": {
+     "pass": 0,
+     "fail": 141,
+     "uncertain": 119
+    },
+    "E2 universal taweel": {
+     "pass": 2,
+     "fail": 79,
+     "uncertain": 179
+    },
+    "E2 existential taweel": {
+     "pass": 120,
+     "fail": 79,
+     "uncertain": 61
+    },
+    "E2 universal kamil": {
+     "pass": 0,
+     "fail": 169,
+     "uncertain": 91
+    },
+    "E2 existential kamil": {
+     "pass": 0,
+     "fail": 169,
+     "uncertain": 91
+    }
+   },
+   "Ahmed03 كم في الفتح.txt": {
+    "bayts": 88,
+    "E0 universal taweel": {
+     "pass": 0,
+     "fail": 29,
+     "uncertain": 59
+    },
+    "E0 existential taweel": {
+     "pass": 0,
+     "fail": 29,
+     "uncertain": 59
+    },
+    "E0 universal kamil": {
+     "pass": 0,
+     "fail": 29,
+     "uncertain": 59
+    },
+    "E0 existential kamil": {
+     "pass": 0,
+     "fail": 29,
+     "uncertain": 59
+    },
+    "E1 universal taweel": {
+     "pass": 0,
+     "fail": 58,
+     "uncertain": 30
+    },
+    "E1 existential taweel": {
+     "pass": 0,
+     "fail": 58,
+     "uncertain": 30
+    },
+    "E1 universal kamil": {
+     "pass": 0,
+     "fail": 58,
+     "uncertain": 30
+    },
+    "E1 existential kamil": {
+     "pass": 0,
+     "fail": 58,
+     "uncertain": 30
+    },
+    "E2 universal taweel": {
+     "pass": 0,
+     "fail": 63,
+     "uncertain": 25
+    },
+    "E2 existential taweel": {
+     "pass": 0,
+     "fail": 63,
+     "uncertain": 25
+    },
+    "E2 universal kamil": {
+     "pass": 0,
+     "fail": 63,
+     "uncertain": 25
+    },
+    "E2 existential kamil": {
+     "pass": 0,
+     "fail": 63,
+     "uncertain": 25
+    }
+   }
+  },
+  "seconds": 22.7
+ },
+ "marked, paths 256, window 8": {
+  "provider": "camel_mle_calima_msa_r13",
+  "profile": {
+   "window_per_token": 8,
+   "retrieval_bound": 32,
+   "paths_per_half": 256,
+   "provider_profile": "camel_mle_calima_msa_r13",
+   "spelling_map": "spelling-map-v1"
+  },
+  "bare": false,
+  "files": {
+   "Ahmed 04 أنادي الرسم.txt": {
+    "bayts": 60,
+    "E0 universal taweel": {
+     "pass": 0,
+     "fail": 14,
+     "uncertain": 46
+    },
+    "E0 existential taweel": {
+     "pass": 0,
+     "fail": 14,
+     "uncertain": 46
+    },
+    "E0 universal kamil": {
+     "pass": 0,
+     "fail": 14,
+     "uncertain": 46
+    },
+    "E0 existential kamil": {
+     "pass": 0,
+     "fail": 14,
+     "uncertain": 46
+    },
+    "E1 universal taweel": {
+     "pass": 0,
+     "fail": 16,
+     "uncertain": 44
+    },
+    "E1 existential taweel": {
+     "pass": 0,
+     "fail": 16,
+     "uncertain": 44
+    },
+    "E1 universal kamil": {
+     "pass": 0,
+     "fail": 16,
+     "uncertain": 44
+    },
+    "E1 existential kamil": {
+     "pass": 0,
+     "fail": 16,
+     "uncertain": 44
+    },
+    "E2 universal taweel": {
+     "pass": 0,
+     "fail": 39,
+     "uncertain": 21
+    },
+    "E2 existential taweel": {
+     "pass": 0,
+     "fail": 39,
+     "uncertain": 21
+    },
+    "E2 universal kamil": {
+     "pass": 0,
+     "fail": 39,
+     "uncertain": 21
+    },
+    "E2 existential kamil": {
+     "pass": 0,
+     "fail": 39,
+     "uncertain": 21
+    }
+   },
+   "Ahmed 07 أعدت.txt": {
+    "bayts": 35,
+    "E0 universal taweel": {
+     "pass": 0,
+     "fail": 2,
+     "uncertain": 33
+    },
+    "E0 existential taweel": {
+     "pass": 0,
+     "fail": 2,
+     "uncertain": 33
+    },
+    "E0 universal kamil": {
+     "pass": 0,
+     "fail": 2,
+     "uncertain": 33
+    },
+    "E0 existential kamil": {
+     "pass": 0,
+     "fail": 2,
+     "uncertain": 33
+    },
+    "E1 universal taweel": {
+     "pass": 0,
+     "fail": 21,
+     "uncertain": 14
+    },
+    "E1 existential taweel": {
+     "pass": 0,
+     "fail": 21,
+     "uncertain": 14
+    },
+    "E1 universal kamil": {
+     "pass": 0,
+     "fail": 21,
+     "uncertain": 14
+    },
+    "E1 existential kamil": {
+     "pass": 0,
+     "fail": 21,
+     "uncertain": 14
+    },
+    "E2 universal taweel": {
+     "pass": 0,
+     "fail": 26,
+     "uncertain": 9
+    },
+    "E2 existential taweel": {
+     "pass": 0,
+     "fail": 26,
+     "uncertain": 9
+    },
+    "E2 universal kamil": {
+     "pass": 0,
+     "fail": 26,
+     "uncertain": 9
+    },
+    "E2 existential kamil": {
+     "pass": 0,
+     "fail": 26,
+     "uncertain": 9
+    }
+   },
+   "Ahmed01 همت الفلك.txt": {
+    "bayts": 264,
+    "E0 universal taweel": {
+     "pass": 0,
+     "fail": 90,
+     "uncertain": 174
+    },
+    "E0 existential taweel": {
+     "pass": 0,
+     "fail": 90,
+     "uncertain": 174
+    },
+    "E0 universal kamil": {
+     "pass": 0,
+     "fail": 90,
+     "uncertain": 174
+    },
+    "E0 existential kamil": {
+     "pass": 0,
+     "fail": 90,
+     "uncertain": 174
+    },
+    "E1 universal taweel": {
+     "pass": 0,
+     "fail": 153,
+     "uncertain": 111
+    },
+    "E1 existential taweel": {
+     "pass": 0,
+     "fail": 153,
+     "uncertain": 111
+    },
+    "E1 universal kamil": {
+     "pass": 0,
+     "fail": 153,
+     "uncertain": 111
+    },
+    "E1 existential kamil": {
+     "pass": 0,
+     "fail": 153,
+     "uncertain": 111
+    },
+    "E2 universal taweel": {
+     "pass": 0,
+     "fail": 190,
+     "uncertain": 74
+    },
+    "E2 existential taweel": {
+     "pass": 0,
+     "fail": 190,
+     "uncertain": 74
+    },
+    "E2 universal kamil": {
+     "pass": 0,
+     "fail": 190,
+     "uncertain": 74
+    },
+    "E2 existential kamil": {
+     "pass": 0,
+     "fail": 190,
+     "uncertain": 74
+    }
+   },
+   "Ahmed02 بسيفك يعلو.txt": {
+    "bayts": 260,
+    "E0 universal taweel": {
+     "pass": 2,
+     "fail": 27,
+     "uncertain": 231
+    },
+    "E0 existential taweel": {
+     "pass": 61,
+     "fail": 27,
+     "uncertain": 172
+    },
+    "E0 universal kamil": {
+     "pass": 0,
+     "fail": 73,
+     "uncertain": 187
+    },
+    "E0 existential kamil": {
+     "pass": 0,
+     "fail": 73,
+     "uncertain": 187
+    },
+    "E1 universal taweel": {
+     "pass": 2,
+     "fail": 69,
+     "uncertain": 189
+    },
+    "E1 existential taweel": {
+     "pass": 105,
+     "fail": 69,
+     "uncertain": 86
+    },
+    "E1 universal kamil": {
+     "pass": 0,
+     "fail": 148,
+     "uncertain": 112
+    },
+    "E1 existential kamil": {
+     "pass": 0,
+     "fail": 148,
+     "uncertain": 112
+    },
+    "E2 universal taweel": {
+     "pass": 2,
+     "fail": 84,
+     "uncertain": 174
+    },
+    "E2 existential taweel": {
+     "pass": 129,
+     "fail": 84,
+     "uncertain": 47
+    },
+    "E2 universal kamil": {
+     "pass": 0,
+     "fail": 180,
+     "uncertain": 80
+    },
+    "E2 existential kamil": {
+     "pass": 0,
+     "fail": 180,
+     "uncertain": 80
+    }
+   },
+   "Ahmed03 كم في الفتح.txt": {
+    "bayts": 88,
+    "E0 universal taweel": {
+     "pass": 0,
+     "fail": 29,
+     "uncertain": 59
+    },
+    "E0 existential taweel": {
+     "pass": 0,
+     "fail": 29,
+     "uncertain": 59
+    },
+    "E0 universal kamil": {
+     "pass": 0,
+     "fail": 29,
+     "uncertain": 59
+    },
+    "E0 existential kamil": {
+     "pass": 0,
+     "fail": 29,
+     "uncertain": 59
+    },
+    "E1 universal taweel": {
+     "pass": 0,
+     "fail": 59,
+     "uncertain": 29
+    },
+    "E1 existential taweel": {
+     "pass": 0,
+     "fail": 59,
+     "uncertain": 29
+    },
+    "E1 universal kamil": {
+     "pass": 0,
+     "fail": 59,
+     "uncertain": 29
+    },
+    "E1 existential kamil": {
+     "pass": 0,
+     "fail": 59,
+     "uncertain": 29
+    },
+    "E2 universal taweel": {
+     "pass": 0,
+     "fail": 66,
+     "uncertain": 22
+    },
+    "E2 existential taweel": {
+     "pass": 0,
+     "fail": 66,
+     "uncertain": 22
+    },
+    "E2 universal kamil": {
+     "pass": 0,
+     "fail": 66,
+     "uncertain": 22
+    },
+    "E2 existential kamil": {
+     "pass": 0,
+     "fail": 66,
+     "uncertain": 22
+    }
+   }
+  },
+  "existential_uncertain_reasons": {
+   "kamil: search cut, no fitting reading found": 335,
+   "kamil: vocalization.conflicting_marks": 445,
+   "kamil: vocalization.no_analysis": 235,
+   "taweel: search cut, no fitting reading found": 261,
+   "taweel: vocalization.conflicting_marks": 445,
+   "taweel: vocalization.no_analysis": 235
+  },
+  "seconds": 17.7
+ },
+ "bare, paths 16, window 4": {
+  "provider": "camel_mle_calima_msa_r13",
+  "profile": {
+   "window_per_token": 4,
+   "retrieval_bound": 32,
+   "paths_per_half": 16,
+   "provider_profile": "camel_mle_calima_msa_r13",
+   "spelling_map": "spelling-map-v1"
+  },
+  "bare": true,
+  "files": {
+   "Ahmed 04 أنادي الرسم.txt": {
+    "bayts": 60,
+    "E0 universal taweel": {
+     "pass": 0,
+     "fail": 19,
+     "uncertain": 41
+    },
+    "E0 existential taweel": {
+     "pass": 0,
+     "fail": 19,
+     "uncertain": 41
+    },
+    "E0 universal kamil": {
+     "pass": 0,
+     "fail": 19,
+     "uncertain": 41
+    },
+    "E0 existential kamil": {
+     "pass": 0,
+     "fail": 19,
+     "uncertain": 41
+    },
+    "E1 universal taweel": {
+     "pass": 0,
+     "fail": 19,
+     "uncertain": 41
+    },
+    "E1 existential taweel": {
+     "pass": 0,
+     "fail": 19,
+     "uncertain": 41
+    },
+    "E1 universal kamil": {
+     "pass": 0,
+     "fail": 19,
+     "uncertain": 41
+    },
+    "E1 existential kamil": {
+     "pass": 0,
+     "fail": 19,
+     "uncertain": 41
+    },
+    "E2 universal taweel": {
+     "pass": 0,
+     "fail": 20,
+     "uncertain": 40
+    },
+    "E2 existential taweel": {
+     "pass": 0,
+     "fail": 20,
+     "uncertain": 40
+    },
+    "E2 universal kamil": {
+     "pass": 0,
+     "fail": 20,
+     "uncertain": 40
+    },
+    "E2 existential kamil": {
+     "pass": 0,
+     "fail": 20,
+     "uncertain": 40
+    }
+   },
+   "Ahmed 07 أعدت.txt": {
+    "bayts": 35,
+    "E0 universal taweel": {
+     "pass": 0,
+     "fail": 4,
+     "uncertain": 31
+    },
+    "E0 existential taweel": {
+     "pass": 0,
+     "fail": 4,
+     "uncertain": 31
+    },
+    "E0 universal kamil": {
+     "pass": 0,
+     "fail": 4,
+     "uncertain": 31
+    },
+    "E0 existential kamil": {
+     "pass": 0,
+     "fail": 4,
+     "uncertain": 31
+    },
+    "E1 universal taweel": {
+     "pass": 0,
+     "fail": 8,
+     "uncertain": 27
+    },
+    "E1 existential taweel": {
+     "pass": 0,
+     "fail": 8,
+     "uncertain": 27
+    },
+    "E1 universal kamil": {
+     "pass": 0,
+     "fail": 8,
+     "uncertain": 27
+    },
+    "E1 existential kamil": {
+     "pass": 0,
+     "fail": 8,
+     "uncertain": 27
+    },
+    "E2 universal taweel": {
+     "pass": 0,
+     "fail": 8,
+     "uncertain": 27
+    },
+    "E2 existential taweel": {
+     "pass": 0,
+     "fail": 8,
+     "uncertain": 27
+    },
+    "E2 universal kamil": {
+     "pass": 0,
+     "fail": 8,
+     "uncertain": 27
+    },
+    "E2 existential kamil": {
+     "pass": 0,
+     "fail": 8,
+     "uncertain": 27
+    }
+   },
+   "Ahmed01 همت الفلك.txt": {
+    "bayts": 264,
+    "E0 universal taweel": {
+     "pass": 0,
+     "fail": 113,
+     "uncertain": 151
+    },
+    "E0 existential taweel": {
+     "pass": 0,
+     "fail": 113,
+     "uncertain": 151
+    },
+    "E0 universal kamil": {
+     "pass": 0,
+     "fail": 113,
+     "uncertain": 151
+    },
+    "E0 existential kamil": {
+     "pass": 0,
+     "fail": 113,
+     "uncertain": 151
+    },
+    "E1 universal taweel": {
+     "pass": 0,
+     "fail": 129,
+     "uncertain": 135
+    },
+    "E1 existential taweel": {
+     "pass": 0,
+     "fail": 129,
+     "uncertain": 135
+    },
+    "E1 universal kamil": {
+     "pass": 0,
+     "fail": 129,
+     "uncertain": 135
+    },
+    "E1 existential kamil": {
+     "pass": 0,
+     "fail": 129,
+     "uncertain": 135
+    },
+    "E2 universal taweel": {
+     "pass": 0,
+     "fail": 130,
+     "uncertain": 134
+    },
+    "E2 existential taweel": {
+     "pass": 0,
+     "fail": 130,
+     "uncertain": 134
+    },
+    "E2 universal kamil": {
+     "pass": 0,
+     "fail": 130,
+     "uncertain": 134
+    },
+    "E2 existential kamil": {
+     "pass": 0,
+     "fail": 130,
+     "uncertain": 134
+    }
+   },
+   "Ahmed02 بسيفك يعلو.txt": {
+    "bayts": 260,
+    "E0 universal taweel": {
+     "pass": 0,
+     "fail": 39,
+     "uncertain": 221
+    },
+    "E0 existential taweel": {
+     "pass": 32,
+     "fail": 39,
+     "uncertain": 189
+    },
+    "E0 universal kamil": {
+     "pass": 0,
+     "fail": 59,
+     "uncertain": 201
+    },
+    "E0 existential kamil": {
+     "pass": 0,
+     "fail": 59,
+     "uncertain": 201
+    },
+    "E1 universal taweel": {
+     "pass": 0,
+     "fail": 47,
+     "uncertain": 213
+    },
+    "E1 existential taweel": {
+     "pass": 37,
+     "fail": 47,
+     "uncertain": 176
+    },
+    "E1 universal kamil": {
+     "pass": 0,
+     "fail": 69,
+     "uncertain": 191
+    },
+    "E1 existential kamil": {
+     "pass": 0,
+     "fail": 69,
+     "uncertain": 191
+    },
+    "E2 universal taweel": {
+     "pass": 0,
+     "fail": 47,
+     "uncertain": 213
+    },
+    "E2 existential taweel": {
+     "pass": 38,
+     "fail": 47,
+     "uncertain": 175
+    },
+    "E2 universal kamil": {
+     "pass": 0,
+     "fail": 69,
+     "uncertain": 191
+    },
+    "E2 existential kamil": {
+     "pass": 0,
+     "fail": 69,
+     "uncertain": 191
+    }
+   },
+   "Ahmed03 كم في الفتح.txt": {
+    "bayts": 88,
+    "E0 universal taweel": {
+     "pass": 0,
+     "fail": 21,
+     "uncertain": 67
+    },
+    "E0 existential taweel": {
+     "pass": 0,
+     "fail": 21,
+     "uncertain": 67
+    },
+    "E0 universal kamil": {
+     "pass": 0,
+     "fail": 21,
+     "uncertain": 67
+    },
+    "E0 existential kamil": {
+     "pass": 0,
+     "fail": 21,
+     "uncertain": 67
+    },
+    "E1 universal taweel": {
+     "pass": 0,
+     "fail": 29,
+     "uncertain": 59
+    },
+    "E1 existential taweel": {
+     "pass": 0,
+     "fail": 29,
+     "uncertain": 59
+    },
+    "E1 universal kamil": {
+     "pass": 0,
+     "fail": 29,
+     "uncertain": 59
+    },
+    "E1 existential kamil": {
+     "pass": 0,
+     "fail": 29,
+     "uncertain": 59
+    },
+    "E2 universal taweel": {
+     "pass": 0,
+     "fail": 29,
+     "uncertain": 59
+    },
+    "E2 existential taweel": {
+     "pass": 0,
+     "fail": 29,
+     "uncertain": 59
+    },
+    "E2 universal kamil": {
+     "pass": 0,
+     "fail": 29,
+     "uncertain": 59
+    },
+    "E2 existential kamil": {
+     "pass": 0,
+     "fail": 29,
+     "uncertain": 59
+    }
+   }
+  },
+  "existential_uncertain_reasons": {
+   "kamil: search cut, no fitting reading found": 758,
+   "kamil: vocalization.conflicting_marks": 86,
+   "kamil: vocalization.no_analysis": 551,
+   "taweel: search cut, no fitting reading found": 715,
+   "taweel: vocalization.conflicting_marks": 86,
+   "taweel: vocalization.no_analysis": 551
+  },
+  "seconds": 29.8
+ },
+ "bare, paths 64, window 8": {
+  "provider": "camel_mle_calima_msa_r13",
+  "profile": {
+   "window_per_token": 8,
+   "retrieval_bound": 32,
+   "paths_per_half": 64,
+   "provider_profile": "camel_mle_calima_msa_r13",
+   "spelling_map": "spelling-map-v1"
+  },
+  "bare": true,
+  "files": {
+   "Ahmed 04 أنادي الرسم.txt": {
+    "bayts": 60,
+    "E0 universal taweel": {
+     "pass": 0,
+     "fail": 23,
+     "uncertain": 37
+    },
+    "E0 existential taweel": {
+     "pass": 0,
+     "fail": 23,
+     "uncertain": 37
+    },
+    "E0 universal kamil": {
+     "pass": 0,
+     "fail": 23,
+     "uncertain": 37
+    },
+    "E0 existential kamil": {
+     "pass": 0,
+     "fail": 23,
+     "uncertain": 37
+    },
+    "E1 universal taweel": {
+     "pass": 0,
+     "fail": 23,
+     "uncertain": 37
+    },
+    "E1 existential taweel": {
+     "pass": 0,
+     "fail": 23,
+     "uncertain": 37
+    },
+    "E1 universal kamil": {
+     "pass": 0,
+     "fail": 23,
+     "uncertain": 37
+    },
+    "E1 existential kamil": {
+     "pass": 0,
+     "fail": 23,
+     "uncertain": 37
+    },
+    "E2 universal taweel": {
+     "pass": 0,
+     "fail": 25,
+     "uncertain": 35
+    },
+    "E2 existential taweel": {
+     "pass": 0,
+     "fail": 25,
+     "uncertain": 35
+    },
+    "E2 universal kamil": {
+     "pass": 0,
+     "fail": 25,
+     "uncertain": 35
+    },
+    "E2 existential kamil": {
+     "pass": 0,
+     "fail": 25,
+     "uncertain": 35
+    }
+   },
+   "Ahmed 07 أعدت.txt": {
+    "bayts": 35,
+    "E0 universal taweel": {
+     "pass": 0,
+     "fail": 9,
+     "uncertain": 26
+    },
+    "E0 existential taweel": {
+     "pass": 0,
+     "fail": 9,
+     "uncertain": 26
+    },
+    "E0 universal kamil": {
+     "pass": 0,
+     "fail": 9,
+     "uncertain": 26
+    },
+    "E0 existential kamil": {
+     "pass": 0,
+     "fail": 9,
+     "uncertain": 26
+    },
+    "E1 universal taweel": {
+     "pass": 0,
+     "fail": 14,
+     "uncertain": 21
+    },
+    "E1 existential taweel": {
+     "pass": 0,
+     "fail": 14,
+     "uncertain": 21
+    },
+    "E1 universal kamil": {
+     "pass": 0,
+     "fail": 14,
+     "uncertain": 21
+    },
+    "E1 existential kamil": {
+     "pass": 0,
+     "fail": 14,
+     "uncertain": 21
+    },
+    "E2 universal taweel": {
+     "pass": 0,
+     "fail": 14,
+     "uncertain": 21
+    },
+    "E2 existential taweel": {
+     "pass": 0,
+     "fail": 14,
+     "uncertain": 21
+    },
+    "E2 universal kamil": {
+     "pass": 0,
+     "fail": 14,
+     "uncertain": 21
+    },
+    "E2 existential kamil": {
+     "pass": 0,
+     "fail": 14,
+     "uncertain": 21
+    }
+   },
+   "Ahmed01 همت الفلك.txt": {
+    "bayts": 264,
+    "E0 universal taweel": {
+     "pass": 0,
+     "fail": 128,
+     "uncertain": 136
+    },
+    "E0 existential taweel": {
+     "pass": 0,
+     "fail": 128,
+     "uncertain": 136
+    },
+    "E0 universal kamil": {
+     "pass": 0,
+     "fail": 128,
+     "uncertain": 136
+    },
+    "E0 existential kamil": {
+     "pass": 0,
+     "fail": 128,
+     "uncertain": 136
+    },
+    "E1 universal taweel": {
+     "pass": 0,
+     "fail": 148,
+     "uncertain": 116
+    },
+    "E1 existential taweel": {
+     "pass": 0,
+     "fail": 148,
+     "uncertain": 116
+    },
+    "E1 universal kamil": {
+     "pass": 0,
+     "fail": 148,
+     "uncertain": 116
+    },
+    "E1 existential kamil": {
+     "pass": 0,
+     "fail": 148,
+     "uncertain": 116
+    },
+    "E2 universal taweel": {
+     "pass": 0,
+     "fail": 150,
+     "uncertain": 114
+    },
+    "E2 existential taweel": {
+     "pass": 0,
+     "fail": 150,
+     "uncertain": 114
+    },
+    "E2 universal kamil": {
+     "pass": 0,
+     "fail": 150,
+     "uncertain": 114
+    },
+    "E2 existential kamil": {
+     "pass": 0,
+     "fail": 150,
+     "uncertain": 114
+    }
+   },
+   "Ahmed02 بسيفك يعلو.txt": {
+    "bayts": 260,
+    "E0 universal taweel": {
+     "pass": 0,
+     "fail": 50,
+     "uncertain": 210
+    },
+    "E0 existential taweel": {
+     "pass": 59,
+     "fail": 50,
+     "uncertain": 151
+    },
+    "E0 universal kamil": {
+     "pass": 0,
+     "fail": 92,
+     "uncertain": 168
+    },
+    "E0 existential kamil": {
+     "pass": 0,
+     "fail": 92,
+     "uncertain": 168
+    },
+    "E1 universal taweel": {
+     "pass": 0,
+     "fail": 60,
+     "uncertain": 200
+    },
+    "E1 existential taweel": {
+     "pass": 71,
+     "fail": 60,
+     "uncertain": 129
+    },
+    "E1 universal kamil": {
+     "pass": 0,
+     "fail": 107,
+     "uncertain": 153
+    },
+    "E1 existential kamil": {
+     "pass": 0,
+     "fail": 107,
+     "uncertain": 153
+    },
+    "E2 universal taweel": {
+     "pass": 0,
+     "fail": 61,
+     "uncertain": 199
+    },
+    "E2 existential taweel": {
+     "pass": 74,
+     "fail": 61,
+     "uncertain": 125
+    },
+    "E2 universal kamil": {
+     "pass": 0,
+     "fail": 109,
+     "uncertain": 151
+    },
+    "E2 existential kamil": {
+     "pass": 0,
+     "fail": 109,
+     "uncertain": 151
+    }
+   },
+   "Ahmed03 كم في الفتح.txt": {
+    "bayts": 88,
+    "E0 universal taweel": {
+     "pass": 0,
+     "fail": 25,
+     "uncertain": 63
+    },
+    "E0 existential taweel": {
+     "pass": 0,
+     "fail": 25,
+     "uncertain": 63
+    },
+    "E0 universal kamil": {
+     "pass": 0,
+     "fail": 25,
+     "uncertain": 63
+    },
+    "E0 existential kamil": {
+     "pass": 0,
+     "fail": 25,
+     "uncertain": 63
+    },
+    "E1 universal taweel": {
+     "pass": 0,
+     "fail": 34,
+     "uncertain": 54
+    },
+    "E1 existential taweel": {
+     "pass": 0,
+     "fail": 34,
+     "uncertain": 54
+    },
+    "E1 universal kamil": {
+     "pass": 0,
+     "fail": 34,
+     "uncertain": 54
+    },
+    "E1 existential kamil": {
+     "pass": 0,
+     "fail": 34,
+     "uncertain": 54
+    },
+    "E2 universal taweel": {
+     "pass": 0,
+     "fail": 34,
+     "uncertain": 54
+    },
+    "E2 existential taweel": {
+     "pass": 0,
+     "fail": 34,
+     "uncertain": 54
+    },
+    "E2 universal kamil": {
+     "pass": 0,
+     "fail": 34,
+     "uncertain": 54
+    },
+    "E2 existential kamil": {
+     "pass": 0,
+     "fail": 34,
+     "uncertain": 54
+    }
+   }
+  },
+  "existential_uncertain_reasons": {
+   "kamil: search cut, no fitting reading found": 549,
+   "kamil: vocalization.conflicting_marks": 86,
+   "kamil: vocalization.no_analysis": 551,
+   "taweel: search cut, no fitting reading found": 482,
+   "taweel: vocalization.conflicting_marks": 86,
+   "taweel: vocalization.no_analysis": 551
+  },
+  "seconds": 39.8
+ },
+ "bare, paths 256, window 8": {
+  "provider": "camel_mle_calima_msa_r13",
+  "profile": {
+   "window_per_token": 8,
+   "retrieval_bound": 32,
+   "paths_per_half": 256,
+   "provider_profile": "camel_mle_calima_msa_r13",
+   "spelling_map": "spelling-map-v1"
+  },
+  "bare": true,
+  "files": {
+   "Ahmed 04 أنادي الرسم.txt": {
+    "bayts": 60,
+    "E0 universal taweel": {
+     "pass": 0,
+     "fail": 26,
+     "uncertain": 34
+    },
+    "E0 existential taweel": {
+     "pass": 0,
+     "fail": 26,
+     "uncertain": 34
+    },
+    "E0 universal kamil": {
+     "pass": 0,
+     "fail": 26,
+     "uncertain": 34
+    },
+    "E0 existential kamil": {
+     "pass": 0,
+     "fail": 26,
+     "uncertain": 34
+    },
+    "E1 universal taweel": {
+     "pass": 0,
+     "fail": 26,
+     "uncertain": 34
+    },
+    "E1 existential taweel": {
+     "pass": 0,
+     "fail": 26,
+     "uncertain": 34
+    },
+    "E1 universal kamil": {
+     "pass": 0,
+     "fail": 26,
+     "uncertain": 34
+    },
+    "E1 existential kamil": {
+     "pass": 0,
+     "fail": 26,
+     "uncertain": 34
+    },
+    "E2 universal taweel": {
+     "pass": 0,
+     "fail": 28,
+     "uncertain": 32
+    },
+    "E2 existential taweel": {
+     "pass": 0,
+     "fail": 28,
+     "uncertain": 32
+    },
+    "E2 universal kamil": {
+     "pass": 0,
+     "fail": 28,
+     "uncertain": 32
+    },
+    "E2 existential kamil": {
+     "pass": 0,
+     "fail": 28,
+     "uncertain": 32
+    }
+   },
+   "Ahmed 07 أعدت.txt": {
+    "bayts": 35,
+    "E0 universal taweel": {
+     "pass": 0,
+     "fail": 14,
+     "uncertain": 21
+    },
+    "E0 existential taweel": {
+     "pass": 0,
+     "fail": 14,
+     "uncertain": 21
+    },
+    "E0 universal kamil": {
+     "pass": 0,
+     "fail": 14,
+     "uncertain": 21
+    },
+    "E0 existential kamil": {
+     "pass": 0,
+     "fail": 14,
+     "uncertain": 21
+    },
+    "E1 universal taweel": {
+     "pass": 0,
+     "fail": 20,
+     "uncertain": 15
+    },
+    "E1 existential taweel": {
+     "pass": 0,
+     "fail": 20,
+     "uncertain": 15
+    },
+    "E1 universal kamil": {
+     "pass": 0,
+     "fail": 20,
+     "uncertain": 15
+    },
+    "E1 existential kamil": {
+     "pass": 0,
+     "fail": 20,
+     "uncertain": 15
+    },
+    "E2 universal taweel": {
+     "pass": 0,
+     "fail": 20,
+     "uncertain": 15
+    },
+    "E2 existential taweel": {
+     "pass": 0,
+     "fail": 20,
+     "uncertain": 15
+    },
+    "E2 universal kamil": {
+     "pass": 0,
+     "fail": 20,
+     "uncertain": 15
+    },
+    "E2 existential kamil": {
+     "pass": 0,
+     "fail": 20,
+     "uncertain": 15
+    }
+   },
+   "Ahmed01 همت الفلك.txt": {
+    "bayts": 264,
+    "E0 universal taweel": {
+     "pass": 0,
+     "fail": 138,
+     "uncertain": 126
+    },
+    "E0 existential taweel": {
+     "pass": 0,
+     "fail": 138,
+     "uncertain": 126
+    },
+    "E0 universal kamil": {
+     "pass": 0,
+     "fail": 138,
+     "uncertain": 126
+    },
+    "E0 existential kamil": {
+     "pass": 0,
+     "fail": 138,
+     "uncertain": 126
+    },
+    "E1 universal taweel": {
+     "pass": 0,
+     "fail": 158,
+     "uncertain": 106
+    },
+    "E1 existential taweel": {
+     "pass": 0,
+     "fail": 158,
+     "uncertain": 106
+    },
+    "E1 universal kamil": {
+     "pass": 0,
+     "fail": 158,
+     "uncertain": 106
+    },
+    "E1 existential kamil": {
+     "pass": 0,
+     "fail": 158,
+     "uncertain": 106
+    },
+    "E2 universal taweel": {
+     "pass": 0,
+     "fail": 162,
+     "uncertain": 102
+    },
+    "E2 existential taweel": {
+     "pass": 0,
+     "fail": 162,
+     "uncertain": 102
+    },
+    "E2 universal kamil": {
+     "pass": 0,
+     "fail": 162,
+     "uncertain": 102
+    },
+    "E2 existential kamil": {
+     "pass": 0,
+     "fail": 162,
+     "uncertain": 102
+    }
+   },
+   "Ahmed02 بسيفك يعلو.txt": {
+    "bayts": 260,
+    "E0 universal taweel": {
+     "pass": 0,
+     "fail": 67,
+     "uncertain": 193
+    },
+    "E0 existential taweel": {
+     "pass": 68,
+     "fail": 67,
+     "uncertain": 125
+    },
+    "E0 universal kamil": {
+     "pass": 0,
+     "fail": 120,
+     "uncertain": 140
+    },
+    "E0 existential kamil": {
+     "pass": 0,
+     "fail": 120,
+     "uncertain": 140
+    },
+    "E1 universal taweel": {
+     "pass": 0,
+     "fail": 80,
+     "uncertain": 180
+    },
+    "E1 existential taweel": {
+     "pass": 84,
+     "fail": 80,
+     "uncertain": 96
+    },
+    "E1 universal kamil": {
+     "pass": 0,
+     "fail": 146,
+     "uncertain": 114
+    },
+    "E1 existential kamil": {
+     "pass": 0,
+     "fail": 146,
+     "uncertain": 114
+    },
+    "E2 universal taweel": {
+     "pass": 0,
+     "fail": 82,
+     "uncertain": 178
+    },
+    "E2 existential taweel": {
+     "pass": 88,
+     "fail": 82,
+     "uncertain": 90
+    },
+    "E2 universal kamil": {
+     "pass": 0,
+     "fail": 151,
+     "uncertain": 109
+    },
+    "E2 existential kamil": {
+     "pass": 0,
+     "fail": 151,
+     "uncertain": 109
+    }
+   },
+   "Ahmed03 كم في الفتح.txt": {
+    "bayts": 88,
+    "E0 universal taweel": {
+     "pass": 0,
+     "fail": 37,
+     "uncertain": 51
+    },
+    "E0 existential taweel": {
+     "pass": 0,
+     "fail": 37,
+     "uncertain": 51
+    },
+    "E0 universal kamil": {
+     "pass": 0,
+     "fail": 37,
+     "uncertain": 51
+    },
+    "E0 existential kamil": {
+     "pass": 0,
+     "fail": 37,
+     "uncertain": 51
+    },
+    "E1 universal taweel": {
+     "pass": 0,
+     "fail": 51,
+     "uncertain": 37
+    },
+    "E1 existential taweel": {
+     "pass": 0,
+     "fail": 51,
+     "uncertain": 37
+    },
+    "E1 universal kamil": {
+     "pass": 0,
+     "fail": 51,
+     "uncertain": 37
+    },
+    "E1 existential kamil": {
+     "pass": 0,
+     "fail": 51,
+     "uncertain": 37
+    },
+    "E2 universal taweel": {
+     "pass": 0,
+     "fail": 51,
+     "uncertain": 37
+    },
+    "E2 existential taweel": {
+     "pass": 0,
+     "fail": 51,
+     "uncertain": 37
+    },
+    "E2 universal kamil": {
+     "pass": 0,
+     "fail": 51,
+     "uncertain": 37
+    },
+    "E2 existential kamil": {
+     "pass": 0,
+     "fail": 51,
+     "uncertain": 37
+    }
+   }
+  },
+  "existential_uncertain_reasons": {
+   "kamil: search cut, no fitting reading found": 336,
+   "kamil: vocalization.conflicting_marks": 86,
+   "kamil: vocalization.no_analysis": 551,
+   "taweel: search cut, no fitting reading found": 284,
+   "taweel: vocalization.conflicting_marks": 86,
+   "taweel: vocalization.no_analysis": 551
+  },
+  "seconds": 68.6
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "provider": "camel_mle_calima_msa_r13",
+ "profile": {
+  "window_per_token": 4,
+  "retrieval_bound": 32,
+  "paths_per_half": 16,
+  "provider_profile": "camel_mle_calima_msa_r13",
+  "spelling_map": "spelling-map-v1"
+ },
+ "words": {
+  "conflicting_marks": 370,
+  "fully_marked": 905,
+  "no_analysis": 292,
+  "provider_agrees": 5174
+ },
+ "problem_words_by_unmarked_letters": {
+  "conflicting_marks: 1 unmarked": 242,
+  "conflicting_marks: 2 unmarked": 85,
+  "conflicting_marks: 3+ unmarked": 43,
+  "no_analysis: 1 unmarked": 193,
+  "no_analysis: 2 unmarked": 73,
+  "no_analysis: 3+ unmarked": 26
+ },
+ "conflicting_marks_closest_analysis": {
+  "closest analysis differs at: final": 95,
+  "closest analysis differs at: final and internal": 25,
+  "closest analysis differs at: internal": 222,
+  "letters differ in every analysis": 28
+ },
+ "conflicting_marks_disagreement_kinds": {
+  "final shadda": 4,
+  "final tanwin": 32,
+  "final vowel": 84,
+  "internal shadda": 19,
+  "internal vowel": 296
+ },
+ "halves": {
+  "no problem word": 869,
+  "worst problem word: 1 unmarked": 334,
+  "worst problem word: 2 unmarked": 143,
+  "worst problem word: 3+ unmarked": 68
+ },
+ "seconds": 8.0
+}
