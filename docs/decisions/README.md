@@ -38,5 +38,6 @@ A decision is never edited away. To change one, write a new record and set the o
 | [D-0030](D-0030-private-rater-roster.md) | Keep the rater roster in a private file that the evaluation protocol names | accepted |
 | [D-0031](D-0031-expert-truth-details.md) | Fill four gaps in the expert-truth rules as `evaluate score` applies them | accepted (DRAFT) |
 | [D-0032](D-0032-subject-generator-license.md) | Use the instruction checkpoint Qwen/Qwen3-1.7B as the local subject generator under its Apache-2.0 license | accepted |
+| [D-0033](D-0033-poem-sources.md) | Take the calibration and qualification poems from Arabic Wikisource, checked against scanned editions, and keep AlDiwan-derived text out | proposed (H-004) |
 
 Decisions recorded before this folder existed live in the research plan and the improved design: the study's arms, gates, freeze points and statistics. Those documents give their reasons, and this folder does not repeat them.
