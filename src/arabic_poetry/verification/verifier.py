@@ -1,0 +1,91 @@
+"""The formal verifier for one candidate (03 §2): boundaries, readings, patterns, meter and rawī, with the
+evidence a verification report records. Eligibility: yes when every enabled gate passes, maybe when none fails
+and one is uncertain, no otherwise (02 §6)."""
+from __future__ import annotations
+
+import time
+
+from . import meter as M
+from .rawi import check_rawi, rawi_of
+from .readings import HalfEvidence, Profile, Provider, half_patterns, propose_readings, segment, strip_marks
+
+SPLIT_CUES = {"\u0640", "-", "\u2010", "\u2011", "\u2012", "\u2013", "\u2014", "\u200d"}
+
+
+def _ms(t0: float) -> int:
+    return int((time.perf_counter() - t0) * 1000)
+
+
+def boundary(sadr: str, ajuz: str, provider: Provider, profile: Profile) -> str | None:
+    """03 §3: a marked split is unsupported (fail); an unmarked split the provider can join is uncertain."""
+    for half in (sadr, ajuz):
+        h = half.strip(" ")
+        if h and (h[0] in SPLIT_CUES or h[-1] in SPLIT_CUES):
+            return "meter.tadwir_unsupported"
+    s_words, a_words = segment(sadr), segment(ajuz)
+    if s_words and a_words:
+        last, first = strip_marks(s_words[-1][0]), strip_marks(a_words[0][0])
+        got = provider.analyses([last, first, last + first], profile.retrieval_bound)
+        if not got[0] and not got[1] and got[2]:
+            return "meter.boundary_uncertain"
+    return None
+
+
+def verify(bayts: list[tuple[str, str]], meter: str, rawi: str, provider: Provider, profile: Profile,
+           grammar: M.Grammar | None = None) -> dict:
+    """bayts: the parser's canonical (ṣadr, ʿajuz) pairs. Returns meter and rawī outcomes, eligibility and the
+    per-bayt evidence (schema verification-report, `bayts` and the checks)."""
+    g = grammar or M.load()
+    t0 = time.perf_counter()
+    halves, evidence, bounds = [], [], []
+    for sadr, ajuz in bayts:
+        bounds.append(boundary(sadr, ajuz, provider, profile))
+        s = half_patterns(sadr, propose_readings(sadr, provider, profile), "sadr", profile)
+        a = half_patterns(ajuz, propose_readings(ajuz, provider, profile), "ajuz", profile)
+        halves.append((s, a))
+    t_readings = _ms(t0)
+    t1 = time.perf_counter()
+    if "meter.tadwir_unsupported" in bounds:
+        meter_result = M.CheckResult(M.FAIL, "meter.tadwir_unsupported")
+    elif "meter.boundary_uncertain" in bounds:
+        meter_result = M.CheckResult(M.UNCERTAIN, "meter.boundary_uncertain")
+    elif any(h.reasons and not h.patterns for pair in halves for h in pair):
+        reason = sorted({r for pair in halves for h in pair for r in h.reasons})[0]
+        meter_result = M.CheckResult(M.UNCERTAIN, reason)
+    else:
+        meter_result = M.check_meter(g, meter, halves)
+    t_meter = _ms(t1)
+    t2 = time.perf_counter()
+    endings = [[rawi_of(e) for e in a.endings] for _, a in halves]
+    rawi_outcome, rawi_reasons = check_rawi(rawi, endings)
+    t_rawi = _ms(t2)
+    for i, ((s, a), found) in enumerate(zip(halves, endings)):
+        alone = M.check_meter(g, meter, [(s, a)]) if s.patterns and a.patterns else M.CheckResult(M.UNCERTAIN, None)
+        matches = []
+        for sp in s.patterns:
+            for ap in a.patterns:
+                fams = M.bayt_families(g, meter, sp, ap, i == 0)
+                if fams:
+                    plain = M.bayt_families(g, meter, sp, ap, False)
+                    sf, af = M.feet_of(g, meter, sp, "sadr", i == 0), M.feet_of(g, meter, ap, "ajuz")
+                    matches.append({"sadr_pattern": sp, "ajuz_pattern": ap, "families": sorted(fams),
+                                    "tasri": fams != plain, "sadr_feet": sf[0][0], "ajuz_feet": af[0][0]})
+        evidence.append({"bayt_index": i, "boundary_kind": "tadwir" if bounds[i] == "meter.tadwir_unsupported" else "unknown",
+                         "sadr": _half(s), "ajuz": _half(a), "matches": matches, "meter_outcome": alone.outcome,
+                         "rawi_candidates": [{"letter": r.letter, "suffix": r.suffix, "rule_id": r.rule}
+                                             for r in found if r.letter],
+                         "rawi_outcome": check_rawi(rawi, [found])[0],
+                         "reasons": sorted(set(s.reasons + a.reasons + ([bounds[i]] if bounds[i] else []) +
+                                               ([alone.reason] if alone.reason else [])))})
+    outcomes = (meter_result.outcome, rawi_outcome)
+    eligible = "yes" if all(o == "pass" for o in outcomes) else ("no" if "fail" in outcomes else "maybe")
+    return {"meter": {"outcome": meter_result.outcome, "reasons": [meter_result.reason] if meter_result.reason else []},
+            "rawi": {"outcome": rawi_outcome, "reasons": rawi_reasons}, "eligible": eligible,
+            "families_reachable": list(meter_result.families), "bayts": evidence,
+            "elapsed_ms": {"readings": t_readings, "meter": t_meter, "rawi": t_rawi}}
+
+
+def _half(h: HalfEvidence) -> dict:
+    return {"text": h.text, "coverage_complete": h.coverage_complete,
+            "patterns": [{"pattern": p, "reading": h.evidence[p][0], "prosodic_writing": h.evidence[p][1],
+                          "rank": h.evidence[p][2]} for p in h.patterns if p in h.evidence]}

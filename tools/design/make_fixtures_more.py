@@ -43,12 +43,12 @@ def half(segs):
 ahmed_sadr = [
     {"reading": "بِسَيْفِكَ", "prosodic": "بِسَيْفِكَ", "pattern": "11011", "rules": []},
     {"reading": "يَعْلُو الْحَقُّ", "prosodic": "يَعْلُلْحَقْقُ", "pattern": "1010101", "rules": ["PW03", "PW05", "PW01"]},
-    {"reading": "وَالْحَقُّ", "prosodic": "وَلْحَقْقُ", "pattern": "10101", "rules": ["PW03", "PW04", "PW01"]},
+    {"reading": "وَالْحَقُّ", "prosodic": "وَلْحَقْقُ", "pattern": "10101", "rules": ["PW03", "PW01"]},   # PW04 removed 23 Dec 2026 (P-0028): the lām already carries its sukūn
     {"reading": "أَغْلَبُ", "prosodic": "أَغْلَبُو", "pattern": "10110", "rules": ["PW09"]},
 ]
 ahmed_ajuz = [
     {"reading": "وَيُنْصَرُ", "prosodic": "وَيُنْصَرُ", "pattern": "11011", "rules": []},
-    {"reading": "دِينُ اللَّهِ", "prosodic": "دِينُلْلَاهِ", "pattern": "1010101", "rules": ["PW03", "PW07", "PW01"]},
+    {"reading": "دِينُ اللَّهِ", "prosodic": "دِينُلْلَاهِ", "pattern": "1010101", "rules": ["PW03", "PW04", "PW07", "PW01"]},   # PW04 added 23 Dec 2026 (P-0028): the article's lām is dropped
     {"reading": "أَيَّانَ", "prosodic": "أَيْيَانَ", "pattern": "10101", "rules": ["PW01"]},
     {"reading": "تَضْرِبُ", "prosodic": "تَضْرِبُو", "pattern": "10110", "rules": ["PW09"]},
 ]
@@ -85,7 +85,10 @@ for eid, src, meter, d, s, a, exp_out in [
                      "feet": ({"sadr": entries[0]["sadr_feet"][0], "ajuz": entries[0]["ajuz_feet"][0]} if entries else None),
                      "reason": None if entries else "meter.no_allowed_pattern"},
     })
-dump("scansion_examples.json", {"note": NOTE + " Inputs are full readings (the stage after the reading provider). Prosodic writing rule IDs refer to 03-verifier.md §4 and are DRAFT pending prosodist sign-off. 1 = mutaḥarrik, 0 = sākin.",
+TYPED = ("The readings, their prosodic writing, patterns and rule lists were typed by hand from 03 §4 (the meter verdicts, families and feet are computed);"
+         " the real code reproduces every one of them. A rule list names, in the order applied, the rules that changed the reading's text."
+         " Corrected 23 Dec 2026 (P-0028): two rule lists did not follow that convention.")
+dump("scansion_examples.json", {"note": TYPED + " Inputs are full readings (the stage after the reading provider). Prosodic writing rule IDs refer to 03-verifier.md §4 and are DRAFT pending prosodist sign-off. 1 = mutaḥarrik, 0 = sākin.",
                                  "examples": examples})
 
 # 11 rawi (draft) ------------------------------------------------------------------
@@ -101,7 +104,7 @@ rawi = [
     {"id": "pronoun_hah_after_sukun", "ending": "مِنْهُ", "source": "synthetic", "expected": {"rawi": None, "outcome": "uncertain", "reason": "rawi.ambiguous_suffix", "rule": "RW08"}},
     {"id": "ta_marbuta_final", "ending": "رَحْمَةْ", "source": "synthetic", "expected": {"rawi": None, "outcome": "uncertain", "reason": "rawi.unresolved", "rule": "RW09", "note": "out of pilot scope"}},
 ]
-dump("rawi_cases.draft.json", {"note": "DRAFT pending prosodist sign-off. Grades the rawī as a letter only; other rhyme defects are recorded separately. Shawqi-derived endings are internal rule-author examples.",
+dump("rawi_cases.draft.json", {"note": "DRAFT pending prosodist sign-off. Grades the rawī as a letter only; other rhyme defects are recorded separately. Shawqi-derived endings are internal rule-author examples. The expected answers were typed by hand from 03 §9 (P-0028); rawi, suffix, rule, outcome and reason are binding, while lengthening, confirm and note are commentary.",
                                "cases": rawi})
 
 if HAVE_CORPUS:  # needs the local Shawqi files, which stay out of Git

@@ -47,6 +47,7 @@ Status:
 | P-0025 | The Shawqi adapter derived every poem ID from `shawqi-local`, whatever the source | guarded | slice 2's end-to-end CLI test |
 | P-0026 | 04 §3 and 08 §2 gave a digest mismatch in `data prepare` different exit codes | guarded | Claude (reading 08 §2 while wiring the command) |
 | P-0027 | A half trimmed at both ends got one repair row whose spans covered the whole half | guarded | slice 2's prepare test |
+| P-0028 | Two fixtures said their values were computed, but the scansion segments and rawī answers were typed by hand, and two rule lists broke their own convention | guarded | building the prosodic writer (slice 3) |
 
 ## P-0001: A digest in the design package was typed by hand, not computed
 
@@ -485,3 +486,19 @@ Correction, 23 December 2026, 07:20: the first fix had a Windows fallback that k
 **Push through.** `canonical_half` records each end separately. The text test now checks exact spans, counted from the code points of the test string (18 code points; spaces at 0, 1, 6, 7, 8 and 17).
 
 **Never again.** `tests/data/test_text.py` (`test_canonical_trims_collapses_and_records_repairs`) and `tests/data/test_prepare.py` (`test_poems_repairs_and_reconciliation`), run by `check:unit-tests`. With the single-row trim put back, both fail (replayed 23 Dec).
+
+## P-0028: Two fixtures said their values were computed, but the scansion segments and rawī answers were typed by hand, and two rule lists broke their own convention
+
+- Status: guarded
+- Found: 23 December 2026, during slice 3 (between 08:37 and 08:51; the exact minute was not read), by Claude, building the prosodic writer
+- Area: `tools/design/make_fixtures_more.py`, `docs/design/fixtures/scansion_examples.json`, `docs/design/fixtures/rawi_cases.draft.json`, `docs/design/03-verifier.md` §4
+
+**Identify.** `scansion_examples.json` opened with "Expected values were computed by a throwaway reference implementation". Only the verdicts, families and feet were computed. The readings, their prosodic writing, the patterns and the rule lists were typed into the generator by hand, and so were all the answers in `rawi_cases.draft.json`. The new prosodic writer reproduced all 13 typed segments' writing and patterns exactly, but two rule lists differed: `وَالْحَقُّ` listed PW04 although its lām already carries the sukūn and nothing changes, while `دِينُ اللَّهِ` omitted PW04 although the article's lām is dropped there.
+
+**Diagnose.** The design package had no prosodic writer, so these values could only be typed, and the note did not say so. Nothing defined what a rule list should contain, so two hand-written lists followed two conventions. The same class as P-0001 and P-0025: values typed where they look computed. `check:fixtures-reproduce` cannot see it, because it only compares the fixtures with their generator.
+
+**Design.** Define the convention in 03 §4: a rule list names, in the order applied, the rules that changed the reading's text. Correct the two lists in the generator with dated comments, say in both notes which values were typed, and let the real code reproduce every typed value. Rejected: comparing rule lists as subsets (it would hide the inconsistency instead of settling it), and dropping the rule lists (they are evidence the prosodist reviews).
+
+**Push through.** The generator is corrected and both fixtures regenerated; only those two files changed, and the manifest is refreshed. All 13 segments, the 20 rule examples from 03 §4's table and all 10 rawī cases pass. Where else typed expectations live, from a read of the generators on 23 Dec: `attempt_inclusion_cases.json` (descriptive), `subject_review_cases.json` (two counts against a fixed rule), the negative cases of `canonical_json.json`, and `reliability_suite.json` (codes from 08 §3). Each is checked by its slice 1 or 2 tests.
+
+**Never again.** `tests/verification/test_prosody.py` (`test_fixture_segments`: writing, pattern and rule list of every segment) and `tests/verification/test_rawi.py` (every binding field of every rawī case), run by `check:unit-tests`. With the old rule list for `وَالْحَقُّ` restored in the fixture, the first fails (replayed 23 Dec).

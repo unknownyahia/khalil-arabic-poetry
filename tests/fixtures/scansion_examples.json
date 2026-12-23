@@ -1,5 +1,5 @@
 {
- "note": "Expected values were computed by a throwaway reference implementation and must be reproduced exactly by the real code. Inputs are full readings (the stage after the reading provider). Prosodic writing rule IDs refer to 03-verifier.md §4 and are DRAFT pending prosodist sign-off. 1 = mutaḥarrik, 0 = sākin.",
+ "note": "The readings, their prosodic writing, patterns and rule lists were typed by hand from 03 §4 (the meter verdicts, families and feet are computed); the real code reproduces every one of them. A rule list names, in the order applied, the rules that changed the reading's text. Corrected 23 Dec 2026 (P-0028): two rule lists did not follow that convention. Inputs are full readings (the stage after the reading provider). Prosodic writing rule IDs refer to 03-verifier.md §4 and are DRAFT pending prosodist sign-off. 1 = mutaḥarrik, 0 = sākin.",
  "examples": [
   {
    "id": "ahmed02-bayt1",
@@ -29,7 +29,6 @@
       "pattern": "10101",
       "rules": [
        "PW03",
-       "PW04",
        "PW01"
       ]
      },
@@ -58,6 +57,7 @@
       "pattern": "1010101",
       "rules": [
        "PW03",
+       "PW04",
        "PW07",
        "PW01"
       ]
@@ -233,7 +233,6 @@
       "pattern": "10101",
       "rules": [
        "PW03",
-       "PW04",
        "PW01"
       ]
      },
@@ -262,6 +261,7 @@
       "pattern": "1010101",
       "rules": [
        "PW03",
+       "PW04",
        "PW07",
        "PW01"
       ]

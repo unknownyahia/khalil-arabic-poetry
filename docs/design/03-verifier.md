@@ -33,7 +33,7 @@ The initial ruleset has `supports_tadwir: false`. The ` || ` delimiter is treate
 
 ## 4. Prosodic writing (DRAFT)
 
-Patterns use `1` for a mutaḥarrik letter and `0` for a sākin letter in prosodic writing (الكتابة العروضية).
+Patterns use `1` for a mutaḥarrik letter and `0` for a sākin letter in prosodic writing (الكتابة العروضية). A rule trace lists, in the order applied, the rules that changed the reading's text (a letter or a mark added, dropped or replaced); a rule that only classifies a letter, such as PW10 for a long vowel already written, is not listed (P-0028).
 
 | ID | Rule | Example (reading → prosodic writing) |
 | --- | --- | --- |
