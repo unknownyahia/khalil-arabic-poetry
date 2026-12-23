@@ -1,0 +1,70 @@
+"""Append a time-stamped line to the history or the estimates, with the time read from the clock (P-0024).
+
+    python tools/stamp.py history  "- 09:58–{now} Slice 4e: ..."
+    python tools/stamp.py estimate "| 23 Dec | Slice 5a ... | 35 minutes (Claude, written at {now}): ... | pending | — | — |"
+    python tools/stamp.py actual   "Slice 5a" "<actual cell>" "<ratio cell>" "<lesson cell>"   # {now} and {minutes} filled in
+
+`{now}` becomes the Qatar clock's HH:MM at the moment of writing. Any other HH:MM in the line must not be later than
+that: a typed time is caught while it is still in the future, which is the only moment it can be caught.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import re
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+FILES = {"history": REPO / "docs" / "history" / "HISTORY.md", "estimate": REPO / "docs" / "measurements" / "estimates.md"}
+
+
+def now() -> dt.datetime:
+    return dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).replace(tzinfo=None, second=0, microsecond=0)
+
+
+def fill(text: str, clock: dt.datetime) -> str:
+    out = text.replace("{now}", f"{clock:%H:%M}")
+    late = [t for t in re.findall(r"\b(\d{2}):(\d{2})\b", out) if (int(t[0]), int(t[1])) > (clock.hour, clock.minute)]
+    if late:
+        raise SystemExit(f"refused: {', '.join(':'.join(t) for t in late)} is later than the clock ({clock:%H:%M}); "
+                         "write {now} instead of typing the time")
+    return out
+
+
+def append(path: Path, line: str) -> None:
+    path.write_text(path.read_text(encoding="utf-8").rstrip("\n") + "\n" + line + "\n", encoding="utf-8", newline="\n")
+
+
+def actual(what: str, cells: list[str], clock: dt.datetime) -> str:
+    """Fill the pending actual of the estimate row whose What starts with `what`. {minutes} is the time since the
+    row's own `written at HH:MM`."""
+    path = FILES["estimate"]
+    lines = path.read_text(encoding="utf-8").splitlines()
+    hits = [i for i, ln in enumerate(lines) if ln.startswith(f"| {clock:%d %b} | {what}") and ln.endswith("| pending | — | — |")]
+    if len(hits) != 1:
+        raise SystemExit(f"refused: {len(hits)} pending rows start with {what!r}")
+    i = hits[0]
+    start = re.search(r"written at (\d{2}):(\d{2})", lines[i])
+    minutes = clock.hour * 60 + clock.minute - (int(start[1]) * 60 + int(start[2])) if start else None
+    filled = [fill(c.replace("{minutes}", str(minutes)), clock) for c in cells]
+    lines[i] = lines[i][: -len("| pending | — | — |")] + "| " + " | ".join(filled) + " |"
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    return lines[i]
+
+
+def main(argv: list[str]) -> int:
+    clock = now()
+    if len(argv) == 2 and argv[0] in ("history", "estimate"):
+        line = fill(argv[1], clock)
+        append(FILES[argv[0]], line)
+        print(line)
+        return 0
+    if len(argv) == 5 and argv[0] == "actual":
+        print(actual(argv[1], argv[2:], clock))
+        return 0
+    print(__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

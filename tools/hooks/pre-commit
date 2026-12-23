@@ -1,0 +1,11 @@
+#!/bin/sh
+# Refuse a commit while `tools/check.py` fails (P-0035). Enable once per clone:
+#     git config core.hooksPath tools/hooks
+# The checks read the working tree, so stage everything you mean to commit first. Bypass only to record a known
+# failure on purpose, with `git commit --no-verify`, and say why in the message.
+PY=$(command -v python3 || command -v python)
+OUT=$("$PY" tools/check.py 2>&1)
+STATUS=$?
+printf '%s\n' "$OUT" | grep -v '^  pass' >&2
+[ "$STATUS" -eq 0 ] || echo "pre-commit: tools/check.py failed (exit $STATUS); the commit is refused (P-0035)" >&2
+exit "$STATUS"

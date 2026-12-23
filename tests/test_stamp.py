@@ -1,0 +1,33 @@
+"""tools/stamp.py writes times from the clock and refuses a typed time that is later than the clock (P-0024)."""
+import datetime as dt
+import importlib.util
+from pathlib import Path
+
+import pytest
+
+spec = importlib.util.spec_from_file_location("stamp", Path(__file__).resolve().parents[1] / "tools" / "stamp.py")
+stamp = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(stamp)
+CLOCK = dt.datetime(2026, 12, 23, 10, 36)
+
+
+def test_now_is_filled_from_the_clock():
+    assert stamp.fill("- 09:58–{now} Slice 4e", CLOCK) == "- 09:58–10:36 Slice 4e"
+
+
+def test_a_typed_time_later_than_the_clock_is_refused():
+    """The recurrence of 23 Dec, 10:36, replayed: the estimate row said `written at 10:38` at 10:36 by the clock."""
+    row = "| 23 Dec | Slice 5a | 35 minutes (Claude, written at 10:38): about 700 lines | pending | — | — |"
+    with pytest.raises(SystemExit, match="10:38 is later than the clock"):
+        stamp.fill(row, CLOCK)
+    assert "written at 10:36" in stamp.fill(row.replace("10:38", "{now}"), CLOCK)
+
+
+def test_actual_fills_the_pending_row(tmp_path, monkeypatch):
+    est = tmp_path / "estimates.md"
+    est.write_text("| 23 Dec | Slice 5a: training | 35 minutes (Claude, written at 10:00) | pending | — | — |\n", encoding="utf-8")
+    monkeypatch.setitem(stamp.FILES, "estimate", est)
+    row = stamp.actual("Slice 5a", ["{minutes} minutes (10:00 to {now})", "x", "lesson"], CLOCK)
+    assert row.endswith("| 36 minutes (10:00 to 10:36) | x | lesson |")
+    with pytest.raises(SystemExit):
+        stamp.actual("Slice 5a", ["a", "b", "c"], CLOCK)                    # no pending row is left

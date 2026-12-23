@@ -54,6 +54,7 @@ Status:
 | P-0032 | The selectors read scores that the assessment step did not always write, and crashed on the gap instead of completing the row as `selector_input_failure` | guarded | slice 4e's `verify` and `select` test, 23 Dec |
 | P-0033 | Command tests wrote their runs into the working copy's `store/`, because the CPU test profile named it as the store root | guarded | Claude, listing `store/` while writing the review commands, 23 Dec |
 | P-0034 | The ranker test emulated the Hugging Face cache offline, which huggingface_hub 2.8.0 here accepts and Kaggle's 1.33.0 refuses; it was pushed without running in the pinned environment | guarded | CI's notebook job for `3473f51`, 23 Dec |
+| P-0035 | A commit went through with `check:problem-log` failing, because the command piped the checks' output into `grep` and `tail`, whose exit status hid the failure | guarded | Claude, reading the output after the commit, 23 Dec |
 
 ## P-0001: A digest in the design package was typed by hand, not computed
 
@@ -447,6 +448,8 @@ Correction, 23 December 2026, 07:20: the first fix had a Windows fallback that k
 
 **Recurrence, 23 December 2026, 08:32.** Claude wrote slice 2's end time into the history as 08:33 before the work had ended, at 08:32 by the clock. `check:times-not-in-future` failed on that run; the only change before the next run, which passed, was replacing that time with a clock reading. A replay with a future end time fails the check in the same way. Cause: the end time was written ahead of the event, so rule 15 alone did not stop it. Design: an end time is written by the same command that reads the clock (for example `$(date)` substituted into the line), never typed beforehand. Rule 15 in `CLAUDE.md` now says so.
 
+**Recurrence, 23 December 2026, 10:36.** Claude wrote slice 5a's estimate as "written at 10:38" in the same command whose clock reading, printed just before, said 10:36. The first recurrence's design was followed for history lines (the time substituted by the command) but not for the estimate, where the time was typed; and `check:times-not-in-future` never read the estimates' "written at" times, so nothing would have caught it. Corrected from the clock before any commit. Design: `tools/stamp.py` appends history lines and estimate rows and fills in their actuals, putting the clock's time wherever the text says `{now}` and refusing any other time later than the clock at the moment of writing, the only moment a typed time can be caught. The check now also reads every "written at" time in the estimates. Replayed: the typed row is refused by `tools/stamp.py` (`tests/test_stamp.py`), and the check fails with a future "written at" time put back into the estimates.
+
 ## P-0025: The Shawqi adapter derived every poem ID from `shawqi-local`, whatever the source
 
 - Status: guarded
@@ -606,3 +609,19 @@ Correction, 23 December 2026, 07:20: the first fix had a Windows fallback that k
 **Push through.** The test and `check.py --notebook` pass in that local copy (torch 2.11.0+cpu, transformers 5.20.2, peft 0.21.2, huggingface_hub 1.33.0). CI's result for the fix is the confirmation.
 
 **Never again.** The test now runs on the local-folder path in CI's notebook job with Kaggle's pins; `tests/test_runtime.py::test_fetch_uses_a_pinned_local_folder_and_still_checks_digests` checks that the folder is used without a download and that a changed file is still refused. Both run under `check:unit-tests` (P-0034).
+
+## P-0035: A commit went through with `check:problem-log` failing, because the command piped the checks' output into `grep` and `tail`, whose exit status hid the failure
+
+- Status: guarded
+- Found: 23 December 2026, 10:38 (the clock read in the command before), by Claude, reading the command's output after the commit had been made; it was not pushed
+- Area: Claude's commit commands, `tools/hooks/pre-commit`
+
+**Identify.** The output said `1 check(s) failed` (`problem-log`: the P-0024 recurrence note named `stamp.py` where the check expects the path `tools/stamp.py`), and the next command in the chain, `git commit`, ran anyway.
+
+**Diagnose.** The command was `python3 tools/check.py | grep ... | tail -2 && git commit ...`. A pipeline's status is its last command's, so `tail` returned 0 and `&&` let the commit through. Every earlier commit today was gated the same way; they passed only because the checks did. The class: a gate that reads a status which a later command has replaced.
+
+**Design.** A versioned pre-commit hook, `tools/hooks/pre-commit`, runs `tools/check.py` and refuses the commit when it fails (about 30 seconds, measured 23 Dec). It is enabled with `git config core.hooksPath tools/hooks` in Claude's working copy, and `CLAUDE.md` asks every clone to enable it. Commands that gate on the checks also run with `set -o pipefail`. Rejected: relying on CI alone (a failing commit would already be on `main` before CI says so).
+
+**Push through.** The path in the note was corrected and the commit amended before any push. Replayed with the hook enabled: with the wrong path put back, `git commit` was refused; with the fix, it went through.
+
+**Never again.** `tools/hooks/pre-commit` refuses any commit while the checks fail (P-0035), and CI runs the same checks on every push.

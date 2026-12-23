@@ -167,7 +167,8 @@ def problem_log():
             errors.append(f"{pid} has no valid status")
             continue
         if status.group(1) in ("fixed", "guarded"):
-            guards = re.findall(r"`(check:[\w-]+|[\w./-]+\.(?:py|md|ipynb|yaml|yml|json|txt))`", e.split("**Never again.**", 1)[-1])
+            guards = re.findall(r"`(check:[\w-]+|[\w./-]+\.(?:py|md|ipynb|yaml|yml|json|txt)|tools/hooks/[\w-]+)`",
+                                e.split("**Never again.**", 1)[-1])
             if not guards:
                 errors.append(f"{pid} is {status.group(1)} but names no guard")
             for g in guards:
@@ -267,7 +268,7 @@ def no_ignored_sources():
     return not hidden, "none hidden" if not hidden else f"ignored by .gitignore: {hidden[:8]}"
 
 
-@check("unit-tests", guards=["P-0022", "P-0023", "P-0025", "P-0026", "P-0027", "P-0028", "P-0029", "P-0031", "P-0032", "P-0033", "P-0034"])
+@check("unit-tests", guards=["P-0022", "P-0023", "P-0025", "P-0026", "P-0027", "P-0028", "P-0029", "P-0031", "P-0032", "P-0033", "P-0034", "P-0024"])
 def unit_tests():
     """The package's tests (python -m pytest): contracts, generation, evaluation, states and CLI."""
     try:
@@ -281,7 +282,8 @@ def unit_tests():
 
 @check("times-not-in-future", guards=["P-0024"])
 def times_not_in_future():
-    """Times in the history and in the problem log's 'Found' lines are not later than now (Qatar time, UTC+3).
+    """Times in the history, the problem log's 'Found' lines and the estimates' 'written at' times are not later
+    than now (Qatar time, UTC+3).
     This catches a typed time only while it is still in the future; CLAUDE.md rule 15 covers the rest."""
     import datetime as dt
     now = dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).replace(tzinfo=None)
@@ -309,6 +311,14 @@ def times_not_in_future():
                 stamp(*day, hhmm, "HISTORY.md")
     for found in re.finditer(r"^- Found: (\d{1,2}) (\w+) (\d{4}), (\d{2}:\d{2})", (REPO / "docs" / "problems" / "PROBLEMS.md").read_text(encoding="utf-8"), re.M):
         stamp(*found.groups(), "PROBLEMS.md")
+    short = {m[:3]: m for m in months}                    # estimates rows start "| 23 Dec |" (P-0024, 10:36)
+    for row in (REPO / "docs" / "measurements" / "estimates.md").read_text(encoding="utf-8").splitlines():
+        date = re.match(r"^\| (\d{1,2}) (\w{3}) \|", row)
+        if date and date[2] in short:
+            month = months[short[date[2]]]                # rows carry no year: the latest year not after today
+            year = now.year if (month, int(date[1])) <= (now.month, now.day) else now.year - 1
+            for hhmm in re.findall(r"written at (\d{2}:\d{2})", row):
+                stamp(date[1], short[date[2]], str(year), hhmm, "estimates.md")
     return not late, f"{seen} times, none after {now:%d %b %H:%M}" if not late else f"in the future: {late}"
 
 
