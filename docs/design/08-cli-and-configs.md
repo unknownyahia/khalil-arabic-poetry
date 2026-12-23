@@ -117,6 +117,8 @@ license_decision_ref: <sha256 of the decision record>
 prompt_adapter: arabic_zero_shot_v1
 ```
 
+A folder `$KHALIL_MODELS/<model_id>/` holding the pinned files (a Modal volume, a Kaggle dataset, an offline laptop) is used instead of a download; every listed file is still checked against its digest.
+
 Verifier profile (`verification/two-meter.yaml`; `evaluate qualify` copies it to `qualified-two-meter.yaml` with the qualified scope and evidence digests in a `qualification: {scope, evidence}` block, and `verify` treats only a profile with that block as frozen for scored use):
 
 ```yaml

@@ -2,6 +2,7 @@
 transformers and huggingface_hub are imported only inside these functions."""
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -39,10 +40,16 @@ def model_config(path) -> dict:
 
 
 def fetch(cfg: dict, cache_dir: str | None = None) -> Path:
-    """The pinned snapshot, every listed file checked against its digest."""
-    from huggingface_hub import snapshot_download
-    local = Path(snapshot_download(cfg["hf_repo"], revision=cfg["revision"], cache_dir=cache_dir,
-                                   allow_patterns=["*.json", "*.safetensors", "*.txt", "*.model"]))   # as the smoke test did on Kaggle
+    """The pinned snapshot, every listed file checked against its digest. A folder `$KHALIL_MODELS/<model_id>`
+    (a Modal volume, a Kaggle dataset, an offline laptop) is used instead of a download when it exists; its files
+    are checked the same way, so the pin holds (P-0034)."""
+    root = os.environ.get("KHALIL_MODELS")
+    if root and (Path(root) / cfg["model_id"]).is_dir():
+        local = Path(root) / cfg["model_id"]
+    else:
+        from huggingface_hub import snapshot_download
+        local = Path(snapshot_download(cfg["hf_repo"], revision=cfg["revision"], cache_dir=cache_dir,
+                                       allow_patterns=["*.json", "*.safetensors", "*.txt", "*.model"]))   # as the smoke test did on Kaggle
     verify_files(local, cfg["files"])
     return local
 

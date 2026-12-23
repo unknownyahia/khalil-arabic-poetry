@@ -53,6 +53,7 @@ Status:
 | P-0031 | The survey notebook embedded a DEFLATE zip, whose bytes depend on the zlib build, so CI's builds differed from the committed notebook | guarded | CI (`check:notebook-build` on all three jobs) |
 | P-0032 | The selectors read scores that the assessment step did not always write, and crashed on the gap instead of completing the row as `selector_input_failure` | guarded | slice 4e's `verify` and `select` test, 23 Dec |
 | P-0033 | Command tests wrote their runs into the working copy's `store/`, because the CPU test profile named it as the store root | guarded | Claude, listing `store/` while writing the review commands, 23 Dec |
+| P-0034 | The ranker test emulated the Hugging Face cache offline, which huggingface_hub 2.8.0 here accepts and Kaggle's 1.33.0 refuses; it was pushed without running in the pinned environment | guarded | CI's notebook job for `3473f51`, 23 Dec |
 
 ## P-0001: A digest in the design package was typed by hand, not computed
 
@@ -589,3 +590,19 @@ Correction, 23 December 2026, 07:20: the first fix had a Windows fallback that k
 **Push through.** Done in slice 4e; `store/` and its 53 runs were deleted (all test output, every one a `select` or `verify` run). With `store_root: store` restored, the guard fails (replayed 23 Dec); without it, it passes.
 
 **Never again.** `tests/test_runtime.py::test_test_runs_go_to_a_temporary_store` checks that the CPU test profile's store root is the temporary `KHALIL_STORE` and lies outside the working copy, under `check:unit-tests` (P-0033).
+
+## P-0034: The ranker test emulated the Hugging Face cache offline, which huggingface_hub 2.8.0 here accepts and Kaggle's 1.33.0 refuses; it was pushed without running in the pinned environment
+
+- Status: guarded
+- Found: 23 December 2026, 10:27 (clock), by CI: the notebook job failed `check:unit-tests` for commit `3473f51` with `OfflineModeIsEnabled` in `test_verify_then_select_serves_the_eligible_candidate`; the fast jobs, which have no torch and skip it, passed
+- Area: `tests/generation/test_select_verify_commands.py`, `src/arabic_poetry/runtime.py`
+
+**Identify.** The job log (read through `gh api repos/unknownyahia/khalil/actions/jobs/<id>/logs`, since `gh run view` is refused after the repository's rename) shows `verify` exiting 3 with `OfflineModeIsEnabled`. Replayed here with huggingface_hub 1.33.0 alone: `snapshot_download` with a commit-hash revision under `HF_HUB_OFFLINE=1` raises it, with or without `allow_patterns`; 2.8.0 returns the cached folder.
+
+**Diagnose.** The test built a fake cache folder and relied on `snapshot_download`'s offline lookup, an internal behaviour that changed between the two versions (1.33.0 lists the remote tree for a commit hash unless `local_files_only` is set, and then wants a cached tree listing). Claude ran the test only in the workspace's own environment (torch 2.16, transformers 5.27, huggingface_hub 2.8.0), not in the pinned Kaggle versions that CI's notebook job uses, which is rule 4 broken. The class: a test that leans on a library's internals and is run only on versions other than the target's.
+
+**Design.** Add a supported way to use pinned files without a download: `fetch` uses `$KHALIL_MODELS/<model_id>/` when it exists and checks every listed file against its digest, exactly as for a download (08 §4). It also serves the Modal plan (D-0022: models prepared on a volume before the paid GPU starts), Kaggle datasets and an offline laptop. The test uses that folder. Before pushing, a change that touches model loading now runs in a local copy of CI's notebook environment (`tools/requirements-checks.txt` with `tools/notebooks/requirements-kaggle-2026-12-22.txt`). Rejected: pinning huggingface_hub in the test environment to 2.8.0 (the target is Kaggle's version) and passing `local_files_only` (1.33.0 then demands a cached tree listing, another internal).
+
+**Push through.** The test and `check.py --notebook` pass in that local copy (torch 2.11.0+cpu, transformers 5.20.2, peft 0.21.2, huggingface_hub 1.33.0). CI's result for the fix is the confirmation.
+
+**Never again.** The test now runs on the local-folder path in CI's notebook job with Kaggle's pins; `tests/test_runtime.py::test_fetch_uses_a_pinned_local_folder_and_still_checks_digests` checks that the folder is used without a download and that a changed file is still refused. Both run under `check:unit-tests` (P-0034).

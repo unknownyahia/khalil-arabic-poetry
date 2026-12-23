@@ -71,30 +71,30 @@ def test_select_refuses_a_likelihood_score_over_another_span(tmp_path):
 
 
 def _tiny_ranker(tmp):
-    """A tiny BERT in an offline Hugging Face cache, pinned by revision and file digests like the real ranker."""
+    """A tiny BERT in a pinned local model folder ($KHALIL_MODELS, 08 §4), checked by digest like the real ranker.
+    An emulated Hugging Face cache worked with huggingface_hub 2.8.0 but not with Kaggle's 1.33.0 (P-0034)."""
     transformers = pytest.importorskip("transformers")
     torch = pytest.importorskip("torch")
     from tokenizers import Regex, Tokenizer, models, pre_tokenizers, processors
-    rev = "0123456789abcdef0123456789abcdef01234567"
-    snap = tmp / "hub" / "models--test--tiny-e5" / "snapshots" / rev
-    snap.mkdir(parents=True)
+    folder = tmp / "models" / "tiny-e5"
+    folder.mkdir(parents=True)
     chars = list(" \n|ابتثجحخدذرزسشصضطظعغفقكلمنهوي:aegpqrsuy")
     vocab = {c: i for i, c in enumerate(["[PAD]", "[UNK]", "[CLS]", "[SEP]", *chars])}
     tok = Tokenizer(models.WordLevel(vocab, unk_token="[UNK]"))
     tok.pre_tokenizer = pre_tokenizers.Split(Regex(r"[\s\S]"), behavior="isolated")
     tok.post_processor = processors.TemplateProcessing(single="[CLS] $A [SEP]", special_tokens=[("[CLS]", 2), ("[SEP]", 3)])
     transformers.PreTrainedTokenizerFast(tokenizer_object=tok, unk_token="[UNK]", pad_token="[PAD]", cls_token="[CLS]",
-                                         sep_token="[SEP]").save_pretrained(snap)
+                                         sep_token="[SEP]").save_pretrained(folder)
     torch.manual_seed(0)
     transformers.BertModel(transformers.BertConfig(vocab_size=len(vocab), hidden_size=16, num_hidden_layers=1,
                                                    num_attention_heads=2, intermediate_size=32,
-                                                   max_position_embeddings=512)).save_pretrained(snap)
-    files = [{"path": n, "sha256": hashlib.sha256((snap / n).read_bytes()).hexdigest()}
+                                                   max_position_embeddings=512)).save_pretrained(folder)
+    files = [{"path": n, "sha256": hashlib.sha256((folder / n).read_bytes()).hexdigest()}
              for n in ("model.safetensors", "tokenizer.json", "config.json")]
     cfg = tmp / "tiny-e5.yaml"
-    cfg.write_text(yaml.safe_dump({"model_id": "tiny-e5", "hf_repo": "test/tiny-e5", "revision": rev, "files": files,
+    cfg.write_text(yaml.safe_dump({"model_id": "tiny-e5", "hf_repo": "test/tiny-e5", "revision": "0" * 40, "files": files,
                                    "max_tokens": 200}), encoding="utf-8")
-    return cfg, {"HF_HUB_OFFLINE": "1", "HF_HUB_CACHE": str(tmp / "hub")}
+    return cfg, {"KHALIL_MODELS": str(tmp / "models")}
 
 
 def test_verify_then_select_serves_the_eligible_candidate(tmp_path):

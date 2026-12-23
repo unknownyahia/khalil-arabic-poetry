@@ -32,3 +32,5 @@ These rules are for any agent (Claude, Codex or another) and any person working 
 - The Kaggle notebooks are generated: edit `tools/notebooks/build_kaggle_smoke.py` or `build_kaggle_survey.py`, then rebuild (D-0017). The survey notebook embeds the package, so rebuild it after any change under `src/`; `check:notebook-build` fails until you do.
 - Commits are authored as Yahia and committed by the agent that made them, so `git log --format=fuller` shows both (D-0018).
 - Run `python tools/check.py` before every commit, and add `--notebook` when the notebook or its tools change. CI runs both on every push.
+- A test that needs torch runs only in CI's notebook job, on Kaggle's pins. Run it in a local copy of that environment (`pip install -r tools/requirements-checks.txt -r tools/notebooks/requirements-kaggle-2026-12-22.txt`) before pushing (P-0034).
+- When `gh run view` is refused after the repository's rename, read a job's log with `gh api repos/unknownyahia/khalil/actions/jobs/<job id>/logs`; the job IDs come from `.../commits/<sha>/check-runs`.

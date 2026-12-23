@@ -26,6 +26,18 @@ def test_verify_files_refuses_a_changed_file(tmp_path):
         runtime.verify_files(tmp_path, [{"path": "model.safetensors", "sha256": "0" * 64}])
 
 
+def test_fetch_uses_a_pinned_local_folder_and_still_checks_digests(tmp_path, monkeypatch):
+    (tmp_path / "tiny").mkdir()
+    (tmp_path / "tiny" / "model.safetensors").write_bytes(b"weights")
+    cfg = {"model_id": "tiny", "hf_repo": "nobody/none", "revision": "0" * 40,
+           "files": [{"path": "model.safetensors", "sha256": hashlib.sha256(b"weights").hexdigest()}]}
+    monkeypatch.setenv("KHALIL_MODELS", str(tmp_path))
+    assert runtime.fetch(cfg) == tmp_path / "tiny"                       # no download is attempted
+    (tmp_path / "tiny" / "model.safetensors").write_bytes(b"other weights")
+    with pytest.raises(runtime.DigestMismatch):
+        runtime.fetch(cfg)
+
+
 def test_checkpoint_ref_and_configs():
     cfg = runtime.model_config("configs/models/qwen3-06b-base.yaml")
     assert runtime.checkpoint_ref(cfg) == {"model_sha256": cfg["files"][0]["sha256"],
