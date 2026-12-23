@@ -1,0 +1,40 @@
+{
+ "qwen3-06b-base": {
+  "payloads": {
+   "not well formed": 20,
+   "not well formed, contains an example half": 5,
+   "well formed: all new": 5,
+   "well formed: the example plus new lines": 2
+  },
+  "new bayts, requested meter": {
+   "fail": 12,
+   "uncertain": 6
+  },
+  "all-new poems, requested meter": {
+   "fail": 3,
+   "uncertain": 2
+  },
+  "all-new poems, requested rawi": {
+   "fail": 5
+  }
+ },
+ "qwen3-17b-base": {
+  "payloads": {
+   "not well formed, contains an example half": 2,
+   "well formed: all new": 3,
+   "well formed: only the example": 19,
+   "well formed: the example plus new lines": 8
+  },
+  "new bayts, requested meter": {
+   "fail": 16,
+   "uncertain": 3
+  },
+  "all-new poems, requested meter": {
+   "fail": 3
+  },
+  "all-new poems, requested rawi": {
+   "fail": 2,
+   "uncertain": 1
+  }
+ }
+}
