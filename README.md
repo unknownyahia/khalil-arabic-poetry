@@ -13,7 +13,9 @@ Khalīl is Yahia's personal project (D-0034). It runs end to end without a GPU, 
 3. **Use.** The studio (`python -m arabic_poetry.studio`, D-0039) puts both behind the poem-studio page: pick a meter, a rawī, a topic and a number of bayts, and read the poem with each bayt's verdicts, the reading that scans and its feet.
 4. **Mark.** A friend who knows ʿarūḍ marks the poems on a page made for him (H-006, H-010). He asked for tashkīl, so the second page has CATT's.
 
-![The Khalīl studio: a request, the poem with each bayt's verdicts, and the scansion of a bayt that scans](docs/images/studio-2026-12-23.png)
+![The Khalīl studio with a kāmil poem on the rawī م: each bayt's verdicts, and the scansion of the bayt that scans](docs/images/studio-2026-12-23-tries.png)
+
+Under each bayt's scansion, the studio says how many times the bayt was written and which attempt it kept (D-0041). This poem of three bayts took 68 seconds to write and half a second to check, on two CPU cores.
 
 The same 32 requests and seeds (96 bayts), each bayt checked as the studio checks it (`docs/measurements/2026-12-23-fanar-trials-2.md`):
 

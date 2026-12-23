@@ -171,7 +171,8 @@
     if (a && a.tries > 1) {
       var passed = a.verdicts.filter(function (v) { return v.meter === "pass"; }).length;
       tl.textContent = "كُتب هذا البيت " + (a.tries === 2 ? "مرتين" : ar(a.tries) + " مرات") + " واختار خليل المحاولة " + ar(a.chosen)
-        + (passed ? "؛ استقام الوزن في " + ar(passed) + " منها." : "؛ لم يستقم الوزن في أيٍّ منها، فاختار أقربها.");
+        + (passed === 1 ? "؛ استقام الوزن في واحدةٍ منها." : passed === 2 ? "؛ استقام الوزن في اثنتين منها."
+           : passed ? "؛ استقام الوزن في " + ar(passed) + " منها." : "؛ لم يستقم الوزن في أيٍّ منها، فاختار أقربها.");
     }
   }
 
