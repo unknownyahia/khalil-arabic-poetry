@@ -63,6 +63,7 @@ Status:
 | P-0041 | Blamed a wrong-meter pass on one suspicious reading without looking at the reading that passed | guarded | Claude, rerunning a measurement |
 | P-0042 | Reported a half the friend quoted as a half he had corrected | guarded | Claude, reading the whole poem |
 | P-0043 | A notebook builder wrote a notebook over an experiment config | guarded | Claude, `git status` before a commit |
+| P-0044 | Quoted a UTC time as Qatar time in a history line | guarded | Claude, rereading before a commit |
 
 ## P-0001: A digest in the design package was typed by hand, not computed
 
@@ -767,3 +768,19 @@ Correction, 23 December 2026, 07:20: the first fix had a Windows fallback that k
 **Push through.** `tools/notebooks/nb_output.py` (`output_path`) is used by the survey, Fanar and smoke builders. The same command now exits with "refusing to write a notebook" and leaves the file as it was. All four notebooks were rebuilt the right way.
 
 **Never again.** `tests/test_notebook_output.py` (run by `check:unit-tests`) runs each builder with a copy of the one-example survey's config as its only argument, the exact mistake, and checks that it is refused and the copy unchanged.
+
+## P-0044: Quoted a UTC time as Qatar time in a history line
+
+- Status: guarded
+- Found: 23 December 2026, by Claude, at 21:19, rereading the line before committing it
+- Area: times in the records (rule 15, P-0024)
+
+**Identify.** A history line said the studio was checked on "the studio's poem of 18:04". The poem was written at 18:04:40 by `date -u`, which is 21:04 in Qatar, the zone of every time in the records. The line was corrected before the commit.
+
+**Diagnose.** `stamp.py` writes `21:19` in Qatar time and refuses a typed time later than the clock, but a time quoted in the text from another clock passes that check when it is earlier. The shell commands read the clock with `date -u`, so a time copied from their output is UTC.
+
+**Design.** Any time quoted in prose comes from `stamp.py` too: `stamp.py now` prints the Qatar clock, and `stamp.py now <HH:MM[:SS]>Z` converts a UTC time from a log or `date -u`, with the Qatar offset, not the machine's zone. A time without its zone is refused. Rejected: guessing from the text which times are UTC.
+
+**Push through.** `tools/stamp.py` has `now` and `qatar()`. Converting 18:04:40Z gives 21:04 under UTC, Los Angeles and Qatar machine zones. Rule 15 in `CLAUDE.md` says to quote times through it.
+
+**Never again.** `tests/test_stamp.py` (`test_a_utc_time_is_quoted_as_qatar_time_whatever_the_machines_zone`, run by `check:unit-tests`) converts the original 18:04:40Z under three machine zones and refuses a time given without its zone.

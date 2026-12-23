@@ -4,6 +4,8 @@
     python tools/stamp.py estimate "| 23 Dec | Slice 5a ... | 35 minutes (Claude, written at {now}): ... | pending | — | — |"
     python tools/stamp.py actual   "Slice 5a" "<actual cell>" "<ratio cell>" "<lesson cell>"   # {now}, {minutes}, {ratio}
     python tools/stamp.py problem  < entry.md      # a problem entry; its "Found" line says {now} or a time from evidence
+    python tools/stamp.py now                      # the Qatar clock, to quote a time that is not written by {now}
+    python tools/stamp.py now 18:04:40Z            # a UTC time (from `date -u`, a log) as Qatar time (P-0044)
 
 `{now}` becomes the Qatar clock's HH:MM at the moment of writing, and `{since:<What>}` the `written at` time of
 that estimate row, so a start time also comes from evidence. Any other HH:MM in the line must not be later than
@@ -21,8 +23,11 @@ FILES = {"history": REPO / "docs" / "history" / "HISTORY.md", "estimate": REPO /
          "problem": REPO / "docs" / "problems" / "PROBLEMS.md"}
 
 
+QATAR = dt.timezone(dt.timedelta(hours=3))
+
+
 def now() -> dt.datetime:
-    return dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).replace(tzinfo=None, second=0, microsecond=0)
+    return dt.datetime.now(QATAR).replace(tzinfo=None, second=0, microsecond=0)
 
 
 def since(what: str) -> str:
@@ -68,8 +73,21 @@ def actual(what: str, cells: list[str], clock: dt.datetime) -> str:
     return lines[i]
 
 
+def qatar(utc_hhmm: str) -> str:
+    """A UTC time of day, HH:MM or HH:MM:SS with a Z, on today's date, as the Qatar clock's HH:MM (P-0044)."""
+    m = re.fullmatch(r"(\d{2}):(\d{2})(?::(\d{2}))?Z", utc_hhmm)
+    if not m:
+        raise SystemExit(f"{utc_hhmm}: give a UTC time as HH:MM or HH:MM:SS followed by Z")
+    utc = dt.datetime.combine(dt.datetime.now(dt.timezone.utc).date(), dt.time(int(m[1]), int(m[2]), int(m[3] or 0)),
+                              tzinfo=dt.timezone.utc)
+    return utc.astimezone(QATAR).strftime("%H:%M")       # explicit: the machine's own zone may be anything
+
+
 def main(argv: list[str]) -> int:
     clock = now()
+    if argv[:1] == ["now"] and len(argv) <= 2:              # P-0044: times quoted in prose come from here too
+        print(qatar(argv[1]) if len(argv) == 2 else clock.strftime("%H:%M"))
+        return 0
     if len(argv) == 2 and argv[0] in ("history", "estimate"):
         line = fill(argv[1], clock)
         append(FILES[argv[0]], line)

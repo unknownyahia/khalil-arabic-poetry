@@ -50,3 +50,21 @@ def test_a_start_time_comes_from_the_estimate_row(tmp_path, monkeypatch):
     assert stamp.fill("- {since:Slice 5d}–{now} Slice 5d", CLOCK.replace(hour=11, minute=25)) == "- 11:19–11:25 Slice 5d"
     with pytest.raises(SystemExit, match="no estimate row"):
         stamp.fill("- {since:Slice 9}–{now}", CLOCK)
+
+
+def test_a_utc_time_is_quoted_as_qatar_time_whatever_the_machines_zone(monkeypatch):
+    """P-0044: a history line said "the studio's poem of 18:04", a time read with `date -u`, where every time in the
+    records is Qatar time (21:04). `stamp.py now <time>Z` converts with the Qatar offset, not the machine's zone."""
+    import time
+    for zone in ("UTC", "America/Los_Angeles", "Asia/Qatar"):
+        monkeypatch.setenv("TZ", zone)
+        if hasattr(time, "tzset"):
+            time.tzset()
+        fresh = importlib.util.module_from_spec(spec)            # loaded again under this machine zone
+        spec.loader.exec_module(fresh)
+        assert fresh.qatar("18:04:40Z") == "21:04" and fresh.qatar("23:30Z") == "02:30"
+    monkeypatch.undo()
+    if hasattr(time, "tzset"):
+        time.tzset()
+    with pytest.raises(SystemExit, match="followed by Z"):
+        stamp.qatar("18:04")                                     # a time without its zone is refused
