@@ -26,10 +26,14 @@ Counts from `2026-12-23-fanar-trials.json`, written by `tools/measurements/fanar
 
 How to read it:
 
-- The text is bare (the model writes no marks), and the verifier abstains on bare text whenever a word has no
-  reading in CAMeL Tools or the readings outgrow the search: most "uncertain" verdicts are that, not the model.
-  On Shawqi's own ṭawīl bayts, marks removed, the same rule passes 88 of 260 (D-0036).
-- A "fail" means no reading of the bayt scans in the requested meter. Claude scanned the four fails in the card's
-  own ṭawīl sample by hand, and all four are broken bayts.
+- The text is bare: the model writes no marks. The verifier abstains on bare text whenever a word has no reading in
+  CAMeL Tools, or the readings outgrow the search. Most "uncertain" verdicts are that, not the model.
+- A pass is strong evidence: the same rule passed 0 of 1,154 checks in the wrong meter (D-0036).
+- A fail is weak evidence: it means that no reading CAMeL Tools proposed scans, not that none does. On Shawqi's ṭawīl
+  poem without marks, all of it real verse, the rule passes 88, fails 82 and abstains on 90 of
+  260 bayts (`2026-12-23-reading-rules-shawqi.json`, bare, paths 256, window 8; P-0040).
+- Yahia's friend checked the first two draws of each request in the final run (D-0034, H-006). He marked 47
+  bayts for meter: 11 scan (some only in their first half, by his notes) and 36 are broken. He scans
+  1 of the verifier's passes and calls 0 of them broken
+  (`2026-12-23-friend-vs-verifier.md`).
 - Halves of these runs that match a half of the local Shawqi files exactly: 0 (1,414 halves compared).
-- Yahia's friend's marks, when they come, are the human check (D-0034); none of these numbers replace them.

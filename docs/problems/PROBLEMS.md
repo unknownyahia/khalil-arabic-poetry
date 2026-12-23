@@ -59,6 +59,7 @@ Status:
 | P-0037 | The training code imported PEFT with Kaggle's torchao 0.10.0 installed, which PEFT 0.21.2 refuses; the local copy of CI's environment had lost torchao to an earlier notebook test, so the run before pushing passed | guarded | CI's notebook job for `4863e22`, 23 Dec |
 | P-0038 | Stopping a run by a process pattern matched the shell that ran the stop command | guarded | Claude (the stop command's exit status 143) |
 | P-0039 | The tag-order probe read kinds only from the example line's own tags, so it could not find an order | guarded | Claude (the first CPU run's report) |
+| P-0040 | Told Yahia the verifier's fails were reliable, from four hand-checked bayts, against a recorded count that says otherwise | guarded | Claude (Yahia's friend's marks, H-006) |
 
 ## P-0001: A digest in the design package was typed by hand, not computed
 
@@ -699,3 +700,19 @@ Correction, 23 December 2026, 07:20: the first fix had a Windows fallback that k
 **Push through.** `fanar.tag_kind` and `fanar.tag_orders` read the run's four samples as 15 runs of meter, era, topic, poet. The configured order is unchanged, since it was already that one.
 
 **Never again.** `tests/generation/test_fanar.py::test_order_is_read_even_when_every_line_changes_its_tags` replays the case: a continuation whose lines change their tags. It shows that the first probe's reading finds nothing there and that `tag_orders` finds both runs. It runs in `check:unit-tests` where torch is installed, and in CI's notebook job.
+
+## P-0040: Told Yahia the verifier's fails were reliable, from four hand-checked bayts, against a recorded count that says otherwise
+
+- Status: guarded
+- Found: 23 December 2026, by Claude, at 18:36, reading Yahia's friend's marks (H-006) against the verifier's verdicts
+- Area: how the verifier's verdicts are described in reports and messages (D-0036, D-0038)
+
+**Identify.** After the final Fanar run, Claude wrote to Yahia that the verifier's broken verdicts are reliable, because it had scanned by hand the 4 fails in the model card's sample and all 4 were broken. The trials report said a fail "means no reading of the bayt scans". The friend's marks contradict both. Of the bayts he marked as scanning, the verifier failed 5. Two of those he scans only in the first half, but three scan as whole bayts by Claude's hand scansion: 04.0.3, 04.1.4 and 07.0.3. Each needs a reading CAMeL Tools does not propose, such as «وَرَوَّى» with its shadda. D-0036's own measurement already said so: on Shawqi's ṭawīl poem without marks, the same rule fails 82 of 260 bayts, every one of them real verse.
+
+**Diagnose.** A claim about the verifier's error rate rested on 4 bayts (rule 2: count before you claim). A recorded count that answered the question better was not consulted. "Fail" means that no reading the provider proposed scans, not that no reading scans. That holds on bare text above all, where the provider's analyses often lack the poetic form.
+
+**Design.** Every report that explains the verdicts gives the measured rates next to them, read from the measurement file, not typed. On real verse without marks the rule passes 88, fails 82 and abstains on 90 of 260 bayts, and passed 0 of 1,154 checks in the wrong meter (D-0036). So a pass is strong evidence and a fail is weak. The friend's marks are now a measurement of their own (`2026-12-23-friend-vs-verifier.md`). Rejected: dropping "fail" from the reports, because it still means that every proposed reading was tried and none scans, and that is worth showing.
+
+**Push through.** `fanar_trials_report.py` now reads the 88, 82 and 90 from `2026-12-23-reading-rules-shawqi.json`. Its guidance says a fail is weak evidence, and it gives the friend's counts. The README's results say the same. Claude corrected its message to Yahia.
+
+**Never again.** `tests/test_fanar_outputs.py` (`test_reports_give_the_measured_rates_with_the_verdicts`, run by `check:unit-tests`) rebuilds the trials report from its committed counts. It fails if the guidance explains a fail without the false-rejection count read from D-0036's measurement, and it replays the original sentence to show that sentence alone fails.

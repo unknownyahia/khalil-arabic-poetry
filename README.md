@@ -7,7 +7,9 @@ Khalīl is a research platform for controllable classical Arabic poetry. A reque
 Khalīl is Yahia's personal project (D-0034). It runs end to end without a GPU, tested on two CPU cores:
 
 1. **Write.** QCRI's [Fanar-2-Diwan](https://huggingface.co/QCRI/Fanar-2-Diwan) (Apache-2.0) writes short poems for each request. Its meter, era, topic, poet and rawī tags are forced after every half line (`arabic_poetry.generation.fanar`, D-0037). The decoding was chosen by measured trials (D-0038): no repetition penalty, and the first ʿajuz resampled until it can end on the rawī.
-2. **Check.** Khalīl's own rule-based verifier checks every bayt's meter (الطويل, الكامل) and rawī. It reads words through CAMeL Tools and scans them against an ʿarūḍ grammar. On Shawqi's verse it never passed a bayt in the wrong meter (0 of 1,154 checks, D-0036). On bare text it often abstains.
+2. **Check.** Khalīl's own rule-based verifier checks every bayt's meter (الطويل, الكامل) and rawī. It reads words through CAMeL Tools and scans them against an ʿarūḍ grammar.
+   - **A pass is strong evidence:** on Shawqi's verse it never passed a bayt in the wrong meter (0 of 1,154 checks, D-0036).
+   - **A fail is weak evidence:** on his ṭawīl poem without vowel marks it fails 82 of 260 bayts that do scan (P-0040), and on bare text it often abstains.
 3. **Use.** The studio (`python -m arabic_poetry.studio`, D-0039) puts both behind the poem-studio page: pick a meter, a rawī, a topic and a number of bayts, and read the poem with each bayt's verdicts, the reading that scans and its feet.
 4. **Mark.** A friend who knows ʿarūḍ marks the poems on a page made for him (H-006).
 
@@ -20,7 +22,7 @@ Final run, 23 December 2026: 32 poems, 96 bayts, 15 minutes on two CPU cores.
 | Meter | 7 | 53 | 36 |
 | Rawī | 28 | 38 | 30 |
 
-With the model card's own settings the rawī passed 12 times. The meter passes are a lower bound: the model writes no vowel marks, and the verifier abstains whenever a word has no reading it can use. The poems are in `docs/measurements/2026-12-23-fanar-poems.md`; the trials are in `docs/measurements/2026-12-23-fanar-trials.md`.
+Yahia's friend, who knows ʿarūḍ, marked 47 of these bayts for meter: 11 scan (some only in their first half) and 36 are broken. The one bayt the verifier passed among them, he scans too (`docs/measurements/2026-12-23-friend-vs-verifier.md`). With the model card's own settings the rawī passed 12 times. The meter passes are a lower bound: the model writes no vowel marks, and the verifier abstains whenever a word has no reading it can use. The poems are in `docs/measurements/2026-12-23-fanar-poems.md`; the trials are in `docs/measurements/2026-12-23-fanar-trials.md`.
 
 ## Where things are
 

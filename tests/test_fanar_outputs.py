@@ -30,3 +30,19 @@ def test_page_shows_every_bayt_of_the_first_two_draws(tmp_path):
 def test_listing_rebuilds_byte_for_byte(tmp_path):
     md = build([REPO / "tools" / "measurements" / "fanar_poems_report.py", POEMS, ASSESS, REPORT], tmp_path / "p.md")
     assert md == (M / "2026-12-23-fanar-poems.md").read_bytes()
+
+
+def test_reports_give_the_measured_rates_with_the_verdicts(tmp_path):
+    """P-0040 replay: the first trials report explained a fail without the measured false-rejection count, and
+    Claude then told Yahia the fails were reliable. The guard refuses that sentence; the rebuilt report carries the
+    count, read from D-0036's measurement."""
+    sys.path.insert(0, str(REPO / "tools" / "measurements"))
+    import fanar_trials_report as T
+    r = T.rates()
+    original = ('A "fail" means no reading of the bayt scans in the requested meter. Claude scanned the four fails in '
+                "the card's own ṭawīl sample by hand, and all four are broken bayts.")
+    assert not T.explains_fail_with_rates(original, r)
+    md = build([REPO / "tools" / "measurements" / "fanar_trials_report.py", "--rebuild",
+                M / "2026-12-23-fanar-trials.json"], tmp_path / "t.md")
+    assert md == (M / "2026-12-23-fanar-trials.md").read_bytes()
+    assert T.explains_fail_with_rates(md.decode("utf-8"), r) and (r["fail"], r["total"]) == (82, 260)

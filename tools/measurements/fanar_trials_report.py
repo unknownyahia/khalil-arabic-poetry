@@ -1,13 +1,15 @@
 """Combine assess_fanar.py outputs into one counts file and a markdown table (D-0038). Counts only: no poem text.
+The guidance under the table gives the verdicts' measured error rates, read from their measurement files (P-0040).
 
 Usage: python tools/measurements/fanar_trials_report.py <out.json> <out.md> <name>=<assessment.json> [...]
+       python tools/measurements/fanar_trials_report.py --rebuild <trials.json> <out.md>   (the table from the counts file)
 """
 import json
 import sys
 from pathlib import Path
 
-OUT_JSON, OUT_MD = Path(sys.argv[1]), Path(sys.argv[2])
-RUNS = dict(a.split("=", 1) for a in sys.argv[3:])
+REPO = Path(__file__).resolve().parents[2]
+MEASURED = REPO / "docs" / "measurements"
 NOTES = {
     "card": "the card's settings (repetition penalty 3.0 on every token), sampled; the notebook's first run",
     "spare": "the same, with the tags, line breaks and end of text spared from the penalty",
@@ -19,14 +21,29 @@ NOTES = {
 }
 
 
-def main():
-    runs = {}
-    for name, path in RUNS.items():
-        r = json.loads(Path(path).read_text(encoding="utf-8"))
-        runs[name] = {"what": NOTES.get(name, ""), "poems": r["poems"], "rule": r["rule"], "counts": r["counts"],
-                      "shawqi_halves_compared": r["shawqi_halves_compared"],
-                      "bayt meter by requested meter": r["bayt meter by requested meter"]}
-    OUT_JSON.write_text(json.dumps(runs, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+def rates() -> dict:
+    """D-0036's rule on Shawqi's ṭawīl poem without marks: every bayt is real verse, so every fail is a false one."""
+    d = json.loads((MEASURED / "2026-12-23-reading-rules-shawqi.json").read_text(encoding="utf-8"))
+    r = d["bare, paths 256, window 8"]["files"]["Ahmed02 بسيفك يعلو.txt"]["E2 existential taweel"]
+    return {**r, "total": sum(r.values())}
+
+
+def friend() -> dict:
+    d = json.loads((MEASURED / "2026-12-23-friend-vs-verifier.json").read_text(encoding="utf-8"))
+    m = d["meter"]
+    return {"marked": sum(v for k, v in m.items() if not k.startswith("friend not marked")),
+            "scans": sum(v for k, v in m.items() if k.startswith("friend scans")),
+            "broken": sum(v for k, v in m.items() if k.startswith("friend broken")),
+            "both_pass": m.get("friend scans / verifier pass", 0),
+            "false_pass": m.get("friend broken / verifier pass", 0)}
+
+
+def explains_fail_with_rates(text: str, r: dict) -> bool:
+    """The guard of P-0040: a report that explains a fail also gives the measured false-rejection count."""
+    return "fail" in text and f"fails {r['fail']}" in text and "weak evidence" in text
+
+
+def render(runs: dict) -> str:
     rows = ["| Run | Bayts | Meter pass | Meter fail | Meter uncertain | Rawī pass | Rawī fail | First-bayt rawī pass "
             "| Halves cut at the limit | Split article | Empty halves |",
             "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
@@ -42,9 +59,29 @@ def main():
     legend = "\n".join(f"- **{n}**: {r['what']}" for n, r in runs.items())
     halves = max(r["shawqi_halves_compared"] for r in runs.values())
     copied = sum(r["counts"]["bayts"].get("a half found in the Shawqi files", 0) for r in runs.values())
-    OUT_MD.write_text(TEMPLATE.format(table="\n".join(rows), legend=legend, halves=f"{halves:,}", copied=copied),
-                      encoding="utf-8")
-    print(OUT_JSON, OUT_MD, list(runs))
+    r, f = rates(), friend()
+    text = TEMPLATE.format(table="\n".join(rows), legend=legend, halves=f"{halves:,}", copied=copied, **r,
+                           **{f"f_{k}": v for k, v in f.items()})
+    assert explains_fail_with_rates(text, r)
+    return text
+
+
+def main():
+    if sys.argv[1] == "--rebuild":
+        runs = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
+        Path(sys.argv[3]).write_text(render(runs), encoding="utf-8")
+        print(sys.argv[3])
+        return
+    out_json, out_md = Path(sys.argv[1]), Path(sys.argv[2])
+    runs = {}
+    for name, path in (a.split("=", 1) for a in sys.argv[3:]):
+        r = json.loads(Path(path).read_text(encoding="utf-8"))
+        runs[name] = {"what": NOTES.get(name, ""), "poems": r["poems"], "rule": r["rule"], "counts": r["counts"],
+                      "shawqi_halves_compared": r["shawqi_halves_compared"],
+                      "bayt meter by requested meter": r["bayt meter by requested meter"]}
+    out_json.write_text(json.dumps(runs, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    out_md.write_text(render(runs), encoding="utf-8")
+    print(out_json, out_md, list(runs))
 
 
 TEMPLATE = """# Fanar-2-Diwan decoding trials, 23 December 2026 (D-0038)
@@ -61,13 +98,17 @@ Counts from `2026-12-23-fanar-trials.json`, written by `tools/measurements/fanar
 
 How to read it:
 
-- The text is bare (the model writes no marks), and the verifier abstains on bare text whenever a word has no
-  reading in CAMeL Tools or the readings outgrow the search: most "uncertain" verdicts are that, not the model.
-  On Shawqi's own ṭawīl bayts, marks removed, the same rule passes 88 of 260 (D-0036).
-- A "fail" means no reading of the bayt scans in the requested meter. Claude scanned the four fails in the card's
-  own ṭawīl sample by hand, and all four are broken bayts.
+- The text is bare: the model writes no marks. The verifier abstains on bare text whenever a word has no reading in
+  CAMeL Tools, or the readings outgrow the search. Most "uncertain" verdicts are that, not the model.
+- A pass is strong evidence: the same rule passed 0 of 1,154 checks in the wrong meter (D-0036).
+- A fail is weak evidence: it means that no reading CAMeL Tools proposed scans, not that none does. On Shawqi's ṭawīl
+  poem without marks, all of it real verse, the rule passes {pass}, fails {fail} and abstains on {uncertain} of
+  {total} bayts (`2026-12-23-reading-rules-shawqi.json`, bare, paths 256, window 8; P-0040).
+- Yahia's friend checked the first two draws of each request in the final run (D-0034, H-006). He marked {f_marked}
+  bayts for meter: {f_scans} scan (some only in their first half, by his notes) and {f_broken} are broken. He scans
+  {f_both_pass} of the verifier's passes and calls {f_false_pass} of them broken
+  (`2026-12-23-friend-vs-verifier.md`).
 - Halves of these runs that match a half of the local Shawqi files exactly: {copied} ({halves} halves compared).
-- Yahia's friend's marks, when they come, are the human check (D-0034); none of these numbers replace them.
 """
 
 if __name__ == "__main__":
