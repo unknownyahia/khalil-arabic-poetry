@@ -29,6 +29,6 @@ These rules are for any agent (Claude, Codex or another) and any person working 
 
 - Files are byte-exact: `.gitattributes` turns off line-ending conversion, and the manifest and fixtures are checked by SHA-256 (D-0003). Never reformat a fixture by hand; change its generator in `tools/design/` (P-0001).
 - `Poetry/` (the Shawqi transcriptions) and the two original notebooks stay out of Git (D-0002).
-- The Kaggle notebook is generated: edit `tools/notebooks/build_kaggle_smoke.py`, then rebuild (D-0017).
+- The Kaggle notebooks are generated: edit `tools/notebooks/build_kaggle_smoke.py` or `build_kaggle_survey.py`, then rebuild (D-0017). The survey notebook embeds the package, so rebuild it after any change under `src/`; `check:notebook-build` fails until you do.
 - Commits are authored as Yahia and committed by the agent that made them, so `git log --format=fuller` shows both (D-0018).
 - Run `python tools/check.py` before every commit, and add `--notebook` when the notebook or its tools change. CI runs both on every push.

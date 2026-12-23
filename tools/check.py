@@ -85,24 +85,29 @@ def fixtures_reproduce():
 
 @check("notebook-build", guards=["P-0009", "P-0018"])
 def notebook_build():
-    """The committed notebook is exactly what tools/notebooks/build_kaggle_smoke.py produces, and two builds
-    are byte-identical (random cell IDs once made this check impossible to pass, P-0018)."""
+    """Each committed notebook is exactly what its builder produces, and two builds are byte-identical (random cell
+    IDs once made this check impossible to pass, P-0018). The survey notebook embeds the package, so any change
+    under src/ needs a rebuild: python tools/notebooks/build_kaggle_survey.py."""
     try:
         import nbformat  # noqa: F401
     except ImportError:
         return None, "skipped: nbformat is not installed (pip install nbformat)"
-    with tempfile.TemporaryDirectory() as tmp:
-        builds = []
-        for n in (1, 2):
-            out_nb = Path(tmp) / f"nb{n}.ipynb"
-            code, out = run(REPO / "tools" / "notebooks" / "build_kaggle_smoke.py", out_nb)
-            if code != 0:
-                return False, out[-300:]
-            builds.append(out_nb.read_bytes())
-    if builds[0] != builds[1]:
-        return False, "two builds differ: the builder is not deterministic"
-    same = builds[0] == (REPO / "notebooks" / "kaggle_t4x2_smoke_test.ipynb").read_bytes()
-    return same, "identical, and two builds match" if same else "the committed notebook differs from the builder's output; rebuild it"
+    stale = []
+    for builder, committed in NOTEBOOKS:
+        with tempfile.TemporaryDirectory() as tmp:
+            builds = []
+            for n in (1, 2):
+                out_nb = Path(tmp) / f"nb{n}.ipynb"
+                code, out = run(REPO / "tools" / "notebooks" / builder, out_nb)
+                if code != 0:
+                    return False, f"{builder}: {out[-300:]}"
+                builds.append(out_nb.read_bytes())
+        if builds[0] != builds[1]:
+            return False, f"{builder}: two builds differ: the builder is not deterministic"
+        if builds[0] != (REPO / "notebooks" / committed).read_bytes():
+            stale.append(committed)
+    return not stale, (f"{len(NOTEBOOKS)} notebooks identical, and two builds of each match" if not stale
+                       else f"differs from its builder's output, rebuild it: {stale}")
 
 
 @check("rules-replay", guards=["P-0010", "P-0012", "P-0021"])
@@ -334,21 +339,25 @@ def figure_icons():
     return not bad, f"{len(names)} icons, {with_metadata} with transfer metadata" + (f"; {bad}" if bad else "")
 
 
-NOTEBOOK_TESTS = ["run_local.py", "test_fp16_path_cpu.py", "test_resume_detects_broken_restore.py",
-                  "test_failure_is_reported.py", "test_kaggle_versions.py"]
+NOTEBOOKS = [("build_kaggle_smoke.py", "kaggle_t4x2_smoke_test.ipynb"),
+             ("build_kaggle_survey.py", "kaggle_vocalization_survey.ipynb")]
+NOTEBOOK_TESTS = [(t, "kaggle_t4x2_smoke_test.ipynb") for t in
+                  ["run_local.py", "test_fp16_path_cpu.py", "test_resume_detects_broken_restore.py",
+                   "test_failure_is_reported.py", "test_kaggle_versions.py"]] + \
+                 [("run_survey_local.py", "kaggle_vocalization_survey.ipynb")]
 
 
 @check("notebook-tests", guards=["P-0008", "P-0009", "P-0013", "P-0017"])
 def notebook_tests():
-    """The notebook on CPU with a tiny random Qwen3, five ways. Slow (about two minutes): only with --notebook.
+    """The smoke notebook on CPU with a tiny random Qwen3, five ways, and the survey notebook once. Slow (about two
+    minutes): only with --notebook.
     test_kaggle_versions.py runs only in an environment made from requirements-kaggle-2026-12-22.txt."""
     if not ARGS.notebook:
         return None, "skipped: run with --notebook (needs torch, transformers, peft, nbclient)"
-    nb = REPO / "notebooks" / "kaggle_t4x2_smoke_test.ipynb"
     passed, notes = 0, []
-    for test in NOTEBOOK_TESTS:
+    for test, notebook in NOTEBOOK_TESTS:
         with tempfile.TemporaryDirectory() as tmp:
-            code, out = run(REPO / "tools" / "notebooks" / test, nb, tmp)
+            code, out = run(REPO / "tools" / "notebooks" / test, REPO / "notebooks" / notebook, tmp)
         if code == 0:
             passed += 1
         elif code == 77:

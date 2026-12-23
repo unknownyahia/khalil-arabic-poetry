@@ -41,7 +41,8 @@ def model_config(path) -> dict:
 def fetch(cfg: dict, cache_dir: str | None = None) -> Path:
     """The pinned snapshot, every listed file checked against its digest."""
     from huggingface_hub import snapshot_download
-    local = Path(snapshot_download(cfg["hf_repo"], revision=cfg["revision"], cache_dir=cache_dir))
+    local = Path(snapshot_download(cfg["hf_repo"], revision=cfg["revision"], cache_dir=cache_dir,
+                                   allow_patterns=["*.json", "*.safetensors", "*.txt", "*.model"]))   # as the smoke test did on Kaggle
     verify_files(local, cfg["files"])
     return local
 
