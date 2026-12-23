@@ -48,3 +48,7 @@ The first CI run failed on Linux and Windows (P-0019). The tools had only ever r
 ## Addendum, 06:50
 
 Notebook version 3 ran on Kaggle, and every check passed. The first open assumption holds: the state digest matched on a T4. Qwen3-0.6B at 512 tokens fits at microbatch 2. A new open question: `torchao` was absent at start, although the image is the same, and the cause is unknown. The next notebook records the machine's uptime.
+
+## Addendum, 07:50
+
+Version 4 ran in a fresh session (uptime 308 seconds) and removed `torchao` 0.10.0, so a reused session is the likely explanation for version 3. The P-0021 fix also ran on the GPUs. The `kaggle-t4x2` profile has nothing left open.

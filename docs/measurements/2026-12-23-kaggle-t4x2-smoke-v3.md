@@ -40,3 +40,5 @@ Out of memory, the same as in version 2: Qwen3-0.6B at 256 × 16, 384 × 8 and 5
 ## After version 3
 
 Version 4 of the notebook adds the uptime record and fixes P-0021: the DDP benchmark could hang at exit, which was seen in local CPU runs only. It has not run on Kaggle yet. The fix changes nothing that version 3 measured.
+
+Update, 07:50: version 4 ran in a fresh session (machine uptime 308 seconds), and it found and removed `torchao` 0.10.0. The image still carries it, so version 3 most likely ran in a reused session. See `2026-12-23-kaggle-t4x2-smoke-v4.md`.

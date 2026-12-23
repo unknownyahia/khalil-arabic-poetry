@@ -125,7 +125,7 @@ training:
   checkpoint_every:          {value: null, unit: updates, status: decide, freeze: training_preflight, where: 07 §6}
   training_seeds:            {value: 3, status: decide, freeze: training_preflight, where: 07 §4, note: "when resourced"}
   resume_tolerance_cpu:      {value: 1.0e-6, status: fixed, where: 07 §7}
-  resume_tolerance_kaggle_t4x2: {value: 3.0e-3, status: fixed, where: 07 §7, note: "10x the larger noise floor of two identical 20-update runs (2.3e-4, 2.8e-4), measured 22 Dec 2026; a third run on 23 Dec measured 3.2e-4, and every resume difference (2.1e-4 to 2.7e-4) is below a tenth of this value; the state digest is the primary check (D-0010)"}
+  resume_tolerance_kaggle_t4x2: {value: 3.0e-3, status: fixed, where: 07 §7, note: "10x the larger noise floor of two identical 20-update runs (2.3e-4, 2.8e-4), measured 22 Dec 2026; runs on 23 Dec measured 3.2e-4 and 2.8e-4, and every resume difference so far (2.1e-4 to 2.8e-4, four runs) is below a tenth of this value; the state digest is the primary check (D-0010)"}
 
 evaluation:
   literary_raters:           {value: 3, status: fixed, where: 05 §4, note: "plus 1 reserve"}
