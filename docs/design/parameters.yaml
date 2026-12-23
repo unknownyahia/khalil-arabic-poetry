@@ -117,7 +117,7 @@ training:
   warmup_share:              {value: 0.03, status: starting, freeze: training_preflight, where: 07 §4}
   min_lr_share:              {value: 0.10, status: starting, freeze: training_preflight, where: 07 §4}
   max_grad_norm:             {value: 1.0, status: starting, freeze: training_preflight, where: 07 §4}
-  microbatch_size:           {value: null, status: measure, freeze: training_preflight, where: 07 §3, note: "per profile; kaggle-t4x2: Qwen3-0.6B 4 while the longest example is at most 384 tokens, else 2 (untested until the next notebook run, P-0012); Qwen3-1.7B 1 (docs/measurements/2026-12-22-kaggle-t4x2-smoke.md)"}
+  microbatch_size:           {value: null, status: measure, freeze: training_preflight, where: 07 §3, note: "per profile; kaggle-t4x2: Qwen3-0.6B 4 while the longest example is at most 384 tokens, else 2 (measured 23 Dec: 512 x 2 fits at 8.9 GiB, 1,747 tokens/s); Qwen3-1.7B 1 (docs/measurements/2026-12-22-kaggle-t4x2-smoke.md)"}
   grad_accum:                {value: null, status: measure, freeze: training_preflight, where: 07 §3}
   max_train_context:         {value: 512, unit: tokens, status: starting, freeze: training_preflight, where: 07 §1, note: "longest example is 381 tokens: prompt 73 + 4 fully vocalized bayts 307 + EOS"}
   validate_every:            {value: null, unit: updates, status: decide, freeze: training_preflight, where: 07 §5}
@@ -125,7 +125,7 @@ training:
   checkpoint_every:          {value: null, unit: updates, status: decide, freeze: training_preflight, where: 07 §6}
   training_seeds:            {value: 3, status: decide, freeze: training_preflight, where: 07 §4, note: "when resourced"}
   resume_tolerance_cpu:      {value: 1.0e-6, status: fixed, where: 07 §7}
-  resume_tolerance_kaggle_t4x2: {value: 3.0e-3, status: fixed, where: 07 §7, note: "10x the larger noise floor of two identical 20-update runs (2.3e-4, 2.8e-4), measured 22 Dec 2026; the CPU test stays the exact check"}
+  resume_tolerance_kaggle_t4x2: {value: 3.0e-3, status: fixed, where: 07 §7, note: "10x the larger noise floor of two identical 20-update runs (2.3e-4, 2.8e-4), measured 22 Dec 2026; a third run on 23 Dec measured 3.2e-4, and every resume difference (2.1e-4 to 2.7e-4) is below a tenth of this value; the state digest is the primary check (D-0010)"}
 
 evaluation:
   literary_raters:           {value: 3, status: fixed, where: 05 §4, note: "plus 1 reserve"}

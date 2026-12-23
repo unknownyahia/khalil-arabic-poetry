@@ -31,3 +31,5 @@ It holds the worst case with a third to spare. The real corpus is shorter still:
 ## Revisit when
 
 At the training preflight, from the real training examples' token lengths. Also revisit if longer excerpts or a new prompt profile are added.
+
+Update, 23 December 2026: version 3 measured Qwen3-0.6B at 512 tokens. Microbatch 2 fits, at 8.9 GiB and 1,747 tokens/s (`docs/measurements/2026-12-23-kaggle-t4x2-smoke-v3.md`).

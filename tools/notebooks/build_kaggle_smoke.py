@@ -123,7 +123,7 @@ LOCAL_TEST = os.environ.get("KHALIL_SMOKE_LOCAL_TEST") == "1"   # tiny random mo
 WORK = os.environ.get("KHALIL_SMOKE_WORKDIR", "/kaggle/working")
 os.makedirs(WORK, exist_ok=True)
 T0 = time.time()
-REPORT = {"notebook": "khalil/kaggle-t4x2-smoke/v3", "local_test": LOCAL_TEST,
+REPORT = {"notebook": "khalil/kaggle-t4x2-smoke/v4", "local_test": LOCAL_TEST,
           "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "checks": {}, "timing_s": {},
           "sections": {}, "errors": {}}
 
@@ -209,6 +209,9 @@ REPORT["environment"] = {
     "gpus": gpus, "nvidia_smi": smi, "pytorch_cuda_alloc_conf": os.environ.get("PYTORCH_CUDA_ALLOC_CONF"),
     "pip_freeze_sha256": sha256_bytes(freeze.encode("utf-8")), "pip_packages": len(freeze.splitlines()),
     "kaggle": {k: os.environ[k] for k in ("KAGGLE_KERNEL_RUN_TYPE", "KAGGLE_DOCKER_IMAGE") if k in os.environ},
+    # Seconds since the machine started. Hours mean a reused session, which can hide first-run steps
+    # such as removing torchao; version 3 left that question open.
+    "uptime_s": round(float(open("/proc/uptime").read().split()[0]), 1) if os.path.exists("/proc/uptime") else None,
 }
 REPORT["checks"]["two_gpus"] = "pass" if N_GPU >= 2 else ("local_test" if LOCAL_TEST else "check")
 print(json.dumps(REPORT["environment"], indent=1))
@@ -675,6 +678,22 @@ mark("resume_test")
 """))
 
 code(guard("ddp", ["speed"], r'''
+def run_group(cmd, timeout):
+    # Run cmd in its own process group. Past the time limit, kill the whole group (the launcher and every
+    # rank), so a hang is reported within minutes instead of blocking the notebook or holding the GPUs (P-0021).
+    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                            start_new_session=hasattr(os, "killpg"))
+    try:
+        out, err = proc.communicate(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        if hasattr(os, "killpg"):
+            os.killpg(proc.pid, 9)
+        else:
+            proc.kill()
+        out, err = proc.communicate()
+        err = (err or "") + f"\n[timeout after {timeout} s: the process group was killed]"
+    return proc.returncode, out, err
+
 def pick_ddp_microbatch(rows, L, capacity, headroom=0.7):
     # The largest microbatch that ran on one GPU at length L with peak memory at most 70% of the GPU:
     # DDP needs room for its gradient buffers and this kernel's leftovers (P-0010).
@@ -701,8 +720,8 @@ else:
            "--L", str(L), "--mb", str(mb), "--vocab_hi", str(VOCAB_HI[KEY]),
            "--steps", "2" if LOCAL_TEST else "10", "--warm", "1" if LOCAL_TEST else "3"]
     free_memory()
-    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=1800)
-    if proc.returncode == 0 and os.path.exists(out):
+    returncode, _, stderr = run_group(cmd, timeout=180 if LOCAL_TEST else 600)   # normal: under 30 s
+    if returncode == 0 and os.path.exists(out):
         with open(out) as f:
             REPORT["ddp"] = json.load(f)
         single = next((r for r in REPORT["speed"][KEY] if r.get("L") == L and r.get("mb") == mb and "tokens_per_s" in r), None)
@@ -710,7 +729,7 @@ else:
             REPORT["ddp"]["speedup_vs_one_gpu"] = REPORT["ddp"]["tokens_per_s_total"] / single["tokens_per_s"]
         REPORT["checks"]["ddp"] = "pass"
     else:
-        REPORT["ddp"] = {"status": "error", "returncode": proc.returncode, "stderr_tail": proc.stderr[-4000:]}
+        REPORT["ddp"] = {"status": "error", "returncode": returncode, "stderr_tail": stderr[-4000:]}
         REPORT["checks"]["ddp"] = "check"
     print(json.dumps(REPORT["ddp"], indent=1)[:4000])
 mark("ddp")
@@ -784,7 +803,9 @@ if rank == 0:
         json.dump({"world": world, "L": a.L, "mb_per_gpu": a.mb, "precision": prec, "timed_updates": a.steps,
                    "tokens_per_s_total": a.mb * a.L * a.steps * world / float(elapsed),
                    "s_per_update": float(elapsed) / a.steps, "peak_mem_bytes_max_rank": int(peak.item())}, f)
-dist.destroy_process_group()
+dist.barrier()                 # every rank is done before anything is torn down
+del ddp                        # free DDP's reducer while the process group is alive: freed at interpreter exit,
+dist.destroy_process_group()   # after the group was destroyed, it deadlocked in ~ProcessGroupGloo (P-0021)
 """
 '''))
 

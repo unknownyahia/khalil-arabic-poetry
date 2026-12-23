@@ -33,3 +33,5 @@ The digest compares state, not outputs, so it is exact whatever the kernels do. 
 ## Revisit when
 
 The real trainer is built (slice 5). Add the state digest to 07 §7 and port the two negative controls.
+
+Update, 23 December 2026: on a real T4 (version 3), the digests matched and the example IDs matched. The parameter difference (2.7e-4) stayed below the noise floor (3.2e-4).

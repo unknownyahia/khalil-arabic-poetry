@@ -22,6 +22,7 @@ These rules are for any agent (Claude, Codex or another) and any person working 
 11. **Right-size the work.** Make the smallest change that removes the cause, and never a fix without a guard. If something feels like a framework, it probably isn't needed yet.
 12. **Be transparent.** Say what you did, what you did not do, and what you don't know. Mark any reconstructed or retroactive record as such.
 13. **Hand over the exact thing.** When you ask Yahia to do something, give him the exact file (send it) and the exact steps. Never just name the task (P-0020).
+14. **Bound every wait.** Anything that waits (a subprocess, a download, a lock) has a time limit in proportion to its normal duration. Reaching the limit stops everything it started and says so (P-0021).
 
 ## Repository facts
 

@@ -33,3 +33,5 @@ Going from microbatch 4 to 8 adds only 3–4% throughput, because one T4 is alre
 ## Revisit when
 
 A new GPU type, model or length is used. Qwen3-0.6B at 512 tokens below microbatch 4 is measured on the next run.
+
+Update, 23 December 2026: version 3 measured Qwen3-0.6B at 512 tokens: microbatch 2, at 1,747 tokens/s. With version 3's numbers the DDP rule again picked microbatch 4, at 1.79 times one T4.

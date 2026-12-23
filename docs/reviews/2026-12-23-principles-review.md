@@ -44,3 +44,7 @@ Estimates: one estimate was recorded before today, and it was 4 to 8 times too h
 ## Addendum, 06:40
 
 The first CI run failed on Linux and Windows (P-0019). The tools had only ever run in Claude's workspace, and `tools/check.py` claimed to work on Windows without having been run there. This repeats the class of P-0008 (test environment against target), and P-0008's guard had covered only the instance. It is fixed and guarded, and `CLAUDE.md` now asks for the class of every mistake to be guarded. The counts above, as of 06:40: 19 problems, 16 guarded automatically, 3 by a written rule, none open. Found by a check or CI: 7.
+
+## Addendum, 06:50
+
+Notebook version 3 ran on Kaggle, and every check passed. The first open assumption holds: the state digest matched on a T4. Qwen3-0.6B at 512 tokens fits at microbatch 2. A new open question: `torchao` was absent at start, although the image is the same, and the cause is unknown. The next notebook records the machine's uptime.

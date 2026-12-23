@@ -105,9 +105,10 @@ def notebook_build():
     return same, "identical, and two builds match" if same else "the committed notebook differs from the builder's output; rebuild it"
 
 
-@check("rules-replay", guards=["P-0010", "P-0012"])
+@check("rules-replay", guards=["P-0010", "P-0012", "P-0021"])
 def rules_replay():
-    """The notebook's DDP microbatch rule and memory sweep, replayed on the cases that went wrong."""
+    """The notebook's DDP microbatch rule, memory sweep and process-group time limit, replayed on the cases
+    that went wrong."""
     code, out = run(REPO / "tools" / "notebooks" / "test_rules_replay.py", REPO / "notebooks" / "kaggle_t4x2_smoke_test.ipynb")
     lines = [ln for ln in out.splitlines() if ln.startswith(("pass", "FAIL"))]
     return code == 0, f"{sum(ln.startswith('pass') for ln in lines)}/{len(lines)} replays pass" + ("" if code == 0 else f": {lines}")

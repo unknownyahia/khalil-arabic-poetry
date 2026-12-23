@@ -40,6 +40,7 @@ Status:
 | P-0018 | The notebook build was not deterministic, so its check could never pass | guarded | `tools/check.py`, on its first full run |
 | P-0019 | The checks only worked in Claude's Linux workspace, not on Windows or a fresh machine | guarded | CI's first run |
 | P-0020 | Claude asked for a Kaggle run without handing over the notebook, and the wrong file was imported | fixed | Yahia (Kaggle import error) |
+| P-0021 | The DDP benchmark could hang at exit and block the notebook for up to 30 minutes | guarded | Claude (a local test that never finished) |
 
 ## P-0001: A digest in the design package was typed by hand, not computed
 
@@ -360,3 +361,19 @@ Status:
 **Push through.** At 06:41 Claude sent the notebook and four steps. The README now has the "Run the smoke test on Kaggle" section.
 
 **Never again.** Rule 13 in `CLAUDE.md`, and the Kaggle section of `README.md`.
+
+## P-0021: The DDP benchmark could hang at exit and block the notebook for up to 30 minutes
+
+- Status: guarded
+- Found: 23 December 2026, 06:49, by Claude, when a local notebook test never finished
+- Area: notebook, two-GPU section
+
+**Identify.** A local run of the notebook (CPU, two ranks over Gloo) wrote the DDP result and then never finished: one rank stayed alive for more than five minutes. The notebook would have waited out its 30-minute limit. When that limit is reached it kills only the launcher and leaves the ranks running. In a loop, 1 of 4 notebook runs hung, while 11 standalone runs of the same script did not. Kaggle (3 runs, NCCL) and CI (6 runs) have not shown it.
+
+**Diagnose.** A native stack dump of the stuck rank (py-spy) showed it in interpreter shutdown. Python was freeing DDP's Reducer, which released the Gloo process group, and the group's destructor waited forever on a mutex. The script destroyed the process group while DDP still held a reference to it, so the real teardown ran during interpreter exit, as a race that the notebook's timing exposed. The class behind it: the notebook gave a child process 30 minutes, and on time-out killed the launcher but not the ranks under it.
+
+**Design.** Tear down in order: a barrier so that every rank is done, then free DDP, then destroy the group. Bound every launched process group: 180 seconds locally and 600 seconds on Kaggle, against a normal duration under 30 seconds. On time-out, kill the whole group and report it. `os._exit(0)` at the end of the script was rejected: it would skip the race, but it skips every other cleanup too and hides the cause.
+
+**Push through.** After the fix, 12 of 12 local notebook runs finished, with no hang. At the old rate of 1 in 4, the chance of 12 clean runs is about 3%. Notebook version 4 carries both changes.
+
+**Never again.** `check:rules-replay` runs, through the notebook's own `run_group`, a process that never exits and has a child under it. The call must return within its limit and leave no child running. With the group kill replaced by killing only the launcher, it blocks for 120 seconds and fails. `CLAUDE.md` rule 14 covers the class: every wait has a limit, and reaching it stops everything it started.
