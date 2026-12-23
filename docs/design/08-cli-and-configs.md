@@ -19,11 +19,11 @@ Implements DES §12, §15 and §19. Schemas: `request`, `request-manifest-row`, 
 | `data subjects` | `--partitions --config --out` | split not published |
 | `data takedown` | `--record --out` | record invalid |
 | `baseline replay` | `--config --out` | legacy environment not active |
-| `verify` | `--requests --candidates --profile --out` | profile not frozen for scored use (fixture profiles allowed with `--fixture`) |
+| `verify` | `--requests --candidates --profile --out` [`--fixture`] | profile not frozen for scored use (fixture profiles allowed with `--fixture`) |
 | `select` | `--requests --pools --assessments --likelihood-scores --config --out` [`--replay`] | a pool is not sealed; digests differ |
 | `generate` | `--config --requests --out` [`--protocol`] | request split prefix differs from the config purpose; final requests without `final_opened` protocol and evaluation role |
 | `train` | `--config --splits --out` [`--resume RUN`] | split recheck fails; resume mismatch |
-| `evaluate qualify` | `--profile --fixtures --ratings --out` | protocol not `qualification_frozen`; role exclusion violated |
+| `evaluate qualify` | `--profile --fixtures --ratings --protocol --out` | protocol not `qualification_frozen`; role exclusion violated |
 | `evaluate export-review` | `--run --protocol --out` | run not completed |
 | `evaluate import-review` | `--run --ratings` | consent, assignment or rubric mismatch |
 | `evaluate score` | `--run --protocol` | labels not sealed |

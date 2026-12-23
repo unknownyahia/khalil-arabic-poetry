@@ -2,7 +2,8 @@
 
     python tools/stamp.py history  "- 09:58–{now} Slice 4e: ..."
     python tools/stamp.py estimate "| 23 Dec | Slice 5a ... | 35 minutes (Claude, written at {now}): ... | pending | — | — |"
-    python tools/stamp.py actual   "Slice 5a" "<actual cell>" "<ratio cell>" "<lesson cell>"   # {now} and {minutes} filled in
+    python tools/stamp.py actual   "Slice 5a" "<actual cell>" "<ratio cell>" "<lesson cell>"   # {now}, {minutes}, {ratio}
+    python tools/stamp.py problem  < entry.md      # a problem entry; its "Found" line says {now} or a time from evidence
 
 `{now}` becomes the Qatar clock's HH:MM at the moment of writing. Any other HH:MM in the line must not be later than
 that: a typed time is caught while it is still in the future, which is the only moment it can be caught.
@@ -15,7 +16,8 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-FILES = {"history": REPO / "docs" / "history" / "HISTORY.md", "estimate": REPO / "docs" / "measurements" / "estimates.md"}
+FILES = {"history": REPO / "docs" / "history" / "HISTORY.md", "estimate": REPO / "docs" / "measurements" / "estimates.md",
+         "problem": REPO / "docs" / "problems" / "PROBLEMS.md"}
 
 
 def now() -> dt.datetime:
@@ -60,6 +62,11 @@ def main(argv: list[str]) -> int:
         line = fill(argv[1], clock)
         append(FILES[argv[0]], line)
         print(line)
+        return 0
+    if len(argv) == 1 and argv[0] == "problem":             # the entry's text on stdin; appended after one blank line
+        entry = fill(sys.stdin.read().strip("\n"), clock)
+        append(FILES["problem"], "\n" + entry)
+        print(entry.splitlines()[0])
         return 0
     if len(argv) == 5 and argv[0] == "actual":
         print(actual(argv[1], argv[2:], clock))

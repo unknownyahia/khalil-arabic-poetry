@@ -31,3 +31,13 @@ def test_actual_fills_the_pending_row(tmp_path, monkeypatch):
     assert row.endswith("| 36 minutes (10:00 to 10:36) | 1.50 | lesson |")
     with pytest.raises(SystemExit):
         stamp.actual("Slice 5a", ["a", "b", "c"], CLOCK)                    # no pending row is left
+
+
+def test_a_problem_entry_is_appended_with_the_clock(tmp_path, monkeypatch):
+    log = tmp_path / "PROBLEMS.md"
+    log.write_text("# Problem log\n", encoding="utf-8")
+    monkeypatch.setitem(stamp.FILES, "problem", log)
+    entry = "## P-9999: a test\n\n- Found: 23 December 2026, {now}, by a test"
+    assert stamp.fill(entry, CLOCK).endswith("10:36, by a test")
+    with pytest.raises(SystemExit, match="11:12 is later than the clock"):
+        stamp.fill(entry.replace("{now}", "between 11:01 and 11:12"), CLOCK)         # the recurrence of 11:00, replayed

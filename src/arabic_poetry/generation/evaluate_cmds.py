@@ -197,8 +197,8 @@ def plan_verify(args) -> Plan:
     if not frozen_for_scored_use(profile_cfg) and not args.fixture:
         raise Refused("profile.not_frozen", f"{args.profile} is not frozen for scored use; development runs need --fixture")
     kind = (profile_cfg.get("provider") or {}).get("kind")
-    if kind not in ("camel_mle", "none") or (kind == "none" and not args.fixture):
-        raise Refused("config.invalid", f"provider kind {kind!r} (`none` only with --fixture)")
+    if kind not in ("camel_mle", "none") or (kind == "none" and not args.fixture and not frozen_for_scored_use(profile_cfg)):
+        raise Refused("config.invalid", f"provider kind {kind!r} (`none` only with --fixture or a profile qualified with it)")
     if kind == "camel_mle" and importlib.util.find_spec("camel_tools") is None:
         raise Refused("provider.unavailable", "camel_tools is not installed (D-0028: downloaded per machine)")
     if not args.env:

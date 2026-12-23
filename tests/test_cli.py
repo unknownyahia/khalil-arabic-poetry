@@ -52,3 +52,19 @@ def test_bad_arguments_refuse_with_a_summary():
     summary = json.loads(out.splitlines()[-1])
     assert code == 2 and summary["messages"][0]["code"] == "cli.bad_arguments"
     assert out.endswith("\n") and not out.endswith("\n\n")
+
+
+def test_the_command_table_matches_08():
+    """P-0036: 08 §2 and `cli.COMMANDS` name the same commands with the same required and optional options."""
+    import re
+    text = (Path(__file__).resolve().parents[1] / "docs/design/08-cli-and-configs.md").read_text(encoding="utf-8")
+    section = text.split("## 2. Commands", 1)[1].split("\n## ", 1)[0]
+    table = {}
+    for line in section.splitlines():
+        m = re.match(r"^\| `([a-z -]+)` \| (.+?) \| .+ \|$", line)
+        if m:
+            words = m[1].split()
+            optional = re.findall(r"\[`(--[a-z-]+)", m[2])
+            required = re.findall(r"(--[a-z-]+)", re.sub(r"\[`[^`]*`\]", "", m[2]))
+            table[(words[0], words[1] if len(words) > 1 else None)] = (sorted(required), sorted(optional))
+    assert table == {k: (sorted(r), sorted(o)) for k, (r, o) in cli.COMMANDS.items()}

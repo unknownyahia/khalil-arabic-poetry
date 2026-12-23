@@ -268,7 +268,7 @@ def no_ignored_sources():
     return not hidden, "none hidden" if not hidden else f"ignored by .gitignore: {hidden[:8]}"
 
 
-@check("unit-tests", guards=["P-0022", "P-0023", "P-0025", "P-0026", "P-0027", "P-0028", "P-0029", "P-0031", "P-0032", "P-0033", "P-0034", "P-0024"])
+@check("unit-tests", guards=["P-0022", "P-0023", "P-0025", "P-0026", "P-0027", "P-0028", "P-0029", "P-0031", "P-0032", "P-0033", "P-0034", "P-0024", "P-0036"])
 def unit_tests():
     """The package's tests (python -m pytest): contracts, generation, evaluation, states and CLI."""
     try:
@@ -309,8 +309,9 @@ def times_not_in_future():
         if day and lead:
             for hhmm in filter(None, lead.groups()):
                 stamp(*day, hhmm, "HISTORY.md")
-    for found in re.finditer(r"^- Found: (\d{1,2}) (\w+) (\d{4}), (\d{2}:\d{2})", (REPO / "docs" / "problems" / "PROBLEMS.md").read_text(encoding="utf-8"), re.M):
-        stamp(*found.groups(), "PROBLEMS.md")
+    for found in re.finditer(r"^- Found: (\d{1,2}) (\w+) (\d{4}),(.*)$", (REPO / "docs" / "problems" / "PROBLEMS.md").read_text(encoding="utf-8"), re.M):
+        for hhmm in re.findall(r"\b(\d{2}:\d{2})\b", found[4]):       # every time in the line (P-0024, 11:00)
+            stamp(found[1], found[2], found[3], hhmm, "PROBLEMS.md")
     short = {m[:3]: m for m in months}                    # estimates rows start "| 23 Dec |" (P-0024, 10:36)
     for row in (REPO / "docs" / "measurements" / "estimates.md").read_text(encoding="utf-8").splitlines():
         date = re.match(r"^\| (\d{1,2}) (\w{3}) \|", row)

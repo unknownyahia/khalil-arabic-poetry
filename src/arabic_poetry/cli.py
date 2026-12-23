@@ -23,7 +23,7 @@ COMMANDS = {   # (group, command): required options, then optional flags (08 §2
                        ["--replay"]),
     ("generate", None): (["--config", "--requests", "--out"], ["--protocol"]),
     ("train", None): (["--config", "--splits", "--out"], ["--resume"]),
-    ("evaluate", "qualify"): (["--profile", "--fixtures", "--ratings", "--out"], []),
+    ("evaluate", "qualify"): (["--profile", "--fixtures", "--ratings", "--protocol", "--out"], []),
     ("evaluate", "export-review"): (["--run", "--protocol", "--out"], []),
     ("evaluate", "import-review"): (["--run", "--ratings"], []),
     ("evaluate", "score"): (["--run", "--protocol"], []),
@@ -92,10 +92,11 @@ def _plans():
     from .generation.commands import plan_generate
     from .generation.evaluate_cmds import plan_select, plan_verify
     from .evaluation.commands import plan_export_review, plan_import_review
+    from .evaluation.qualify import plan_qualify
     from .training.commands import plan_train
     return {**data_plans, ("generate", None): plan_generate, ("select", None): plan_select, ("verify", None): plan_verify,
             ("evaluate", "export-review"): plan_export_review, ("evaluate", "import-review"): plan_import_review,
-            ("train", None): plan_train}
+            ("evaluate", "qualify"): plan_qualify, ("train", None): plan_train}
 
 
 def main(argv=None) -> int:

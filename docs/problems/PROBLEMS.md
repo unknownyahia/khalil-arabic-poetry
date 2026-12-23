@@ -55,6 +55,7 @@ Status:
 | P-0033 | Command tests wrote their runs into the working copy's `store/`, because the CPU test profile named it as the store root | guarded | Claude, listing `store/` while writing the review commands, 23 Dec |
 | P-0034 | The ranker test emulated the Hugging Face cache offline, which huggingface_hub 2.8.0 here accepts and Kaggle's 1.33.0 refuses; it was pushed without running in the pinned environment | guarded | CI's notebook job for `3473f51`, 23 Dec |
 | P-0035 | A commit went through with `check:problem-log` failing, because the command piped the checks' output into `grep` and `tail`, whose exit status hid the failure | guarded | Claude, reading the output after the commit, 23 Dec |
+| P-0036 | 08 §2 had `evaluate qualify` refuse a protocol that is not `qualification_frozen` while giving it no protocol option, and left `verify`'s `--fixture` out of the options; nothing compared the table with the CLI | guarded | Claude, implementing `evaluate qualify`, 23 Dec |
 
 ## P-0001: A digest in the design package was typed by hand, not computed
 
@@ -450,6 +451,8 @@ Correction, 23 December 2026, 07:20: the first fix had a Windows fallback that k
 
 **Recurrence, 23 December 2026, 10:36.** Claude wrote slice 5a's estimate as "written at 10:38" in the same command whose clock reading, printed just before, said 10:36. The first recurrence's design was followed for history lines (the time substituted by the command) but not for the estimate, where the time was typed; and `check:times-not-in-future` never read the estimates' "written at" times, so nothing would have caught it. Corrected from the clock before any commit. Design: `tools/stamp.py` appends history lines and estimate rows and fills in their actuals, putting the clock's time wherever the text says `{now}` and refusing any other time later than the clock at the moment of writing, the only moment a typed time can be caught. The check now also reads every "written at" time in the estimates. Replayed: the typed row is refused by `tools/stamp.py` (`tests/test_stamp.py`), and the check fails with a future "written at" time put back into the estimates.
 
+**Recurrence, 23 December 2026, 11:00.** P-0036's "Found" line said "between 11:01 and 11:12" when the clock, read in the same command that ran the checks, said 11:00. The entry was written by a script, not through `tools/stamp.py`, and `check:times-not-in-future` read only a time placed right after the date, so "between ..." slipped past it. Corrected from the evidence before any commit. Design: `tools/stamp.py problem` appends a problem entry with `{now}` filled from the clock and refuses any later time, and the check now reads every time in a "Found" line. Replayed: the check fails with the typed line put back (`tests/test_stamp.py` covers the tool).
+
 ## P-0025: The Shawqi adapter derived every poem ID from `shawqi-local`, whatever the source
 
 - Status: guarded
@@ -625,3 +628,19 @@ Correction, 23 December 2026, 07:20: the first fix had a Windows fallback that k
 **Push through.** The path in the note was corrected and the commit amended before any push. Replayed with the hook enabled: with the wrong path put back, `git commit` was refused; with the fix, it went through.
 
 **Never again.** `tools/hooks/pre-commit` refuses any commit while the checks fail (P-0035), and CI runs the same checks on every push.
+
+## P-0036: 08 §2 had `evaluate qualify` refuse a protocol that is not `qualification_frozen` while giving it no protocol option, and left `verify`'s `--fixture` out of the options; nothing compared the table with the CLI
+
+- Status: guarded
+- Found: 23 December 2026, between 10:57 (the slice's estimate) and 11:00 (the clock read before this entry was written), by Claude, implementing `evaluate qualify`; the second instance by the new guard on its first run
+- Area: `docs/design/08-cli-and-configs.md` §2, `src/arabic_poetry/cli.py` (`COMMANDS`)
+
+**Identify.** The qualify row listed `--profile --fixtures --ratings --out` and refused a protocol that is not `qualification_frozen`, so the command could not enforce its own refusal. The first run of the new table test found a second difference: the `verify` row named `--fixture` only in its refusal text, while the CLI has it as an option.
+
+**Diagnose.** The same class as P-0026: two places state one contract (08 §2 and `cli.COMMANDS`), and nothing compared them. `cli.COMMANDS` was copied from 08 §2 once, and later edits went to one side only.
+
+**Design.** The qualify row and `cli.COMMANDS` take `--protocol`, and the verify row lists `[--fixture]`. A test parses 08 §2's table and requires the same commands with the same required and optional options as `cli.COMMANDS`. Rejected: generating one from the other (the table also carries the refusals, which are prose).
+
+**Push through.** Both rows fixed in slice 5c. Replayed: with the original qualify row put back, the test fails; with the fix, it passes.
+
+**Never again.** `tests/test_cli.py::test_the_command_table_matches_08` (P-0036), under `check:unit-tests`.

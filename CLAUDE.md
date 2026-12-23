@@ -23,7 +23,7 @@ These rules are for any agent (Claude, Codex or another) and any person working 
 12. **Be transparent.** Say what you did, what you did not do, and what you don't know. Mark any reconstructed or retroactive record as such.
 13. **Hand over the exact thing.** When you ask Yahia to do something, give him the exact file (send it) and the exact steps. Never just name the task (P-0020).
 14. **Bound every wait.** Anything that waits (a subprocess, a download, a lock) has a time limit in proportion to its normal duration. Reaching the limit stops everything it started and says so (P-0021).
-15. **Read times and numbers, never type them.** Take every time from the clock or from the evidence (a report, a commit, a log) and every number from its source, and say where it came from. Write an end time with the same command that reads the clock, never ahead of the event; `python tools/stamp.py` writes history lines and estimates with `{now}` and refuses a typed time later than the clock (P-0001, P-0024).
+15. **Read times and numbers, never type them.** Take every time from the clock or from the evidence (a report, a commit, a log) and every number from its source, and say where it came from. Write an end time with the same command that reads the clock, never ahead of the event; `python tools/stamp.py` writes history lines, estimates and problem entries with `{now}` and refuses a typed time later than the clock (P-0001, P-0024).
 
 ## Repository facts
 
