@@ -1,0 +1,2 @@
+[console_scripts]
+arabic-poetry = arabic_poetry.cli:main

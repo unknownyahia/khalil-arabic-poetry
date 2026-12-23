@@ -170,36 +170,11 @@ def tiny_model():                                    # LOCAL_TEST only: a 1-laye
 guarded("model", r'''
 import torch
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
-m, rc = CFG["model"], CFG["remote_code"]
 if LOCAL_TEST:
     model, tok = tiny_model()
     REPORT["model"] = {"local_test": True}
 else:
-    from huggingface_hub import snapshot_download
-    from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
-    from transformers.dynamic_module_utils import HF_MODULES_CACHE
-    local = snapshot_download(m["hf_repo"], revision=m["revision"], allow_patterns=[f["path"] for f in m["files"]] + m["unhashed"])
-    for f in m["files"]:                              # every pinned file is the one pinned, before anything loads it
-        got = sha256(os.path.join(local, f["path"]))
-        if got != f["sha256"]:
-            raise RuntimeError(f"{f['path']}: sha256 {got}, pinned {f['sha256']}")
-    config = AutoConfig.from_pretrained(local, trust_remote_code=True, code_revision=rc["revision"])
-    model = AutoModelForCausalLM.from_pretrained(local, config=config, trust_remote_code=True, code_revision=rc["revision"],
-                                                 torch_dtype=getattr(torch, CFG["runtime"]["dtype"]),
-                                                 low_cpu_mem_usage=True).eval()
-    tok = AutoTokenizer.from_pretrained(local)
-    found = {}
-    for root, _, files in os.walk(HF_MODULES_CACHE):  # the remote code transformers fetched is the code that was reviewed
-        for name in files:
-            if name in {f["path"] for f in rc["files"]}:
-                found.setdefault(name, set()).add(sha256(os.path.join(root, name)))
-    for f in rc["files"]:
-        if found.get(f["path"]) != {f["sha256"]}:
-            raise RuntimeError(f"remote code {f['path']}: {found.get(f['path'])}, pinned {f['sha256']}")
-    REPORT["model"] = {"revision": m["revision"], "remote_code_revision": rc["revision"], "digests_checked": True,
-                       "unhashed": {n: sha256(os.path.join(local, n)) for n in m["unhashed"]},
-                       "parameters": sum(p.numel() for p in model.parameters()), "dtype": CFG["runtime"]["dtype"],
-                       "class": type(model).__name__, "tokenizer": type(tok).__name__}
+    model, tok, REPORT["model"] = fanar.load_pinned(CFG, DEVICE)   # every pinned digest checked (D-0037)
 model = model.to(DEVICE)
 ST = fanar.Structure.of(tok)
 T = CFG["tags"]

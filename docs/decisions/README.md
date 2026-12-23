@@ -44,5 +44,6 @@ A decision is never edited away. To change one, write a new record and set the o
 | [D-0036](D-0036-lenient-meter-check.md) | For the personal project, pass a bayt when some reading consistent with the poet's marks scans; keep the strict rule for a formal study | accepted |
 | [D-0037](D-0037-fanar-diwan-generator.md) | Write the personal project's poems with QCRI's Fanar-2-Diwan, with the request's tags forced, instead of fine-tuning Qwen | accepted |
 | [D-0038](D-0038-fanar-decoding.md) | Decoding for Fanar-2-Diwan: start at the end-of-text token, sample with top-p 0.92 and no repetition penalty, and resample the first ʿajuz until it can end on the rawī | accepted |
+| [D-0039](D-0039-studio.md) | The studio: the approved poem-studio design as a local web app that writes with Fanar-2-Diwan and weighs every bayt with the personal profile | accepted |
 
 Decisions recorded before this folder existed live in the research plan and the improved design: the study's arms, gates, freeze points and statistics. Those documents give their reasons, and this folder does not repeat them.

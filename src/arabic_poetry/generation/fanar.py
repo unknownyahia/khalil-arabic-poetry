@@ -130,6 +130,50 @@ class Writer:
         return new, None
 
 
+def _sha256(path) -> str:
+    import hashlib
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 22), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def load_pinned(cfg: dict, device="cpu", cache_dir=None):
+    """The model, its tokenizer and a report, from configs/external/fanar-2-diwan.yaml: downloaded at the pinned
+    revision, every pinned file checked by digest before anything loads it, and the remote code transformers
+    fetched checked against the reviewed copy (D-0037). Needs transformers 4.51.3 and huggingface_hub 0.30."""
+    import os
+    from huggingface_hub import snapshot_download
+    from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
+    from transformers.dynamic_module_utils import HF_MODULES_CACHE
+    m, rc = cfg["model"], cfg["remote_code"]
+    local = snapshot_download(m["hf_repo"], revision=m["revision"], cache_dir=cache_dir,
+                              allow_patterns=[f["path"] for f in m["files"]] + m["unhashed"])
+    for f in m["files"]:
+        got = _sha256(os.path.join(local, f["path"]))
+        if got != f["sha256"]:
+            raise RuntimeError(f"{f['path']}: sha256 {got}, pinned {f['sha256']}")
+    config = AutoConfig.from_pretrained(local, trust_remote_code=True, code_revision=rc["revision"])
+    model = AutoModelForCausalLM.from_pretrained(local, config=config, trust_remote_code=True, code_revision=rc["revision"],
+                                                 torch_dtype=getattr(torch, cfg["runtime"]["dtype"]),
+                                                 low_cpu_mem_usage=True).eval()
+    tok = AutoTokenizer.from_pretrained(local)
+    names, found = {f["path"] for f in rc["files"]}, {}
+    for root, _, files in os.walk(HF_MODULES_CACHE):
+        for name in files:
+            if name in names:
+                found.setdefault(name, set()).add(_sha256(os.path.join(root, name)))
+    for f in rc["files"]:
+        if found.get(f["path"]) != {f["sha256"]}:
+            raise RuntimeError(f"remote code {f['path']}: {found.get(f['path'])}, pinned {f['sha256']}")
+    report = {"revision": m["revision"], "remote_code_revision": rc["revision"], "digests_checked": True,
+              "unhashed": {n: _sha256(os.path.join(local, n)) for n in m["unhashed"]},
+              "parameters": sum(p.numel() for p in model.parameters()), "dtype": cfg["runtime"]["dtype"],
+              "class": type(model).__name__, "tokenizer": type(tok).__name__}
+    return model.to(device), tok, report
+
+
 def write_poem(model, tok, structure: Structure, settings: Settings, head: list[int], rawi: int, bayt_count: int,
                seed: int, device="cpu") -> dict:
     """head: the tag ids forced after each first half, in the model's order; rawi: the rawī tag id."""

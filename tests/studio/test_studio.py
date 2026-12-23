@@ -1,0 +1,145 @@
+"""The studio (D-0039) with a tiny random GPT-2 standing in for Fanar-2-Diwan and a fixed reading provider standing in
+for CAMeL Tools: its checks and evidence, and its HTTP API end to end."""
+import json
+import threading
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+import pytest
+import yaml
+
+torch = pytest.importorskip("torch")
+transformers = pytest.importorskip("transformers")
+
+from arabic_poetry.studio import app as A  # noqa: E402
+from arabic_poetry.verification import readings as R  # noqa: E402
+
+REPO = Path(__file__).resolve().parents[2]
+CFG = yaml.safe_load((REPO / "configs" / "external" / "fanar-2-diwan.yaml").read_text(encoding="utf-8"))
+PROFILE = yaml.safe_load((REPO / "configs" / "verification" / "personal-two-meter.yaml").read_text(encoding="utf-8"))
+SADR = "بِسَيْفِكَ يَعْلُو الْحَقُّ وَالْحَقُّ أَغْلَبُ"
+AJUZ = "وَيُنْصَرُ دِينُ اللَّهِ أَيَّانَ تَضْرِبُ"
+
+
+class Fixed:
+    profile = "fixture"
+
+    def __init__(self, table):
+        self.table = table
+
+    def analyses(self, words, top):
+        return [list(self.table.get(w, []))[:top] for w in words]
+
+
+PROVIDER = Fixed({R.strip_marks(w): [(w, 0.9)] for w in (SADR + " " + AJUZ).split()})
+
+
+def tiny(drop=()):
+    from tokenizers import Regex, Tokenizer, decoders, models, pre_tokenizers
+    chars = list(" \n|ابتثجحخدذرزسشصضطظعغفقكلمنهويىةءأإآؤئ")
+    tok = Tokenizer(models.WordLevel({c: i for i, c in enumerate(["<|endoftext|>", *chars])}, unk_token="<|endoftext|>"))
+    tok.pre_tokenizer = pre_tokenizers.Split(Regex(r"[\s\S]"), behavior="isolated")
+    tok.decoder = decoders.Fuse()
+    tokenizer = transformers.PreTrainedTokenizerFast(tokenizer_object=tok, eos_token="<|endoftext|>",
+                                                     unk_token="<|endoftext|>")
+    t = CFG["tags"]
+    names = [t["era"], t["poet"], *A.METERS.values(), *A.RAWI, *CFG["vocabulary"]["topics"]]
+    tokenizer.add_special_tokens({"additional_special_tokens": sorted(f"[{n}]" for n in names if n not in drop)})
+    torch.manual_seed(0)
+    cfg = transformers.GPT2Config(vocab_size=len(tokenizer), n_embd=32, n_layer=1, n_head=2, n_positions=1024,
+                                  bos_token_id=0, eos_token_id=0)
+    return transformers.GPT2LMHeadModel(cfg).eval(), tokenizer, {"stand_in": True}
+
+
+def test_marks_read_the_rules_patterns():
+    assert A.marks("11010") == "∪ – –" and A.marks("1110110") == "∪ ∪ – ∪ –" and A.marks("1010") == "– –"
+
+
+def test_a_bayt_that_scans_comes_with_its_reading_and_feet():
+    studio = A.Studio(CFG, PROFILE, tiny, PROVIDER)
+    out = studio.check([(R.strip_marks(SADR), R.strip_marks(AJUZ))], "taweel", "ب")
+    b = out["bayts"][0]
+    assert (b["meter"], b["rawi"], out["passed"]) == ("pass", "pass", {"meter": 1, "rawi": 1})
+    assert [f["name"] for f in b["feet"][0]] == ["فعولُ", "مفاعيلن", "فعولن", "مفاعِلن"]
+    assert b["feet"][0][1]["marks"] == "∪ – – –" and b["reading"][0] == SADR
+    wrong = studio.check([(R.strip_marks(SADR), R.strip_marks(AJUZ))], "kamil", "ر")["bayts"][0]
+    assert (wrong["meter"], wrong["rawi"], wrong["endings"]) == ("fail", "fail", ["ب"])
+
+
+@pytest.fixture()
+def server():
+    studio = A.Studio(CFG, PROFILE, tiny, PROVIDER)
+    srv = A.serve(studio, "127.0.0.1", 0, preload=False)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    yield studio, f"http://127.0.0.1:{srv.server_address[1]}"
+    srv.shutdown()
+    srv.server_close()
+
+
+def call(url, body=None, ctype="application/json", method=None):
+    data = body if isinstance(body, bytes) else (json.dumps(body).encode() if body is not None else None)
+    req = urllib.request.Request(url, data=data, method=method, headers={"Content-Type": ctype} if data else {})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return r.status, dict(r.headers), r.read()
+    except urllib.error.HTTPError as e:
+        return e.code, dict(e.headers), e.read()
+
+
+def test_the_page_and_its_files_are_served_with_a_policy(server):
+    _, base = server
+    for path, kind in (("/", "text/html"), ("/studio.css", "text/css"), ("/studio.js", "text/javascript")):
+        status, headers, body = call(base + path)
+        assert status == 200 and headers["Content-Type"].startswith(kind) and body
+        assert "default-src 'self'" in headers["Content-Security-Policy"] and headers["Cache-Control"] == "no-store"
+    assert "/api/poem" in call(base + "/studio.js")[2].decode()
+
+
+def test_a_poem_end_to_end(server):
+    studio, base = server
+    options = json.loads(call(base + "/api/options")[2])
+    assert options["rawi"] == A.RAWI and len(options["topics"]) == 21 and options["bayts"] == [2, 8]
+    status, _, body = call(base + "/api/poem", {"meter_id": "kamil", "rawi": "م", "topic": "شوق", "bayt_count": 3, "seed": 7})
+    out = json.loads(body)
+    assert status == 200 and out["request"] == {"meter_id": "kamil", "rawi": "م", "topic": "شوق", "bayt_count": 3, "seed": 7}
+    assert len(out["poem"]["bayts"]) == 3 and set(out["poem"]["passed"]) == {"meter", "rawi"}
+    assert all(b["meter"] in ("pass", "fail", "uncertain") for b in out["poem"]["bayts"])
+    again = json.loads(call(base + "/api/poem", {"meter_id": "kamil", "rawi": "م", "topic": "شوق", "bayt_count": 3, "seed": 7})[2])
+    assert [(b["sadr"], b["ajuz"]) for b in again["poem"]["bayts"]] == [(b["sadr"], b["ajuz"]) for b in out["poem"]["bayts"]]
+    assert json.loads(call(base + "/api/health")[2])["ready"] is True
+
+
+@pytest.mark.parametrize("body,status", [
+    ({"meter_id": "rajaz", "rawi": "م", "topic": "شوق", "bayt_count": 2}, 422),
+    ({"meter_id": "kamil", "rawi": "ق", "topic": "شوق", "bayt_count": 2}, 422),
+    ({"meter_id": "kamil", "rawi": "م", "topic": "حب", "bayt_count": 2}, 422),
+    ({"meter_id": "kamil", "rawi": "م", "topic": "شوق", "bayt_count": 9}, 422),
+    ({"meter_id": "kamil", "rawi": "م", "topic": "شوق", "bayt_count": True}, 422),
+    ({"meter_id": "kamil", "rawi": "م", "topic": "شوق", "bayt_count": 2, "seed": -1}, 422),
+    (b"{not json", 400),
+    (b"x" * 5000, 413),
+])
+def test_bad_requests_are_refused(server, body, status):
+    _, base = server
+    assert call(base + "/api/poem", body)[0] == status
+
+
+def test_other_routes_and_methods(server):
+    _, base = server
+    assert call(base + "/api/poem", {"a": 1}, ctype="text/plain")[0] == 415
+    assert call(base + "/nope")[0] == 404 and call(base + "/api/poem", b"{}", method="PUT")[0] == 405
+
+
+def test_one_poem_at_a_time(server):
+    studio, base = server
+    studio.load()
+    with studio._busy:
+        assert call(base + "/api/poem", {"meter_id": "kamil", "rawi": "م", "topic": "شوق", "bayt_count": 2})[0] == 429
+
+
+def test_a_model_without_a_needed_tag_is_refused():
+    studio = A.Studio(CFG, PROFILE, lambda: tiny(drop=("شوق",)), PROVIDER)
+    with pytest.raises(RuntimeError, match="no tag"):
+        studio.load()
+    assert "no tag" in studio.health()["error"]

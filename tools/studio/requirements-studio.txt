@@ -1,0 +1,18 @@
+# Khalīl studio (D-0039): python -m arabic_poetry.studio. Python 3.11 or newer.
+# Install from the repository root, CPU wheels for torch:
+#   pip install -r tools/studio/requirements-studio.txt --extra-index-url https://download.pytorch.org/whl/cpu
+#   pip install -e . --no-deps
+# then CAMeL Tools' data (GPL v2, downloaded by you, never committed here):
+#   camel_data -i morphology-db-msa-r13
+#   camel_data -i disambig-mle-calima-msa-r13
+torch==2.11.0
+transformers==4.51.3        # the model card's version; its remote code needs a 4.x transformers (D-0037)
+tokenizers==0.21.1
+huggingface_hub==0.30.2
+requests==2.32.3
+camel_tools==1.6.0          # needs transformers>=4.44, torch>=2.0
+jsonschema==4.26.0          # the package's own dependencies (pyproject.toml)
+referencing==0.37.0
+PyYAML==6.0.3
+filelock==4.7.0
+rapidfuzz==4.0.1
