@@ -8,7 +8,7 @@ os.makedirs(OUT, exist_ok=True)
 
 
 def dump(name, obj):
-    with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
+    with open(os.path.join(OUT, name), "w", encoding="utf-8", newline="\n") as f:   # byte-exact on Windows too (P-0019)
         json.dump(obj, f, ensure_ascii=False, indent=1)
         f.write("\n")
 

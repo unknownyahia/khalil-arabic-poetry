@@ -46,5 +46,5 @@ for view, fn in (("as_written", lambda s: s), ("plain", lambda s: DIACRITICS.sub
         "longest_2_bayts": spans[2], "longest_4_bayts": spans[4],
         "longest_example_tokens": PROMPT_TOKENS + spans[4] + 1,          # prompt + 4 bayts + EOS (07 §1)
     }
-out_path.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+out_path.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 print(json.dumps(result["views"], indent=1))

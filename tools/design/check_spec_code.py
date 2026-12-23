@@ -30,7 +30,7 @@ exec(block_with("def likelihood"), g)
 fails = 0
 
 # boundary
-for c in json.load(open(D + "fixtures/boundary_cases.json"))["cases"]:
+for c in json.load(open(D + "fixtures/boundary_cases.json", encoding="utf-8"))["cases"]:
     text, b = "", None
     for ch in c["chunks"]:
         text += ch
@@ -52,7 +52,7 @@ for c in json.load(open(D + "fixtures/boundary_cases.json"))["cases"]:
     if bad or (exp.get("stop") is None) != (got.get("stop") is None): fails += 1; print("BOUNDARY", c["id"], bad)
 
 # parser
-for c in json.load(open(D + "fixtures/parser_cases.json"))["cases"]:
+for c in json.load(open(D + "fixtures/parser_cases.json", encoding="utf-8"))["cases"]:
     r = g["parse_payload"](c["payload"], c["requested"])._asdict()
     bad = {k: (r[k], v) for k, v in c["expected"].items() if r[k] != v}
     if bad: fails += 1; print("PARSER", c["id"], bad)
@@ -68,7 +68,7 @@ def slot_ns(s):
 arms = {"likelihood": lambda P: g["likelihood"](P), "likelihood_permissive": lambda P: g["likelihood"](P, permissive=True),
         "verified": lambda P: g["verified"](P), "ablation_format_only": lambda P: g["verified"](P, gates=("copy",)),
         "ablation_no_meter": lambda P: g["verified"](P, gates=("rawi", "copy")), "ablation_no_rawi": lambda P: g["verified"](P, gates=("meter", "copy"))}
-sel = json.load(open(D + "fixtures/selection_cases.json"))
+sel = json.load(open(D + "fixtures/selection_cases.json", encoding="utf-8"))
 n_sel = 0
 for c in sel["cases"]:
     P = [slot_ns(s) for s in c["slots"]]

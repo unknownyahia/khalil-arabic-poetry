@@ -98,7 +98,18 @@ class Metrics:
         return total + tracking * size * len(text)
 
 
-METRICS = Metrics()
+class _LazyMetrics:
+    """Loads the fonts on first use, so importing this module needs no fonts (the icon check, P-0019)."""
+
+    _metrics = None
+
+    def __getattr__(self, name):
+        if _LazyMetrics._metrics is None:
+            _LazyMetrics._metrics = Metrics()
+        return getattr(_LazyMetrics._metrics, name)
+
+
+METRICS = _LazyMetrics()
 
 
 # --------------------------------------------------------------------------- icons

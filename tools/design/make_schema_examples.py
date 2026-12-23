@@ -172,6 +172,6 @@ if errors: print("\n".join(errors)); sys.exit(1)
 out = {"note": "One valid instance per schema and negative cases that must be rejected. Built and validated with jsonschema (draft 2020-12) and a registry of all schemas. Digests are placeholders computed from labels, not real artifacts.",
        "valid": {**valid, "api#generate_request": api_req, "api#response": api_resp},
        "invalid": [{"schema": n, "why": w, "instance": x} for n, w, x in invalid]}
-with open(os.path.join(OUT, "schema_examples.json"), "w", encoding="utf-8") as f:
+with open(os.path.join(OUT, "schema_examples.json"), "w", encoding="utf-8", newline="\n") as f:   # P-0019
     json.dump(out, f, ensure_ascii=False, indent=1); f.write("\n")
 print("ok", len(valid) + 2, "valid,", len(invalid), "invalid")

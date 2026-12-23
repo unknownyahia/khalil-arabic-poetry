@@ -38,6 +38,7 @@ Status:
 | P-0016 | The first P-0004 guard missed the real mistake, and its test was built to pass | guarded | Claude (replaying P-0004) |
 | P-0017 | The P-0008 replay environment lost its own trigger | guarded | Claude (writing this log) |
 | P-0018 | The notebook build was not deterministic, so its check could never pass | guarded | `tools/check.py`, on its first full run |
+| P-0019 | The checks only worked in Claude's Linux workspace, not on Windows or a fresh machine | guarded | CI's first run |
 
 ## P-0001: A digest in the design package was typed by hand, not computed
 
@@ -326,3 +327,19 @@ Status:
 **Push through.** Builds are byte-identical, including between the two local environments, and the check passes. With the random IDs put back, it fails with "two builds differ".
 
 **Never again.** `check:notebook-build` builds twice. The rule to see every check both pass and fail before relying on it is in `CLAUDE.md`.
+
+## P-0019: The checks only worked in Claude's Linux workspace, not on Windows or a fresh machine
+
+- Status: guarded
+- Found: 23 December 2026, by the first CI run (Linux and Windows), minutes after the push
+- Area: `tools/`, `docs/architecture/source/diagram.py`
+
+**Identify.** The first CI run failed. On Linux, the icon check could not import the figure code, which loads the Inter font from `/usr/share/fonts/opentype/inter` at import time. Claude's workspace has that font; a fresh machine does not. On Windows, two more failures. The spec-code harness read JSON with the platform's default encoding (cp1252) and failed on Arabic. The fixture generators wrote CRLF line endings, so 0 of 18 fixtures matched. `tools/check.py` had claimed to work "the same on Windows, macOS and Linux" without ever being run on Windows. Windows is the machine Yahia works on (D-0004).
+
+**Diagnose.** The tools were written and run in one environment only. Defaults that differ between platforms (text encoding, newline translation) and files that exist only in one workspace (fonts) were never made explicit. This is the root cause of P-0008, test environment against target, in a new place, together with a claim that was never checked (P-0003). P-0008's guard covered package versions only, the instance and not the class.
+
+**Design.** Make every file read and write explicit: UTF-8 always, and `\n` newlines for anything compared byte for byte. Load the figure's fonts on first use, so importing the figure code needs none. Run every check on Windows and Linux from a fresh checkout. The alternatives were weaker. Skipping the icon check when fonts are missing would mean it never runs in CI. Setting `PYTHONUTF8=1` in CI would hide the problem from Yahia's laptop.
+
+**Push through.** Reads and writes in `tools/` now name their encoding and newlines, and the figure's fonts load lazily. The figure's layout files are byte-identical to before. All checks pass locally with no Inter font present. The CI result is in the history.
+
+**Never again.** `.github/workflows/checks.yml` runs every check on Windows and Linux from a fresh checkout, on every push. `CLAUDE.md` rule 4 now covers the platform as well as versions, and a new rule asks for the class of a mistake to be guarded, not just the instance.

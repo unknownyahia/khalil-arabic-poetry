@@ -1,5 +1,6 @@
 # Runs every repository check on every push and pull request, so a fixed mistake stays fixed (P-0014).
-# Fast checks run on Linux and on Windows, the project's development machine (D-0004). The notebook tests
+# Fast checks run from a fresh checkout on Linux and on Windows, the project's development machine (D-0004, P-0019).
+# The notebook tests
 # run with Kaggle's exact package versions, CPU build (P-0008, P-0017).
 name: checks
 

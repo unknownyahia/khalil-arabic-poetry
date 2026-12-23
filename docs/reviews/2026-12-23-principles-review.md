@@ -40,3 +40,7 @@ Estimates: one estimate was recorded before today, and it was 4 to 8 times too h
 - That the T4 behaves as the CPU tests do for the state digest. Every tensor is hashed after being copied to the CPU, so device noise cannot change the bytes. This should hold, but it has not been seen on a T4.
 - That the Shawqi files are typical of the bayts the models will see. The token caps hold for all 707 of them and for the fully vocalized probe bayt. Other poets and full vocalization could be longer.
 - That CI's `torch` 2.11.0 CPU wheel behaves like the local pinned environment. CI's first run will show.
+
+## Addendum, 06:40
+
+The first CI run failed on Linux and Windows (P-0019). The tools had only ever run in Claude's workspace, and `tools/check.py` claimed to work on Windows without having been run there. This repeats the class of P-0008 (test environment against target), and P-0008's guard had covered only the instance. It is fixed and guarded, and `CLAUDE.md` now asks for the class of every mistake to be guarded. The counts above, as of 06:40: 19 problems, 16 guarded automatically, 3 by a written rule, none open. Found by a check or CI: 7.
