@@ -59,6 +59,7 @@ Option 2. `python -m arabic_poetry.studio` now starts with Claude as the poet.
 
 ## Revisit when
 
-- The fifth page's marks are in. If they choose the rewrite, the studio's request changes to one poem at a time.
+- The fifth page's marks are in. If they choose the rewrite, the studio's request changes to one poem at a time. (In on
+  24 December at 19:18: they do not, and the request stays. D-0051 has the counts.)
 - A request for 6 bayts is cut off or takes more than five minutes.
 - Someone wants it on the web for others to use: then the key, the cost and abuse become a server's problem (D-0039).

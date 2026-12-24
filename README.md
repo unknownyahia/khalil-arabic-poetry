@@ -35,14 +35,15 @@ Without a key, [Fanar-2-Diwan](https://huggingface.co/QCRI/Fanar-2-Diwan), a sma
 | --- | --- | --- |
 | Do the poems keep the meter and the rhyme? | All 160 poems (480 bayts) written this way pass the verifier | D-0050, D-0051 |
 | Does a reader agree? | On the page he marked, all 12 of Claude's bayts shown in Claude's own tashkīl scan. One reader, informally | `docs/measurements/2026-12-24-khalil-review-4.md` |
-| Are they about the subject? | Not knowing the writers, he names Claude's poem the closer to it in 8 pairs of 8, and the better poetry in 6, against the poem by Fanar that Claude had rewritten. Poems from the subject alone are on his next page (H-020) | the same page |
+| Are they about the subject? | Not knowing the writers, he names Claude's poem the closer to it in 8 pairs of 8, and the better poetry in 6, against the poem by Fanar that Claude had rewritten | the same page |
+| Are they good poems? | On a second page, 16 poems by Claude and two ways of asking for them, he would publish 7 as they are and marks a mistake in 6 bayts of 48. The studio's way gave the better poetry in 5 pairs of 8 and the better language in only 2: language is what to mend next | `docs/measurements/2026-12-24-khalil-review-5.md` |
 | Is the tashkīl right? | Where the page chose between two readings that both scan, Claude's was right in 13 bayts of 16, the verifier's own in 1 of 18 | the same page |
 | Do poems on one subject repeat each other? | 2% of pairs open on the same word (62.5% before D-0050), and none of 40 new images repeats one Claude was told of | D-0051 |
 | Is the wording fresh? | As hard for a language model to predict as real verse: 4.30 bits per letter, against 4.23 for neoclassical poets (Qwen3-0.6B) | `docs/measurements/2026-12-24-predictability-variety.json` |
 | Does the verifier know real verse? | Of real ṭawīl bayts as their editors marked them it passes 1,061 of 1,195, and of real kāmil 350 of 401. One passes in the other meter as well | `docs/measurements/2026-12-24-verifier-typed-text.md` |
 | Does it know the other meters? | Of 2,100 bayts it had never seen, 150 in each of the fourteen meters of a published set, it names the meter their page gives for 1,826 (87%) and another for 83, where 48 times it is the page that is wrong. 191 fit no meter, and 142 of them come nearest to the right one | `docs/measurements/2026-12-24-all-meters.md` |
 
-What these numbers do not say: one friend is not a panel, and quality beyond these pairs is his to judge on the next page (H-020). A pass is strong evidence. A fail on real verse is weaker: the verifier still misreads or cannot read about one bayt in nine. No prosodist has checked its rules.
+What these numbers do not say: one friend is not a panel, and eight pairs settle little. A pass is strong evidence. A fail on real verse is weaker: the verifier still misreads or cannot read about one bayt in nine. No prosodist has checked its rules.
 
 ![Khalīl's architecture as it runs today](docs/architecture/png/arabic-poetry_architecture_expanded_600dpi.png)
 

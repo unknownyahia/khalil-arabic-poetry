@@ -103,3 +103,7 @@ come back from one request to the next. D-0051 takes up both.
 **Judge:** it named Claude's poem in all 8 pairs on all four questions, in both orders
 (`docs/measurements/2026-12-24-claude-judge-4.json`). By the rule above, the fourth page cannot tell it from a judge that
 always names Claude's, so the fifth page is its test.
+
+**The judge has no role.** On the fifth page, both poems by Claude, it names the friend's better poem in 5 pairs of 8, as
+many as always naming one way of asking would, and the rule asks for six and for more than that (D-0051,
+`docs/measurements/2026-12-24-khalil-review-5.md`). The person at the studio chooses among the five.

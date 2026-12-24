@@ -85,3 +85,28 @@ reports, read by Claude.
 
 So the studio asks Claude from the subject alone and names every image it has already shown for that subject, and the
 fifth page (`docs/handoffs/khalil-review-5.html`) takes its other poem from this run's first requests.
+
+**The fifth page is marked** (pasted at 19:18, `docs/measurements/2026-12-24-khalil-review-5.md`), and by the rules above:
+
+| He names | One of the five | Today's rewrite | same |
+| --- | ---: | ---: | ---: |
+| better poetry | 5 | 3 | 0 |
+| better image | 5 | 3 | 0 |
+| better language | 2 | 5 | 1 |
+| closer to the subject | 2 | 3 | 3 |
+
+- **The studio asks for five poems: yes.** It did already (D-0052), so nothing changes there.
+- **The judge may choose among poems: no.** It names his better poem in 5 pairs of 8, and a judge that always named one
+  way of asking would do as well. On language it agrees with him in 2 pairs of 7.
+- **He would publish 7 of the 16 poems as they are:** 4 of the five's 8 and 3 of the rewrite's 8. He marks 6 bayts of the
+  48 as having a mistake, 3 on each side.
+
+Eight pairs settle little: a coin splits them 5 to 3 or further 73 times in 100, and seven pairs 5 to 2 or further 45
+times. What his notes say is firmer than the counts, because it comes back on both sides: words that give a wrong or
+unpoetic image (requests 3, 7 and 8), weak construction (6), and wrong words or vowels here and there (4, 6, 7 and 8). The new images
+also cost some closeness: he finds that the poem on the old woman alone at the feast does not serve the subject asked for.
+
+**Which words, is not known yet.** Claude reads the six marked bayts and finds no wrong vowel in them, but it wrote them. Two
+readers that did not (CAMeL's analyses and CATT) disagree with 41 and 119 of the page's 481 words, in marked and unmarked
+bayts alike, so neither can point at the six. He is asked for the one word in each (H-024), and what the studio asks of
+the poet about language waits for his answer.

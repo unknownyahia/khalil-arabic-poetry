@@ -107,6 +107,10 @@ def test_the_numbers_on_the_page_are_the_measured_ones():
     pairs = sum(marks["closer to the subject"].values())
     assert f"{marks['closer to the subject']['claude']} of {pairs} pairs in which a reader" in said
     assert f"the better poetry in {marks['better poetry']['claude']}." in said
+    second = load("docs/measurements/2026-12-24-khalil-review-5.json")
+    publish, wrong = second["he would publish as it is"], second["bayts with a mistake"]
+    assert f"{sum(w['yes'] for w in publish.values())} of {sum(sum(w.values()) for w in publish.values())} of Claude's poems on a second page" in said
+    assert f"a mistake in {sum(len(w['marked']) for w in wrong.values())} of their {sum(w['of'] for w in wrong.values())} bayts" in said
     alone = runs[0]
     five, one = alone["sameness, five unlike poems"], alone["sameness, today's rewrites"]
     assert f"{five['same opening word']} of {five['pairs of poems']} pairs of poems on one subject" in said
@@ -129,7 +133,7 @@ def test_what_the_page_loads_is_there():
 
 
 def test_nothing_on_the_page_is_on_the_page_the_friend_is_marking():
-    """H-020: he marks two poems by Claude on each subject without being told how they differ."""
+    """H-020, done: he marked two poems by Claude on each subject without being told how they differ, and may read any other."""
     his = {h for b in load("docs/handoffs/khalil-review-5-key.json")["bayts"].values() for h in b["reading"]}
     *subjects, _ = load("docs/showcase/poems.json")
     shown = {h for s in subjects for p in s["poems"] for b in p["bayts"] for h in b["halves"]}

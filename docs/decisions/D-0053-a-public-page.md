@@ -48,4 +48,5 @@ scan names the word where it breaks (`arabic_poetry.verification.scansion`).
 ## Revisit when
 
 - The friend's marks on the fifth page are in: the page then says what he thinks of poems written from the subject alone.
+  (In on 24 December at 19:18, and the page says it: he would publish 7 of 16 poems as they are.)
 - Yahia makes the repository public: the page gets a link to it.

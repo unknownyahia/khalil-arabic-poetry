@@ -1,0 +1,199 @@
+{
+ "page": "khalil-review-5-bd9cf16a9111",
+ "judge of these marks": "one friend who knows ʿarūḍ, informally (D-0034)",
+ "he names": {
+  "closer to the subject": {
+   "unlike": 2,
+   "rewrite": 3,
+   "same": 3,
+   "no answer": 0
+  },
+  "better image": {
+   "unlike": 5,
+   "rewrite": 3,
+   "same": 0,
+   "no answer": 0
+  },
+  "better language": {
+   "unlike": 2,
+   "rewrite": 5,
+   "same": 1,
+   "no answer": 0
+  },
+  "better poetry": {
+   "unlike": 5,
+   "rewrite": 3,
+   "same": 0,
+   "no answer": 0
+  }
+ },
+ "he would publish as it is": {
+  "unlike": {
+   "yes": 4,
+   "no": 4,
+   "no answer": 0
+  },
+  "rewrite": {
+   "yes": 3,
+   "no": 5,
+   "no answer": 0
+  }
+ },
+ "bayts with a mistake": {
+  "unlike": {
+   "marked": [
+    "03.a.4",
+    "04.a.4",
+    "07.b.4"
+   ],
+   "of": 24
+  },
+  "rewrite": {
+   "marked": [
+    "06.b.2",
+    "07.a.4",
+    "08.a.2"
+   ],
+   "of": 24
+  }
+ },
+ "decisions": {
+  "the studio asks for five unlike poems (D-0051)": true,
+  "the judge may choose among poems (D-0050)": false
+ },
+ "pairs": {
+  "01": {
+   "subject": "same",
+   "image": "unlike",
+   "language": "same",
+   "poetry": "unlike"
+  },
+  "02": {
+   "subject": "rewrite",
+   "image": "unlike",
+   "language": "rewrite",
+   "poetry": "unlike"
+  },
+  "03": {
+   "subject": "same",
+   "image": "rewrite",
+   "language": "rewrite",
+   "poetry": "rewrite"
+  },
+  "04": {
+   "subject": "same",
+   "image": "unlike",
+   "language": "rewrite",
+   "poetry": "unlike"
+  },
+  "05": {
+   "subject": "unlike",
+   "image": "unlike",
+   "language": "unlike",
+   "poetry": "unlike"
+  },
+  "06": {
+   "subject": "rewrite",
+   "image": "rewrite",
+   "language": "rewrite",
+   "poetry": "rewrite"
+  },
+  "07": {
+   "subject": "unlike",
+   "image": "unlike",
+   "language": "unlike",
+   "poetry": "unlike"
+  },
+  "08": {
+   "subject": "rewrite",
+   "image": "rewrite",
+   "language": "rewrite",
+   "poetry": "rewrite"
+  }
+ },
+ "notes": {
+  "01": "(his words, kept private) ",
+  "02": "(his words, kept private) ",
+  "03": "(his words, kept private) ",
+  "04": "(his words, kept private) ",
+  "05": "(his words, kept private)",
+  "06": "(his words, kept private) ",
+  "07": "(his words, kept private)",
+  "08": "(his words, kept private)"
+ },
+ "judge model": {
+  "model": "claude-sonnet-5-6",
+  "agreement": {
+   "subject": {
+    "pairs he decides": 5,
+    "it names the same poem": 3,
+    "always naming one way would, at best": 3
+   },
+   "image": {
+    "pairs he decides": 8,
+    "it names the same poem": 5,
+    "always naming one way would, at best": 5
+   },
+   "language": {
+    "pairs he decides": 7,
+    "it names the same poem": 2,
+    "always naming one way would, at best": 5
+   },
+   "poetry": {
+    "pairs he decides": 8,
+    "it names the same poem": 5,
+    "always naming one way would, at best": 5
+   }
+  },
+  "verdicts": {
+   "01": {
+    "subject": "rewrite",
+    "image": "unlike",
+    "language": "same",
+    "poetry": "unlike"
+   },
+   "02": {
+    "subject": "rewrite",
+    "image": "unlike",
+    "language": "same",
+    "poetry": "unlike"
+   },
+   "03": {
+    "subject": "rewrite",
+    "image": "unlike",
+    "language": "unlike",
+    "poetry": "unlike"
+   },
+   "04": {
+    "subject": null,
+    "image": "unlike",
+    "language": null,
+    "poetry": "unlike"
+   },
+   "05": {
+    "subject": "rewrite",
+    "image": "rewrite",
+    "language": "rewrite",
+    "poetry": "rewrite"
+   },
+   "06": {
+    "subject": "rewrite",
+    "image": "rewrite",
+    "language": "rewrite",
+    "poetry": "rewrite"
+   },
+   "07": {
+    "subject": "rewrite",
+    "image": "unlike",
+    "language": null,
+    "poetry": "unlike"
+   },
+   "08": {
+    "subject": "rewrite",
+    "image": "unlike",
+    "language": "rewrite",
+    "poetry": "unlike"
+   }
+  }
+ }
+}
