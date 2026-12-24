@@ -5,10 +5,13 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
+
 REPO = Path(__file__).resolve().parents[1]
 M = REPO / "docs" / "measurements"
 
 
+@pytest.mark.skipif(not (REPO / "tools" / "private").is_dir(), reason="the public copy is made without his notes (D-0057)")
 def test_quoted_halves_are_not_counted_as_corrections(monkeypatch):
     monkeypatch.setattr(sys, "argv", [sys.argv[0], "x", "x", "x", "x"])      # the tool reads its paths at import
     monkeypatch.syspath_prepend(str(REPO / "tools" / "measurements"))

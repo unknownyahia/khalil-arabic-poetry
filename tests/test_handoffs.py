@@ -29,6 +29,7 @@ ORIGINAL_ASKS = [
 ]
 
 
+@pytest.mark.skipif(not (TOOLS.parent / "private").is_dir(), reason="the public copy has no register (D-0057)")
 def test_the_register_in_the_repository_passes():
     assert register.errors(register.REGISTER.read_text(encoding="utf-8")) == []
 

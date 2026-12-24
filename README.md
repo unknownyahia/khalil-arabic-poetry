@@ -15,9 +15,7 @@ PYTHONPATH=src python -m arabic_poetry.studio --demo --open
 
 The page opens at http://127.0.0.1:8765/. In PowerShell, set the path first: `$env:PYTHONPATH = "src"`. To write on your own subjects, see [Run the studio](#run-the-studio).
 
-## What runs today
-
-Khalīl is Yahia's personal project (D-0034).
+## What it does
 
 1. **Write.** You give a subject in your own words, a meter, any of the sixteen or one of their short forms, a rhyme letter and a length. Claude Opus 5.6 answers with five poems that are unlike one another, each on an image of its own and with full tashkīl (D-0050 to D-0055). Ask again and it is told which images you have already seen.
 2. **Weigh.** The verifier reads each bayt exactly as it is marked and accepts it only when both halves fit the meter's feet, the bayts share one ending, and each ends on the rhyme letter with a new rhyme word. Nothing Claude says about its own scansion is used or shown.
@@ -27,7 +25,7 @@ Khalīl is Yahia's personal project (D-0034).
 
 ![«زِن شعرًا»: two bayts of al-Mutanabbī, one of them with a word changed. The studio names al-wāfir, underlines the word that breaks the second bayt, and cuts the first into its feet](docs/images/studio-2026-12-24-weigh.png)
 
-Without a key, [Fanar-2-Diwan](https://huggingface.co/QCRI/Fanar-2-Diwan), a small Arabic poetry model by QCRI, writes on your own computer instead ([below](#writing-without-a-key)).
+Without a key, [Fanar-2-Diwan](https://huggingface.co/QCRI/Fanar-2-Diwan), a small Arabic poetry model by QCRI, writes on your own computer instead ([how](docs/runbooks/fanar.md)).
 
 ## What has been measured
 
@@ -49,85 +47,6 @@ What these numbers do not say: one friend is not a panel, and eight pairs settle
 ![Khalīl's architecture as it runs today](docs/architecture/png/arabic-poetry_architecture_expanded_600dpi.png)
 
 The architecture as it runs today (`docs/architecture/`, D-0046).
-
-## Writing without a key
-
-Fanar-2-Diwan (Apache-2.0) runs on two CPU cores. Its meter, era, topic, poet and rawī tags are forced after every half line (`arabic_poetry.generation.fanar`, D-0037). The decoding was chosen by measured trials: no repetition penalty, the first ʿajuz resampled until it can end on the rawī (D-0038), and temperature 0.55 (D-0042). Each poem starts after a real classical bayt in the requested meter and rawī, which is not part of the poem (D-0044), each bayt is written up to four times and the attempt the verifier rates best is kept (D-0041), and an attempt that repeats real verse the studio knows is never kept while another is left (P-0060). It writes on a topic from a list, never on a subject of your own, and without tashkīl: the verifier then reads the words through CAMeL Tools and CATT's diacritizer (D-0040) and shows the plainest reading that scans (P-0067).
-
-The same 32 requests and seeds (96 bayts), each bayt checked as the studio checks it (`docs/measurements/2026-12-24-fanar-trials-3.md`; the last row from `2026-12-24-fanar-trials-4.md`, whose runs `2026-12-24-fanar-trials-4-rw10.md` checks again with the current rawī rules):
-
-| Run | Meter pass | fail | Verifier abstains | Rawī pass | fail | abstains | Time on two CPU cores |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Final run of D-0038 (temperature 1.0, one attempt) | 18 | 46 | 32 | 36 | 51 | 9 | 677 s |
-| Temperature 0.55 (D-0042) | 23 | 46 | 27 | 52 | 41 | 3 | 733 s |
-| Temperature 0.55, up to four attempts per bayt (D-0041) | 57 | 9 | 30 | 62 | 27 | 7 | 2,214 s |
-| The same, each poem started from a real bayt, new rhyme words preferred (D-0044) | 87 | 2 | 7 | 77 | 14 | 5 | 1,124 s |
-| The studio as committed: each draw's real bayt from its bank, copies of real verse passed over (P-0060), RW10 (P-0064) | 92 | 1 | 3 | 90 | 2 | 4 | 998 s |
-
-Since then the chooser also prefers a bayt that scans by a plain reading to one that scans only by a strained one (P-0066): 70 of the 96 bayts now do, against 52, for 270 attempts instead of 221 (`docs/measurements/2026-12-24-plain-readings.md`).
-
-These are the checker's verdicts on bare text, and on bayts the chooser picks a pass is weaker evidence than elsewhere: on the second page Yahia's friend scans 7 of the 20 such bayts it passes, since some scan only under a reading nobody would choose (P-0066). On the fourth page, with later fixes, he scans 21 of Fanar's 24. No bayt of these runs passes the meter it was not asked for, and no half repeats a half of the 24,210 Wikisource bayts, exactly or within two letters (`docs/measurements/2026-12-24-fanar-trials-4.md`).
-
-The verifier's own record on bare verse is in `docs/measurements/2026-12-23-wikisource-verifier.md` and the reports after it, and the literature behind the project in `docs/reviews/2026-12-23-literature-review.md` and `docs/reviews/2026-12-24-ideas-review.md`.
-
-## Where things are
-
-| Path | Contents |
-| --- | --- |
-| `ARABIC_POETRY_RESEARCH_IMPROVEMENT_PLAN.md` | Research plan (Revision 5) |
-| `docs/ARABIC_POETRY_IMPROVED_DESIGN.md` | Full-system design (Revision 4) |
-| `docs/ARABIC_POETRY_EXISTING_DESIGN.md` | As-built design of the original notebooks |
-| `docs/design/` | Detailed design: specs, JSON Schemas, test fixtures, parameter register |
-| `docs/architecture/` | Architecture figure of the system as it runs today (PNG, PDF, SVG) and its source; the study's figure is in Git history (D-0046) |
-| `notebooks/kaggle_t4x2_smoke_test.ipynb` | Device check for the `kaggle-t4x2` profile: GPUs, model digests, fp16 training, speed, resume test. Generated by `tools/notebooks/` |
-| `notebooks/kaggle_vocalization_survey.ipynb` | Readiness check and vocalization survey on both pilot checkpoints, through the platform's own worker (the package is embedded). Generated by `tools/notebooks/build_kaggle_survey.py` |
-| `notebooks/kaggle_fanar_poems.ipynb` | Poems from QCRI's Fanar-2-Diwan for the readiness requests, with each request's meter and rawī forced as the model's tags (D-0037, D-0038). Runs on Kaggle or on a CPU. Generated by `tools/notebooks/build_kaggle_fanar.py` |
-| `src/arabic_poetry/studio/` | The studio (D-0039, D-0052): a local web app on the approved design. Claude or Fanar-2-Diwan writes, the verifier weighs every bayt under the personal profile (D-0036). Its environments: `tools/studio/requirements-claude.txt` and `requirements-studio.txt` |
-| `tools/llm/` | The trials with Claude: the requests, the script Yahia runs with his own key, and the assessments (D-0048 to D-0051) |
-| `docs/measurements/` | Device tests, corpus token counts, and estimates against actuals |
-| `docs/handoffs/` | What Yahia does next: each request with its file, commands or question and numbered steps (P-0020), checked by `check:handoffs`; and the prosodist's review packet, built by `tools/handoffs/prosodist_packet.py` |
-| `docs/PRINCIPLES.md` | How this project works: the problem loop, evolution, history, decisions, transparency, measurement |
-| `docs/problems/PROBLEMS.md` | Every mistake so far, its root cause, its fix and the guard that stops it coming back |
-| `docs/decisions/` | Decision records: options, why, why not, and when to revisit |
-| `docs/history/HISTORY.md` | Dated timeline of the project, append-only |
-| `docs/PRIOR_ART.md` | Existing papers, code and data, and what was adopted or skipped |
-| `docs/reviews/` | Dated reviews of the whole project against the principles |
-| `src/arabic_poetry/` | The platform's package. Slice 1: contracts, records, artifacts, requests, prompts, output boundary, parser, selectors, attempt inclusion, scores, statistics, state tables and the CLI. Slice 2: the data pipeline (`data prepare`, `split`, `index`, `takedown`) with run records. Slice 3: the formal verifier (prosodic writing, meter and rawī checks, readings, qualification gates) |
-| `configs/` | `data/`: matching profile and split settings (the split seed and holdout poets are still to decide, so `data split` refuses the repo's config). `models/`: the pinned generators and the E5 ranker. `experiments/`: the vocalization survey. `verification/`: the draft verifier profile. `hardware/`: Kaggle T4×2 and CPU test profiles |
-| `data/` | The source registry (`sources.yaml`: the Shawqi files, every permission `pending`), the poet alias table, and `requests/readiness.jsonl` (eight development requests written for the project) |
-| `tests/` | The package's tests, driven by the design fixtures (`tests/fixtures/` is a byte-identical copy) |
-| `tools/check.py` | Runs every check, the package tests included. CI runs it on every push (`.github/workflows/checks.yml`) |
-| `CLAUDE.md`, `AGENTS.md` | Working rules for people and agents |
-
-## Set up on a new machine
-
-1. Clone with your GitHub username in the URL. On a shared computer, Git can otherwise offer someone else's stored login and answer "Repository not found" (P-0007):
-
-   ```
-   git clone https://unknownyahia@github.com/unknownyahia/khalil.git
-   ```
-
-2. Copy `Poetry/` and the two original notebooks by hand (see below), then check them against the SHA-256 digests in the plan's appendix.
-3. With Python 3.12 or newer: `pip install -r tools/requirements-checks.txt`, then `python tools/check.py`. Every check should pass, or skip with its reason.
-4. To use the command: `pip install -e .`, then `arabic-poetry --help`. Commands that later slices implement refuse with exit 2 for now.
-5. Where `Poetry/` is present, `python -m pytest tests/data/test_shawqi_adapter.py` checks the adapter against all five Shawqi files (CI skips it, because the files stay out of Git). To build the fixture-only corpus from them: `arabic-poetry data prepare --sources data/sources.yaml --snapshot . --out store/artifacts/corpus-fixture --local-fixture`.
-6. To run the notebook tests as well: create an environment from `tools/notebooks/requirements-kaggle-2026-12-22.txt` and run `python tools/check.py --notebook`.
-
-## Run the smoke test on Kaggle
-
-Import the notebook, not the results write-up. The names are similar, and the wrong one was picked once (P-0020).
-
-1. Get `notebooks/kaggle_t4x2_smoke_test.ipynb`: run `git pull` in the clone, or download the file from GitHub.
-2. In Kaggle, go to **Create**, **Import notebook**, **File**, choose `kaggle_t4x2_smoke_test.ipynb`, then **Import**. Kaggle accepts only `.ipynb` and `.py`; a rejected file also shows a misleading "1 MB limit" message.
-3. Under Session options, set **Accelerator: GPU T4 x2** and **Internet: On**. Internet needs a phone-verified account.
-4. **Run All** (about 4 minutes). The last cell lists every problem. Download `smoke_report.json` from the Output panel and keep it in `docs/measurements/`.
-
-## Run the readiness check and vocalization survey on Kaggle
-
-1. Get `notebooks/kaggle_vocalization_survey.ipynb` (`git pull`, or download it from GitHub).
-2. In Kaggle: **Create**, **Import notebook**, **File**, choose `kaggle_vocalization_survey.ipynb`, then **Import**.
-3. Session options: **Accelerator: GPU T4 x2** and **Internet: On**.
-4. **Run All**. From the Output panel (`/kaggle/working`), download `survey_report.json` and `survey_pools.zip`. Keep the report in `docs/measurements/`; the pools go to the verifier (`tools/measurements/`), not into Git.
 
 ## Run the studio
 
@@ -155,49 +74,34 @@ pip install --no-deps catt-tashkeel==1.0.2
 python -m arabic_poetry.studio --read-bare --open        # or --demo --read-bare, without a key
 ```
 
-**With Fanar, on this computer, no key:** a poem of three bayts takes about 80 seconds on two cores. The first start downloads the model (about 3.2 GB) and CATT's diacritizer (72 MB, D-0040) and checks every pinned digest.
+**With a small open model, no key:** Fanar-2-Diwan writes on two CPU cores, on a topic from a list. See [`docs/runbooks/fanar.md`](docs/runbooks/fanar.md).
 
-```
-pip install -r tools/studio/requirements-studio.txt --extra-index-url https://download.pytorch.org/whl/cpu
-pip install -e . --no-deps
-pip install --no-deps catt-tashkeel==1.0.2
-camel_data -i morphology-db-msa-r13
-camel_data -i disambig-mle-calima-msa-r13
-python -m arabic_poetry.studio --writer fanar        # or --writer both, with Claude's requirements installed too
-```
+## Where things are
 
-Run on Linux only so far; a try on Yahia's Mac is H-021, and on Windows H-008.
+| Path | Contents |
+| --- | --- |
+| `src/arabic_poetry/verification/`, `rules/` | The verifier: how a word is written as it is heard, the feet of the sixteen meters and their short forms, the rhyme letter, which meter a bayt is in |
+| `src/arabic_poetry/generation/` | What a poet is asked, Claude or Fanar-2-Diwan, and what is taken from the answer |
+| `src/arabic_poetry/studio/` | The studio: a local web app with no framework (D-0039, D-0052) |
+| `docs/index.html`, `docs/showcase/` | The public page and its data, built by `tools/studio/build_showcase.py` |
+| `docs/measurements/`, `tools/measurements/` | Every number above, and the tool that counted it |
+| `tools/llm/` | The trials with Claude: the requests, the script that sends them with your own key, the assessments (D-0048 to D-0055) |
+| `docs/decisions/`, `docs/problems/PROBLEMS.md` | Why it is built as it is, and every mistake so far with the test that stops it coming back |
+| `docs/PRIOR_ART.md`, `docs/reviews/` | Papers, code and data by others, and what was taken up or passed over |
+| `docs/architecture/` | The figure above and its source (D-0046) |
+| `docs/design/`, `docs/ARABIC_POETRY_IMPROVED_DESIGN.md`, `ARABIC_POETRY_RESEARCH_IMPROVEMENT_PLAN.md` | The research platform the project began as: its plan, design, schemas and fixtures. The package still holds its first slices, and `notebooks/` its runs on Kaggle |
+| `docs/runbooks/` | Step by step: Fanar, the Kaggle notebooks, a new machine, Modal |
 
-## Write poems with Fanar-2-Diwan
+To run every test: `pip install -r tools/requirements-checks.txt`, then `python tools/check.py`, with Python 3.12 or newer. What a machine lacks is skipped, with the reason.
 
-On Kaggle:
+## How it was made
 
-1. **Create → Import notebook → File**, choose `notebooks/kaggle_fanar_poems.ipynb`, then **Import**.
-2. Session options: **Internet: On**. A GPU is faster; a CPU session also works.
-3. **Run All**, then download `fanar_report.json` and `fanar_poems.jsonl` from the Output panel.
+Khalīl is a personal project by **Yahia Zagad** (D-0034). He brought the research plan and the design it began with, set the scope and the principles (`docs/PRINCIPLES.md`), made the decisions marked as his, and ran the trials with his own key. A friend of his who knows ʿarūḍ marks the results informally.
 
-On your own machine, use an environment made from `tools/notebooks/requirements-kaggle-2026-12-22.txt`. The notebook installs the pinned transformers 4.51.3 stack into a folder of its own:
+**Claude**, Anthropic's AI assistant, wrote the code, the tests, the records and the poems, working on his instructions. Its mistakes are in `docs/problems/PROBLEMS.md` like anyone else's. Commits are authored as Yahia and committed by the agent that made them, so `git log --format=fuller` shows both (D-0018).
 
-```
-python tools/notebooks/run_fanar_local.py notebooks/kaggle_fanar_poems.ipynb <workdir> --real
-```
+The records point to a few things that are kept private: H-numbers are requests to Yahia, commit hashes are those of the working repository, and his friend's notes are left out (D-0057).
 
-To check the poems, use an environment with `camel_tools` and its `calima-msa-r13` data:
+## Licence
 
-```
-PYTHONPATH=src python tools/measurements/assess_fanar.py <workdir>/fanar_poems.jsonl --poems > assessment.json
-```
-
-## Kept out of Git
-
-- `Poetry/` holds the Ahmed Shawqi transcriptions. Permission to use them is still pending, so they stay on the machines that already hold them (D-0002).
-- `NLP_GPT2_Text_Generation.ipynb` and `NLP_PretrainedAndFinetune.ipynb` are the original notebooks. They contain the original author's Colab account details, so only scrubbed copies will be committed, under `legacy/`.
-
-`.gitattributes` turns off line-ending conversion, because the design manifest, the test fixtures and the corpus are checked byte for byte (D-0003).
-
-## Who did what
-
-- **Yahia Zagad** owns the project. He brought the research plan and the improved design, set the scope, made the decisions marked as his in `docs/decisions/`, ran the Kaggle tests, and set the principles in `docs/PRINCIPLES.md`.
-- **Claude** (Anthropic's AI assistant) reviewed the plan and the design and applied small fixes to both (plan Revision 5, design Revision 4). Working on Yahia's instructions, it wrote the detailed design package, the architecture figure and its source, the notebook and its builder, the tools and checks, and the process records. Its mistakes are logged in `docs/problems/PROBLEMS.md` like anyone else's.
-- Commits are authored as Yahia and committed by the agent that made them, so `git log --format=fuller` shows both (D-0018).
-- Dropped for the personal project (D-0034): the prosodist's sign-off of the meter rules, the rights review of the sources, the expert qualification readers and the blind raters. Yahia's friend, who knows ʿarūḍ, checks the results informally (H-006). The design keeps the formal steps for a study later.
+MIT, see [`LICENSE`](LICENSE), for the code, the page and the poems written for this project. The verse of old poets quoted here belongs to everyone. The fonts and icons under `docs/architecture/source/` keep their own licences, which lie beside them, and so do the models and tools that Khalīl calls (`docs/PRIOR_ART.md`, D-0028).

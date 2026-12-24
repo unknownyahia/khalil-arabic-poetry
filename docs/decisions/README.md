@@ -62,5 +62,6 @@ A decision is never edited away. To change one, write a new record and set the o
 | [D-0054](D-0054-every-classical-meter.md) | The verifier knows every classical meter and names the one a bayt is in; the study's two stay as they are | accepted |
 | [D-0055](D-0055-claude-in-every-meter.md) | Ask Claude for poems in the other classical meters, and let in the ones that hold | accepted; all 21 joined |
 | [D-0056](D-0056-the-verifier-in-the-browser.md) | A visitor weighs verse of their own on the public page, with this project's verifier run by Python in their browser | accepted |
+| [D-0057](D-0057-a-public-copy.md) | What goes public is a copy with the same commits, made by one command without the files and words that are private; publishing it is Yahia's to say | accepted |
 
 Decisions recorded before this folder existed live in the research plan and the improved design: the study's arms, gates, freeze points and statistics. Those documents give their reasons, and this folder does not repeat them.

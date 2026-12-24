@@ -200,6 +200,8 @@ def problem_log():
                         errors.append(f"{pid}: {g} does not exist or does not list {pid}")
                 else:
                     path = REPO / g
+                    if g in PRIVATE and kept_private():
+                        continue
                     if not path.exists() or pid not in path.read_text(encoding="utf-8", errors="replace"):
                         errors.append(f"{pid}: guard {g} is missing or does not mention {pid}")
             guarded += 1
@@ -250,9 +252,20 @@ def decision_records():
     return not errors, f"{len(records)} records" + (f"; {errors}" if errors else "")
 
 
+PRIVATE = ("docs/handoffs/README.md", "docs/history/HISTORY.md", "tools/private/make_public_copy.py")
+
+
+def kept_private() -> str | None:
+    """Why a check has nothing to read in the public copy, which is made without the PRIVATE files (D-0057). Where only some of them
+    are missing, something is wrong, and the check goes on and fails."""
+    return "skipped: kept private (D-0057)" if not any((REPO / p).exists() for p in PRIVATE) else None
+
+
 @check("handoffs", guards=["P-0020"])
 def handoffs():
     """Every open request to Yahia hands over the exact thing (a file, commands or a question) with numbered steps."""
+    if kept_private():
+        return None, kept_private()
     sys.path.insert(0, str(REPO / "tools" / "handoffs"))
     import register
     text = register.REGISTER.read_text(encoding="utf-8")
@@ -265,6 +278,8 @@ def handoffs():
 @check("history-append-only", guards=["P-0015"])
 def history_append_only():
     """docs/history/HISTORY.md only grows: the committed text (HEAD, and HEAD~1 in CI) is a prefix of today's."""
+    if kept_private():
+        return None, kept_private()
     path = "docs/history/HISTORY.md"
     now = (REPO / path).read_text(encoding="utf-8")
     compared = []
@@ -378,8 +393,8 @@ def times_not_in_future():
         if t > now:
             late.append(f"{where}: {t:%d %b %H:%M}")
 
-    day = None
-    for line in (REPO / "docs" / "history" / "HISTORY.md").read_text(encoding="utf-8").splitlines():
+    day, history = None, REPO / "docs" / "history" / "HISTORY.md"
+    for line in [] if kept_private() else history.read_text(encoding="utf-8").splitlines():
         head = re.match(r"^## (\d{1,2}) (\w+) (\d{4})$", line)
         if head:
             day = head.groups()

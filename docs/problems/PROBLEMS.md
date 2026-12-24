@@ -226,7 +226,7 @@ Status:
 
 **Push through.** `git clone https://unknownyahia@github.com/unknownyahia/khalil.git C:\nlp` worked, and the manifest check printed "all 58 files OK".
 
-**Never again.** The setup section of `README.md` gives the clone command with the username.
+**Never again.** `docs/runbooks/new-machine.md`, the README's setup section until 24 December, gives the clone command with the username.
 
 ## P-0008: The notebook failed on Kaggle: old `torchao` versus PEFT
 
@@ -432,9 +432,9 @@ Status:
 
 **Design.** Every hand-off carries the exact file, sent directly, and numbered steps. The README gets a section on running the notebook on Kaggle. Renaming the files was considered and rejected: the names are accurate, and the history, decisions and problems refer to them.
 
-**Push through.** At 06:41 Claude sent the notebook and four steps. The README now has the "Run the smoke test on Kaggle" section.
+**Push through.** At 06:41 Claude sent the notebook and four steps. The README now has the "Run the smoke test on Kaggle" section (`docs/runbooks/kaggle.md` since 24 December).
 
-**Never again.** Rule 13 in `CLAUDE.md`, and the Kaggle section of `README.md`; since the recurrence below, `check:handoffs` (the register `docs/handoffs/README.md`) and `tests/test_handoffs.py`.
+**Never again.** Rule 13 in `CLAUDE.md`, and `docs/runbooks/kaggle.md`, a section of the README until 24 December; since the recurrence below, `check:handoffs` (the register `docs/handoffs/README.md`) and `tests/test_handoffs.py`.
 
 **Recurrence, 23 December 2026, found 13:07 (the time of Yahia's message).** Claude's closing message of the previous run (about 12:09) asked Yahia for "a prosodist", "the raters", "the Shawqi permission, and a decision on who labels meter and rawī", and whether the rename was intended: four names, with no file, no steps and, for the rename, no question to answer. At 13:07 it was still not clear what to do with them. Diagnose: rule 13 lived only in memory, and the things to hand over did not exist yet (no review packet, no message, no question), so the summary at the end of the run could only name them; nothing listed the open requests with what each needs. One of the four also asked for a decision the design already makes: 04 §3 has a prosodist confirm the corpus labels. Design: every request to Yahia lives in `docs/handoffs/README.md` with its file, commands or question and numbered steps, and an agent asks only from its open entries; `check:handoffs` refuses an open entry that hands over nothing. The prosodist's request now has its packet, built from the rule sources by `tools/handoffs/prosodist_packet.py` (the rules, the PW and RW tables, the reader instructions, nine questions and a sign-off sheet, with Arabic renderings tied by digest to the English they render), and its message. Replayed: each of the four asks, as an open entry in the same words, is refused (`tests/test_handoffs.py`); the register with H-001 reduced to its name fails `check:handoffs`, and passes with the packet and the message restored.
 
