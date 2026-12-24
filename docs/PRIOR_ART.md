@@ -45,6 +45,18 @@ Website labels are not expert labels. Neither dataset can replace the plan's qua
 | [Sadeed](https://arxiv.org/abs/2504.21635) | 1.5B decoder diacritizer | per its card | **Skipped**: too heavy beside the generator on two CPU cores |
 | [Tashkeel-v3](https://huggingface.co/gyoom-sa/Tashkeel-v3) | MARBERTv2 with a CRF | per its card | **Skipped** for now: the original's weights were replaced, so only a third-party copy matches its reported numbers |
 | Ashaar's poetry diacritizer | CBHG trained on poetry | not stated | **Skipped**: no licence, and 47.97% WER on its own test set |
+| Large language models as diacritizers ([Toyin et al., LREC 2026](https://doi.org/10.48550/arXiv.2506.11602)) | On new Arabic sentences, a character error rate of 2.0% (GPT-4o) and 5.8% (Claude 3.5) against CATT's 10.3% | — | **Waits** for the fourth page: Claude's reading is shown beside the checker's there (D-0049). The test was prose, not verse |
+
+## Making the poems fresher, and judging them
+
+Read on 24 December 2026 (`docs/reviews/2026-12-24-ideas-review.md`).
+
+| Work | What it offers | Decision |
+| --- | --- | --- |
+| [Verbalized sampling](https://doi.org/10.48550/arXiv.2510.01171) (Zhang et al., ICML 2026) | A prompt that asks for several answers with their likelihoods and prefers the unlikely ones; diversity on English poems from 11.4 to 21.9–25.8 | **Try first**: Claude's two poems for one request open on the same word in 5 of 8 requests |
+| [Beyond Meter](https://doi.org/10.48550/arXiv.2612.26638) (Nobakhtian et al., Findings of EACL 2027) | 2,560 Persian poems by four models against 1,024 classical ones, with ratings and code released | **Used**: its predictability measure, on Khalīl's poems (`tools/measurements/predictability.py`). Its finding that a plan before the poem lowers the meter is why planning is skipped |
+| [Poetry evaluation by comparison](https://doi.org/10.48550/arXiv.2502.19064) (Sawicki et al., EMNLP 2025) | A model ranks poems far better in sets than one at a time | **Try**: how the judge is asked, on the fourth page's pairs |
+| [Judge bias in classical Chinese](https://doi.org/10.48550/arXiv.2510.15313) (Ma et al., Findings of ACL 2026) | Models miss broken prosody and hardly agree with scholars on imagery | **Adopted as a limit**: no model judges meter, and none gives one overall score |
 
 ## Training and statistics
 
