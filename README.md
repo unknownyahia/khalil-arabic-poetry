@@ -13,7 +13,7 @@ Khalīl is Yahia's personal project (D-0034). It runs end to end without a GPU, 
 3. **Use.** The studio (`python -m arabic_poetry.studio`, D-0039) puts both behind the poem-studio page: pick a meter, a rawī, a topic and a number of bayts, and read the poem with each bayt's verdicts, the reading that scans and its feet. Of the readings that scan, the studio shows the one CATT's model finds least surprising, the plainest it has (P-0067).
 4. **Mark.** A friend who knows ʿarūḍ marks the poems on a page made for him (H-006, H-010, H-014). He asked for tashkīl, so the second and third pages have CATT's, and the third also shows, for each bayt the checker passes, the reading it scanned the bayt with and asks whether that reading is right (P-0066).
 
-![Khalīl's architecture as it runs today: the studio page, the studio server, the prime bank, the Fanar-2-Diwan writer, the copy guard, the chooser, the verifier's stages, and the trials, real-verse tests and review pages that measure them](docs/architecture/png/arabic-poetry_architecture_expanded_600dpi.png)
+![Khalīl's architecture as it runs today: the studio page, the studio server, the prime bank, the Fanar-2-Diwan writer, the copy guard, the chooser, the verifier's stages, Claude reading and rewriting beside them from Yahia's computer (not yet in the studio), and the trials, real-verse tests and review pages that measure them](docs/architecture/png/arabic-poetry_architecture_expanded_600dpi.png)
 
 The architecture as it runs today (`docs/architecture/`, D-0046).
 

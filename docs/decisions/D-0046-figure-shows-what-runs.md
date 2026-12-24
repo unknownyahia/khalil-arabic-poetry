@@ -52,3 +52,10 @@ rendered by `source/render.py`.
 
 A formal study starts (bring the study's figure back from Git history beside this one), or the running system changes
 enough that the figure no longer matches it: a new stage, a new input, or a change to the chooser's loop.
+
+## Amended 24 December 2026
+
+A new stage, as "Revisit when" names: Claude's reading and rewriting of Fanar's poems (D-0048, D-0049) run from
+Yahia's computer and are measured, so the figure shows them beside the package, fed and returned by files Yahia
+carries, and marked "not yet in the studio". The formal-study panel is smaller to make room. If the friend's marks on
+the fourth page do not support the rewrite under D-0049's rules, the panel goes.

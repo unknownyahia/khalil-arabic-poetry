@@ -113,8 +113,9 @@ def build_expanded(header: bool = True) -> Diagram:
                 "Khalīl, the Arabic Poetry Research Platform: system architecture",
                 "The studio writes each bayt with Fanar-2-Diwan after a real first bayt, checks every attempt's "
                 "meter and rawī with Khalīl's rule-based verifier, passes over attempts that repeat real verse, and "
-                "keeps the best of its attempts, four by default. Trials, real verse and a friend's marks measure the "
-                "result.")
+                "keeps the best of its attempts, four by default. Claude, run from Yahia's computer, reads the poems' "
+                "tashkīl and rewrites them on their subjects, each bayt checked by the same chooser; it is measured "
+                "and not yet in the studio. Trials, real verse and a friend's marks measure the result.")
     d.background = S["ground"]
     k = Kit(d)
     y0 = draw_header(d, "Khalīl · Arabic Poetry Research Platform",
@@ -325,9 +326,9 @@ def build_expanded(header: bool = True) -> Diagram:
            ["Each bayt checked as the", "studio checks it; halves", "searched in 24,210 bayts"],
            "git-compare-arrows", title="assess_fanar.py and copy_check.py")
     module("m-review", 3, yL3a, yL3b, ["Review", "Pages"],
-           ["One page per round: meter,", "rawī and the checker's", "reading; marks compared"],
+           ["One page per round; the", "fourth sets Claude's poem", "beside Fanar's, unnamed"],
            "arrow-left-right", tint=(S["saffron"], S["saffron_tint"]),
-           title="tools/handoffs/fanar_review_page.py and compare_friend_marks.py")
+           title="tools/handoffs/fanar_review_page.py, ab_review_page.py and compare_friend_marks.py")
     for i, (a, b) in enumerate([(1, 2), (2, 3)]):
         d.arrow(f"a-measure-{i}", [(cols[a] + TW + 0.5, ym3), (cols[b] - 1.2, ym3)], FLOW, sw=0.85, group=g)
 
@@ -345,30 +346,54 @@ def build_expanded(header: bool = True) -> Diagram:
            stroke=S["field"], sw=0.6, rx=6, pad=1.5, padx=6, gap=5, group=g,
            title="Problems, decisions, history and hand-offs are checked Markdown files")
 
+    # ------------------------------------------------------------------ Claude beside Fanar (D-0048, D-0049)
+    g = "claude"
+    k.heading("sec-claude", RX0, yB0 + 6.5, "Claude beside Fanar", group=g)
+    k.pill("claude-status", RX1, yB0 + 5.2, "not yet in the studio", S["unc"], S["unc_tint"], h=10.0, padx=5, size=6.0,
+           align="right", group=g,
+           title="Measured on 24 December; the friend's marks on the fourth page decide whether the studio takes it up "
+                 "(D-0049)")
+    CY0, CY1 = ySec0, yL1b
+    d.band("claude", RX0, CY0, RX1 - RX0, CY1 - CY0, fill=S["surface"], stroke=S["line"], sw=0.7, rx=9, group=g,
+           title="tools/llm: Claude Opus 5.6 through its API, from Yahia's computer with his key")
+    d.card("claude-head", RX0 + 7, CY0 + 7, RX1 - RX0 - 14, 18,
+           [name("Claude Opus 5.6"), desc("from Yahia's computer, his key", size=6.3)],
+           icon=tile("pen-line", size=16, glyph=10.4), layout="left", halign="left", fill=None, stroke=None, pad=0,
+           gap=5, group=g)
+    d.band("claude-rule", RX0 + 7, CY0 + 30, RX1 - RX0 - 14, 0.6, fill=S["rule"], rx=0, group=g)
+    roles = [("Reads each bayt", "its tashkīl, scanned in its marks", "D-0048"),
+             ("Rewrites on the subject", "Fanar gets a topic, never the subject", "D-0049"),
+             ("Checked by the chooser", "a bayt is kept only if it passes", "D-0027, D-0041")]
+    for i, (t, dd, tip) in enumerate(roles):
+        yy = CY0 + 36.0 + i * 20.0
+        d.dot(f"claude-b{i}", RX0 + 10.0, yy + 4.2, 1.1, S["teal"], group=g)
+        d.label(f"claude-{i}", RX0 + 14.5, yy, [name(t, size=6.7, color=S["ink2"]), desc(dd, size=6.2)], group=g)
+    gxc = (BX1 + RX0) / 2
+    yo, yi_ = ym1 - 6, ym1 + 6
+    d.arrow("a-claude-out", [(IX1 + 0.5, yo), (RX0 - 1.2, yo)], S["saffron"], sw=0.9, dash=dash, group=g,
+            title="Fanar's poems go out as requests (tools/llm/claude_edit.py prepare)")
+    d.arrow("a-claude-in", [(RX0 - 0.5, yi_), (IX1 + 1.2, yi_)], S["saffron"], sw=0.9, dash=dash, group=g,
+            title="Each rewritten bayt is put to the chooser in Claude's marks (claude_edit.py assess)")
+    d.label("l-claude-out", gxc, yo - 9.0, [flowtxt("Fanar's poems", size=6.3)], halign="center", group=g)
+    d.label("l-claude-in", gxc, yi_ + 2.4, [flowtxt("rewrites", size=6.3)], halign="center", group=g)
+
     # ------------------------------------------------------------------ kept for a formal study
     g = "study"
-    k.heading("sec-study", RX0, yB0 + 6.5, "Kept for a formal study", group=g)
-    k.pill("study-status", RX1, yB0 + 5.2, "not in use", S["unc"], S["unc_tint"], h=10.0, padx=5, size=6.0,
+    k.heading("sec-study", RX0, yL2lab, "Kept for a formal study", group=g)
+    k.pill("study-status", RX1, yL2lab - 1.3, "not in use", S["unc"], S["unc_tint"], h=10.0, padx=5, size=6.0,
            align="right", group=g, title="Built and tested; the studio does not use it (D-0034)")
-    UY0, UY1 = ySec0, yL2b
+    UY0, UY1 = yL2a, yL2b
     d.band("study", RX0, UY0, RX1 - RX0, UY1 - UY0, fill=S["surface"], stroke=S["line"], sw=0.7, rx=9, group=g,
            title="Built, tested and not used by the studio (D-0034)")
-    d.card("study-head", RX0 + 7, UY0 + 7, RX1 - RX0 - 14, 18,
+    d.card("study-head", RX0 + 7, UY0 + 5, RX1 - RX0 - 14, 17,
            [name("Built, not used by the studio"), desc("the formal study's reference (D-0034)", size=6.3)],
-           icon=tile("graduation-cap", color=S["unc"], fill=S["unc_tint"], size=16, glyph=10.4), layout="left",
+           icon=tile("graduation-cap", color=S["unc"], fill=S["unc_tint"], size=15, glyph=9.8), layout="left",
            halign="left", fill=None, stroke=None, pad=0, gap=5, group=g)
-    d.band("study-rule", RX0 + 7, UY0 + 30, RX1 - RX0 - 14, 0.6, fill=S["rule"], rx=0, group=g)
-    parts = [("arabic-poetry CLI", "data, verify, select, generate, train, …"),
-             ("Strict verifier profile", "passes only when every reading agrees"),
-             ("Qwen3 Base with LoRA", "the study's generators (D-0013)"),
-             ("Sealed pools & artifact store", "inputs by digest, manifested outputs"),
-             ("Kaggle T4×2 notebooks", "device test and vocalization survey")]
-    for i, (t, dd) in enumerate(parts):
-        yy = UY0 + 36.0 + i * 24.0
-        d.dot(f"study-b{i}", RX0 + 10.0, yy + 4.2, 1.1, S["field"], group=g)
-        d.label(f"study-{i}", RX0 + 14.5, yy, [name(t, size=6.7, color=S["ink2"]), desc(dd, size=6.2)], group=g)
-    d.label("study-note", RX0 + 9, UY1 - 13.5,
-            [desc("Its design: docs/design; its figure: Git history.", size=6.0)], w=RX1 - RX0 - 18, group=g)
+    d.label("study-parts", RX0 + 9, UY0 + 26.5,
+            [desc(t, size=6.2) for t in ("the CLI · strict verifier profile",
+                                         "Qwen3 Base with LoRA · sealed pools",
+                                         "Kaggle notebooks · docs/design")],
+            w=RX1 - RX0 - 18, group=g)
 
     # ------------------------------------------------------------------ the friend's pages and marks
     g = "people"
@@ -376,8 +401,8 @@ def build_expanded(header: bool = True) -> Diagram:
     PY0, PY1 = yL3a, yP1
     d.band("people", RX0, PY0, RX1 - RX0, PY1 - PY0, fill=S["surface"], stroke=S["line"], sw=0.7, rx=9, group=g,
            title="No formal panels in the personal project (D-0034)")
-    folk = [("Yahia", "uses the studio, keeps the real", "verse, relays pages and marks"),
-            ("A friend who knows ʿarūḍ", "marks each bayt's meter and rawī,", "an informal check")]
+    folk = [("Yahia", "uses the studio, runs Claude,", "relays pages and marks"),
+            ("A friend who knows ʿarūḍ", "marks meter and tashkīl, picks", "the better poem; informal")]
     for i, (t, d1, d2) in enumerate(folk):
         yy = PY0 + 7 + i * 30.0
         d.card(f"person-{i}", RX0 + 7, yy, RX1 - RX0 - 14, 25, [name(t, size=7.0), desc(d1, size=6.2),
@@ -486,7 +511,7 @@ def build_expanded(header: bool = True) -> Diagram:
     rows = [("Request and answer", S["ink"], None, 0.95),
             ("Data flow in the package", FLOW, None, 0.85),
             ("Input from outside the package", S["muted"], None, 0.85),
-            ("Pages and marks", S["saffron"], dash, 0.9)]
+            ("Through Yahia: pages, marks, Claude", S["saffron"], dash, 0.9)]
     step = 11.0
     top = LY0 + 22.0
     for i, (t, col, dsh, sw) in enumerate(rows):
