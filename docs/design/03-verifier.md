@@ -84,12 +84,12 @@ def propose_readings(half_text, provider, profile) -> list[WordCandidates]:
 | any other letter | the same letter |
 
   A written hamza form (أ إ آ ؤ ئ ء) or ة must appear exactly, because the poet's spelling is binding like a mark.
-- **Typing habits.** A shadda or a fatha typed on a plain alif belongs to the letter before it («إلاّ», «طلاّب», «لاَ»): an alif is never doubled (P-0048, P-0075). The article's lām needs no mark only when it has no shadda: «الّذي» still lacks its fatha (P-0075). A final «ىء» is looked up as typed and as «ئ», since «امرىء» is امرئ and «يضىء» is يضيء; the word gets the readings of both (P-0075).
+- **Typing habits.** A shadda or a fatha typed on a plain alif belongs to the letter before it («إلاّ», «طلاّب», «لاَ»): an alif is never doubled (P-0048, P-0075). So does the tanwīn typed on a last alif («جوداً», «فَتىً»), and the shadda typed on the article's lām belongs to the lām after it («الَّلحاقِ»); a vowel typed on a plain alif («وَاِحفَظوا») binds nothing (P-0081). The article's lām needs no mark only when it has no shadda: «الّذي» still lacks its fatha (P-0075). A final «ىء» is looked up as typed and as «ئ», since «امرىء» is امرئ and «يضىء» is يضيء; the word gets the readings of both (P-0075).
 - `take_window`: keep the first `window_per_token` distinct forms, then any further forms whose score equals the last kept score. Sort equal scores by the NFC form string.
 - `window_closed` is false when the provider returned exactly `retrieval_bound` analyses and the window could still grow, or when ties were cut.
 - The requested meter and rawī never enter the provider call, filters or ranking.
-- **Completing provider readings.** A provider's reading is made explicit before the binding-mark rule (P-0029). For CAMeL Tools: the article's lām takes sukūn before a moon letter and the sun letter after it takes shadda; a consonant before a long alif takes fatha; where the analysis leaves case or mood undefined (`cas` or `mod` = `u`), every plausible ending becomes its own reading (nouns: the three vowels, and the three tanwīns when indefinite and without an enclitic; imperfect verbs: ḍamma, fatha, sukūn); an uninflected word's unmarked end is sākin; an analysis with no mark at all is a back-off guess and gives no reading.
-- **Fully marked words.** A word whose every consonant carries a written vowel, tanwīn or sukūn (long-vowel letters, آ, a word-initial alif and the article's lām exempt, also after two proclitics: وَبِالنُّجُومِ, P-0078) is read as written; the provider is consulted only for words with open positions (D-0027).
+- **Completing provider readings.** A provider's reading is made explicit before the binding-mark rule (P-0029). For CAMeL Tools: the article's lām takes sukūn before a moon letter and the sun letter after it takes shadda; a consonant before a long alif takes fatha, but for the wāw of a plural's «ـوا», which is a long ū (P-0080); where the analysis leaves case or mood undefined (`cas` or `mod` = `u`), every plausible ending becomes its own reading (nouns: the three vowels, and the three tanwīns when indefinite and without an enclitic; imperfect verbs: ḍamma, fatha, sukūn); an uninflected word's unmarked end is sākin; an analysis with no mark at all is a back-off guess and gives no reading.
+- **Fully marked words.** A word whose every consonant carries a written vowel, tanwīn or sukūn (long-vowel letters, آ, a word-initial alif and the article's lām exempt, also after two proclitics: وَبِالنُّجُومِ, P-0078; a wāw or yāʾ before a long alif is a consonant and needs its mark, «الدِيارِ», P-0082, and so does a lām before one, «الى», P-0087) is read as written; the provider is consulted only for words with open positions (D-0027).
 - Choose between the two providers on the calibration set only (DES §16) and freeze the choice, `window_per_token`, `retrieval_bound` and `paths_per_half` before qualification.
 
 ## 6. From readings to patterns
@@ -235,3 +235,13 @@ Family `TAW-A1D2` (ḍarb مقبوض); rawī ب by RW01. The same bayt with a ka
 | `vocalization.no_analysis` / `conflicting_marks` | uncertain | No usable analysis for a word. |
 | `rawi.mismatch` | fail | Every reading of some ʿajuz gives another letter. |
 | `rawi.ambiguous_suffix` / `rawi.unresolved` | uncertain | RW08 / RW09. |
+
+## 15. What the personal project adds (D-0054)
+
+None of this is part of the study, its rules or its sign-off. It is read only under `configs/verification/any-meter.yaml`, the profile for verse that people wrote.
+
+- **The other classical meters** are in `src/arabic_poetry/rules/meters.more.yaml`, beside this file's two, which it may not change. `verification/identify.py` tries a bayt's readings against all of them and names the meter of the plainest.
+- **Partly marked words** are also read by the habit of marked editions: a letter with no mark is a long vowel, the consonant before one, the article's lām, or still (P-0086).
+- **Three licences** of prosodic writing: PW14, the word that closes the ʿajuz may end still where its last vowel is not written; PW15, a verb that ends still may take a kasra there; PW16, a pronoun's hāʾ after a still letter or a long vowel may be drawn out, and at the rhyme any pronoun's hāʾ may be still (P-0084).
+- **More than one reading** by the diacritizer, up to six for a word nothing else reads and three for any other, that differ in their beats (P-0088).
+- «وَهُوَ» and its like are read with and without the vowel of their hāʾ, whichever is typed (P-0083). This one also holds under the studio's own profile, where an analyzer reads the text.

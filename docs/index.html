@@ -63,10 +63,10 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 @media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.half{gap:5px}.foot{padding-inline:2px}.foot .ar{font-size:clamp(15px,4.4vw,18px)}.foot small:not(.ar){font-size:13px}}
 @media(max-width:700px){#subjects{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}#subjects button{flex:0 0 200px;scroll-snap-align:start}}
-@media(max-width:560px){.halves{grid-template-columns:minmax(0,1fr)}.top nav a:nth-child(3){display:none}#subjects .ar{font-size:17px}}
+@media(max-width:560px){.halves{grid-template-columns:minmax(0,1fr)}.top nav a:nth-child(n+3){display:none}#subjects .ar{font-size:17px}}
 </style>
 <header class="field">
-  <div class="wrap top"><span class="mark ar" lang="ar">خليل</span><nav aria-label="On this page"><a href="#break">Break a bayt</a><a href="#measured">Measured</a><a href="#built">How it is built</a></nav></div>
+  <div class="wrap top"><span class="mark ar" lang="ar">خليل</span><nav aria-label="On this page"><a href="#break">Break a bayt</a><a href="#meters">Sixteen meters</a><a href="#measured">Measured</a><a href="#built">How it is built</a></nav></div>
   <div class="wrap stage">
     <div class="say">
       <h1>Khalīl writes classical Arabic verse and weighs every line</h1>
@@ -124,6 +124,42 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 </section>
 
 <style>
+.sixteen{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px clamp(24px,4vw,56px);align-items:start}
+.sixteen p{margin-top:14px;max-width:36em}
+#names{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:22px}
+#names button{border-radius:12px;padding:4px 4px 9px;background:#ffffff17;line-height:1.25;transition:background .15s}
+#names button:not([aria-pressed=true]):hover{background:#ffffff2b}
+#names .ar{display:block;font-size:20px;line-height:1.6}#names small{font-size:13px;color:#D3E4E3}
+#names [aria-pressed=true]{background:var(--saffron);color:#1B1405}#names [aria-pressed=true] small{color:#3E2E0B}
+#known{background:var(--paper);color:var(--ink);border-radius:20px;padding:18px clamp(12px,2.4vw,30px) 20px;text-align:center}
+#known h3{font-size:22px}#known h3 small{font-weight:400;font-size:16px;color:var(--soft)}
+#known .halves{margin-top:8px;font-size:clamp(21px,2.1vw,27px)}#known p{margin:8px auto 0;max-width:40em;text-wrap:balance}#known .by{font-size:15px;color:var(--soft)}
+.sixteen .field p{color:#E3EFEE}
+@media(max-width:900px){.sixteen{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){#names{gap:6px}#names button{padding-inline:0}#names .ar{font-size:18px}#names small{font-size:12px;white-space:nowrap}}
+@media(max-width:374px){#names small{font-size:11px}}
+</style>
+<section class="band field" id="meters">
+  <div class="wrap sixteen">
+    <div>
+      <h2>Sixteen meters, sixteen lines</h2>
+      <p>Arabic verse has sixteen classical meters. Here is a line in each, most of them famous.</p>
+      <p>The verifier was given each line alone, with its vowels marked, and named the meter itself. In the studio you can paste verse of your own, and where a line does not scan it points at the word where it breaks.</p>
+      <div id="names" role="group" aria-label="The sixteen meters"></div>
+    </div>
+    <div>
+      <div id="known" aria-live="polite">
+        <h3 id="meter"></h3>
+        <div class="halves ar" lang="ar" id="known-line"></div>
+        <p id="known-en"></p>
+        <p class="by" id="known-by"></p>
+      </div>
+      <div class="scan" role="group" aria-label="The line, cut into its feet"><div id="known-feet"></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
 .stone{background:var(--stone)}
 .nums{list-style:none;margin:26px 0 0;padding:0;border-top:2px solid var(--ink)}
 .nums li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:4px 32px;align-items:center;padding-block:20px;border-bottom:1px solid var(--line)}
@@ -138,10 +174,11 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
     <ul class="nums">
       <li><strong>160 of 160</strong><p>poems, asked for five at a time, pass the verifier whole: 480 bayts in all. The forty on this page are among them.</p></li>
       <li><strong>8 of 8</strong><p>pairs in which a reader who was not told who wrote what found Claude's poem closer to the subject than the one it had rewritten, by Fanar-2-Diwan, a small open model. He called Claude's the better poetry in 6. Poems written from the subject alone, like those here, are still with him.</p></li>
-      <li><strong>979 of 1,195</strong><p>bayts of real verse in al-ṭawīl pass as their editors marked them, and 315 of 401 in al-kāmil. None of them passes in the other meter.</p></li>
+      <li><strong>1,061 of 1,195</strong><p>bayts of real verse in al-ṭawīl pass as their editors marked them, and 350 of 401 in al-kāmil. One of them passes in the other meter as well.</p></li>
+      <li><strong>1,826 of 2,100</strong><p>bayts in fourteen meters, none seen before, are given the meter that the page they come from names. 83 are given another, and in 48 of these it is the page that is wrong.</p></li>
       <li><strong>4 of 200</strong><p>pairs of poems on one subject open with the same word. When Claude was asked for one poem at a time it was 5 pairs of 8.</p></li>
     </ul>
-    <p class="limits">What these numbers do not say: the reader is one friend who knows Arabic prosody, marking informally, and no panel. The verifier knows two of the sixteen classical meters. A pass from it is strong evidence, a fail on real verse is weaker, since it still misreads or cannot read about a fifth of the old poems. All figures are from 24 December 2026.</p>
+    <p class="limits">What these numbers do not say: the reader is one friend who knows Arabic prosody, marking informally, and no panel. The poems are in two of the sixteen classical meters; the verifier weighs verse in all of them, and no prosodist has checked its rules. A pass from it is strong evidence, a fail on real verse is weaker, since it still misreads or cannot read about one old bayt in nine. All figures are from 24 December 2026.</p>
   </div>
 </section>
 
@@ -157,9 +194,9 @@ figure img{display:block;width:100%;min-width:860px;height:auto}figcaption{margi
     <h2>How it is built</h2>
     <div class="parts">
       <div><h3>The poet</h3><p>One request to Claude Opus 5.6 brings five poems, each on an image of its own and with every vowel marked. Asked again, it is told which images were already shown. Without a key, Fanar-2-Diwan writes on your own computer.</p></div>
-      <div><h3>The verifier</h3><p>Plain Python and one table of rules. It writes a line as it is heard, turns it into beats and tries every form the meter allows. It answers pass, fail or cannot decide.</p></div>
+      <div><h3>The verifier</h3><p>Plain Python and a table of rules for each meter. It writes a line as it is heard, turns it into beats and tries every form the meter allows. It answers pass, fail or cannot decide.</p></div>
       <div><h3>The reader</h3><p>A friend marks pairs of poems without knowing who wrote which. What his marks will decide is written down, and in code, before he answers.</p></div>
-      <div><h3>The record</h3><p>Every mistake is written up, and closed only by a test that was seen to fail without its fix. There are about 80 so far, and more than 50 recorded decisions.</p></div>
+      <div><h3>The record</h3><p>Every mistake is written up, and closed only by a test that was seen to fail without its fix. There are almost 90 so far, and more than 50 recorded decisions.</p></div>
     </div>
     <figure>
       <div tabindex="0" role="region" aria-label="Architecture figure, scrolls sideways on a small screen"><img src="architecture/svg/arabic-poetry_architecture_expanded.svg" width="700" height="537" alt="Architecture of Khalīl. A person types a subject, a meter, a rhyme letter and a length on the studio page. The studio server sends them to Claude, which answers with five poems. Each bayt goes through the verifier, and the page gets the poems back with their verdicts and feet. Review pages go to a friend, whose marks come back as measurements."></div>
@@ -235,6 +272,18 @@ footer .mark{font-size:54px;color:#fff;justify-self:start}footer p+p{margin-top:
     $('said').className = no ? 'no' : '';
     $('said').textContent = no ? `The line breaks at ${t.word}, “${t.en}”.` : `The line scans with ${t.word}, “${t.en}”.`;
   };
+
+  const showMeter = (m, i) => {
+    press($('names'), i);
+    $('meter').replaceChildren(verse('span', '', m.meter[0]), ' ', m.meter[1], ' ', make('small', '', m.meter[2]));
+    $('known-line').replaceChildren(make('span', '', m.halves[0]), make('span', '', m.halves[1]));
+    $('known-en').textContent = m.en; $('known-by').textContent = m.by[0].toUpperCase() + m.by.slice(1);
+    $('known-feet').replaceChildren(...m.feet.map(half));
+  };
+  fetch('showcase/meters.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(rows => {
+    $('names').replaceChildren(...rows.map((m, i) => button(() => showMeter(m, i), verse('span', '', m.meter[0]), make('small', '', m.meter[1]))));
+    showMeter(rows[2], 2);
+  }).catch(() => { $('known-en').textContent = 'The lines could not be loaded. Reload the page to try again.'; });
 
   fetch('showcase/poems.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(rows => {
     const w = rows.pop(); subjects = rows;

@@ -10,8 +10,11 @@
   var ORDF = ["الأولى", "الثانية", "الثالثة", "الرابعة", "الخامسة"];
   var FEET = { taweel: "فعولن مفاعيلن فعولن مفاعلن", kamil: "متفاعلن متفاعلن متفاعلن" };
   var EXAMPLES = ["حنين الغريب إلى بيته", "مطر الربيع على الحقول", "شكر المعلم الأول"];
+  var VERSE = [["للمتنبي", "الْخَيْلُ وَاللَّيْلُ وَالْبَيْدَاءُ تَعْرِفُنِي ... وَالسَّيْفُ وَالرُّمْحُ وَالْقِرْطَاسُ وَالْقَلَمُ"],
+    ["للمعرّي", "غَيْرُ مُجْدٍ فِي مِلَّتِي وَاعْتِقَادِي ... نَوْحُ بَاكٍ وَلَا تَرَنُّمُ شَادِي\nوَشَبِيهٌ صَوْتُ النَّعِيِّ إِذَا قِيسَ بِصَوْتِ الْبَشِيرِ فِي كُلِّ نَادِي"],
+    ["فيه كسر", "إِذَا غَامَرْتَ فِي شَرَفٍ مَرُومٍ ... فَلَا تَقْنَعْ بِمَا دُونَ النُّجُومِ\nفَطَعْمُ الْحَيَاةِ فِي أَمْرٍ حَقِيرٍ ... كَطَعْمِ الْمَوْتِ فِي أَمْرٍ عَظِيمِ"]];
   var LABELS = { claude: ["Claude", "خمس قصائد على موضوعك"], fanar: ["فنار ديوان", "على جهازك، بلا مفتاح"] };
-  var state = { options: null, writer: null, meter: "taweel", rawi: "ب", topic: "عام", count: 2, saved: null, current: null, sel: 0, history: [], busy: false };
+  var state = { options: null, mode: "write", writer: null, meter: "taweel", rawi: "ب", topic: "عام", count: 2, saved: null, current: null, sel: 0, history: [], busy: false };
 
   function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -22,7 +25,8 @@
   function oneLine(s) { return String(s || "").replace(/\s+/g, " ").trim(); }
   function onTopic(t) { return t === "عام" ? "قصيدة عامة" : t === "رومانسية" ? "قصيدة رومانسية" : "قصيدة في ال" + t; }
   function isFive(entry) { return !!entry.result.poems; }
-  function poemOf(entry) { return isFive(entry) ? entry.result.poems[entry.pick || 0].poem : entry.result.poem; }
+  function isWeighed(entry) { return !!entry.weighed; }                      // verse the person pasted (D-0054)
+  function poemOf(entry) { return isWeighed(entry) ? entry.result : isFive(entry) ? entry.result.poems[entry.pick || 0].poem : entry.result.poem; }
   function meterName(id) { var m = (state.options && state.options.meters || []).filter(function (x) { return x.id === id; })[0]; return m ? m.name : id; }
 
   try { var saved = JSON.parse(localStorage.getItem(KEY) || "[]"); if (Array.isArray(saved)) state.history = saved; } catch (e) { /* storage may be off */ }
@@ -34,7 +38,7 @@
     var init = body ? { method: "POST", headers: { "Content-Type": "application/json", "Prefer": "respond-async" }, body: JSON.stringify(body) } : {};
     return fetch(path, init).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (data) {
-        if (r.status === 202) { if (body) remember(data.job, body); return follow(data.job, 0); }
+        if (r.status === 202) { if (body && !body.text) remember(data.job, body); return follow(data.job, 0); }   // weighing is quick and free
         if (!r.ok) { var e = new Error(data.detail || data.error || String(r.status)); e.status = r.status; e.kind = data.kind; throw e; }
         return data;
       });
@@ -117,6 +121,19 @@
   $("less").addEventListener("click", function () { if (state.options) { state.count -= 1; renderCount(); } });
   $("more").addEventListener("click", function () { if (state.options) { state.count += 1; renderCount(); } });
 
+  function setMode(mode) {
+    state.mode = mode;
+    $("mode-write").setAttribute("aria-pressed", String(mode === "write")); $("mode-weigh").setAttribute("aria-pressed", String(mode === "weigh"));
+    $("request").hidden = mode !== "write"; $("weigh").hidden = mode !== "weigh";
+  }
+  VERSE.forEach(function (v) {                                              // an example is weighed at once: it costs nothing
+    var b = el("button", null, v[0]); b.type = "button";
+    b.addEventListener("click", function () { if (!$("weigh-go").disabled) { $("verse").value = v[1]; $("weigh-go").click(); } });
+    $("verses").appendChild(b);
+  });
+  $("mode-write").addEventListener("click", function () { setMode("write"); });
+  $("mode-weigh").addEventListener("click", function () { setMode("weigh"); $("verse").focus(); });
+
   // --- the model's status ----------------------------------------------------------------------------------
   function poll() {
     api("/api/health").then(function (h) {
@@ -156,6 +173,12 @@
     return seen.slice(0, state.options.claude.seen);
   }
 
+  function toPoem() {                                   // on a phone the poem is below the form
+    if (window.innerWidth >= 760) return;
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    $("poem").scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+  }
+
   function send(request) {
     if (state.busy || !state.options) return;
     track(request, api(request.subject ? "/api/poems" : "/api/poem", request), Date.now());
@@ -178,15 +201,25 @@
       if (!five) state.fanarReady = true;
       var entry = { title: own, at: new Date().toISOString(), result: r, pick: 0 };
       state.history.unshift(entry); state.history = state.history.slice(0, 12); save();
-      show(entry);
-      if (window.innerWidth < 760) {                   // on a phone the poem is below the form
-        var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        $("poem").scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
-      }
+      show(entry); toPoem();
     }).catch(function (err) {
       st.className = "state error"; st.textContent = explainError(err);
     }).then(function () { clearInterval(timer); forget(); state.busy = false; $("write").disabled = false; $("again").disabled = false; renderHistory(); });
   }
+  $("weigh").addEventListener("submit", function (e) {                     // verse of the person's own, in any meter (D-0054)
+    e.preventDefault();
+    var text = $("verse").value, st = $("state"), go = $("weigh-go");
+    if (go.disabled || !state.options) return;
+    if (!text.trim()) { $("verse").focus(); return; }
+    go.disabled = true; st.className = "state"; st.hidden = false; st.textContent = "يزن خليلٌ الأبيات على البحور كلها…";
+    clear($("bayts")); $("mizan").hidden = true; $("scores").hidden = true; $("five").hidden = true; $("poem-actions").hidden = true;
+    $("meta").textContent = "شعرٌ من عندك"; $("poem-title").textContent = "…";
+    api("/api/weigh", { text: text }).then(function (r) { show({ weighed: true, result: r }); toPoem(); }).catch(function (err) {
+      $("poem-title").textContent = "شعرٌ من عندك"; st.className = "state error";
+      st.textContent = err.status === 422 ? "لم يجد خليلٌ أبياتًا في النصّ، أو زادت على " + ar(state.options.weighs.bayts) + ". ضع كلَّ بيتٍ في سطر وبين شطريه ثلاث نقاط." : explainError(err);
+    }).then(function () { go.disabled = false; });
+  });
+
   function ask(subject, q) {
     send({ meter_id: q.meter_id, rawi: q.rawi, subject: subject, bayt_count: q.bayt_count, seen: shownImages(subject) });
   }
@@ -229,8 +262,25 @@
     });
   }
 
+  function showWeighed(entry) {
+    var r = entry.result, n = r.bayts.length, name = r.meter && r.meter.name, unread = r.bayts.every(function (b) { return b.meter === "uncertain"; });
+    state.current = entry;                                                  // the bayt to look at first is the one that does not scan
+    state.sel = Math.max(0, r.bayts.map(function (b) { return b.meter; }).indexOf("fail"));
+    $("state").hidden = true; $("poem-actions").hidden = !r.passed; $("five").hidden = true;
+    $("meta").textContent = "شعرٌ من عندك · " + (n === 1 ? "بيتٌ واحد" : baytsWord(n));
+    $("poem-title").textContent = r.fits ? (/^مجزوء|^مخلّع/.test(name) ? "" : "بحر ") + name
+      : name ? "أقرب البحور: " + name : unread ? "لم يُوزن بعد" : "لا يستقيم على بحر";
+    $("score-meter").textContent = "يستقيم " + ar(r.passed) + " من " + ar(n);
+    $("score-rawi").textContent = r.also.length ? "ويصلح أيضًا " + r.also.join("، ") : "";
+    $("scores").hidden = false; $("score-rawi").hidden = !r.also.length;
+    $("credits").textContent = "يجرّب خليلٌ قراءات الكلمات على البحور الستة عشر، ويسمّي البحر الذي تستقيم عليه الأبيات بأقرب قراءة. "
+      + (r.marks_only ? "يقرأ هنا التشكيل المكتوب وحده." : "وحيث لا تشكيل فالقراءة المعروضة تقريبية: تستقيم بها الأبيات، وقد لا تكون إعرابها.");
+    renderBayts(); renderMizan(); renderHistory();
+  }
+
   function show(entry) {
-    state.current = entry; state.sel = 0;
+    if (isWeighed(entry)) return showWeighed(entry);
+    state.current = entry; state.sel = 0; $("score-rawi").hidden = false;
     var r = entry.result, q = r.request, p = poemOf(entry), n = p.bayts.length, five = isFive(entry);
     $("state").hidden = true; $("poem-actions").hidden = false;
     renderFive();
@@ -252,6 +302,16 @@
     renderBayts(); renderMizan(); renderHistory();
   }
 
+  function half(name, text, b) {                                            // with the word it breaks at marked, in weighed verse
+    var span = el("span", name), at = (b.breaks instanceof Array ? b.breaks : []).filter(function (x) { return x.half === name; })[0];
+    var list = (text || "—").split(/\s+/), k = at ? list.findIndex(function (w, i) { return i >= at.word && w.indexOf(at.text) >= 0; }) : -1;
+    if (k < 0) { span.textContent = text || "—"; return span; }
+    span.appendChild(document.createTextNode(list.slice(0, k).join(" ") + (k ? " " : "")));
+    span.appendChild(el("mark", "break", list[k]));
+    span.appendChild(document.createTextNode((k < list.length - 1 ? " " : "") + list.slice(k + 1).join(" ")));
+    return span;
+  }
+
   var SIGN = { pass: "✓", fail: "✗", uncertain: "؟" };
   function chip(label, outcome) { return el("span", "chip " + outcome, label + " " + SIGN[outcome]); }
 
@@ -262,16 +322,30 @@
       var li = el("li"), btn = el("button", "bayt"); btn.type = "button";
       btn.setAttribute("aria-pressed", String(i === state.sel));
       var verse = el("span", "verse"), shown = b.shown || [b.sadr, b.ajuz];   // with tashkīl when the server gives it
-      verse.appendChild(el("span", "sadr", shown[0] || "—"));
+      verse.appendChild(half("sadr", shown[0], b));
       verse.insertAdjacentHTML("beforeend", '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 6.4L21 4.9l-2.5 6.5L23 12l-6.4 2.6 2.5 6.5-6.5-2.5L12 23l-2.6-6.4-6.5 2.5 2.5-6.5L1 12l6.4-2.6L4.9 3 11.4 5.5z" fill="#D98E1F" opacity=".75"></path></svg>');
-      verse.appendChild(el("span", "ajuz", shown[1] || "—"));
+      verse.appendChild(half("ajuz", shown[1], b));
       var chips = el("span", "chips");
       chips.appendChild(b.strained ? el("span", "chip strained", "الوزن بقراءةٍ بعيدة") : chip("الوزن", b.meter));
-      chips.appendChild(chip("الرويّ", b.rawi));
+      if (b.rawi) chips.appendChild(chip("الرويّ", b.rawi));
       btn.appendChild(verse); btn.appendChild(chips);
       btn.addEventListener("click", function () { state.sel = i; renderBayts(); renderMizan(); });
       li.appendChild(btn); list.appendChild(li);
     });
+  }
+
+  function broken(b) {                                                     // the words that keep a bayt from its meter
+    return b.breaks.map(function (x) { return "«" + x.text + "» في " + (x.half === "sadr" ? "الصدر" : "العجز"); }).join(" و");
+  }
+  function explainWeighed(b, r) {
+    var meter = r.meter ? r.meter.name : "";
+    if (b.undivided) return "لم يجد خليلٌ أين ينقسم السطر شطرين. اكتب بينهما ثلاث نقاط.";
+    if (b.unread) return "لم يجد خليلٌ قراءةً لهذه الكلمات: " + words(b.unread.filter(function (w, i, all) { return all.indexOf(w) === i; })) + (r.marks_only ? ". شكِّلها ثم زِن البيت من جديد." : ".");
+    if (b.meter === "pass") return (b.strained ? "لا يستقيم البيت على " + meter + " إلا بقراءةٍ بعيدة، فقد يكون فيه خلل" : "يستقيم البيت على " + meter)
+      + (b.crossing ? "، وفيه كلمةٌ يشترك فيها الشطران (تدوير)" : "") + (b.strained ? ":" : "، تفعيلةً تفعيلة:");
+    if (b.other) return "لا يستقيم هذا البيت على " + meter + " كبقية الأبيات، وإنما على " + b.other + ".";
+    if (b.breaks && b.breaks.length) return "لا يستقيم البيت على " + meter + ". يستقيم كلُّه إلا عند " + broken(b) + ": فلعل فيها خطأً في النقل أو التشكيل، أو كسرًا في الوزن.";
+    return meter ? "لا يستقيم البيت على " + meter + "، وليس الخلل في كلمةٍ واحدة." : "لا يستقيم البيت على بحرٍ من البحور الستة عشر، ولا يقرب من أحدها.";
   }
 
   function words(list) { return (list || []).map(function (w) { return "«" + w + "»"; }).join("، "); }
@@ -297,13 +371,14 @@
   }
 
   function renderMizan() {
-    var r = state.current.result, q = r.request, b = poemOf(state.current).bayts[state.sel], meter = meterName(q.meter_id);
+    var weighed = isWeighed(state.current), r = state.current.result, q = r.request, b = poemOf(state.current).bayts[state.sel];
+    var meter = weighed ? "" : meterName(q.meter_id);
     $("mizan").hidden = false;
     $("mizan-title").textContent = "ميزان البيت " + (ORD[state.sel] || ar(state.sel + 1));
     var v = $("verdict");
     v.className = "chip " + (b.strained ? "strained" : b.meter);
     v.textContent = b.strained ? "يستقيم بقراءةٍ بعيدة" : { pass: "يستقيم وزنه", fail: "مكسور", uncertain: "لم يقطع" }[b.meter];
-    $("explain").textContent = explain(b, meter);
+    $("explain").textContent = weighed ? explainWeighed(b, r) : explain(b, meter);
     var has = !!(b.reading && b.feet);
     $("scansion").hidden = !has;
     if (has) {
@@ -318,6 +393,8 @@
         });
       });
     }
+    $("rawi-line").hidden = weighed;
+    if (weighed) { $("tries-line").hidden = $("copy-line").hidden = true; return; }
     var endings = (b.endings || []).join(" أو ");
     $("rawi-line").textContent = b.rawi === "pass" ? "الرويّ: ينتهي البيت على «" + q.rawi + "» كما طُلب."
       : b.rawi === "fail" ? "الرويّ: ينتهي البيت على «" + (endings || "؟") + "»، والمطلوب «" + q.rawi + "»."
@@ -362,6 +439,7 @@
     state.options = o; state.writer = o.writers[0];
     if (o.topics && o.topics.indexOf(state.topic) < 0) state.topic = o.topics[0];
     renderForm(); renderHistory(); poll();
+    if (o.weighs) { $("modes").hidden = false; $("most").textContent = ar(o.weighs.bayts); $("marks-hint").hidden = !o.weighs.marks_only; }
     var p = pending();                              // left by a page that was closed or reloaded while it waited
     if (p && p.request) track(p.request, follow(p.job, 0), p.at);
   }).catch(function () { $("state").textContent = "تعذّر الاتصال بالخادم."; $("state").className = "state error"; });

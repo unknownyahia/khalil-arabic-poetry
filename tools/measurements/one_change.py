@@ -61,8 +61,8 @@ def freed_by(g, meter: str, text: str, words: list, role: str, profile) -> list[
     kinds = ["long vowel dropped", "sākin letter dropped", "sukūn given a vowel", "short vowel read long", "vowel turned into a sukūn"]
 
     def writer(kind):
-        def write(reading, junction, final=None, written=None):
-            alternatives = original(reading, junction, final, written)
+        def write(reading, junction, final=None, written=None, *rest):
+            alternatives = original(reading, junction, final, written, *rest)
             if not isinstance(written, Target):
                 return alternatives
             return [new for w in alternatives for k, new in changes(w) if k == kind]

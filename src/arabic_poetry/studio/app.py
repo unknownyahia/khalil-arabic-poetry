@@ -9,6 +9,8 @@
 - `POST /api/poems`: `{"meter_id", "rawi", "subject", "bayt_count", "seen"?}` to five poems by Claude on the subject
   (D-0052), those that pass every check first. Each has its image, its verdicts and its bayts in Claude's own marks,
   which bind the check (D-0027). `seen` lists the images already shown for the subject, which the five avoid (D-0051);
+- `POST /api/weigh`: `{"text"}`, verse a person pasted, to the meter it is in and each bayt cut into its feet (D-0054). Every
+  classical meter is tried; a bayt that fits none, or not the others' meter, names the word that keeps it from the nearest;
 - `POST /api/poem`: `{"meter_id", "rawi", "topic", "bayt_count", "seed"?, "tries"?}` to a poem and its verdicts.
   Each bayt is written up to `tries` times (default 4) and the best attempt kept: meter and rawī passed, in a family
   the poem's earlier bayts share, then a reading that is not strained (P-0066), then a rhyme word not used before, then
@@ -21,8 +23,8 @@ A poem request that carries `Prefer: respond-async`, as the page's do, is not wa
 a second the answer is 202 with `{"job": id}`, and `GET /api/jobs/<id>` holds for up to 20 seconds and gives the same answer
 the request would have had, or 202 again.
 
-One request at a time: a second while one is being written gets 429. Bodies over 4 KB (32 KB for /api/poems, which carries
-`seen`) get 413. The server binds 127.0.0.1 unless told otherwise, and every response says `Cache-Control: no-store`.
+One poem at a time: a second request while one is being written gets 429; verse is weighed meanwhile. Bodies over 4 KB (32 KB
+for /api/poems, which carries `seen`, and for /api/weigh) get 413. The server binds 127.0.0.1 unless told otherwise, and every response says `Cache-Control: no-store`.
 """
 from __future__ import annotations
 
@@ -38,7 +40,9 @@ from importlib import resources
 
 from ..generation import copies
 from ..generation.claude import WriterError
+from ..verification import identify as I
 from ..verification import meter as M
+from ..verification import pasted
 from ..verification import readings as R
 from ..verification import scansion
 from ..verification import verifier as V
@@ -51,7 +55,8 @@ SUBJECT, SEEN, IMAGE = (2, 120), 60, 200             # a subject's length, and t
 TRIES, DEFAULT_TRIES = (1, 8), 4                     # attempts per bayt (D-0041)
 OUTCOME_SCORE = {"pass": 2, "uncertain": 1, "fail": 0}
 STRAINED = 36.0                                      # nats: a reading more surprising than this is seldom the poem's (P-0066)
-MAX_BODY = {"/api/poem": 4096, "/api/poems": 32768}
+WEIGHED = 20                                         # bayts of pasted verse weighed at once
+MAX_BODY = {"/api/poem": 4096, "/api/poems": 32768, "/api/weigh": 32768}
 FIRST_HOLD, HOLD, JOBS_KEPT = 1.0, 20.0, 8           # seconds a page's request may stay silent, and the answers kept (P-0079)
 STATIC = {"/": ("index.html", "text/html; charset=utf-8"), "/studio.css": ("studio.css", "text/css; charset=utf-8"),
           "/studio.js": ("studio.js", "text/javascript; charset=utf-8")}
@@ -85,9 +90,12 @@ def marks(pattern: str) -> str:
 class Studio:
     """writer: a callable that loads Fanar on first use and returns (model, tokenizer, report), with cfg its settings;
     both None for a studio without it. provider: the reading provider (CAMeL Tools for Fanar's bare text; the written
-    marks alone are enough for Claude's; a fixed table in tests). claude: generation.claude's Writer or Saved, or None."""
+    marks alone are enough for Claude's; a fixed table in tests). claude: generation.claude's Writer or Saved, or None.
+    any_cfg: the profile verse that people wrote is weighed under (D-0054), or None for a studio that does not. reader: what
+    reads that verse, where it is not the provider."""
 
-    def __init__(self, cfg: dict | None, profile_cfg: dict, writer, provider, device="cpu", prime_bank: dict | None = None, claude=None):
+    def __init__(self, cfg: dict | None, profile_cfg: dict, writer, provider, device="cpu", prime_bank: dict | None = None, claude=None,
+                 any_cfg: dict | None = None, reader=None):
         self.cfg, self.device, self.bank, self.claude, self.fanar = cfg, device, prime_bank, claude, None
         if cfg is not None:
             from ..generation import fanar
@@ -95,6 +103,9 @@ class Studio:
         self.known = frozenset((prime_bank or {}).get("known_halves", ()))     # real verse, folded (P-0060)
         self.profile = R.profile_from(profile_cfg, getattr(provider, "profile", "fixture"))
         self.provider, self.grammar = provider, M.load()
+        self.reader = reader or provider
+        self.any = R.profile_from(any_cfg, getattr(self.reader, "profile", "fixture")) if any_cfg else None
+        self._weighing = threading.Lock()
         self.feet = self.grammar.rules["feet"]
         self.settings = self.fanar.Settings.from_dict(cfg["decoding"]) if self.fanar else None
         self._writer, self._loaded, self._error = writer, None, None
@@ -127,7 +138,8 @@ class Studio:
                 "decision_rule": self.profile.decision_rule}
 
     def options(self) -> dict:
-        out = {"meters": [{"id": k, "name": v} for k, v in METERS.items()], "rawi": RAWI, "writers": []}
+        out = {"meters": [{"id": k, "name": v} for k, v in METERS.items()], "rawi": RAWI, "writers": [],
+               "weighs": {"bayts": WEIGHED, "marks_only": isinstance(self.reader, R.MarksOnly)} if self.any else None}
         if self.claude is not None:
             out["writers"].append("claude")
             out["claude"] = {"bayts": list(CLAUDE_BAYTS), "subject": list(SUBJECT), "seen": SEEN,
@@ -283,6 +295,60 @@ class Studio:
                     "seconds": {"write": answer["seconds"], "check": round(time.time() - t0, 2)}}
         finally:
             self._busy.release()
+
+    def weigh(self, req: dict) -> dict:
+        """The meter of verse a person pasted, and every bayt of it cut into its feet (D-0054). A bayt that does not fit the
+        meter of the rest, or fits none, says which of its words keep it from it."""
+        if self.any is None:
+            raise Unavailable("this studio was started without the other meters")
+        text = req.get("text") if isinstance(req, dict) else None
+        if not isinstance(text, str):
+            raise Invalid("text is the verse to weigh")
+        lines = pasted.bayts(text)
+        if not lines or len(lines) > WEIGHED:
+            raise Invalid(f"text holds 1 to {WEIGHED} bayts, each on a line with something between its halves, or each half on a line")
+        with self._weighing:
+            pairs = [(s, a) if a is not None else I.divide(s, self.reader, self.any) or (s, "") for s, a in lines]
+            weighed = [I.weigh(s, a, self.reader, self.any) if a else {"entries": {}, "unread": []} for s, a in pairs]
+            named = I.meter_of(weighed)
+            near = [None if w["entries"] or w["unread"] or not a else I.nearest(s, a, self.reader, self.any)
+                    for w, (s, a) in zip(weighed, pairs)] if not named else []
+            meter = named[0][0] if named else self._nearest_of(near)
+            bayts = [self._weighed(w, *pair, meter, bool(named)) for w, pair in zip(weighed, pairs)]
+        rules = I.tables().grammar.rules["meters"]
+        return {"request": {"text": text}, "bayts": bayts, "fits": bool(named), "marks_only": isinstance(self.reader, R.MarksOnly),
+                "meter": {"id": meter, "of": I.base(meter), "name": rules[meter]["arabic"]} if meter else None,
+                "also": [rules[e]["arabic"] for e, nats, n in named[1:] if n == named[0][2] and round(nats - named[0][1], 6) == 0],
+                "passed": sum(b["meter"] == "pass" for b in bayts)}
+
+    @staticmethod
+    def _nearest_of(near: list) -> str | None:
+        """The entry most of the bayts come nearest to, where none of them fits any; the plainest of those that tie."""
+        votes: dict = {}
+        for n in near:
+            if n:
+                k, nats = votes.get(n.entry, (0, 0.0))
+                votes[n.entry] = (k + 1, nats + n.nats)
+        return min(votes, key=lambda e: (-votes[e][0], votes[e][1]), default=None)
+
+    def _weighed(self, w: dict, sadr: str, ajuz: str, meter: str | None, fits: bool) -> dict:
+        b = {"sadr": sadr, "ajuz": ajuz, "meter": "uncertain", "shown": [sadr, ajuz]}
+        rules = I.tables().grammar.rules
+        if not ajuz:
+            return {**b, "undivided": True}
+        if w["unread"]:
+            return {**b, "unread": w["unread"]}
+        m = w["entries"].get(meter)
+        if m is None:
+            near = I.nearest(sadr, ajuz, self.reader, self.any, I.base(meter)) if meter else None
+            other = next((e for e in w["entries"] if I.base(e) != I.base(meter)), None) if fits else None
+            return {**b, "meter": "fail", "other": rules["meters"][other]["arabic"] if other else None,
+                    "breaks": [{"half": h, "word": k, "text": t} for h, k, t in near.breaks] if near else []}
+        cut = [scansion.taqti(heard, [rules["feet"][f]["pattern"] for f in feet]) for heard, feet in zip(m.heard, I.feet(m))]
+        return {**b, "meter": "pass", "shown": list(m.readings), "reading": list(m.readings), "crossing": m.crossing,
+                "surprise": round(m.nats, 1), "strained": m.nats > STRAINED,
+                "feet": [[{"id": f, "name": rules["feet"][f]["arabic"], "marks": marks(rules["feet"][f]["pattern"]), "heard": x}
+                          for f, x in zip(feet, halves)] for feet, halves in zip(I.feet(m), cut)]}
 
     def write(self, req: dict) -> dict:
         if self.fanar is None:
@@ -474,7 +540,8 @@ def handler(studio: Studio):
                 req = json.loads(self.rfile.read(length) or b"null")
             except ValueError:
                 return self._json(HTTPStatus.BAD_REQUEST, {"error": "bad_json"})
-            work = lambda: studio.write(req) if path == "/api/poem" else studio.write_five(req)  # noqa: E731
+            do = {"/api/poem": studio.write, "/api/poems": studio.write_five, "/api/weigh": studio.weigh}[path]
+            work = lambda: do(req)  # noqa: E731
             if "respond-async" in (self.headers.get("Prefer") or ""):
                 return self._json(*jobs.wait(jobs.start(work), FIRST_HOLD))
             return self._json(*answer(work))

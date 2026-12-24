@@ -283,14 +283,14 @@ def history_append_only():
 def design_copies():
     """The package's schemas and rule file and the tests' fixtures are byte-identical to the design package (slice 1
     copies the schemas and fixtures unchanged, slice 3 the rule file), and the configs' copies of parameters.yaml
-    values are equal to it."""
+    values are equal to it. The other meters' rules are the personal project's and no part of the design (D-0054)."""
     import yaml
     pairs = [(DESIGN / "schemas", REPO / "src" / "arabic_poetry" / "schemas", "*.json"),
              (DESIGN / "fixtures", REPO / "tests" / "fixtures", "*.json"),
              (DESIGN / "rules", REPO / "src" / "arabic_poetry" / "rules", "*.yaml")]
-    differ = []
+    differ, own = [], {"meters.more.yaml"}
     for src, dst, glob in pairs:
-        names = {p.name for p in src.glob(glob)} | {p.name for p in dst.glob(glob)}
+        names = {p.name for p in src.glob(glob)} | {p.name for p in dst.glob(glob)} - own
         differ += [f"{dst.relative_to(REPO).as_posix()}/{n}" for n in sorted(names)
                    if not (src / n).exists() or not (dst / n).exists() or (src / n).read_bytes() != (dst / n).read_bytes()]
     params = yaml.safe_load((DESIGN / "parameters.yaml").read_text(encoding="utf-8"))["data"]
@@ -347,7 +347,7 @@ def no_keys():
     return not found, f"{read} files, no key" if not found else f"something shaped like a key in {found[:8]}: remove it and revoke the key"
 
 
-@check("unit-tests", guards=["P-0022", "P-0023", "P-0025", "P-0026", "P-0027", "P-0028", "P-0029", "P-0031", "P-0032", "P-0033", "P-0034", "P-0024", "P-0036", "P-0038", "P-0039", "P-0040", "P-0041", "P-0042", "P-0043", "P-0044", "P-0045", "P-0046", "P-0047", "P-0048", "P-0049", "P-0050", "P-0051", "P-0052", "P-0053", "P-0054", "P-0055", "P-0056", "P-0057", "P-0058", "P-0059", "P-0060", "P-0061", "P-0062", "P-0064", "P-0065", "P-0067", "P-0068", "P-0069", "P-0070", "P-0071", "P-0072", "P-0073", "P-0074", "P-0075", "P-0076", "P-0077", "P-0078", "P-0079"])
+@check("unit-tests", guards=["P-0022", "P-0023", "P-0025", "P-0026", "P-0027", "P-0028", "P-0029", "P-0031", "P-0032", "P-0033", "P-0034", "P-0024", "P-0036", "P-0038", "P-0039", "P-0040", "P-0041", "P-0042", "P-0043", "P-0044", "P-0045", "P-0046", "P-0047", "P-0048", "P-0049", "P-0050", "P-0051", "P-0052", "P-0053", "P-0054", "P-0055", "P-0056", "P-0057", "P-0058", "P-0059", "P-0060", "P-0061", "P-0062", "P-0064", "P-0065", "P-0067", "P-0068", "P-0069", "P-0070", "P-0071", "P-0072", "P-0073", "P-0074", "P-0075", "P-0076", "P-0077", "P-0078", "P-0079", "P-0080", "P-0081", "P-0082", "P-0083", "P-0084", "P-0085", "P-0086", "P-0087", "P-0088"])
 def unit_tests():
     """The package's tests (python -m pytest): contracts, generation, evaluation, states and CLI."""
     try:

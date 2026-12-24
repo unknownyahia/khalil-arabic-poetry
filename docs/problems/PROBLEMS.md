@@ -99,6 +99,15 @@ Status:
 | P-0077 | A plural pronoun at the end of a half was always read sākin, and one typed with its mark agreed with no analysis | guarded | Claude, reading the halves no single change frees |
 | P-0078 | Words with every mark written were taken for unmarked ones: «وَبِالنُّجُومِ» and «الْمَآذِنُ» | guarded | Claude, reading 160 poems from their marks alone |
 | P-0079 | The page waited for its poems in one silent request, which a browser may close before they come | guarded | Claude, reading the studio before its first run on a Mac |
+| P-0080 | The verifier read the wāw of every plural verb as a consonant: «قَالُوا» as «قَالُوَا» | guarded | Claude, reading labelled verse that fits no meter |
+| P-0081 | A mark typed on the letter beside its own, or under hamzat al-waṣl, made the right reading disagree with the text | guarded | Claude, reading labelled verse that fits no meter |
+| P-0082 | A yāʾ or wāw before a long alif was taken for a long vowel, and «الدِيارِ» for a word with all its marks | guarded | Claude, reading labelled verse that fits no meter |
+| P-0083 | «وَهُوَ» typed with its vowels could not be said «وَهْوَ» | guarded | Claude, reading labelled verse that fits no meter |
+| P-0084 | The verifier knew none of the licences a rhyme takes | guarded | Claude, reading labelled verse that fits no meter |
+| P-0085 | Marked text was diacritized as if it were bare, and the reading was then thrown away for contradicting the marks | guarded | Claude, looking at words with no reading |
+| P-0086 | What marked editions leave unmarked was looked up in a lexicon that lacks the words | guarded | Claude, reading where labelled bayts break |
+| P-0087 | «الى» and «الا», written without their hamza, were taken for words with all their marks | guarded | Claude, reading where labelled bayts break |
+| P-0088 | A word the analyzer does not know could be weighed in one way only, and one wrong mark failed its bayt | guarded | Claude, reading where labelled bayts break |
 
 ## P-0001: A digest in the design package was typed by hand, not computed
 
@@ -1390,3 +1399,147 @@ With the four fixed, all 56 first-round and all 15 second-round versions pass th
 **Push through.** `Jobs` and `answer` in `src/arabic_poetry/studio/app.py`; `api`, `follow` and `pending` in the page's script. The same path serves Fanar, whose first request may load or even download the model. Clicked through in Chrome with a stand-in that writes for 7 seconds under holds of 2: a page reloaded while it waits, and one closed and opened again, each show their five poems, and Claude is asked once for each. A studio that was restarted, or is not running, is named in words. A page that goes away leaves no traceback in the terminal.
 
 **Never again.** `tests/studio/test_claude_studio.py` (run by `check:unit-tests`) holds the writer back and asks as the page does: each request must be answered within its hold, and the answer must still be there afterwards. It also holds the page to its one way to the server. Both were seen failing with the fix removed.
+
+## P-0080: The verifier read the wāw of every plural verb as a consonant: «قَالُوا» as «قَالُوَا»
+
+- Status: guarded
+- Found: 24 December 2026, by Claude, between 15:55 and 16:04 (the times of the first two runs on labelled verse), reading bayts that fit no meter
+- Area: `camel.complete` (P-0029), so every bare or partly marked text read with CAMeL Tools
+
+**Identify.** MetRec's verse names its meter, so for the first time bayts outside ṭawīl and kāmil could be read and the ones that fail looked at (D-0054). Bayts with a plural verb failed at that verb: «قالوا» was offered as «قَالُوَا», a beat too long. The analyzer's own answer is «قالُوا».
+
+**Diagnose.** `complete` gives a fatḥa to a letter that stands unmarked before a bare alif, which is right for a long ā (P-0029), and the wāw of «ـوا» stands before the silent alif. The tests held no plural verb. Verse marked in full hid it, since its marks bind, and on bare verse CATT's reading beside the analyzer's was right.
+
+**Design.** The wāw before a word's last, silent alif is a long ū after a ḍamma, and stays as the analyzer has it. In the dual («أَنْ يَدْعُوَا») it is a consonant, and the analysis says when a verb is dual.
+
+**Push through.** `camel.complete`. Counted with P-0081 to P-0084 in `docs/measurements/2026-12-24-all-meters.md`, and on ṭawīl and kāmil in `docs/measurements/2026-12-24-verifier-typed-text.md`.
+
+**Never again.** `tests/verification/test_p0080_to_p0087_typed_text.py` (run by `check:unit-tests`) completes the analyzer's own answers for a plural, a dual and «رَمَوْا». Seen failing with the fix removed.
+
+## P-0081: A mark typed on the letter beside its own, or under hamzat al-waṣl, made the right reading disagree with the text
+
+- Status: guarded
+- Found: 24 December 2026, by Claude, between 15:55 and 16:04, as P-0080; the doubled lām at 16:16, reading the bayts that still failed
+- Area: `prosody.units` and the rule that written marks bind (D-0027)
+
+**Identify.** «فَتىً» and «جوداً» carry their tanwīn on the alif, «وَاِحفَظوا» a kasra under an alif that is not heard, «عِندِيَ» a fatḥa that no analysis has, and «الَّلحاقِ» on the article the shadda of the lām after it. Each word lost its right reading, or every reading.
+
+**Diagnose.** The rule compares marks letter by letter. P-0048 and P-0075 had each moved one mark that is typed on an alif and belongs beside it, and stopped at the mark they had met. The same is true of every mark that cannot belong where it is typed.
+
+**Design.** `units` puts such a mark on the only letter it can belong to: a last alif's tanwīn on the letter before it, the shadda typed on the article's lām on the lām after it. A vowel typed on a plain alif binds nothing. An ending that the text writes and the analysis leaves open is taken from the text.
+
+**Push through.** `prosody.units`, `readings.agrees_with_marks` and `readings.with_written_end`. Counts as for P-0080.
+
+**Never again.** `tests/verification/test_p0080_to_p0087_typed_text.py` replays the five words. Seen failing with each fix removed.
+
+## P-0082: A yāʾ or wāw before a long alif was taken for a long vowel, and «الدِيارِ» for a word with all its marks
+
+- Status: guarded
+- Found: 24 December 2026, by Claude, between 15:55 and 16:04, as P-0080
+- Area: `readings._needs_mark` (D-0027, P-0051, P-0078)
+
+**Identify.** Editions leave the fatḥa before a long alif unwritten: «الدِيارِ», «قِيامُ». The yāʾ after its kasra was read as a long ī, the word counted as fully marked and was read as written, al-dī-ā-ri, a beat short.
+
+**Diagnose.** `_needs_mark` asks no mark of a yāʾ after a kasra or a wāw after a ḍamma, and never looked at what follows. A long ī cannot stand before a long ā.
+
+**Design.** A glide with a long alif after it needs its mark. The wāw of a plural's «ـوا» stays a long ū, since its alif is only written.
+
+**Push through.** `readings._needs_mark`. Counts as for P-0080.
+
+**Never again.** `tests/verification/test_p0080_to_p0087_typed_text.py` replays three such words, and four with true long vowels. Seen failing with the fix removed.
+
+## P-0083: «وَهُوَ» typed with its vowels could not be said «وَهْوَ»
+
+- Status: guarded
+- Found: 24 December 2026, by Claude, between 15:55 and 16:04, as P-0080
+- Area: `readings.propose_readings`
+
+**Identify.** Verse says «وَهُوَ» or «وَهْوَ» as the meter needs, and editors write the first out of habit. Bare, the word had both readings (FUNCTION_WORDS); with its vowels typed it had one, and bayts that need the other failed.
+
+**Diagnose.** Written marks bind, and this one says how the word is spelled and not how the line is said.
+
+**Design.** The vowel of that hāʾ, after وَ or فَ, binds nothing where the text is an edition's. Where the marks are all there is, as in Claude's poems, they are the poet's own and bind as before.
+
+**Push through.** `readings.as_said`. Counts as for P-0080.
+
+**Never again.** `tests/verification/test_p0080_to_p0087_typed_text.py` reads both words with an analyzer and without. Seen failing with the fix removed.
+
+## P-0084: The verifier knew none of the licences a rhyme takes
+
+- Status: guarded
+- Found: 24 December 2026, by Claude, between 15:55 and 16:04, as P-0080; the pronoun's hāʾ from 16:22 to 16:46, reading the bayts that still failed
+- Area: `prosody.write_word`, for verse that people wrote (D-0054)
+
+**Identify.** Whole poems rhyme on a still letter («مَا تَعِدْ … مِمَّا تَجِدْ»), a jussive or a command takes a kasra to rhyme («فَاشْهَدِ»), a pronoun's hāʾ closes a rhyme still («مَنْ غَابَ غَابَ نَصِيبُهْ»), and after a still letter it is sometimes drawn out («وَأَبُوهُو»). None of these scanned.
+
+**Diagnose.** The rules were written for the study's poems, where a rhyme word is read with its ending. Every verse measured until today was ṭawīl or kāmil, whose rhymes are rarely still.
+
+**Design.** Rules PW14 (a rhyme word said still), PW15 (a still verb with a kasra) and PW16 (a hāʾ drawn out after a still letter), read only under a profile that asks for them. A typed mark still decides, except on the pronoun's hāʾ, which machine-marked sites always give a vowel. The studio's own poems and the study are read without them.
+
+**Push through.** `prosody._rhymes` and `write_word(licences=True)`, `configs/verification/any-meter.yaml`. Of 210 bayts that fitted nothing at 16:41, drawing out the hāʾ gave 10 their named meter and 1 another.
+
+**Never again.** `tests/verification/test_p0080_to_p0087_typed_text.py` holds each licence, what a typed mark does to it, and that no other profile takes one. Seen failing with each rule removed.
+
+## P-0085: Marked text was diacritized as if it were bare, and the reading was then thrown away for contradicting the marks
+
+- Status: guarded
+- Found: 24 December 2026, by Claude, at 16:06, looking at the bayts that had a word with no reading at all
+- Area: `diacritizer.WithDiacritizer` (D-0040)
+
+**Identify.** After P-0080 to P-0084, 113 of 2,100 bayts still had a word that nothing could read, though CATT reads any word. «الفُتْخ» had been read «الْفَتْخُ», which its ḍamma rules out.
+
+**Diagnose.** `context_readings` took the marks off, asked CATT, and `propose_readings` dropped what disagreed with the marks. The best evidence there was could refuse an answer and never guide one.
+
+**Design.** CATT scores every mark of every letter. Where a letter is marked, only the marks that agree with it are left to choose from. Bare text is read as before.
+
+**Push through.** `CattEO.guided`. With the meter finder of D-0054, which cuts nothing for want of room, the bayts left unread fell from 113 to 14, and with P-0088 to none.
+
+**Never again.** `tests/verification/test_p0085_p0088_marked_text_steers.py` reads a marked word with a small stand-in for CATT whose first choice contradicts the mark. Seen failing with the fix removed.
+
+## P-0086: What marked editions leave unmarked was looked up in a lexicon that lacks the words
+
+- Status: guarded
+- Found: 24 December 2026, by Claude, at 16:16, reading where the remaining bayts break, word by word
+- Area: `readings.propose_readings`
+
+**Identify.** «وَجداً», passion, had one reading: «وَجَدًّا», and a grandfather. «يُقدَر» was «يُقَدَّرُ», «ضَجاجٌ» was «ضَجَّاجٌ», «الضالِ», the lotus tree, was «الضَّالِّ», gone astray; and «حَقاً», typed without its shadda, was read as it stands, a beat short.
+
+**Diagnose.** Editions mark by a habit: a letter with no mark is a long vowel, the letter before one, the article's lām, or still. The adapter treated every missing mark as unknown and asked an analyzer built for modern prose, which does not know these words, or knows them too late: «وَرْدٌ», roses, is its 43rd answer for «ورد», and the marks were compared with the first 32. What the page says plainly was never read.
+
+**Design.** `by_convention` reads a partly marked word by the habit, and is silent where that gives what cannot be said. Its reading stands beside the others, and first where there is no analyzer. The marks are compared with the first 96 answers. Where a fully marked word is no word the analyzer knows, but is one with a letter doubled, that is read too.
+
+**Push through.** `readings.by_convention`, on under `configs/verification/any-meter.yaml`. With the longer look and the doubled lām of P-0081 it took the bayts that pass their named meter from 1,648 to 1,688 of 2,100. It also means marked verse can be weighed with nothing installed.
+
+**Never again.** `tests/verification/test_p0080_to_p0087_typed_text.py` reads thirteen words by the habit and five that it must leave alone, and `tests/studio/test_weigh.py` weighs two bayts from such marks alone. Seen failing with the fix removed.
+
+## P-0087: «الى» and «الا», written without their hamza, were taken for words with all their marks
+
+- Status: guarded
+- Found: 24 December 2026, by Claude, at 16:22, reading where the remaining bayts break
+- Area: `readings._needs_mark` (D-0027)
+
+**Identify.** In text typed without hamzas «الى» had one reading, «الى» itself, with no mark on it, and any half that holds it failed.
+
+**Diagnose.** A first alif needs no mark, nor does the lām after it, taken for the article's, nor a last alif maqṣūra. A word of only such letters was fully marked with no mark at all. The analyzer knows «إِلَى» and was never asked.
+
+**Design.** The article has a word after it, which never starts with a long vowel: before one, the lām is a letter like any other. Function words written without their hamza take the readings of both seats («ان» is إِنْ or أَنْ).
+
+**Push through.** `readings._needs_mark` and `readings.function_word`.
+
+**Never again.** `tests/verification/test_p0080_to_p0087_typed_text.py` replays them. Seen failing with the fix removed.
+
+## P-0088: A word the analyzer does not know could be weighed in one way only, and one wrong mark failed its bayt
+
+- Status: guarded
+- Found: 24 December 2026, by Claude, at 16:22, reading where the remaining bayts break
+- Area: `readings.propose_readings`, `diacritizer.CattEO`
+
+**Identify.** «المتذلل» at a rhyme had CATT's first reading alone, «الْمُتَذَلِّلِّ», and its bayt failed. Known words fared no better where the analyzer lacks the right noun: «وجدي», my passion, had thirteen readings and not that one.
+
+**Diagnose.** CATT was asked for its best line, not for what else each word could be. Its `alternatives` change one or two letters of a whole line and mostly change case endings, which weigh the same.
+
+**Design.** `CattEO.said` gives for each word where it stands up to k readings that differ in their beats, the least surprising first. More readings let more wrong meters scan, so the plainest one names the meter, and only verse that people wrote is read this way.
+
+**Push through.** Up to six ways for a word that nothing else reads, three for any other (`any-meter.yaml`): the bayts named right rose from 1,684 to 1,792 of 2,100, and those that pass only another meter from 49 to 65.
+
+**Never again.** `tests/verification/test_p0085_p0088_marked_text_steers.py` holds the order, the ceiling, that no two ways weigh the same, and where they are offered. Seen failing with the fix removed.

@@ -1,10 +1,10 @@
 # Khalīl · خليل
 
-Khalīl writes classical Arabic verse on a subject you type, and weighs every bayt. A poet, Claude or a model that runs on your own computer, proposes the poems. A rule-based verifier written for this project scans each bayt against the grammar of ʿarūḍ, foot by foot, and says when it cannot decide.
+Khalīl writes classical Arabic verse on a subject you type, and weighs every bayt. A poet, Claude or a model that runs on your own computer, proposes the poems. A rule-based verifier written for this project scans each bayt against the grammar of ʿarūḍ, foot by foot, and says when it cannot decide. It weighs verse of your own as well, in any of the sixteen classical meters.
 
 ![The Khalīl studio: five poems on «ذكرى الطفولة في القرية» in al-ṭawīl on the rawī د, the fourth one open, and the scansion of its second bayt, foot by foot](docs/images/studio-2026-12-24-five.png)
 
-**Look first.** [`docs/index.html`](docs/index.html) is the project's public page (D-0053): forty of these poems with their English, each cut into its feet, a line whose meter breaks when you change one word, and what has been measured. It is one page and one data file, so any static host serves it.
+**Look first.** [`docs/index.html`](docs/index.html) is the project's public page (D-0053): forty of these poems with their English, each cut into its feet, a line whose meter breaks when you change one word, a famous line in each of the sixteen meters, and what has been measured. It is one page and two data files, so any static host serves it.
 
 **See it in a minute.** No key, no model and nothing to download but PyYAML: the demo weighs poems that Claude wrote for this project's trials.
 
@@ -22,7 +22,10 @@ Khalīl is Yahia's personal project (D-0034).
 1. **Write.** You give a subject in your own words, a meter (الطويل or الكامل), a rhyme letter and a length. Claude Opus 5.6 answers with five poems that are unlike one another, each on an image of its own and with full tashkīl (D-0050 to D-0052). Ask again and it is told which images you have already seen.
 2. **Weigh.** The verifier reads each bayt exactly as it is marked and accepts it only when both halves fit the meter's feet, the bayts share one ending, and each ends on the rhyme letter with a new rhyme word. Nothing Claude says about its own scansion is used or shown.
 3. **Read.** The studio shows the five by their images, each bayt's verdicts, and any bayt you pick cut into its feet, with the letters heard in each (taqṭīʿ). A bayt that does not scan names the word where it breaks.
-4. **Be judged.** A friend of Yahia's who knows ʿarūḍ marks poems on pages that do not say who wrote what. The rules that turn his marks into decisions are written down, and in code, before he answers.
+4. **Weigh your own.** «زِن شعرًا»: paste up to twenty bayts, marked or bare, in any classical meter. The studio names the meter, cuts each bayt into its feet, and where one does not scan it points at the word where it breaks (D-0054).
+5. **Be judged.** A friend of Yahia's who knows ʿarūḍ marks poems on pages that do not say who wrote what. The rules that turn his marks into decisions are written down, and in code, before he answers.
+
+![«زِن شعرًا»: two bayts of al-Mutanabbī, one of them with a word changed. The studio names al-wāfir, underlines the word that breaks the second bayt, and cuts the first into its feet](docs/images/studio-2026-12-24-weigh.png)
 
 Without a key, [Fanar-2-Diwan](https://huggingface.co/QCRI/Fanar-2-Diwan), a small Arabic poetry model by QCRI, writes on your own computer instead ([below](#writing-without-a-key)).
 
@@ -36,9 +39,10 @@ Without a key, [Fanar-2-Diwan](https://huggingface.co/QCRI/Fanar-2-Diwan), a sma
 | Is the tashkīl right? | Where the page chose between two readings that both scan, Claude's was right in 13 bayts of 16, the verifier's own in 1 of 18 | the same page |
 | Do poems on one subject repeat each other? | 2% of pairs open on the same word (62.5% before D-0050), and none of 40 new images repeats one Claude was told of | D-0051 |
 | Is the wording fresh? | As hard for a language model to predict as real verse: 4.30 bits per letter, against 4.23 for neoclassical poets (Qwen3-0.6B) | `docs/measurements/2026-12-24-predictability-variety.json` |
-| Does the verifier know real verse? | Of real ṭawīl bayts as their editors marked them it passes 979 of 1,195, and of real kāmil 315 of 401. None passes the other meter | `docs/measurements/2026-12-24-verifier-misread-words.md` |
+| Does the verifier know real verse? | Of real ṭawīl bayts as their editors marked them it passes 1,061 of 1,195, and of real kāmil 350 of 401. One passes in the other meter as well | `docs/measurements/2026-12-24-verifier-typed-text.md` |
+| Does it know the other meters? | Of 2,100 bayts it had never seen, 150 in each of the fourteen meters of a published set, it names the meter their page gives for 1,826 (87%) and another for 83, where 48 times it is the page that is wrong. 191 fit no meter, and 142 of them come nearest to the right one | `docs/measurements/2026-12-24-all-meters.md` |
 
-What these numbers do not say: one friend is not a panel, and quality beyond these pairs is his to judge on the next page (H-020). A pass is strong evidence. A fail on real verse is weaker: the verifier still misreads or cannot read about a fifth of it.
+What these numbers do not say: one friend is not a panel, and quality beyond these pairs is his to judge on the next page (H-020). A pass is strong evidence. A fail on real verse is weaker: the verifier still misreads or cannot read about one bayt in nine. No prosodist has checked its rules.
 
 ![Khalīl's architecture as it runs today](docs/architecture/png/arabic-poetry_architecture_expanded_600dpi.png)
 
@@ -138,6 +142,14 @@ python -m arabic_poetry.studio --open
 It asks for the key and shows nothing while you paste it, then offers to keep it in the computer's own keychain (`--forget-key` removes it). The key is never printed, logged or sent to the page. You can reload or close the page while it writes: the answer waits for it (P-0079). A session stops before it can spend more than $10 (`configs/external/claude.yaml`).
 
 **With saved poems, no key:** `python -m arabic_poetry.studio --demo`.
+
+**To weigh verse of your own** in any of these, press «زِن شعرًا» and paste it. Marked verse needs nothing more. For verse without tashkīl add CATT's diacritizer (72 MB, once) and start with `--read-bare`:
+
+```
+pip install -r tools/studio/requirements-weigh.txt
+pip install --no-deps catt-tashkeel==1.0.2
+python -m arabic_poetry.studio --read-bare --open        # or --demo --read-bare, without a key
+```
 
 **With Fanar, on this computer, no key:** a poem of three bayts takes about 80 seconds on two cores. The first start downloads the model (about 3.2 GB) and CATT's diacritizer (72 MB, D-0040) and checks every pinned digest.
 

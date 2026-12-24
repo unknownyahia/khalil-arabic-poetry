@@ -121,9 +121,9 @@ def build_expanded(header: bool = True) -> Diagram:
     y0 = draw_header(d, "Khalīl · Arabic Poetry Research Platform",
                      "What runs today: Claude writes five poems on a subject, and a rule-based verifier weighs every "
                      "bayt, foot by foot",
-                     [("Two meters · eight rawī letters", S["ink2"], S["score"],
-                       "The verifier's rules cover الطويل and الكامل and the rawī letters ب د ر س ع ل م ن; the studio "
-                       "writes poems of 2 to 6 bayts with Claude and 2 to 8 with Fanar."),
+                     [("Writes in 2 meters · weighs in 16", S["ink2"], S["score"],
+                       "The studio writes poems of 2 to 6 bayts with Claude and 2 to 8 with Fanar, in الطويل or الكامل on the "
+                       "rawī letters ب د ر س ع ل م ن. Verse a person pastes is weighed in every classical meter (D-0054)."),
                       ("As of 24 Dec 2026", S["teal"], S["teal_tint"], "The system as committed on 24 December 2026")],
                      W) if header else 10.0
 
@@ -302,8 +302,9 @@ def build_expanded(header: bool = True) -> Diagram:
            ["Each reading as it is", "scanned: ṣila, tanwīn,", "waṣl, the article's lām"], "scroll-text")
     hh = (yL2b - yL2a - 4) / 2
     x3 = cols[3]
-    for j, (t, sub, tip) in enumerate([("Meter scan · ʿarūḍ", "الطويل  ·  الكامل",
-                                        "Each half against the feet, ʿarūḍ and ḍarb of الطويل and الكامل"),
+    for j, (t, sub, tip) in enumerate([("Meter scan · ʿarūḍ", "البحور الستة عشر",
+                                        "Each half against the feet, ʿarūḍ and ḍarb: of الطويل and الكامل for poems written "
+                                        "here, of every classical meter for verse a person pastes (D-0054)"),
                                        ("Rawī rules · RW01–RW10", "ب د ر س ع ل م ن",
                                         "Each bayt's rawī; the poem passes when every bayt rhymes on the "
                                         "requested letter")]):
@@ -317,8 +318,8 @@ def build_expanded(header: bool = True) -> Diagram:
 
     # row 3: measured and marked
     module("m-real", 0, yL3a, yL3b, ["Real-Verse", "Tests"],
-           ["The checker on 451", "Wikisource poems by 16", "poets and 5 of Shawqi's"], "badge-check",
-           title="docs/measurements/2026-12-23-wikisource-verifier.md")
+           ["451 Wikisource poems by", "16 poets, and unseen", "bayts in 14 meters"], "badge-check",
+           title="docs/measurements/2026-12-24-verifier-typed-text.md and 2026-12-24-all-meters.md")
     module("m-trials", 1, yL3a, yL3b, ["Studio", "Trials"],
            ["160 poems by Claude and", "Fanar's 96 bayts, by the", "studio's own rule"], "chart-column",
            title="tools/llm/claude_variety.py and tools/measurements/fanar_trials.py")
@@ -504,7 +505,7 @@ def build_expanded(header: bool = True) -> Diagram:
     fy = yDB1 + 6.5
     d.label("footnote", 10, fy,
             [desc("As of 24 December 2026. A pass is strong evidence. A fail on real verse is weaker: the verifier misreads or "
-                  "cannot read about a fifth of it. The poems' quality is one reader's word so far.", size=6.0)],
+                  "cannot read about one bayt in nine. The poems' quality is one reader's word so far.", size=6.0)],
             group="footnote")
     d.H = fy + 7.4 + 8.0
     return d

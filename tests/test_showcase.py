@@ -22,7 +22,8 @@ def load(path):
 
 
 def test_the_verse_on_the_page_is_what_the_verifier_gives_today():
-    assert tool().build() == (REPO / "docs/showcase/poems.json").read_text(encoding="utf-8")
+    built = tool().build()
+    assert {p.name for p in built} == {"poems.json", "meters.json"} and all(p.read_text(encoding="utf-8") == t for p, t in built.items())
     *subjects, words = load("docs/showcase/poems.json")
     assert [len(s["poems"]) for s in subjects] == [5] * 8 and sum(len(p["bayts"]) for s in subjects for p in s["poems"]) == 120
     assert all(b["en"].strip() for s in subjects for p in s["poems"] for b in p["bayts"])
@@ -42,6 +43,22 @@ def test_a_poem_that_no_longer_passes_stops_the_build(monkeypatch):
         raise AssertionError("a broken bayt went onto the page")
 
 
+def test_each_of_the_sixteen_lines_is_named_its_meter_by_the_verifier_alone(tmp_path, monkeypatch):
+    rows = load("docs/showcase/meters.json")
+    assert len({r["id"] for r in rows}) == 16 and all(r["en"].strip() and r["by"].strip() and len(r["feet"]) == 2 for r in rows)
+    m, lines = tool(), load("docs/showcase/lines.json")
+    lines[2]["halves"], lines[4]["halves"] = lines[4]["halves"], lines[2]["halves"]                # basīṭ and kāmil exchanged
+    wrong = tmp_path / "lines.json"
+    wrong.write_text(json.dumps(lines, ensure_ascii=False), encoding="utf-8")
+    monkeypatch.setattr(m, "LINES", wrong)
+    try:
+        m.meters(m.studio())
+    except SystemExit as e:
+        assert "does not say basit" in str(e)
+    else:
+        raise AssertionError("a line went onto the page under another meter's name")
+
+
 def test_the_numbers_on_the_page_are_the_measured_ones():
     said = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", PAGE))
     runs = [load(f"docs/measurements/2026-12-24-claude-{n}-3.json") for n in ("alone", "variety")]
@@ -55,16 +72,20 @@ def test_the_numbers_on_the_page_are_the_measured_ones():
     five, one = alone["sameness, five unlike poems"], alone["sameness, today's rewrites"]
     assert f"{five['same opening word']} of {five['pairs of poems']} pairs of poems on one subject" in said
     assert f"it was {one['same opening word']} pairs of {one['pairs of poems']}" in said
-    table = (MEASURED / "2026-12-24-verifier-misread-words.md").read_text(encoding="utf-8")
-    row = [r for r in table.splitlines() if r.startswith("| after P-0078 | marked, camel+catt")][0].split("|")
-    (taweel, *t), (kamil, *k) = ([int(x) for x in row[i].split("/")] for i in (3, 4))
-    assert f"{taweel} of {taweel + sum(t):,} bayts of real verse in al-ṭawīl" in said and f"{kamil} of {kamil + sum(k)} in al-kāmil" in said
-    assert row[5].strip() == row[6].strip() == "0" and "None of them passes in the other meter" in said
+    real = load("docs/measurements/2026-12-24-verifier-typed-text.json")["versions"]["after P-0080 to P-0088"]["odd bayts"]["marked, camel+catt"]
+    taweel, kamil = real["taweel on taweel"], real["kamil on kamil"]
+    assert f"{taweel['pass']:,} of {sum(taweel.values()):,} bayts of real verse in al-ṭawīl" in said and f"{kamil['pass']} of {sum(kamil.values())} in al-kāmil" in said
+    every = load("docs/measurements/2026-12-24-all-meters.json")
+    seen, hand = every["runs"]["never seen, final"]["all"], every["read by hand"]["fifth sample"]["counts"]
+    other = seen["passes, another is plainer"] + seen["only another"]
+    assert f"{seen['named right']:,} of {seen['bayts']:,} bayts in fourteen meters, none seen before" in said and sum(hand.values()) == other
+    assert f"{other} are given another, and in {hand['the page is wrong'] + hand['short wāfir filed under hazaj']} of these it is the page" in said
+    assert real["taweel poems passing kamil"] + real["kamil poems passing taweel"] == 1 and "One of them passes in the other meter as well" in said
 
 
 def test_what_the_page_loads_is_there():
     local = [x for x in re.findall(r"""(?:src|href)="([^"#]+)"|fetch\('([^']+)'\)""", PAGE) for x in x if x and not x.startswith("https://")]
-    assert "showcase/poems.json" in local and len(local) >= 2
+    assert {"showcase/poems.json", "showcase/meters.json"} <= set(local) and len(local) >= 3
     assert not [x for x in local if not (REPO / "docs" / x).is_file()]
 
 

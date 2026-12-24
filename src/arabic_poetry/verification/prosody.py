@@ -32,7 +32,7 @@ PW07_WORDS = {"هذا": (0, "ا"), "هذه": (0, "ا"), "هذان": (0, "ا"), "
 PRONOUN_SUFFIXES = ("ه", "ها", "هم", "هما", "هن", "ك", "كم", "كما", "كن", "ي", "ني", "نا")
 PW07_WORDS.update({"لكن" + x: (0, "ا") for x in PRONOUN_SUFFIXES + ("ما", "نني", "ننا")})
 PW07_WORDS.update({"إله" + x: (1, "ا") for x in ("",) + PRONOUN_SUFFIXES + ("ا", "ين", "ان")})
-PW07_WORDS.update({"الإله": (3, "ا")})
+PW07_WORDS.update({"الإله": (3, "ا"), "تالله": (3, "ا")})                                  # and the oath «تَاللَّهِ»
 PW06_WORDS = {"عمرو": 3, "مائة": 1, "أولو": 1, "أولي": 1, "أولات": 1, "أولئك": 1}       # index of the silent letter
 
 
@@ -83,6 +83,12 @@ def units(word: str) -> list[Unit]:
         if b.ch == "ا" and b.vowel == FATHA and not (b.tanwin or b.sukun or b.dagger) \
                 and not (a.vowel or a.tanwin or a.sukun or a.dagger):
             a.vowel, b.vowel = FATHA, None
+        # the same with the tanwīn typed on its seat: «جوداً» is جُودًا and «فَتىً» فَتًى (P-0081)
+        # and the shadda of a word's first lām typed on the article's: «الَّلحاقِ» is اللَّحَاقِ
+        if a.ch == b.ch == "ل" and a.shadda and not b.shadda and i > 1 and out[i - 2].ch in WASL_ALIFS:
+            a.shadda, a.vowel, b.shadda, b.vowel = False, None, True, b.vowel or a.vowel
+        if b.ch in "اى" and i == len(out) - 1 and b.tanwin == FATHA and a.vowel in (None, FATHA) and not (a.tanwin or a.sukun):
+            a.tanwin, a.vowel, b.tanwin = FATHA, None, None
     return out
 
 
@@ -108,6 +114,7 @@ class Written:
     rules: list = field(default_factory=list)
     vocalize_prev: str | None = None                  # PW13: the vowel the previous word's final sākin takes
     tail: str = ""                                    # PW13: this word's final sākin, for the next word's junction
+    said: str | None = None                           # the reading, where the rhyme changed its end (P-0084)
 
     def add(self, rule: str) -> None:
         if rule not in self.rules:
@@ -132,6 +139,8 @@ class Written:
 def _wasl_index(us: list[Unit]) -> int | None:
     """Index of a word-initial hamzat al-waṣl, after at most two proclitics (وَ، فَ، بِ، كَ، لِ)."""
     k = 0
+    if "".join(u.ch for u in us) == "تالله":
+        return 1
     while k < 2 and k + 1 < len(us) and us[k].ch in PROCLITICS and us[k].vowel and not us[k].shadda:
         if us[k + 1].ch in WASL_ALIFS:
             break
@@ -179,10 +188,13 @@ def _proclitic_count(us: list[Unit]) -> int:
     return k
 
 
-def write_word(reading: str, junction: Junction, final: str | None = None, written: str | None = None) -> list[Written]:
+def write_word(reading: str, junction: Junction, final: str | None = None, written: str | None = None,
+               licences: bool = False) -> list[Written]:
     """The prosodic writing of one word read as `reading`. `final` is "sadr" or "ajuz" for the last word of
     that half (PW09, PW11). `written` is the word as the candidate wrote it, which binds the mīm al-jamʿ
-    alternative (PW08). Returns one alternative, or two when the mīm al-jamʿ may be read either way."""
+    alternative (PW08). Returns one alternative, or two when the mīm al-jamʿ may be read either way. With `licences` it is
+    also read as poets allow themselves: the last word of the ʿajuz as `_rhymes` has it (P-0084), and a pronoun's hāʾ after a
+    still letter or a long vowel drawn out too, «وَأَبُوهُو» (PW16, P-0086)."""
     us = units(reading)
     w = Written()
     if not us:
@@ -306,6 +318,10 @@ def write_word(reading: str, junction: Junction, final: str | None = None, writt
     alternatives = [w]
     if final is None:
         alternatives = _sila(w, us, written)                                     # PW08
+        if licences and us[-1].ch == "ه" and len(w.letters) > 1 and w.letters[-1] in (("ه", DAMMA), ("ه", KASRA)):
+            drawn = Written([*w.letters, (LONG_FOR[w.letters[-1][1]], None)], w.shorten_prev, list(w.rules), w.vocalize_prev)
+            drawn.add("PW16")
+            alternatives.append(drawn)
         if "".join(u.ch for u in us[pro:]) == "أنا" and not us[pro + 1].shadda and w.end == "long":
             # PW06: before another word verse drops the alif of «أَنَا» (وَمَا أَنَ صَابِرُ), and keeps it only by licence;
             # at the end of a half it stays. Only the long one was read (P-0074)
@@ -315,8 +331,10 @@ def write_word(reading: str, junction: Junction, final: str | None = None, writt
     else:
         if len(w.letters) >= 2 and w.letters[-1] == ("م", SUKUN):
             alternatives = _sila(w, us, written)                                 # PW08: «عَنْهُمْ» and «عَنْهُمُو» (P-0077)
+        rhymes, only = _rhymes(alternatives[0], reading, written) if licences and final == "ajuz" else ([], False)
         for alt in alternatives:
             _final(alt, final)                                                   # PW09
+        alternatives = rhymes if only else alternatives + rhymes
     for alt in alternatives:
         alt.tail = _tail(alt, reading)
     return alternatives
@@ -363,6 +381,31 @@ def _final(w: Written, final: str) -> None:
     if m in VOWELS:
         w.letters.append((LONG_FOR[m], None))
         w.add("PW09")
+
+
+def _rhymes(w: Written, reading: str, written: str | None) -> tuple[list[Written], bool]:
+    """The other ways a poet may end the word that closes a bayt, where the text does not write its last mark, or writes the
+    one that asks for it (P-0084): a word that ends on a vowel said still, as in a poem whose rhyme letter is still («مَا
+    تَعِدْ … مِمَّا تَجِدْ»); and a verb that ends still, a jussive or a command, said with the kasra a rhyme gives it («فَاشْهَدِ»).
+    A pronoun's hāʾ may be still whatever is typed on it («مَنْ غَابَ غَابَ نَصِيبُهْ»), since sites that mark their text by
+    machine give it its vowel. Returns them, and whether the written mark leaves only them."""
+    us, bound = units(reading), units(written)[-1] if written and units(written) else None
+    ch, m = w.letters[-1]
+    if us[-1].ch == "ه" and us[-1].vowel:
+        at = len(w.letters) - (1 if ch == "ه" else 2)                                # without the long vowel after it (PW08)
+        return [Written([*w.letters[:at], ("ه", SUKUN)], w.shorten_prev, [*w.rules, "PW14"], w.vocalize_prev,
+                        said=reading.rstrip("".join(MARKS)) + SUKUN)], bool(bound and bound.sukun)
+    if us[-1].ch != ch and not (us[-1].ch == "ة" and ch in "ةت"):              # the last sound is not the last letter's own
+        return [], False
+    free = bound is None or bound.bare
+    end = len(reading.rstrip("".join(MARKS)))
+    if m in VOWELS and (free or bound.sukun) and ch not in "اوىي":
+        return [Written([*w.letters[:-1], (ch, SUKUN)], w.shorten_prev, [*w.rules, "PW14"], w.vocalize_prev,
+                        said=reading[:end] + SUKUN)], not free
+    if m == SUKUN and len(w.letters) > 1 and ch not in "اوىي" and (free or bound.vowel == KASRA):
+        return [Written([*w.letters[:-1], (ch, KASRA), (LONG_FOR[KASRA], None)], w.shorten_prev, [*w.rules, "PW15"], w.vocalize_prev,
+                        said=reading[:end] + KASRA)], not free
+    return [], False
 
 
 def _sila(w: Written, us: list[Unit], written: str | None) -> list[Written]:

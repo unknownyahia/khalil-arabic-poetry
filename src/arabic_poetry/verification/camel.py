@@ -71,6 +71,10 @@ def complete(analysis: dict) -> list[str]:
         u, prev = us[i], us[i - 1]
         if u.ch == "ا" and u.bare and not (det and i == det[0]) and prev.ch not in "اى" \
                 and not prev.vowel and not prev.sukun and not prev.tanwin:
+            # but the wāw of a plural verb is itself a long ū, and the alif after it is only written («قَالُوا»); in the
+            # dual («أَنْ يَدْعُوَا») it is a consonant (P-0080)
+            if prev.ch == "و" and i == len(us) - 1 and i > 1 and us[i - 2].vowel == DAMMA and analysis.get("num") != "d":
+                continue
             prev.vowel = FATHA
     enclitic = next((a for a, b, tag in reversed(spans) if any(t in tag for t in ENCLITIC_TAGS)), None)
     end = (enclitic if enclitic is not None else len(us)) - 1
@@ -107,12 +111,12 @@ class CamelMLE:
         self._d = MLEDisambiguator.pretrained("calima-msa-r13", top=top)
 
     def analyses(self, words: list[str], top: int):
-        if top != self.top:
+        if top > self.top:
             raise ValueError(f"built for top={self.top}, asked for {top}")
         out = []
         for dw in self._d.disambiguate(words):
             forms = []
-            for i, a in enumerate(dw.analyses):
+            for i, a in enumerate(dw.analyses[:top]):                    # the same ones a provider built for `top` would give
                 forms += [(f, float(a.score), i) for f in complete(a.analysis)]
             out.append(forms)
         return out

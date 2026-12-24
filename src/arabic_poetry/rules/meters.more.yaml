@@ -1,0 +1,335 @@
+# The other classical meters, for Khalīl as a personal project (D-0054). The study's two meters stay as they are in
+# meters.draft.yaml, a copy of the design package's file; this file adds to it and never changes it.
+#
+# The tables are classical ʿarūḍ as the handbooks give it (al-Khaṭīb al-Tibrīzī's al-Kāfī and those after it), written by
+# Claude and compared with the tables of pyarud (MIT) by tests/verification/test_more_meters.py, which lists every
+# difference. No prosodist has signed them. What real verse says of them is in docs/measurements/2026-12-24-all-meters.md.
+#
+# A short form (majzūʾ) has an entry of its own, as readers name it. `of` is the meter it belongs to.
+version: 1
+status: "personal project; not reviewed by a prosodist"
+
+feet:
+  # mustafʿilun and what it becomes
+  mustafilun:   {arabic: "مستفعلن",            pattern: "1010110"}
+  mustaf_kh:    {arabic: "متَفْعلن (مفاعلن)",    pattern: "110110",    of: mustafilun, variation: khabn}
+  mustaf_t:     {arabic: "مستَعِلن (مفتعلن)",    pattern: "101110",    of: mustafilun, variation: tayy}
+  mustaf_khbl:  {arabic: "متَعِلن (فعَلَتن)",     pattern: "11110",     of: mustafilun, variation: khabl}
+  mustaf_q:     {arabic: "مستفعلْ (مفعولن)",    pattern: "101010",    of: mustafilun, variation: qat}
+  mustaf_khq:   {arabic: "متَفْعلْ (فعولن)",     pattern: "11010",     of: mustafilun, variation: [khabn, qat]}
+  # mustafʿi lun, whose fourth letter stands in a watid mafrūq and is never dropped (khafīf, mujtathth)
+  mustafi_lun:  {arabic: "مستفعِ لن",           pattern: "1010110"}
+  mutafi_lun:   {arabic: "متَفْعِ لن (مفاعلن)",   pattern: "110110",    of: mustafi_lun, variation: khabn}
+  mutafi_l:     {arabic: "متَفْعِ لْ (فعولن)",    pattern: "11010",     of: mustafi_lun, variation: [khabn, qasr]}
+  # fāʿilun
+  failun:       {arabic: "فاعلن",              pattern: "10110"}
+  failun_kh:    {arabic: "فعِلن",               pattern: "1110",      of: failun, variation: khabn}
+  failun_q:     {arabic: "فاعلْ (فعْلن)",        pattern: "1010",      of: failun, variation: qat}
+  # fāʿilātun
+  failatun:     {arabic: "فاعلاتن",            pattern: "1011010"}
+  failatun_kh:  {arabic: "فعِلاتن",             pattern: "111010",    of: failatun, variation: khabn}
+  failatu_k:    {arabic: "فاعلاتُ",             pattern: "101101",    of: failatun, variation: kaff}
+  failatun_ts:  {arabic: "فالاتن (مفعولن)",     pattern: "101010",    of: failatun, variation: tashith}
+  failat_qs:    {arabic: "فاعلاتْ (فاعلانْ)",    pattern: "101100",    of: failatun, variation: qasr}
+  failat_khqs:  {arabic: "فعِلاتْ (فعِلانْ)",     pattern: "11100",     of: failatun, variation: [khabn, qasr]}
+  faila_h:      {arabic: "فاعلا (فاعلن)",       pattern: "10110",     of: failatun, variation: hadhf}
+  faila_khh:    {arabic: "فعِلا (فعِلن)",        pattern: "1110",      of: failatun, variation: [khabn, hadhf]}
+  fail_b:       {arabic: "فاعلْ (فعْلن)",        pattern: "1010",      of: failatun, variation: batr}
+  failatan:     {arabic: "فاعلاتانْ (فاعليّانْ)", pattern: "10110100",  of: failatun, variation: tasbigh}
+  failatan_kh:  {arabic: "فعِلاتانْ (فعِليّانْ)",  pattern: "1110100",   of: failatun, variation: [khabn, tasbigh]}
+  # fāʿi lātun of the muḍāriʿ, whose alif stands in a watid mafrūq
+  fai_latun:    {arabic: "فاعِ لاتن",           pattern: "1011010"}
+  # mufāʿalatun
+  mufaalatun:   {arabic: "مفاعلَتن",            pattern: "1101110"}
+  mufaaltun:    {arabic: "مفاعلْتن (مفاعيلن)",   pattern: "1101010",   of: mufaalatun, variation: asb}
+  mufaal:       {arabic: "مفاعلْ (فعولن)",      pattern: "11010",     of: mufaalatun, variation: qatf}
+  # mafʿūlātu
+  mafulatu:     {arabic: "مفعولاتُ",            pattern: "1010101"}
+  mafulatu_t:   {arabic: "مفعُلاتُ (فاعلاتُ)",    pattern: "101101",    of: mafulatu, variation: tayy}
+  mafulatu_kh:  {arabic: "معولاتُ (مفاعيلُ)",    pattern: "110101",    of: mafulatu, variation: khabn}
+  mafula_tks:   {arabic: "مفعُلا (فاعلن)",       pattern: "10110",     of: mafulatu, variation: [tayy, kasf]}
+  mafulat_tw:   {arabic: "مفعُلاتْ (فاعلانْ)",    pattern: "101100",    of: mafulatu, variation: [tayy, waqf]}
+  mafu_s:       {arabic: "مفعو (فعْلن)",        pattern: "1010",      of: mafulatu, variation: salm}
+  maula_khks:   {arabic: "معُلا (فعِلن)",        pattern: "1110",      of: mafulatu, variation: [khabl, kasf]}
+  # faʿūlun, beside the study file's فعولن and فعولُ
+  faul_qs:      {arabic: "فعولْ",               pattern: "1100",      of: faulun, variation: qasr}
+  faul_h:       {arabic: "فعو (فعَلْ)",         pattern: "110",       of: faulun, variation: hadhf}
+  fa_b:         {arabic: "فعْ",                 pattern: "10",        of: faulun, variation: batr}
+  # mutafāʿilun, longer at the end of the short kāmil
+  mutafailan:   {arabic: "متَفاعلانْ",          pattern: "11101100",  of: mutafailun, variation: tadhyil}
+  mutfailan:    {arabic: "متْفاعلانْ",          pattern: "10101100",  of: mutafailun, variation: [idmar, tadhyil]}
+  mutafailatun: {arabic: "متَفاعلاتن",         pattern: "111011010", of: mutafailun, variation: tarfil}
+  mutfailatun:  {arabic: "متْفاعلاتن",         pattern: "101011010", of: mutafailun, variation: [idmar, tarfil]}
+
+meters:
+  basit:
+    arabic: "البسيط"
+    hashw:
+      - [mustafilun, mustaf_kh, mustaf_t]
+      - [failun, failun_kh]
+      - [mustafilun, mustaf_kh, mustaf_t]
+    arud: {A1: {arabic: "مخبونة", feet: [failun_kh]}}
+    darb:
+      D1: {arabic: "مخبون", feet: [failun_kh]}
+      D2: {arabic: "مقطوع", feet: [failun_q]}
+    families: {BAS-A1D1: {arud: A1, darb: D1}, BAS-A1D2: {arud: A1, darb: D2}}
+    excluded_variations: [khabl]
+
+  basit_mukhalla:
+    arabic: "مخلّع البسيط"
+    of: basit
+    hashw:
+      - [mustafilun, mustaf_kh, mustaf_t]
+      - [failun, failun_kh]
+    arud: {A1: {arabic: "مقطوعة مخبونة", feet: [mustaf_khq]}}
+    darb: {D1: {arabic: "مقطوع مخبون", feet: [mustaf_khq]}}
+    families: {MKH-A1D1: {arud: A1, darb: D1}}
+    excluded_variations: [khabl]
+
+  wafir:
+    arabic: "الوافر"
+    hashw:
+      - [mufaalatun, mufaaltun]
+      - [mufaalatun, mufaaltun]
+    arud: {A1: {arabic: "مقطوفة", feet: [mufaal]}}
+    darb: {D1: {arabic: "مقطوف", feet: [mufaal]}}
+    families: {WAF-A1D1: {arud: A1, darb: D1}}
+    excluded_variations: [aql, naqs, adb]
+
+  wafir_majzu:
+    arabic: "مجزوء الوافر"
+    of: wafir
+    hashw:
+      - [mufaalatun, mufaaltun]
+    arud: {A1: {arabic: "صحيحة", feet: [mufaalatun, mufaaltun]}}
+    darb:
+      D1: {arabic: "صحيح", feet: [mufaalatun]}
+      D2: {arabic: "معصوب", feet: [mufaaltun]}
+    families: {WFM-A1D1: {arud: A1, darb: D1}, WFM-A1D2: {arud: A1, darb: D2}}
+    excluded_variations: [aql, naqs]
+
+  kamil_majzu:
+    arabic: "مجزوء الكامل"
+    of: kamil
+    hashw:
+      - [mutafailun, mutfailun]
+    arud: {A1: {arabic: "صحيحة", feet: [mutafailun, mutfailun]}}
+    darb:
+      D1: {arabic: "صحيح", feet: [mutafailun, mutfailun]}
+      D2: {arabic: "مقطوع", feet: [mutafail, mutfail]}
+      D3: {arabic: "مذيّل", feet: [mutafailan, mutfailan]}
+      D4: {arabic: "مرفّل", feet: [mutafailatun, mutfailatun]}
+    families:
+      KMM-A1D1: {arud: A1, darb: D1}
+      KMM-A1D2: {arud: A1, darb: D2}
+      KMM-A1D3: {arud: A1, darb: D3}
+      KMM-A1D4: {arud: A1, darb: D4}
+    excluded_variations: [waqs, khazl]
+
+  hazaj:
+    arabic: "الهزج"
+    hashw:
+      - [mafailun, mafailu_k]
+    arud: {A1: {arabic: "صحيحة", feet: [mafailun, mafailu_k]}}
+    darb:
+      D1: {arabic: "صحيح", feet: [mafailun]}
+      D2: {arabic: "محذوف", feet: [faulun_h]}
+    families: {HAZ-A1D1: {arud: A1, darb: D1}, HAZ-A1D2: {arud: A1, darb: D2}}
+    excluded_variations: [qabd, kharm]
+
+  rajaz:
+    arabic: "الرجز"
+    hashw:
+      - [mustafilun, mustaf_kh, mustaf_t, mustaf_khbl]
+      - [mustafilun, mustaf_kh, mustaf_t, mustaf_khbl]
+    arud:
+      A1: {arabic: "صحيحة", feet: [mustafilun, mustaf_kh, mustaf_t, mustaf_khbl]}
+      A2: {arabic: "مقطوعة", feet: [mustaf_q, mustaf_khq]}      # of the rajaz that rhymes each half (muzdawij, mashṭūr)
+    darb:
+      D1: {arabic: "صحيح", feet: [mustafilun, mustaf_kh, mustaf_t, mustaf_khbl]}
+      D2: {arabic: "مقطوع", feet: [mustaf_q, mustaf_khq]}
+    families: {RAJ-A1D1: {arud: A1, darb: D1}, RAJ-A1D2: {arud: A1, darb: D2}, RAJ-A2D2: {arud: A2, darb: D2}}
+
+  rajaz_majzu:
+    arabic: "مجزوء الرجز"
+    of: rajaz
+    hashw:
+      - [mustafilun, mustaf_kh, mustaf_t, mustaf_khbl]
+    arud: {A1: {arabic: "صحيحة", feet: [mustafilun, mustaf_kh, mustaf_t, mustaf_khbl]}}
+    darb: {D1: {arabic: "صحيح", feet: [mustafilun, mustaf_kh, mustaf_t, mustaf_khbl]}}
+    families: {RJM-A1D1: {arud: A1, darb: D1}}
+
+  ramal:
+    arabic: "الرمل"
+    hashw:
+      - [failatun, failatun_kh, failatu_k]
+      - [failatun, failatun_kh, failatu_k]
+    arud: {A1: {arabic: "محذوفة", feet: [faila_h, faila_khh]}}
+    darb:
+      D1: {arabic: "صحيح", feet: [failatun, failatun_kh]}
+      D2: {arabic: "مقصور", feet: [failat_qs, failat_khqs]}
+      D3: {arabic: "محذوف", feet: [faila_h, faila_khh]}
+    families: {RAM-A1D1: {arud: A1, darb: D1}, RAM-A1D2: {arud: A1, darb: D2}, RAM-A1D3: {arud: A1, darb: D3}}
+    excluded_variations: [shakl]
+
+  ramal_majzu:
+    arabic: "مجزوء الرمل"
+    of: ramal
+    hashw:
+      - [failatun, failatun_kh, failatu_k]
+    arud: {A1: {arabic: "صحيحة", feet: [failatun, failatun_kh]}}
+    darb:
+      D1: {arabic: "صحيح", feet: [failatun, failatun_kh]}
+      D2: {arabic: "مسبّغ", feet: [failatan, failatan_kh]}
+      D3: {arabic: "محذوف", feet: [faila_h, faila_khh]}
+    families: {RMM-A1D1: {arud: A1, darb: D1}, RMM-A1D2: {arud: A1, darb: D2}, RMM-A1D3: {arud: A1, darb: D3}}
+    excluded_variations: [shakl]
+
+  sari:
+    arabic: "السريع"
+    hashw:
+      - [mustafilun, mustaf_kh, mustaf_t]
+      - [mustafilun, mustaf_kh, mustaf_t]
+    arud:
+      A1: {arabic: "مطوية مكشوفة", feet: [mafula_tks]}
+      A2: {arabic: "مخبولة مكشوفة", feet: [maula_khks]}
+    darb:
+      D1: {arabic: "مطوي موقوف", feet: [mafulat_tw]}
+      D2: {arabic: "مطوي مكشوف", feet: [mafula_tks]}
+      D3: {arabic: "أصلم", feet: [mafu_s]}
+      D4: {arabic: "مخبول مكشوف", feet: [maula_khks]}
+    families:
+      SAR-A1D1: {arud: A1, darb: D1}
+      SAR-A1D2: {arud: A1, darb: D2}
+      SAR-A1D3: {arud: A1, darb: D3}
+      SAR-A2D4: {arud: A2, darb: D4}
+      SAR-A2D3: {arud: A2, darb: D3}
+    excluded_variations: [khabl]
+
+  munsarih:
+    arabic: "المنسرح"
+    hashw:
+      - [mustafilun, mustaf_kh, mustaf_t]
+      - [mafulatu_t, mafulatu, mafulatu_kh]
+    arud: {A1: {arabic: "صحيحة، والغالب طيّها", feet: [mustaf_t, mustafilun]}}
+    darb:
+      D1: {arabic: "مطوي", feet: [mustaf_t]}
+      D2: {arabic: "مقطوع", feet: [mustaf_q]}
+    families: {MUN-A1D1: {arud: A1, darb: D1}, MUN-A1D2: {arud: A1, darb: D2}}
+    excluded_variations: [khabl]
+
+  khafif:
+    arabic: "الخفيف"
+    hashw:
+      - [failatun, failatun_kh, failatu_k]
+      - [mustafi_lun, mutafi_lun]
+    arud:
+      A1: {arabic: "صحيحة", feet: [failatun, failatun_kh]}
+      A2: {arabic: "محذوفة", feet: [faila_h, faila_khh]}
+    darb:
+      D1: {arabic: "صحيح، ويلحقه التشعيث", feet: [failatun, failatun_kh, failatun_ts]}
+      D2: {arabic: "محذوف", feet: [faila_h, faila_khh]}
+    families: {KHF-A1D1: {arud: A1, darb: D1}, KHF-A1D2: {arud: A1, darb: D2}, KHF-A2D2: {arud: A2, darb: D2}}
+    excluded_variations: [shakl]
+
+  khafif_majzu:
+    arabic: "مجزوء الخفيف"
+    of: khafif
+    hashw:
+      - [failatun, failatun_kh, failatu_k]
+    arud: {A1: {arabic: "صحيحة", feet: [mustafi_lun, mutafi_lun]}}
+    darb:
+      D1: {arabic: "صحيح", feet: [mustafi_lun, mutafi_lun]}
+      D2: {arabic: "مخبون مقصور", feet: [mutafi_l]}
+    families: {KFM-A1D1: {arud: A1, darb: D1}, KFM-A1D2: {arud: A1, darb: D2}}
+    excluded_variations: [shakl]
+
+  mujtathth:
+    arabic: "المجتث"
+    hashw:
+      - [mustafi_lun, mutafi_lun]
+    arud: {A1: {arabic: "صحيحة", feet: [failatun, failatun_kh]}}
+    darb: {D1: {arabic: "صحيح، ويلحقه التشعيث", feet: [failatun, failatun_kh, failatun_ts]}}
+    families: {MJT-A1D1: {arud: A1, darb: D1}}
+
+  mutaqarib:
+    arabic: "المتقارب"
+    hashw:
+      - [faulun, faulu]
+      - [faulun, faulu]
+      - [faulun, faulu]
+    arud: {A1: {arabic: "صحيحة، ويلحقها القبض والحذف", feet: [faulun, faulu, faul_h]}}
+    darb:
+      D1: {arabic: "صحيح", feet: [faulun]}
+      D2: {arabic: "مقصور", feet: [faul_qs]}
+      D3: {arabic: "محذوف", feet: [faul_h]}
+      D4: {arabic: "أبتر", feet: [fa_b]}
+    families:
+      MTQ-A1D1: {arud: A1, darb: D1}
+      MTQ-A1D2: {arud: A1, darb: D2}
+      MTQ-A1D3: {arud: A1, darb: D3}
+      MTQ-A1D4: {arud: A1, darb: D4}
+    excluded_variations: [thalm, tharm]
+
+  mutaqarib_majzu:
+    arabic: "مجزوء المتقارب"
+    of: mutaqarib
+    hashw:
+      - [faulun, faulu]
+      - [faulun, faulu]
+    arud: {A1: {arabic: "محذوفة", feet: [faul_h]}}
+    darb:
+      D1: {arabic: "محذوف", feet: [faul_h]}
+      D2: {arabic: "أبتر", feet: [fa_b]}
+    families: {MQM-A1D1: {arud: A1, darb: D1}, MQM-A1D2: {arud: A1, darb: D2}}
+    excluded_variations: [thalm, tharm]
+
+  mutadarik:
+    arabic: "المتدارك"
+    hashw:
+      - [failun, failun_kh, failun_q]
+      - [failun, failun_kh, failun_q]
+      - [failun, failun_kh, failun_q]
+    arud: {A1: {arabic: "صحيحة، ويلحقها الخبن والقطع", feet: [failun, failun_kh, failun_q]}}
+    darb: {D1: {arabic: "صحيح، ويلحقه الخبن والقطع", feet: [failun, failun_kh, failun_q]}}
+    families: {MTD-A1D1: {arud: A1, darb: D1}}
+
+  madid:
+    arabic: "المديد"
+    hashw:
+      - [failatun, failatun_kh, failatu_k]
+      - [failun, failun_kh]
+    arud:
+      A1: {arabic: "صحيحة", feet: [failatun, failatun_kh]}
+      A2: {arabic: "محذوفة", feet: [faila_h]}
+      A3: {arabic: "محذوفة مخبونة", feet: [faila_khh]}
+    darb:
+      D1: {arabic: "صحيح", feet: [failatun, failatun_kh]}
+      D2: {arabic: "مقصور", feet: [failat_qs]}
+      D3: {arabic: "محذوف", feet: [faila_h]}
+      D4: {arabic: "أبتر", feet: [fail_b]}
+      D5: {arabic: "محذوف مخبون", feet: [faila_khh]}
+    families:
+      MAD-A1D1: {arud: A1, darb: D1}
+      MAD-A2D2: {arud: A2, darb: D2}
+      MAD-A2D3: {arud: A2, darb: D3}
+      MAD-A2D4: {arud: A2, darb: D4}
+      MAD-A3D5: {arud: A3, darb: D5}
+      MAD-A3D4: {arud: A3, darb: D4}
+    excluded_variations: [shakl]
+
+  mudari:
+    arabic: "المضارع"
+    hashw:
+      - [mafailu_k, mafailun_q]
+    arud: {A1: {arabic: "صحيحة", feet: [fai_latun]}}
+    darb: {D1: {arabic: "صحيح", feet: [fai_latun]}}
+    families: {MDR-A1D1: {arud: A1, darb: D1}}
+
+  muqtadab:
+    arabic: "المقتضب"
+    hashw:
+      - [mafulatu_t, mafulatu_kh]
+    arud: {A1: {arabic: "مطوية", feet: [mustaf_t]}}
+    darb: {D1: {arabic: "مطوي", feet: [mustaf_t]}}
+    families: {MQD-A1D1: {arud: A1, darb: D1}}

@@ -2339,7 +2339,7 @@
    "w": 99.0,
    "h": 26.0,
    "group": "core",
-   "title": "Each half against the feet, \u02bfar\u016b\u1e0d and \u1e0darb of \u0627\u0644\u0637\u0648\u064a\u0644 and \u0627\u0644\u0643\u0627\u0645\u0644",
+   "title": "Each half against the feet, \u02bfar\u016b\u1e0d and \u1e0darb: of \u0627\u0644\u0637\u0648\u064a\u0644 and \u0627\u0644\u0643\u0627\u0645\u0644 for poems written here, of every classical meter for verse a person pastes (D-0054)",
    "fill": "#EEF5F5",
    "sw": 0.6,
    "rx": 7,
@@ -2356,7 +2356,7 @@
      "family": "sans"
     },
     {
-     "text": "\u0627\u0644\u0637\u0648\u064a\u0644  \u00b7  \u0627\u0644\u0643\u0627\u0645\u0644",
+     "text": "\u0627\u0644\u0628\u062d\u0648\u0631 \u0627\u0644\u0633\u062a\u0629 \u0639\u0634\u0631",
      "size": 7.8,
      "weight": 400,
      "color": "#0E5E63",
@@ -2531,7 +2531,7 @@
    "w": 99.0,
    "h": 56.0,
    "group": "core",
-   "title": "docs/measurements/2026-12-23-wikisource-verifier.md",
+   "title": "docs/measurements/2026-12-24-verifier-typed-text.md and 2026-12-24-all-meters.md",
    "fill": "#FFFFFF",
    "stroke": "#D6D3CA",
    "sw": 0.6,
@@ -2605,7 +2605,7 @@
    "group": "core",
    "lines": [
     {
-     "text": "The checker on 451",
+     "text": "451 Wikisource poems by",
      "size": 6.3,
      "weight": 400,
      "color": "#5B6670",
@@ -2616,7 +2616,7 @@
      "family": "sans"
     },
     {
-     "text": "Wikisource poems by 16",
+     "text": "16 poets, and unseen",
      "size": 6.3,
      "weight": 400,
      "color": "#5B6670",
@@ -2627,7 +2627,7 @@
      "family": "sans"
     },
     {
-     "text": "poets and 5 of Shawqi's",
+     "text": "bayts in 14 meters",
      "size": 6.3,
      "weight": 400,
      "color": "#5B6670",
@@ -6104,12 +6104,12 @@
    "kind": "label",
    "x": 10,
    "y": 481.5,
-   "w": 489.072,
+   "w": 504.34800000000007,
    "h": 7.44,
    "group": "footnote",
    "lines": [
     {
-     "text": "As of 24 December 2026. A pass is strong evidence. A fail on real verse is weaker: the verifier misreads or cannot read about a fifth of it. The poems' quality is one reader's word so far.",
+     "text": "As of 24 December 2026. A pass is strong evidence. A fail on real verse is weaker: the verifier misreads or cannot read about one bayt in nine. The poems' quality is one reader's word so far.",
      "size": 6.0,
      "weight": 400,
      "color": "#5B6670",

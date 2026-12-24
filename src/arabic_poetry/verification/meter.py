@@ -1,5 +1,6 @@
 """The meter grammar and meter evaluation (03 §7). The rules come from rules/meters.draft.yaml, a byte-identical
-copy of the design package's file (DRAFT until a prosodist signs it off, 03 §1)."""
+copy of the design package's file (DRAFT until a prosodist signs it off, 03 §1). `load_all` adds the other classical
+meters from rules/meters.more.yaml, for the personal project (D-0054)."""
 from __future__ import annotations
 
 import itertools
@@ -8,6 +9,7 @@ from functools import lru_cache
 from pathlib import Path
 
 RULES = Path(__file__).resolve().parents[1] / "rules" / "meters.draft.yaml"
+MORE = RULES.with_name("meters.more.yaml")
 PASS, FAIL, UNCERTAIN = "pass", "fail", "uncertain"
 
 
@@ -53,6 +55,19 @@ def build(rules: dict) -> Grammar:
 def load(path: str | None = None) -> Grammar:
     import yaml
     return build(yaml.safe_load(Path(path or RULES).read_text(encoding="utf-8")))
+
+
+@lru_cache(maxsize=1)
+def load_all() -> Grammar:
+    """Every classical meter: the study's two as they stand, and those of meters.more.yaml beside them."""
+    import yaml
+    rules, more = (yaml.safe_load(p.read_text(encoding="utf-8")) for p in (RULES, MORE))
+    for part in ("feet", "meters"):
+        both = set(rules[part]) & set(more[part])
+        if both:
+            raise ValueError(f"{MORE.name} may add {part}, not change them: {sorted(both)}")
+        rules[part] = {**rules[part], **more[part]}
+    return build(rules)
 
 
 def bayt_families(g: Grammar, meter: str, sp: str, ap: str, first: bool) -> frozenset:

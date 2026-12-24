@@ -11,7 +11,7 @@ import unicodedata
 from dataclasses import dataclass, field
 from typing import Protocol
 
-from .prosody import (DAMMA, FATHA, KASRA, MARKS, START, SUKUN, TATWEEL, Junction, Written, _article_lam,
+from .prosody import (DAGGER, DAMMA, FATHA, FATHATAN, KASRA, MARKS, START, SUKUN, TATWEEL, Junction, Written, _article_lam,
                       _starts_sakin, _wasl_index, is_arabic_letter, units, write_word)
 
 # Words whose classical reading the analyzer lacks, read instead of its analyses. «بن» between two names is «ابن»
@@ -29,9 +29,10 @@ FUNCTION_WORDS = {
     "تك": ("تَكُ",), "يك": ("يَكُ",), "أك": ("أَكُ",), "نك": ("نَكُ",), "هل": ("هَلْ",), "بل": ("بَلْ",),
     "عن": ("عَنْ",), "على": ("عَلَى",), "إلى": ("إِلَى",), "في": ("فِي", "فِيَّ"), "ثم": ("ثُمَّ", "ثَمَّ"),
     "إذا": ("إِذَا", "إِذًا"), "إذ": ("إِذْ",), "كم": ("كَمْ",), "كي": ("كَيْ",), "حتى": ("حَتَّى",), "أو": ("أَوْ",),
-    "إن": ("إِنْ", "إِنَّ"), "أن": ("أَنْ", "أَنَّ"), "هو": ("هُوَ", "هْوَ"), "هي": ("هِيَ", "هْيَ"),
+    "إن": ("إِنْ", "إِنَّ"), "أن": ("أَنْ", "أَنَّ"), "إما": ("إِمَّا",), "هو": ("هُوَ", "هْوَ"), "هي": ("هِيَ", "هْيَ"),
     "لئن": ("لَئِنْ",), "أما": ("أَمَا", "أَمَّا", "أُمًّا"),         # P-0061: the analyzer gives «لَئِنَّ», and no «أَمَا»
     # P-0076: «وَكَائِنْ تَرَى», how many, beside the noun; «وَيْكَ», which reads as a wāw and «يَكُ»
+    "مع": ("مَعَ", "مَعْ"),                                          # verse says both («وَهَوَايَ مَعْكُمْ»)
     "كائن": ("كَائِنْ", "كَائِنٌ", "كَائِنٍ", "كَائِنُ", "كَائِنَ", "كَائِنِ"), "ويك": ("وَيْكَ", "وَيْكِ", "وَيَكُ"),
 }
 
@@ -41,6 +42,9 @@ def function_word(word: str) -> tuple | None:
     and «هْيَ» only after the proclitic, as verse reads «وَهْوَ» and «فَهْيَ»."""
     if word in FUNCTION_WORDS:
         return tuple(r for r in FUNCTION_WORDS[word] if not r.startswith(("هْ",)))
+    seats = [FUNCTION_WORDS[h + word[1:]] for h in "إأ" if word[:1] == "ا" and h + word[1:] in FUNCTION_WORDS]
+    if seats:                                                    # «الى», «ان», «اذا», written without their hamza (P-0087)
+        return tuple(dict.fromkeys(r for rs in seats for r in rs))
     if len(word) > 1 and word[0] in "وف" and word[1:] in FUNCTION_WORDS and word not in AMBIGUOUS_WITH_PROCLITIC:
         return tuple(word[0] + FATHA + r for r in FUNCTION_WORDS[word[1:]])
     return None
@@ -83,6 +87,10 @@ class Profile:
     expand_unmarked: int = 0                # mark-led readings for a word with none and at most this many unmarked letters
     function_words: bool = False            # FUNCTION_WORDS' readings in place of the provider's
     diacritizer_expand: bool = False        # a diacritizer reading with letters left unmarked is expanded, not dropped
+    unknown_tries: int = 1                  # the diacritizer's readings of a word no analysis fits, its best first (P-0088)
+    known_tries: int = 1                    # and of any other word
+    by_convention: bool = False             # a partly marked word is also read by the habit of marked editions (P-0086)
+    licences: bool = False                  # words are also read as poets allow themselves (prosody.write_word)
 
 
 def profile_from(config: dict, provider_profile: str) -> Profile:
@@ -90,7 +98,9 @@ def profile_from(config: dict, provider_profile: str) -> Profile:
     s = config["search"]
     return Profile(s["window_per_token"], s["retrieval_bound"], s["paths_per_half"], provider_profile,
                    decision_rule=config.get("decision_rule", UNANIMOUS), expand_unmarked=s.get("expand_unmarked", 0),
-                   function_words=s.get("function_words", False), diacritizer_expand=s.get("diacritizer_expand", False))
+                   function_words=s.get("function_words", False), diacritizer_expand=s.get("diacritizer_expand", False),
+                   unknown_tries=s.get("unknown_tries", 1), known_tries=s.get("known_tries", 1),
+                   by_convention=s.get("by_convention", False), licences=s.get("licences", False))
 
 
 @dataclass(frozen=True)
@@ -150,10 +160,13 @@ def same_letters(diac: str, written: str) -> bool:
 def agrees_with_marks(diac: str, written: str) -> bool:
     """The binding-mark rule: every short vowel, tanwīn, sukūn and shadda written in the candidate appears on the
     same letter in the analysis. A letter the analysis leaves unmarked is read sākin, so it agrees with a written
-    sukūn («مِنْهُم» with «منهمْ», P-0077)."""
+    sukūn («مِنْهُم» with «منهمْ», P-0077). The vowel an editor writes under hamzat al-waṣl («وَاِحفَظوا») binds nothing: it
+    is heard only at the start of a half, and an analysis that has that alif seldom writes it (P-0081)."""
     for a, w in zip(units(diac), units(written)):
         for attr in BINDING:
             mark = getattr(w, attr)
+            if attr == "vowel" and w.ch == a.ch == "ا":
+                continue
             if mark and getattr(a, attr) != mark and not (attr == "sukun" and a.bare):
                 return False
     return True
@@ -167,6 +180,42 @@ def with_jam_vowel(diac: str, written: str) -> str:
             and a[-2].vowel in (DAMMA, KASRA) and (a[-1].bare or a[-1].sukun)):
         return diac.rstrip(SUKUN) + DAMMA
     return diac
+
+
+def with_written_end(diac: str, written: str) -> str:
+    """The analysis with an ending the text writes and no analysis has: the tanwīn of «فَتىً» and «هَوىً» on an analysis that
+    gives فَتَى, and the fatḥa of a speaker's yāʾ, «عِنْدِيَ» (P-0081)."""
+    a, w = units(diac), units(written)
+    if len(a) != len(w) or len(a) < 2 or a[-1].ch != w[-1].ch:
+        return diac
+    if w[-1].ch == "ى" and w[-2].tanwin == FATHA and a[-1].bare and a[-2].vowel == FATHA:
+        at = diac.rfind(FATHA)
+        return diac[:at] + FATHATAN + diac[at + 1:]
+    if w[-1].ch == "ي" and w[-1].vowel == FATHA and a[-1].bare and a[-2].vowel == KASRA:
+        return diac + FATHA
+    return diac
+
+
+HUWA = {p + w for p in "وف" for w in ("هو", "هي")}
+
+
+def as_said(written: str) -> str:
+    """«وَهُوَ», «فَهِيَ» and their like without the vowel of their hāʾ: editors write it by habit, and verse says وَهْوَ or
+    وَهُوَ as the meter needs, so it binds nothing (P-0083)."""
+    us = units(written)
+    if strip_marks(written) not in HUWA or not us[1].vowel:
+        return written
+    at = written.index("ه") + 1
+    return written[:at] + written[at + 1:]
+
+
+def open_end(written: str) -> str:
+    """The word without the mark of its last letter, when that is a sukūn or a kasra: a rhyme asks for either on a word whose
+    analyses end otherwise («دقيقْ», «تنجذِبِ»), and prosody._rhymes weighs it (P-0084)."""
+    us = units(written)
+    if not us or not (us[-1].sukun or us[-1].vowel == KASRA) or us[-1].shadda:
+        return written
+    return written.rstrip(SUKUN + KASRA)
 
 
 def take_window(forms: list[Form], n: int) -> tuple[list[Form], bool]:
@@ -192,20 +241,26 @@ def _needs_mark(us: list, k: int) -> bool:
         return False
     if k == 0 and u.ch in ("ا", "ٱ"):
         return False
-    # a doubled lām there is not the article's sākin one: «الّذي» lacks its vowel, الَّذي (P-0075)
-    if u.ch == "ل" and not u.shadda and prev is not None and prev.ch in ("ا", "ٱ") and (k == 1 or (k == 2 and us[0].vowel)):
+    # a doubled lām there is not the article's sākin one: «الّذي» lacks its vowel, الَّذي (P-0075). Nor is one before a long
+    # vowel, with no word after it: «الى» and «الا», whose hamza is unwritten, were taken for words read as written (P-0087)
+    long_after = k + 1 < len(us) and us[k + 1].ch in "اى" and us[k + 1].bare
+    if u.ch == "ل" and not long_after and not u.shadda and prev is not None and prev.ch in ("ا", "ٱ") and (k == 1 or (k == 2 and us[0].vowel)):
         return False
     # the article's lām wherever the prosodic writing finds it: after two proclitics (وَبِالنُّجُومِ, P-0078), and after لِ
     # with its alif unwritten (لِلسَّنَابِلِ). It is silent before a sun letter, so no mark is its reading; the expansion
     # gave it a vowel or a sukūn (P-0071)
-    if u.ch == "ل" and k == _article_lam(us, _wasl_index(us)):
+    if u.ch == "ل" and not long_after and k == _article_lam(us, _wasl_index(us)):
         return False
     if u.ch == "آ" or (u.ch in "اى" and k > 0):                            # آ is a hamza and its ā, whatever is on it (P-0078)
         return False
-    # a long ū or ī needs no mark; a doubled wāw or yāʾ is a consonant and does (العَدُوّ، قُضَاعِيّة), P-0051
-    if u.ch == "و" and prev is not None and prev.vowel == DAMMA and not u.shadda:
+    # a long ū or ī needs no mark; a doubled wāw or yāʾ is a consonant and does (العَدُوّ، قُضَاعِيّة), P-0051. So is one
+    # before a long alif, which editors often leave unmarked («الدِيارِ», «قِيامُ»): it was taken for a long ī and the word for
+    # a fully marked one (P-0082). The alif after a plural's wāw is only written («قَالُوا»)
+    nxt = us[k + 1] if k + 1 < len(us) else None
+    glide = nxt is not None and nxt.ch == "ا" and not (u.ch == "و" and k + 2 == len(us))
+    if u.ch == "و" and prev is not None and prev.vowel == DAMMA and not u.shadda and not glide:
         return False
-    if u.ch == "ي" and prev is not None and prev.vowel == KASRA and not u.shadda:
+    if u.ch == "ي" and prev is not None and prev.vowel == KASRA and not u.shadda and not glide:
         return False
     return True
 
@@ -256,6 +311,52 @@ def expansions(word: str, limit: int) -> list[str]:
     return sorted(set(out))
 
 
+LONG = "long"
+
+
+def by_convention(word: str) -> str | None:
+    """A partly marked word read by the habit most marked editions follow (P-0086): a letter without a mark is a long vowel,
+    the consonant before one, whose own vowel goes unwritten too («صُدورُ»), the article's lām, or a still letter («وَجداً»,
+    «يُقدَر»). None for a word with no mark at all, and where the habit gives what cannot be said: a still first letter, or a
+    still letter after another or after a long vowel."""
+    us = units(word)
+    if not any(u.vowel or u.tanwin for u in us):
+        return None
+    wasl = _wasl_index(us)
+    lam, state = _article_lam(us, wasl), [None] * len(us)
+    for k in range(len(us) - 1, -1, -1):
+        u, prev, nxt = us[k], us[k - 1] if k else None, us[k + 1] if k + 1 < len(us) else None
+        if u.vowel or u.tanwin or u.sukun:
+            continue
+        if u.ch in "اٱآى" or k == lam:
+            state[k] = LONG
+            continue
+        silent = u.ch == "و" and nxt is not None and nxt.ch == "ا" and k + 2 == len(us)          # a plural's «قالوا»
+        if nxt is not None and nxt.ch in "اى" and state[k + 1] == LONG and k + 1 != wasl and not silent:
+            state[k] = FATHA
+        elif nxt is not None and state[k + 1] == LONG and nxt.ch in "وي" or nxt is not None and nxt.ch in "وي" and nxt.shadda:
+            state[k] = DAMMA if nxt.ch == "و" else KASRA                                          # «يَقولُ», «عَليٌّ»
+        elif nxt is not None and nxt.ch == "ة":
+            state[k] = FATHA
+        elif u.shadda or k == 0:
+            if u.ch != "إ":
+                return None
+            state[k] = KASRA
+        elif u.ch in "وي" and prev.vowel != FATHA:
+            if prev.vowel not in (None, DAMMA if u.ch == "و" else KASRA) or prev.tanwin or prev.sukun or prev.ch in "اٱآى" or k - 1 == lam:
+                return None
+            state[k] = LONG
+        elif prev.vowel or k - 1 == wasl:
+            state[k] = SUKUN
+        else:
+            return None
+    letters, chars = [i for i, ch in enumerate(word) if is_arabic_letter(ch)], []
+    for k, at in enumerate(letters):
+        chars.append(word[at:letters[k + 1] if k + 1 < len(letters) else len(word)] + (state[k] if state[k] not in (None, LONG) else ""))
+    read = unicodedata.normalize("NFC", "".join(chars))
+    return read if fully_marked(read) else None
+
+
 def hamza_seat(word: str) -> str | None:
     """The word with its final «ىء» written «ئ», or None for other words. Older printing writes «امرىء» for امرئ, which
     the analyzer does not know, and «يضىء» for يضيء, which it does: the word is looked up in both spellings (P-0075)."""
@@ -274,26 +375,42 @@ def propose_readings(half: str, provider: Provider, profile: Profile) -> list[Wo
     when it is the word's only reading."""
     words = segment(unicodedata.normalize("NFC", half))
     ranked = provider.analyses([strip_marks(w) for w, _ in words], profile.retrieval_bound)
-    context = getattr(provider, "context_readings", None)
-    extra = context([w for w, _ in words]) if context else [None] * len(words)
+    context, most = getattr(provider, "context_readings", None), max(profile.unknown_tries, profile.known_tries)
+    if most > 1 and hasattr(provider, "context_tries"):
+        extra = provider.context_tries([w for w, _ in words], most)
+    else:
+        extra = context([w for w, _ in words]) if context else [None] * len(words)
     out = []
-    for (w, start), analyses, beside in zip(words, ranked, extra):
+    for k, ((w, start), analyses, beside) in enumerate(zip(words, ranked, extra)):
+        if analyses and profile.function_words:                  # never where the poet's marks are all there is to go by
+            w = as_said(w)
         if strip_marks(w) in CLASSICAL:
             analyses = [(d, 0.0) for d in CLASSICAL[strip_marks(w)]]
         fixed = function_word(strip_marks(w)) if profile.function_words else None
         if fixed:
-            analyses, beside = [(d, 0.0) for d in fixed], None
+            analyses, beside = [(d, -float(i)) for i, d in enumerate(fixed)], None              # in the table's order
         seat = hamza_seat(w)
         respelled = provider.analyses([strip_marks(seat)], profile.retrieval_bound)[0] if seat else []
         if fully_marked(w) and not respelled:
-            out.append(WordCandidates(w, start, [Form(unicodedata.normalize("NFC", w), 0, 1.0)], True))
+            forms = [Form(unicodedata.normalize("NFC", w), 0, 1.0)]
+            if profile.by_convention:
+                # marked editions leave shaddas out as well («حَقاً»): where no analysis has the word as it is typed, those that
+                # double a letter of it are read beside it (P-0086)
+                near = [d for d in dict.fromkeys(unicodedata.normalize("NFC", a[0]) for a in analyses)
+                        if same_letters(d, w) and agrees_with_marks(d, w)]
+                if not any(units(d) == units(w) for d in near):
+                    forms += [Form(d, 1 + r, 0.0) for r, d in enumerate(near[:profile.window_per_token])]
+            out.append(WordCandidates(w, start, forms, True))
             continue
         forms, seen = [], set()
+        typed, last = w, profile.licences and k == len(words) - 1
+        if last:
+            w = open_end(w)                                      # typed marks bind, but a rhyme's end is weighed later
         # a provider may return (reading, score) or (reading, score, analysis index) when one analysis gives
         # several readings; the bound is about analyses
         for spelled, found in ((w, analyses), (seat, respelled)):
             for rank, (diac, score, *_) in enumerate(found):
-                d = with_jam_vowel(unicodedata.normalize("NFC", diac), spelled)
+                d = with_written_end(with_jam_vowel(unicodedata.normalize("NFC", diac), spelled), spelled)
                 if not same_letters(d, spelled) or not agrees_with_marks(d, spelled) or d in seen:
                     continue
                 seen.add(d)
@@ -305,6 +422,15 @@ def propose_readings(half: str, provider: Provider, profile: Profile) -> list[Wo
         complete = not cut and not (hit_bound and (len(window) < profile.window_per_token
                                                    or (window and analyses[-1][1] == window[-1].score)))
         reason = None if window else ("vocalization.no_analysis" if not analyses else "vocalization.conflicting_marks")
+        # beside the analyses, never where they know a long vowel the spelling hides («هَذا», «لَكِن»)
+        plain = by_convention(typed) if profile.by_convention and not fixed and not any(DAGGER in a[0] for a in analyses) else None
+        beside = [beside] if isinstance(beside, str) else beside or []
+        if most > 1:
+            beside = beside[:profile.known_tries if window else profile.unknown_tries]
+        beside = [*beside, *([plain] if plain else [])] or None
+        if plain and not analyses:                               # with no lexicon the habit is the best there is to go by
+            window = [Form(plain, 0, 0.0), *(f for f in window if f.diac != plain)]
+            complete, reason = True, None
         if not window and fully_marked(w):                       # with a final «ىء» no analysis agrees with
             window, reason = [Form(unicodedata.normalize("NFC", w), 0, 1.0)], None
         if not window and profile.expand_unmarked:
@@ -331,9 +457,9 @@ def propose_readings(half: str, provider: Provider, profile: Profile) -> list[Wo
                 if only:
                     complete, reason = False, None
                 window = window + [Form(c, profile.window_per_token, float("-inf")) for c in new]
-                out.append(WordCandidates(w, start, window, complete and bool(window), reason, only))
+                out.append(WordCandidates(typed, start, window, complete and bool(window), reason, only))
                 continue
-        out.append(WordCandidates(w, start, window, complete and bool(window), reason))
+        out.append(WordCandidates(typed, start, window, complete and bool(window), reason))
     return out
 
 
@@ -359,12 +485,12 @@ def half_patterns(text: str, words: list[WordCandidates], role: str, profile: Pr
         for (pat, junction), (readings, letters, rank) in sorted(states.items(),
                                                                  key=lambda kv: (kv[0][0], kv[0][1].started, kv[0][1].end)):
             for form in wc.forms:
-                for alt in write_word(form.diac, junction, final, wc.text):
+                for alt in write_word(form.diac, junction, final, wc.text, profile.licences):
                     base_pat, base_letters = (pat[:-1], letters[:-1]) if alt.shorten_prev and pat else (pat, letters)
                     if alt.vocalize_prev and pat.endswith("0") and letters and letters[-1][1] == SUKUN:   # PW13
                         base_pat, base_letters = pat[:-1] + "1", letters[:-1] + ((letters[-1][0], alt.vocalize_prev),)
                     key = (base_pat + alt.pattern, Junction(True, alt.end, alt.tail))
-                    value = (readings + (form.diac,), base_letters + tuple(alt.letters), max(rank, form.rank))
+                    value = (readings + (alt.said or form.diac,), base_letters + tuple(alt.letters), max(rank, form.rank))
                     if key not in nxt or value[2] < nxt[key][2]:
                         nxt[key] = value
         states = nxt

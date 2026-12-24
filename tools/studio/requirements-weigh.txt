@@ -1,0 +1,10 @@
+# To weigh verse that has no tashkīl in the light studio (D-0054): python -m arabic_poetry.studio --read-bare
+# CATT's diacritizer (D-0040) on this computer's processor; no torch and no CAMeL Tools. Install from the repository root,
+# beside requirements-claude.txt:
+#   pip install -r tools/studio/requirements-weigh.txt
+#   pip install --no-deps catt-tashkeel==1.0.2   # its metadata would pull onnxruntime-gpu
+# The first start downloads CATT's model once (72 MB, checked by digest).
+PyYAML==6.0.3
+numpy==2.5.5
+onnxruntime==1.23.2
+tqdm==4.70.2                # imported by catt-tashkeel

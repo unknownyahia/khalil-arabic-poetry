@@ -1,0 +1,12 @@
+# Weighing verse that people wrote, in any classical meter (D-0054): the personal profile (D-0036) with every meter's rules
+# read as readers of printed verse read it: by the habit of marked editions, with the licences poets take, and with more than
+# one reading of a word where the first does not scan (P-0084 to P-0088). Poems written here are checked under
+# personal-two-meter.yaml, which allows none of that.
+schema_version: 1
+ruleset: {path: src/arabic_poetry/rules/meters.draft.yaml, more: src/arabic_poetry/rules/meters.more.yaml}
+decision_rule: existential_plausible_readings_v1
+parser: bayt_lines_v1
+provider: {kind: camel_mle, model: calima-msa-r13, package_version: 1.6.0}
+search: {window_per_token: 8, retrieval_bound: 96, paths_per_half: 256, expand_unmarked: 2, function_words: true, unknown_tries: 6, known_tries: 3, by_convention: true, licences: true}
+diacritizer: configs/external/catt-eo.yaml
+spelling_map: spelling-map-v1

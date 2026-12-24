@@ -8,9 +8,9 @@
 }
 * { box-sizing: border-box; min-width: 0; }
 body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.6 var(--sans); }
-button, input, select { font: inherit; color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
-button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid var(--saffron); outline-offset: 2px; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid var(--saffron); outline-offset: 2px; }
 a { color: var(--teal); }
 a:hover { color: var(--teal-dark); }
 [hidden] { display: none !important; }
@@ -49,6 +49,8 @@ a:hover { color: var(--teal-dark); }
 .letters button { height: 44px; border-radius: 10px; font-family: var(--verse); font-size: 22px; background: var(--surface); border: 1px solid var(--field); }
 .letters button[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: #FFFFFF; }
 .input { height: 48px; border-radius: 12px; border: 1px solid var(--field); background: var(--surface); padding: 0 14px; font-size: 16px; }
+.verse-input { height: auto; min-height: 180px; padding: 12px 14px; resize: vertical; font-family: var(--verse); font-size: 19px; line-height: 1.9; }
+.modes button { min-height: 58px; }
 .picks { display: flex; flex-direction: column; gap: 8px; }
 .picks.inline { flex-direction: row; flex-wrap: wrap; gap: 6px; }
 .picks button { border-radius: 12px; padding: 10px 14px; text-align: right; background: var(--surface); border: 1px solid var(--field); }
@@ -107,6 +109,7 @@ fieldset:disabled button:not([aria-pressed="true"]) { opacity: .45; }
 .verse { display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); align-items: center; gap: 12px; font-family: var(--verse); font-size: 27px; line-height: 1.9; }
 .verse .sadr { text-align: right; } .verse .ajuz { text-align: left; }
 .verse svg { justify-self: center; }
+.break { background: none; color: var(--fail); text-decoration: underline wavy var(--saffron) 1.5px; text-underline-offset: 10px; }
 @media (max-width: 760px) { .verse { grid-template-columns: minmax(0, 1fr); font-size: 23px; } .verse svg { display: none; } .verse .ajuz { text-align: right; padding-right: 2em; } }
 .chips { display: flex; gap: 8px; justify-content: center; margin-top: 6px; }
 .chip { padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 500; }

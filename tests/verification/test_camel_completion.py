@@ -44,3 +44,13 @@ def test_worked_example_with_the_real_provider():
     profile = R.Profile(4, 32, 16, camel.CamelMLE.profile)
     out = V.verify([(sadr, ajuz)], "taweel", "ب", camel.CamelMLE(top=32), profile)
     assert out["eligible"] == "yes" and out["families_reachable"] == ["TAW-A1D2"]
+
+
+@pytest.mark.skipif(not HAVE_CAMEL, reason="camel_tools or its data (CAMELTOOLS_DATA) is not on this machine")
+def test_one_provider_serves_two_retrieval_bounds():
+    """The studio weighs its poems under one profile and a person's verse under another (D-0054)."""
+    words = ["ورد", "قالوا", "الحق", "من"]
+    small, large = camel.CamelMLE(top=32), camel.CamelMLE(top=96)
+    assert large.analyses(words, 32) == small.analyses(words, 32) and len(large.analyses(["ورد"], 96)[0]) > len(small.analyses(["ورد"], 32)[0])
+    with pytest.raises(ValueError):
+        small.analyses(words, 96)

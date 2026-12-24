@@ -9,6 +9,10 @@ Run from the repository root (see the README for the three ways to start it, D-0
   CATT's diacritizer (72 MB, D-0040), both checked against their pinned digests.
 - `--writer both`: the two side by side; Fanar loads on its first request.
 - `--demo`: no key and no cost: the poems Claude wrote for the project's trials, on their eight subjects.
+
+Whichever it is, «زِن شعرًا» weighs verse that a person pastes, in every classical meter (D-0054). From its marks alone, unless
+Fanar's readers are there or `--read-bare` adds CATT's diacritizer (tools/studio/requirements-weigh.txt), which reads verse
+without marks too.
 """
 import argparse
 import getpass
@@ -22,9 +26,11 @@ from pathlib import Path
 import yaml
 
 CLAUDE = "configs/external/claude.yaml"
+ANY = "configs/verification/any-meter.yaml"                      # how verse a person pastes is weighed (D-0054)
 DEMO = ("docs/measurements/2026-12-24-claude-alone-3.json", "docs/measurements/2026-12-24-claude-variety-3.json")
 SERVICE, ACCOUNT = "khalil-studio", "anthropic-api-key"          # the key's place in the computer's own keychain
 SETUP = "pip install -r tools/studio/requirements-claude.txt"
+SETUP_BARE = "pip install -r tools/studio/requirements-weigh.txt and then pip install --no-deps catt-tashkeel==1.0.2"
 
 
 def wrong_with_key(key: str) -> str | None:
@@ -98,22 +104,28 @@ def saved_poems():
     return Saved(rows, "claude-opus-5-6")
 
 
-def fanar_parts(cfg: dict, profile_cfg: dict, prime_bank) -> tuple:
+def catt(config: str) -> tuple:
+    """(CATT's diacritizer, its name), its files fetched once and checked by digest (D-0040)."""
+    from ..verification import diacritizer as D
+    cfg = yaml.safe_load(Path(config).read_text(encoding="utf-8"))
+    try:
+        D.check_files(cfg, D.folder_of(cfg))
+    except RuntimeError:
+        print(f"fetching {cfg['name']} into {D.folder_of(cfg)} (about 72 MB, checked by digest)")
+        D.fetch(cfg)
+    return D.CattEO(cfg), cfg["name"]
+
+
+def fanar_parts(cfg: dict, profile_cfg: dict, any_cfg: dict, prime_bank) -> tuple:
     """(loader, provider, device, prime bank): what writing with Fanar needs."""
     import torch
     from ..generation import fanar, primes
     from ..verification.camel import CamelMLE
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    provider = CamelMLE(top=profile_cfg["search"]["retrieval_bound"])
+    provider = CamelMLE(top=max(c["search"]["retrieval_bound"] for c in (profile_cfg, any_cfg)))
     if profile_cfg.get("diacritizer"):                        # D-0040: CATT's reading beside CAMeL's
-        from ..verification import diacritizer as D
-        dcfg = yaml.safe_load(Path(profile_cfg["diacritizer"]).read_text(encoding="utf-8"))
-        try:
-            D.check_files(dcfg, D.folder_of(dcfg))
-        except RuntimeError:
-            print(f"fetching {dcfg['name']} into {D.folder_of(dcfg)} (about 72 MB, checked by digest)")
-            D.fetch(dcfg)
-        provider = D.WithDiacritizer(provider, D.CattEO(dcfg), dcfg["name"])
+        from ..verification.diacritizer import WithDiacritizer
+        provider = WithDiacritizer(provider, *catt(profile_cfg["diacritizer"]))
     bank = primes.load_bank(prime_bank)
     if bank is None:
         print("no prime bank: Fanar's poems start without a real bayt (D-0044; build one with tools/corpus/build_prime_bank.py)")
@@ -124,6 +136,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python -m arabic_poetry.studio", description="Khalīl studio: write poems and weigh every bayt")
     ap.add_argument("--writer", choices=("claude", "fanar", "both"), default="claude")
     ap.add_argument("--demo", action="store_true", help="saved poems on eight subjects: no key, no cost")
+    ap.add_argument("--read-bare", action="store_true", help="also weigh verse without marks, with CATT's diacritizer (72 MB once)")
     ap.add_argument("--open", action="store_true", help="open the page in the browser once the studio is up")
     ap.add_argument("--forget-key", action="store_true", help="remove the API key from this computer's keychain, and stop")
     ap.add_argument("--host", default="127.0.0.1", help="address to listen on (default: this computer only)")
@@ -140,7 +153,7 @@ def main(argv=None) -> int:
         else:
             print("no API key is kept in this computer's keychain")
         return 0
-    needed = [args.profile, *(DEMO if args.demo else ()), *((CLAUDE,) if args.writer != "fanar" and not args.demo else ()),
+    needed = [args.profile, ANY, *(DEMO if args.demo else ()), *((CLAUDE,) if args.writer != "fanar" and not args.demo else ()),
               *((args.config,) if args.writer != "claude" and not args.demo else ())]
     for path in needed:
         if not Path(path).is_file():
@@ -150,12 +163,20 @@ def main(argv=None) -> int:
         print(f"refused: port {args.port} is already in use, most likely by a studio in another window. Use that one, stop it "
               f"with Ctrl+C, or add --port {args.port + 1}", file=sys.stderr)
         return 2
-    profile_cfg = yaml.safe_load(Path(args.profile).read_text(encoding="utf-8"))
+    profile_cfg, any_cfg = (yaml.safe_load(Path(p).read_text(encoding="utf-8")) for p in (args.profile, ANY))
 
     from ..verification.readings import MarksOnly
     from .app import Studio, serve
     claude = cfg = loader = bank = None
     provider, device = MarksOnly(), "cpu"                      # Claude's marks are all the checker needs (D-0052)
+    reader = None                                              # what reads a person's verse, where it is not the same (D-0054)
+    if args.read_bare:
+        from ..verification.diacritizer import WithDiacritizer
+        try:
+            reader = WithDiacritizer(MarksOnly(), *catt(any_cfg["diacritizer"]))
+        except (ImportError, RuntimeError) as e:
+            print(f"refused: --read-bare needs CATT's diacritizer in this Python ({sys.executable}): {SETUP_BARE}. ({e})", file=sys.stderr)
+            return 2
     if args.demo:
         claude = saved_poems()
     else:
@@ -165,8 +186,8 @@ def main(argv=None) -> int:
                 return 2
         if args.writer != "claude":
             cfg = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
-            loader, provider, device, bank = fanar_parts(cfg, profile_cfg, args.prime_bank)
-    studio = Studio(cfg, profile_cfg, loader, provider, device, bank, claude)
+            loader, provider, device, bank = fanar_parts(cfg, profile_cfg, any_cfg, args.prime_bank)
+    studio = Studio(cfg, profile_cfg, loader, provider, device, bank, claude, any_cfg, reader if provider.profile == MarksOnly.profile else None)
     server = serve(studio, args.host, args.port)
     url = f"http://{args.host}:{server.server_address[1]}/"
     print(f"Khalīl studio: {url}  ({'loading Fanar; ' if args.writer == 'fanar' and not args.demo else ''}Ctrl+C to stop)", flush=True)
