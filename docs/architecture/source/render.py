@@ -4,8 +4,9 @@ render.py - turn the layout model into deliverables.
   python3 render.py preview          quick PNG previews in ./_preview
   python3 render.py all               SVG, PDF, PNG, outlined SVG, JSON into ../
 
-Requires: Python 3.10+, fontTools, uharfbuzz, Playwright (Chromium or Chrome), poppler-utils (pdftocairo).
-Set CHROME_PATH to use an installed Chrome instead of Playwright's own Chromium.
+Requires: Python 3.10+, fontTools, brotli, uharfbuzz, pikepdf, Pillow, Playwright (Chromium or Chrome) and
+poppler-utils (pdftocairo). The fonts are vendored in fonts_latin/ and fonts_ar/. Set CHROME_PATH to use an installed
+Chrome instead of Playwright's own Chromium.
 """
 import base64
 import os
@@ -17,8 +18,7 @@ from pathlib import Path
 from fontTools import subset
 from fontTools.ttLib import TTFont
 
-from diagram import ARABIC_DIR, ARABIC_FAMILY, ARABIC_FILES, is_arabic, render_svg
-from fonts import ttf_paths
+from diagram import FONTS, METRICS, render_svg
 import views
 
 HERE = Path(__file__).resolve().parent
@@ -41,21 +41,24 @@ def _woff2_rule(path: Path, family: str, weight: int, text: str, features) -> st
             "src:url(data:font/woff2;base64,%s) format('woff2');}" % (family, weight, b64))
 
 
-def subset_font_css(svg_text: str) -> str:
-    """@font-face rules with WOFF2 subsets of Inter (and IBM Plex Sans Arabic when Arabic text is present),
-    so the SVG renders true in browsers. Arabic subsets keep every layout feature for joining and marks."""
-    import re
-    import html as _html
-    chars = set(_html.unescape(re.sub(r"<[^>]+>", " ", svg_text))) | set("0123456789")
-    latin = "".join(sorted(c for c in chars if not is_arabic(c)))
-    arabic = "".join(sorted(c for c in chars if is_arabic(c)))
-    rules = [_woff2_rule(path, "Inter", w, latin, ["kern", "liga", "calt", "tnum"])
-             for w, path in ttf_paths().items()]
-    if arabic:
-        used = set(re.findall(r'font-weight="(\d+)"', svg_text)) or {"400"}
-        for w in sorted(int(x) for x in used):
-            rules.append(_woff2_rule(ARABIC_DIR / ARABIC_FILES[w], ARABIC_FAMILY, w, arabic + " ", ["*"]))
-    return "".join(rules)
+def subset_font_css(d) -> str:
+    """@font-face rules with WOFF2 subsets of every font the figure draws with, at every weight it uses, holding the
+    characters drawn in that font (as METRICS picks them), so the SVG renders true in browsers. Every layout feature
+    is kept, for Arabic joining and marks."""
+    used: dict = {}
+    for e in d.els:
+        texts = [(ln.shown, ln.style.family, ln.style.weight) for ln in e.lines]
+        if e.kind == "badge":
+            texts.append((e.num, "sans", 700))
+        for text, family, weight in texts:
+            for f, piece in METRICS.pieces(text, family, weight):
+                if f is not None:
+                    used.setdefault(f, set()).update(piece)
+    rules = []
+    for (key, weight), chars in sorted(used.items()):
+        family, files = FONTS[key]
+        rules.append(_woff2_rule(files[weight], family, weight, "".join(sorted(chars | {" "})), ["*"]))
+    return "".join(rules) + "text{font-synthesis:none}"
 
 
 def page_html(svg: str, w_pt: float, h_pt: float) -> str:
@@ -120,8 +123,7 @@ def preview(only=None):
             continue
         for w in d.warnings:
             print(f"[{name}] WARN {w}")
-        plain = render_svg(d)
-        svg = render_svg(d, font_css=subset_font_css(plain))
+        svg = render_svg(d, font_css=subset_font_css(d))
         (pv / f"{name}.svg").write_text(svg)
         pairs.append((svg, d.W, d.H, pv / f"{name}.png"))
     shoot(pairs, dpi=220)
@@ -133,9 +135,7 @@ def all_outputs():
     for name, d in builds():
         for w in d.warnings:
             print(f"[{name}] WARN {w}")
-        plain = render_svg(d)
-        css = subset_font_css(plain)
-        svg = render_svg(d, font_css=css)
+        svg = render_svg(d, font_css=subset_font_css(d))
         (OUT / "svg").mkdir(exist_ok=True)
         (OUT / "pdf").mkdir(exist_ok=True)
         (OUT / "png").mkdir(exist_ok=True)

@@ -1,6 +1,6 @@
 # D-0012: Use the expanded architecture figure, built by code from one source
 
-- Status: accepted
+- Status: accepted; its fonts and colours superseded by D-0047
 - Date: 21–22 December 2026
 - Decided by: Yahia chose the expanded version; Claude chose the build method
 - Recorded: 23 December 2026, retroactively (P-0015)
@@ -38,3 +38,9 @@ One source regenerates every format. The browser shapes the Arabic text correctl
 ## Revisit when
 
 The architecture changes often enough that editing `views.py` takes longer than a drawing tool would, or someone without Python needs to edit the figure.
+
+## Amended 24 December 2026 (D-0046, D-0047)
+
+The build by code from one source stands. The figure's content now shows the system that runs today (D-0046), and its
+look is the studio's: its colours, IBM Plex Sans with IBM Plex Sans Arabic, Amiri and Aref Ruqaa in place of Inter
+(D-0047).

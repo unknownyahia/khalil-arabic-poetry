@@ -1,6 +1,6 @@
 # Khalīl: Architecture Figure
 
-The system architecture of Khalīl, the Arabic poetry research platform, as it runs today (24 December 2026, D-0046): the studio, QCRI's Fanar-2-Diwan, the verifier under the personal profile, the chooser, and how the results are measured and marked. The formal study's design is in `docs/ARABIC_POETRY_IMPROVED_DESIGN.md` and `docs/design/`, and its figure is in Git history (see below).
+The system architecture of Khalīl, the Arabic poetry research platform, as it runs today (24 December 2026, D-0046): the studio, QCRI's Fanar-2-Diwan, the verifier under the personal profile, the chooser, and how the results are measured and marked. It is drawn in the studio's own look (D-0047): the colours, fonts and shapes of `src/arabic_poetry/studio/static/studio.css`. The formal study's design is in `docs/ARABIC_POETRY_IMPROVED_DESIGN.md` and `docs/design/`, and its figure is in Git history (see below).
 
 ## Which file to use
 
@@ -11,16 +11,16 @@ The system architecture of Khalīl, the Arabic poetry research platform, as it r
 | Slides | `..._expanded_slide` (same figure without the title header) |
 | Editing | `svg/*.svg` (live text) or `source/` (regenerates everything) |
 
-Sizes at 100 %: with header 247 x 184 mm, slide version 247 x 171 mm. Both fit an A4 landscape page. Text stays between 5.9 and 7.4 pt in print, with a 12 pt title.
+Sizes at 100 %: with header 247 x 189 mm, slide version 247 x 175 mm. Both fit an A4 landscape page. Text stays between 5.9 and 8 pt in print, with an 11.5 pt title and the 26 pt wordmark.
 
-- `svg/*.svg`: editable, live text in Inter and IBM Plex Sans Arabic (subset fonts embedded for browsers). For Inkscape or Illustrator, install both fonts first.
+- `svg/*.svg`: editable, live text in IBM Plex Sans, IBM Plex Sans Arabic, Amiri and Aref Ruqaa (subset fonts embedded for browsers). For Inkscape or Illustrator, install the fonts in `source/fonts_latin/` and `source/fonts_ar/` first.
 - `svg/*_outlined.svg`: text converted to outlines, so it looks identical in Word, PowerPoint or any viewer, Arabic included, but the text is no longer editable.
 - `pdf/*.pdf`: vector, embedded TrueType fonts, page cropped exactly to the figure.
 - `png/*_600dpi.png`: 600 dpi at the figure's print size.
 
 ## How to read the figure
 
-Everything inside the teal frame is the `arabic_poetry` Python package. It runs without a GPU and was tested on two CPU cores.
+Everything inside the large stone panel is the `arabic_poetry` Python package. It runs without a GPU and was tested on two CPU cores. The request at the top is a miniature of the studio's own request panel, and the teal card, the verdict chips and the saffron highlight are the studio's own: teal for what is chosen or passes, saffron for what is highlighted.
 
 1. **Request.** Yahia fills in the studio page (`127.0.0.1:8765`): meter, rawī, topic, 2 to 8 bayts, a seed and 1 to 8 tries. The studio server checks the request before any work and writes one poem at a time (D-0039).
 2. **Pinned inputs.** Fanar-2-Diwan, CATT's diacritizer and CAMeL Tools, each at a pinned version, downloaded and never shipped (D-0028). The studio loads them once, when it starts.
@@ -31,7 +31,7 @@ Everything inside the teal frame is the `arabic_poetry` Python package. It runs 
 7. **Marks.** The friend marks each bayt's meter and rawī, and since the third page whether the checker's reading is right. His marks come back as JSON and are compared with the checker's verdicts. This is an informal check (D-0034).
 8. **Real verse.** Arabic Wikisource poems (1,005 poems, 24,210 bayts, public domain, fetched on 23 December) and five of Ahmed Shawqi's poems stay on Yahia's computer, out of Git. Only counts are committed. They give the prime bank, the copy guard's known halves, and the meter and rawī test sets (451 and 688 poems).
 
-The bottom strip of the frame: `tools/check.py` runs the tests and every guard before each commit and in CI, and every number in `docs/measurements/` carries its date. The dashed panel lists what a formal study would use that is built but not used by the studio (D-0034).
+The bottom strip of the panel: `tools/check.py` runs the tests and every guard before each commit and in CI, and every number in `docs/measurements/` carries its date. The panel marked "not in use" lists what a formal study would use that is built but not used by the studio (D-0034).
 
 The inset shows how the chooser kept one bayt in the committed run of 24 December (`docs/measurements/2026-12-24-fanar-review-3-poems.jsonl`, request 07, draw 2: الكامل, rawī ع, four bayts, its first bayt). Attempt 1 passed both checks, but its ʿajuz repeats real verse, so it ranks last. Attempts 2 and 3 fail the meter. Attempt 4 passes both checks in the poem's family on a new rhyme word, so it is kept and the tries stop. These are the checker's verdicts as the chooser saw them. On the chooser's bayts the checker still passes some readings no reader would choose (P-0066, open).
 
@@ -68,6 +68,6 @@ Defects in this figure were once found after a version had been shown, not befor
 - Layout or content changes: edit `source/views.py` (all labels and coordinates are there), then run `python render.py all` from `source/`. `python render.py preview` writes quick PNGs to `source/_preview/`.
 - `source/layout/*.layout.json` lists every element (position, size, colours, text) in points, for reuse in other tools.
 
-Requirements: Python 3.10+, `pip install fonttools brotli uharfbuzz playwright pikepdf pillow`, then `python -m playwright install chromium` (or set `CHROME_PATH` to an installed Chrome), plus poppler (`pdftocairo`) for the outlined SVGs. Fonts: download Inter 4.x (github.com/rsms/inter) and set `INTER_DIR` to its `extras/otf` folder. IBM Plex Sans Arabic ships in `source/fonts_ar/`.
+Requirements: Python 3.10+, `pip install fonttools brotli uharfbuzz playwright pikepdf pillow`, then `python -m playwright install chromium` (or set `CHROME_PATH` to an installed Chrome), plus poppler (`pdftocairo`) for the outlined SVGs. The fonts ship with the source, so nothing else needs downloading: IBM Plex Sans in `source/fonts_latin/`, and IBM Plex Sans Arabic, Amiri and Aref Ruqaa in `source/fonts_ar/`.
 
-Credits: Inter typeface and IBM Plex Sans Arabic (SIL Open Font License 1.1, see `source/fonts_ar/OFL.txt`). Icons from Lucide (ISC licence, see `source/icons/LICENSE-lucide.txt`).
+Credits: IBM Plex Sans and IBM Plex Sans Arabic (SIL Open Font License 1.1, see `source/fonts_latin/OFL.txt` and `source/fonts_ar/OFL.txt`), Amiri and Aref Ruqaa (SIL Open Font License 1.1, see `source/fonts_ar/OFL-Amiri.txt` and `OFL-ArefRuqaa.txt`), all unmodified. Icons from Lucide (ISC licence, see `source/icons/LICENSE-lucide.txt`); the eight-pointed star is the studio's own.

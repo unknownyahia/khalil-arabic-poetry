@@ -17,7 +17,7 @@ A decision is never edited away. To change one, write a new record and set the o
 | [D-0009](D-0009-kaggle-microbatch.md) | Kaggle microbatches from measurements, with 30% headroom for DDP | accepted |
 | [D-0010](D-0010-resume-check.md) | Resume checked by exact state equality first, tolerance second | accepted |
 | [D-0011](D-0011-torchao.md) | Uninstall torchao on Kaggle instead of upgrading or patching | accepted |
-| [D-0012](D-0012-architecture-figure.md) | Expanded architecture figure, built by code from one source | accepted |
+| [D-0012](D-0012-architecture-figure.md) | Expanded architecture figure, built by code from one source | accepted; fonts and colours superseded by D-0047 |
 | [D-0013](D-0013-base-models.md) | Qwen3-0.6B-Base first, Qwen3-1.7B-Base as the only fallback | accepted |
 | [D-0014](D-0014-canonical-json.md) | The project's own canonical JSON instead of RFC 8785 (JCS) | accepted |
 | [D-0015](D-0015-training-loop.md) | A small training loop instead of the Hugging Face Trainer or TRL | accepted |
@@ -52,5 +52,6 @@ A decision is never edited away. To change one, write a new record and set the o
 | [D-0044](D-0044-real-first-bayt.md) | Start each studio poem from a real bayt in its meter and rawī, and prefer new rhyme words | accepted |
 | [D-0045](D-0045-more-catt-readings.md) | Keep CATT's one reading of each bare half; do not add its second choices or expand its unmarked letters | accepted |
 | [D-0046](D-0046-figure-shows-what-runs.md) | The architecture figure shows the system that runs today; the study's figure stays in Git history | accepted |
+| [D-0047](D-0047-figure-in-studio-look.md) | Draw the architecture figure in the studio's look: its colours, fonts and shapes | accepted |
 
 Decisions recorded before this folder existed live in the research plan and the improved design: the study's arms, gates, freeze points and statistics. Those documents give their reasons, and this folder does not repeat them.

@@ -2,7 +2,7 @@
 diagram.py - a small layout model for the Khalīl (Arabic Poetry Research Platform) architecture figures.
 
 One model, two outputs:
-  * render_svg()  -> publication SVG with live text (Inter, IBM Plex Sans Arabic), explicit arrowheads
+  * render_svg()  -> publication SVG with live text (the studio's fonts), explicit arrowheads
   * to_json()     -> structured, tool-neutral description of every element
 
 All coordinates are in typographic points (1 pt = 1/72 in), so a figure that is
@@ -13,28 +13,44 @@ from __future__ import annotations
 import html
 import json
 import re
+import unicodedata
 from dataclasses import dataclass, field, asdict
 from pathlib import Path
 
 from fontTools.ttLib import TTFont
 
 HERE = Path(__file__).resolve().parent
-import os
-# Folder holding Inter's static OTF files (Inter-Regular.otf ...). Override with the INTER_DIR
-# environment variable on Windows/macOS, e.g. set INTER_DIR=C:\\Fonts\\Inter
-FONT_DIR = Path(os.environ.get("INTER_DIR", "/usr/share/fonts/opentype/inter"))
-FONT_FILES = {400: "Inter-Regular.otf", 500: "Inter-Medium.otf",
-              600: "Inter-SemiBold.otf", 700: "Inter-Bold.otf"}
-ARABIC_DIR = HERE / "fonts_ar"         # IBM Plex Sans Arabic, static TrueType (SIL OFL 1.1)
-ARABIC_FILES = {400: "IBMPlexSansArabic-Regular.ttf", 500: "IBMPlexSansArabic-Medium.ttf",
-                600: "IBMPlexSansArabic-SemiBold.ttf", 700: "IBMPlexSansArabic-Bold.ttf"}
-ARABIC_FAMILY = "IBM Plex Sans Arabic"
-FONT_STACK = "Inter, 'IBM Plex Sans Arabic', 'Inter Variable', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
-LUCIDE_DIR = HERE / "icons"           # Lucide icons (ISC licence), vendored
+AR = HERE / "fonts_ar"                # IBM Plex Sans Arabic, Amiri, Aref Ruqaa: static TrueType (SIL OFL 1.1)
+LAT = HERE / "fonts_latin"            # IBM Plex Sans: static TrueType (SIL OFL 1.1)
+LUCIDE_DIR = HERE / "icons"           # Lucide icons (ISC licence), vendored, and the studio's own star
 
-# Inter vertical metrics (em units) used to place SVG baselines exactly where a
-# browser puts them for the same line-height, so SVG and canvas match.
-CAP_HALF = 0.3635
+# The studio's fonts (src/arabic_poetry/studio/static/studio.css): IBM Plex Sans Arabic for the interface, Amiri for
+# verse and letters, Aref Ruqaa for the wordmark. The figure's English text is in IBM Plex Sans, the Latin face of the
+# same family, since Plex Sans Arabic has no ā, ī, ū, ḍ or ṣ. Every font is vendored, so the build needs no download.
+FONTS = {   # key: (CSS family, {weight: file})
+    "plex": ("IBM Plex Sans", {400: LAT / "IBMPlexSans-Regular.ttf", 500: LAT / "IBMPlexSans-Medium.ttf",
+                               600: LAT / "IBMPlexSans-SemiBold.ttf", 700: LAT / "IBMPlexSans-Bold.ttf"}),
+    "plex-arabic": ("IBM Plex Sans Arabic", {400: AR / "IBMPlexSansArabic-Regular.ttf",
+                                             500: AR / "IBMPlexSansArabic-Medium.ttf",
+                                             600: AR / "IBMPlexSansArabic-SemiBold.ttf",
+                                             700: AR / "IBMPlexSansArabic-Bold.ttf"}),
+    "amiri": ("Amiri", {400: AR / "Amiri-Regular.ttf"}),
+    "aref": ("Aref Ruqaa", {700: AR / "ArefRuqaa-Bold.ttf"}),
+}
+# A line's family names a stack; each character is drawn by the first font of the stack that has it, as a browser
+# falls back (ʿ, which neither Plex has, comes from Amiri).
+STACKS = {"sans": ("plex", "plex-arabic", "amiri"), "verse": ("amiri", "plex", "plex-arabic"),
+          "wordmark": ("aref", "amiri")}
+GENERIC = {"sans": "sans-serif", "verse": "serif", "wordmark": "serif"}
+# Half the height of the stack's capitals or letter body, in em: where a line's text centres on its line box.
+CAP_HALF = {"sans": 0.349, "verse": 0.30, "wordmark": 0.28}
+
+
+def css_stack(family: str) -> str:
+    return ", ".join(f"'{FONTS[k][0]}'" for k in STACKS[family]) + ", " + GENERIC[family]
+
+
+FONT_STACK = css_stack("sans")
 
 
 # --------------------------------------------------------------------------- fonts
@@ -57,44 +73,71 @@ def script_runs(text: str):
 
 
 class Metrics:
-    """Advance widths: Inter from its hmtx table, Arabic runs shaped with HarfBuzz."""
+    """Advance widths, every run shaped with HarfBuzz in the font that draws it."""
 
     def __init__(self) -> None:
-        self.fonts = {}
-        for w, f in FONT_FILES.items():
-            tt = TTFont(FONT_DIR / f)
-            self.fonts[w] = (tt.getBestCmap(), tt["hmtx"], tt["head"].unitsPerEm)
-        self._hb = {}
+        self._cmaps: dict = {}
+        self._hb: dict = {}
         self.missing: set[str] = set()
 
-    def _arabic_width(self, text: str, size: float, weight: int) -> float:
+    @staticmethod
+    def weight_of(key: str, weight: int) -> int:
+        """The font's weight nearest to the one asked for (Amiri has one, so ʿ in a bold line is regular)."""
+        return min(FONTS[key][1], key=lambda w: (abs(w - weight), w))
+
+    def _cmap(self, key: str, weight: int) -> set:
+        if (key, weight) not in self._cmaps:
+            self._cmaps[(key, weight)] = set(TTFont(FONTS[key][1][weight]).getBestCmap())
+        return self._cmaps[(key, weight)]
+
+    def font_for(self, ch: str, family: str, weight: int, prefer=None):
+        """(font key, weight) that draws ch: the run's own font when it has the character (spaces in an Arabic run),
+        else the first font of the family's stack that has it."""
+        keys = ([prefer] if prefer else []) + [k for k in STACKS[family] if k != prefer]
+        for key in keys:
+            w = self.weight_of(key, weight)
+            if ord(ch) in self._cmap(key, w):
+                return key, w
+        self.missing.add(ch)
+        return None
+
+    def pieces(self, text: str, family: str = "sans", weight: int = 400):
+        """[((font key, weight), text)] in logical order, as the browser picks fonts: each letter from the first font
+        of the stack that has it, and a space or punctuation mark from the font of the letter before it."""
+        out = []
+        for _, run in script_runs(text):
+            prev = None
+            for ch in run:
+                common = not ch.isalnum() and not unicodedata.category(ch).startswith(("L", "M", "N"))
+                f = self.font_for(ch, family, weight, prefer=prev[0] if (common and prev) else None)
+                if not common:
+                    prev = f
+                if out and out[-1][0] == f:
+                    out[-1][1] += ch
+                else:
+                    out.append([f, ch])
+        return [(f, t) for f, t in out]
+
+    def _shape(self, key: str, weight: int, text: str, size: float) -> float:
         import uharfbuzz as hb
-        if weight not in self._hb:
-            blob = hb.Blob.from_file_path(str(ARABIC_DIR / ARABIC_FILES[weight]))
+        if (key, weight) not in self._hb:
+            blob = hb.Blob.from_file_path(str(FONTS[key][1][weight]))
             face = hb.Face(blob)
-            self._hb[weight] = (hb.Font(face), face.upem)
-        font, upem = self._hb[weight]
+            self._hb[(key, weight)] = (hb.Font(face), face.upem)
+        font, upem = self._hb[(key, weight)]
         buf = hb.Buffer()
         buf.add_str(text)
         buf.guess_segment_properties()
         hb.shape(font, buf, {"kern": True, "liga": True})
         return sum(p.x_advance for p in buf.glyph_positions) / upem * size
 
-    def width(self, text: str, size: float, weight: int = 400, tracking: float = 0.0) -> float:
-        cmap, hmtx, upm = self.fonts[weight]
+    def width(self, text: str, size: float, weight: int = 400, tracking: float = 0.0, family: str = "sans") -> float:
         total = 0.0
-        for arabic, run in script_runs(text):
-            if arabic:
-                total += self._arabic_width(run, size, weight)
-                continue
-            adv = 0
-            for ch in run:
-                g = cmap.get(ord(ch))
-                if g is None:
-                    self.missing.add(ch)
-                    g = cmap.get(ord("?"))
-                adv += hmtx[g][0]
-            total += adv / upm * size
+        for f, piece in self.pieces(text, family, weight):
+            if f is None:
+                total += 0.6 * size * len(piece)          # no font has it: counted wide, and reported by `missing`
+            else:
+                total += self._shape(f[0], f[1], piece, size)
         return total + tracking * size * len(text)
 
 
@@ -141,6 +184,7 @@ class Style:
     upper: bool = False
     lh: float | None = None        # line height in pt (default 1.22 x size)
     italic: bool = False
+    family: str = "sans"           # sans | verse | wordmark (STACKS)
 
     @property
     def line_h(self) -> float:
@@ -158,7 +202,7 @@ class Line:
 
     def width(self) -> float:
         s = self.style
-        return METRICS.width(self.shown, s.size, s.weight, s.tracking)
+        return METRICS.width(self.shown, s.size, s.weight, s.tracking, s.family)
 
 
 @dataclass
@@ -170,6 +214,7 @@ class Icon:
     badge_size: float | None = None
     badge_stroke: str | None = None
     badge_round: bool = False
+    filled: bool = False            # drawn as a filled shape (the studio's star), not a Lucide stroke
 
 
 @dataclass
@@ -212,6 +257,7 @@ class Diagram:
         self.name, self.W, self.H, self.title, self.desc = name, width, height, title, desc
         self.els: list[El] = []
         self.warnings: list[str] = []
+        self.background = "#FFFFFF"
 
     # ---- builders -------------------------------------------------------------
     def add(self, el: El) -> El:
@@ -357,9 +403,9 @@ def _icon_svg(icon: Icon, x: float, y: float) -> str:
     gx = x + (s - icon.size) / 2
     gy = y + (s - icon.size) / 2
     k = icon.size / 24
-    out.append(f'<g transform="translate({_f(gx)} {_f(gy)}) scale({k:.4f})" fill="none" '
-               f'stroke="{icon.color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-               f'{icon_body(icon.name)}</g>')
+    paint = (f'fill="{icon.color}" stroke="none"' if icon.filled else
+             f'fill="none" stroke="{icon.color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"')
+    out.append(f'<g transform="translate({_f(gx)} {_f(gy)}) scale({k:.4f})" {paint}>{icon_body(icon.name)}</g>')
     return "".join(out)
 
 
@@ -368,9 +414,11 @@ def _text_svg(lines, top, x, anchor) -> str:
     y = top
     for ln in lines:
         s = ln.style
-        base = y + s.line_h / 2 + CAP_HALF * s.size
+        base = y + s.line_h / 2 + CAP_HALF[s.family] * s.size
         attrs = [f'x="{_f(x)}"', f'y="{_f(base)}"', f'font-size="{_f(s.size)}"',
                  f'font-weight="{s.weight}"', f'fill="{s.color}"']
+        if s.family != "sans":
+            attrs.append(f'font-family="{css_stack(s.family)}"')
         if anchor != "start":
             attrs.append(f'text-anchor="{anchor}"')
         if s.tracking:
@@ -382,7 +430,7 @@ def _text_svg(lines, top, x, anchor) -> str:
     return "".join(out)
 
 
-def render_svg(d: Diagram, font_css: str = "", background: str = "#FFFFFF") -> str:
+def render_svg(d: Diagram, font_css: str = "", background: str | None = None) -> str:
     rank = {"band": 0, "arrow": 1, "card": 2, "dot": 3, "icon": 3, "badge": 4, "label": 5}
     W, H = d.W, d.H
     mm = 25.4 / 72
@@ -393,7 +441,7 @@ def render_svg(d: Diagram, font_css: str = "", background: str = "#FFFFFF") -> s
             f'<desc id="d-{d.name}">{_esc(d.desc)}</desc>']
     if font_css:
         head.append(f"<defs><style>{font_css}</style></defs>")
-    head.append(f'<rect id="background" width="{_f(W)}" height="{_f(H)}" fill="{background}"/>')
+    head.append(f'<rect id="background" width="{_f(W)}" height="{_f(H)}" fill="{background or d.background}"/>')
     # paint order across groups: all bands first, then arrows, then the rest
     body = []
     layered: list[tuple[int, str, str]] = []
@@ -460,7 +508,7 @@ def _el_svg(d: Diagram, e: El) -> str:
         cx, cy = e.x + r, e.y + r
         fs = 5.9
         return (f'<g id="{e.id}">{t}<circle cx="{_f(cx)}" cy="{_f(cy)}" r="{_f(r)}" fill="{e.fill}"/>'
-                f'<text x="{_f(cx)}" y="{_f(cy + CAP_HALF * fs * 0.98)}" font-size="{fs}" font-weight="700" '
+                f'<text x="{_f(cx)}" y="{_f(cy + CAP_HALF["sans"] * fs * 0.98)}" font-size="{fs}" font-weight="700" '
                 f'fill="{e.text_color}" text-anchor="middle">{_esc(e.num)}</text></g>')
     if e.kind == "dot":
         r = e.w / 2

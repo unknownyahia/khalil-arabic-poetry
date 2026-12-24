@@ -4,141 +4,18 @@
  "description": "The studio writes each bayt with Fanar-2-Diwan after a real first bayt, checks every attempt's meter and raw\u012b with Khal\u012bl's rule-based verifier, passes over attempts that repeat real verse, and keeps the best of its attempts, four by default. Trials, real verse and a friend's marks measure the result.",
  "units": "pt (1/72 in)",
  "width": 700.0,
- "height": 522.9,
+ "height": 536.9,
  "elements": [
   {
-   "id": "logo-corner-0",
-   "kind": "arrow",
+   "id": "top-bar",
+   "kind": "band",
    "x": 0,
    "y": 0,
+   "w": 700.0,
+   "h": 40.0,
    "group": "header",
-   "stroke": "#1E3A5F",
-   "sw": 1.1,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "pts": [
-    [
-     10.0,
-     15.0
-    ],
-    [
-     10.0,
-     9.0
-    ],
-    [
-     16.0,
-     9.0
-    ]
-   ],
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "logo-corner-1",
-   "kind": "arrow",
-   "x": 0,
-   "y": 0,
-   "group": "header",
-   "stroke": "#1E3A5F",
-   "sw": 1.1,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "pts": [
-    [
-     33.0,
-     15.0
-    ],
-    [
-     33.0,
-     9.0
-    ],
-    [
-     27.0,
-     9.0
-    ]
-   ],
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "logo-corner-2",
-   "kind": "arrow",
-   "x": 0,
-   "y": 0,
-   "group": "header",
-   "stroke": "#1E3A5F",
-   "sw": 1.1,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "pts": [
-    [
-     10.0,
-     26.0
-    ],
-    [
-     10.0,
-     32.0
-    ],
-    [
-     16.0,
-     32.0
-    ]
-   ],
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "logo-corner-3",
-   "kind": "arrow",
-   "x": 0,
-   "y": 0,
-   "group": "header",
-   "stroke": "#1E3A5F",
-   "sw": 1.1,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "pts": [
-    [
-     33.0,
-     26.0
-    ],
-    [
-     33.0,
-     32.0
-    ],
-    [
-     27.0,
-     32.0
-    ]
-   ],
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "logo-quill",
-   "kind": "icon",
-   "x": 14.0,
-   "y": 13.0,
-   "w": 15.0,
-   "h": 15.0,
-   "group": "header",
-   "icon": {
-    "name": "feather",
-    "size": 15.0,
-    "color": "#0B1F3A",
-    "badge": null,
-    "badge_size": null,
-    "badge_stroke": null,
-    "badge_round": false
-   },
+   "fill": "#FFFFFF",
+   "sw": 0.6,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -148,23 +25,72 @@
    "text_color": "#FFFFFF"
   },
   {
+   "id": "top-bar-rule",
+   "kind": "band",
+   "x": 0,
+   "y": 40.0,
+   "w": 700.0,
+   "h": 0.7,
+   "group": "header",
+   "title": "The studio's top bar",
+   "fill": "#E3E1DA",
+   "sw": 0.6,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "wordmark",
+   "kind": "label",
+   "x": 14,
+   "y": 5.0,
+   "w": 35.516000000000005,
+   "h": 29.0,
+   "group": "header",
+   "title": "Khal\u012bl's wordmark, as the studio draws it",
+   "lines": [
+    {
+     "text": "\u062e\u0644\u064a\u0644",
+     "size": 26.0,
+     "weight": 700,
+     "color": "#0E5E63",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 29.0,
+     "italic": false,
+     "family": "wordmark"
+    }
+   ],
+   "layout": "none",
+   "halign": "left",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
    "id": "title",
    "kind": "label",
-   "x": 41.0,
-   "y": 8.5,
-   "w": 231.322265625,
-   "h": 14.4,
+   "x": 60.516000000000005,
+   "y": 7.4,
+   "w": 214.1875,
+   "h": 13.8,
    "group": "header",
    "lines": [
     {
-     "text": "Khal\u012bl: Arabic Poetry Research Platform",
-     "size": 12.0,
-     "weight": 700,
-     "color": "#0B1F3A",
+     "text": "Khal\u012bl \u00b7 Arabic Poetry Research Platform",
+     "size": 11.5,
+     "weight": 600,
+     "color": "#16202A",
      "tracking": 0.0,
      "upper": false,
-     "lh": 14.4,
-     "italic": false
+     "lh": 13.8,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -177,21 +103,22 @@
   {
    "id": "subtitle",
    "kind": "label",
-   "x": 41.0,
-   "y": 24.9,
-   "w": 448.40673828125,
-   "h": 8.54,
+   "x": 60.516000000000005,
+   "y": 22.6,
+   "w": 421.904,
+   "h": 8.68,
    "group": "header",
    "lines": [
     {
      "text": "What runs today: Fanar-2-Diwan writes, a rule-based verifier checks each bayt's meter and raw\u012b, and the studio keeps the best attempt",
      "size": 7.0,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 8.54,
-     "italic": false
+     "lh": 8.68,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -202,93 +129,90 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "tag-scope",
+   "id": "pill-0",
    "kind": "card",
-   "x": 524.8879296875,
-   "y": 14.25,
-   "w": 165.1120703125,
-   "h": 12.5,
+   "x": 620.7445,
+   "y": 14.0,
+   "w": 67.2555,
+   "h": 12.0,
    "group": "header",
-   "title": "The verifier's rules cover \u0627\u0644\u0637\u0648\u064a\u0644 and \u0627\u0644\u0643\u0627\u0645\u0644 and the raw\u012b letters \u0628 \u062f \u0631 \u0633 \u0639 \u0644 \u0645 \u0646; the studio writes poems of 2 to 8 bayts.",
-   "fill": "#FFF8EE",
-   "stroke": "#E8B56E",
+   "title": "The system as committed on 24 December 2026",
+   "fill": "#EEF5F5",
    "sw": 0.6,
-   "rx": 6.25,
+   "rx": 6.0,
    "lines": [
     {
-     "text": "Scope: two meters \u00b7 eight raw\u012b letters",
-     "size": 6.0,
-     "weight": 700,
-     "color": "#975A0E",
-     "tracking": 0.08,
-     "upper": true,
-     "lh": 7.2,
-     "italic": false
+     "text": "As of 24 Dec 2026",
+     "size": 6.5,
+     "weight": 500,
+     "color": "#0E5E63",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.8,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "top",
    "halign": "center",
    "valign": "center",
    "padx": 6.5,
-   "gap": 3.0,
+   "gap": 2.0,
    "head_end": true,
    "text_color": "#FFFFFF"
   },
   {
-   "id": "header-rule",
-   "kind": "band",
-   "x": 10,
-   "y": 39.5,
-   "w": 680.0,
-   "h": 0.6,
+   "id": "pill-1",
+   "kind": "card",
+   "x": 511.115,
+   "y": 14.0,
+   "w": 103.6295,
+   "h": 12.0,
    "group": "header",
-   "fill": "#E2E8F0",
+   "title": "The verifier's rules cover \u0627\u0644\u0637\u0648\u064a\u0644 and \u0627\u0644\u0643\u0627\u0645\u0644 and the raw\u012b letters \u0628 \u062f \u0631 \u0633 \u0639 \u0644 \u0645 \u0646; the studio writes poems of 2 to 8 bayts.",
+   "fill": "#F4F1EA",
    "sw": 0.6,
+   "rx": 6.0,
+   "lines": [
+    {
+     "text": "Two meters \u00b7 eight raw\u012b letters",
+     "size": 6.5,
+     "weight": 500,
+     "color": "#3C4650",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.8,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
    "layout": "top",
    "halign": "center",
    "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "sec-users-key",
-   "kind": "band",
-   "x": 10,
-   "y": 50.245,
-   "w": 3.2,
-   "h": 3.2,
-   "group": "interface",
-   "fill": "#24518A",
-   "sw": 0.6,
-   "rx": 0.8,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
+   "padx": 6.5,
+   "gap": 2.0,
    "head_end": true,
    "text_color": "#FFFFFF"
   },
   {
    "id": "sec-users",
    "kind": "label",
-   "x": 15.799999999999999,
-   "y": 48.0,
-   "w": 89.70941601562501,
-   "h": 7.69,
+   "x": 10,
+   "y": 50.0,
+   "w": 70.357,
+   "h": 8.4,
    "group": "interface",
    "lines": [
     {
      "text": "You & the studio page",
-     "size": 6.3,
-     "weight": 700,
-     "color": "#24518A",
-     "tracking": 0.085,
-     "upper": true,
-     "lh": 7.69,
-     "italic": false
+     "size": 7.0,
+     "weight": 600,
+     "color": "#3C4650",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 8.4,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -302,53 +226,56 @@
    "id": "researcher",
    "kind": "card",
    "x": 10,
-   "y": 59.0,
+   "y": 60.0,
    "w": 50,
-   "h": 46.0,
+   "h": 48.0,
    "group": "interface",
    "title": "Asks for a poem on the studio page",
    "sw": 0.6,
    "rx": 4,
    "icon": {
     "name": "user-round",
-    "size": 10,
-    "color": "#24518A",
-    "badge": "#E1EAF6",
-    "badge_size": 17,
+    "size": 11,
+    "color": "#0E5E63",
+    "badge": "#EEF5F5",
+    "badge_size": 19,
     "badge_stroke": null,
-    "badge_round": true
+    "badge_round": true,
+    "filled": false
    },
    "lines": [
     {
      "text": "Yahia",
      "size": 7.0,
      "weight": 600,
-     "color": "#0F172A",
+     "color": "#16202A",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.4,
-     "italic": false
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "top",
    "halign": "center",
    "valign": "center",
    "pad": 0.5,
-   "gap": 3,
+   "gap": 3.5,
    "head_end": true,
    "text_color": "#FFFFFF"
   },
   {
-   "id": "page-frame-bg",
+   "id": "request",
    "kind": "band",
    "x": 74.0,
-   "y": 59.0,
+   "y": 60.0,
    "w": 378.0,
-   "h": 46.0,
+   "h": 48.0,
    "group": "interface",
-   "fill": "#FFFFFF",
+   "title": "The studio's request panel (D-0039), in miniature",
+   "fill": "#F2F1EC",
    "sw": 0.6,
-   "rx": 5,
+   "rx": 9,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -358,152 +285,24 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "page-bar",
-   "kind": "band",
-   "x": 74.0,
-   "y": 59.0,
-   "w": 378.0,
-   "h": 11.2,
-   "group": "interface",
-   "fill": "#F3F7FC",
-   "sw": 0.6,
-   "rx": 5,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "page-bar-flat",
-   "kind": "band",
-   "x": 74.0,
-   "y": 65.5,
-   "w": 378.0,
-   "h": 4.7,
-   "group": "interface",
-   "fill": "#F3F7FC",
-   "sw": 0.6,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "page-bar-rule",
-   "kind": "band",
-   "x": 74.0,
-   "y": 69.9,
-   "w": 378.0,
-   "h": 0.5,
-   "group": "interface",
-   "fill": "#C3D5EC",
-   "sw": 0.6,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "page-frame",
-   "kind": "band",
-   "x": 74.0,
-   "y": 59.0,
-   "w": 378.0,
-   "h": 46.0,
-   "group": "interface",
-   "title": "The studio page in a browser",
-   "stroke": "#9DBBE0",
-   "sw": 0.7,
-   "rx": 5,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "page-dot-0",
-   "kind": "dot",
-   "x": 79.15,
-   "y": 63.24999999999999,
-   "w": 2.7,
-   "h": 2.7,
-   "group": "interface",
-   "fill": "#9DBBE0",
-   "rx": 1.35,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "page-dot-1",
-   "kind": "dot",
-   "x": 83.75,
-   "y": 63.24999999999999,
-   "w": 2.7,
-   "h": 2.7,
-   "group": "interface",
-   "fill": "#9DBBE0",
-   "rx": 1.35,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "page-dot-2",
-   "kind": "dot",
-   "x": 88.35000000000001,
-   "y": 63.24999999999999,
-   "w": 2.7,
-   "h": 2.7,
-   "group": "interface",
-   "fill": "#9DBBE0",
-   "rx": 1.35,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "page-label",
+   "id": "request-title",
    "kind": "label",
-   "x": 96.0,
-   "y": 60.9,
-   "w": 146.51953125,
-   "h": 7.32,
+   "x": 83.0,
+   "y": 66.0,
+   "w": 47.5302,
+   "h": 8.88,
    "group": "interface",
    "lines": [
     {
-     "text": "127.0.0.1:8765 \u00b7 in a browser on the same computer",
-     "size": 6.0,
-     "weight": 400,
-     "color": "#64748B",
+     "text": "Poem request",
+     "size": 7.4,
+     "weight": 600,
+     "color": "#16202A",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.32,
-     "italic": false
+     "lh": 8.88,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -514,235 +313,646 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "page",
-   "kind": "card",
-   "x": 221.6568359375,
-   "y": 73.0,
-   "w": 82.686328125,
-   "h": 13,
+   "id": "request-url",
+   "kind": "label",
+   "x": 354.08,
+   "y": 67.0,
+   "w": 88.92,
+   "h": 7.44,
    "group": "interface",
-   "title": "The approved poem-studio design, ported to a local page (D-0039)",
+   "lines": [
+    {
+     "text": "the studio page \u00b7 127.0.0.1:8765",
+     "size": 6.0,
+     "weight": 400,
+     "color": "#5B6670",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.44,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "none",
+   "halign": "right",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "lab-meter",
+   "kind": "label",
+   "x": 83.0,
+   "y": 80.0,
+   "w": 15.9005,
+   "h": 7.08,
+   "group": "interface",
+   "lines": [
+    {
+     "text": "Meter",
+     "size": 5.9,
+     "weight": 600,
+     "color": "#3C4650",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.08,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "none",
+   "halign": "left",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "meter-0",
+   "kind": "card",
+   "x": 83.0,
+   "y": 88.5,
+   "w": 31.0,
+   "h": 13.0,
+   "group": "interface",
+   "fill": "#FFFFFF",
+   "stroke": "#D6D3CA",
    "sw": 0.6,
    "rx": 4,
+   "lines": [
+    {
+     "text": "\u0627\u0644\u0643\u0627\u0645\u0644",
+     "size": 7.4,
+     "weight": 400,
+     "color": "#16202A",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 9.25,
+     "italic": false,
+     "family": "verse"
+    }
+   ],
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "meter-1",
+   "kind": "card",
+   "x": 116.5,
+   "y": 88.5,
+   "w": 31.0,
+   "h": 13.0,
+   "group": "interface",
+   "fill": "#0E5E63",
+   "sw": 0.6,
+   "rx": 4,
+   "lines": [
+    {
+     "text": "\u0627\u0644\u0637\u0648\u064a\u0644",
+     "size": 7.4,
+     "weight": 400,
+     "color": "#FFFFFF",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 9.25,
+     "italic": false,
+     "family": "verse"
+    }
+   ],
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "lab-rawi",
+   "kind": "label",
+   "x": 161.275,
+   "y": 80.0,
+   "w": 13.5877,
+   "h": 7.08,
+   "group": "interface",
+   "lines": [
+    {
+     "text": "Raw\u012b",
+     "size": 5.9,
+     "weight": 600,
+     "color": "#3C4650",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.08,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "none",
+   "halign": "left",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "letter-0",
+   "kind": "card",
+   "x": 161.275,
+   "y": 88.5,
+   "w": 10.6,
+   "h": 13.0,
+   "group": "interface",
+   "fill": "#FFFFFF",
+   "stroke": "#D6D3CA",
+   "sw": 0.6,
+   "rx": 3,
+   "lines": [
+    {
+     "text": "\u0646",
+     "size": 7.6,
+     "weight": 400,
+     "color": "#16202A",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 9.5,
+     "italic": false,
+     "family": "verse"
+    }
+   ],
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "letter-1",
+   "kind": "card",
+   "x": 173.675,
+   "y": 88.5,
+   "w": 10.6,
+   "h": 13.0,
+   "group": "interface",
+   "fill": "#FFFFFF",
+   "stroke": "#D6D3CA",
+   "sw": 0.6,
+   "rx": 3,
+   "lines": [
+    {
+     "text": "\u0645",
+     "size": 7.6,
+     "weight": 400,
+     "color": "#16202A",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 9.5,
+     "italic": false,
+     "family": "verse"
+    }
+   ],
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "letter-2",
+   "kind": "card",
+   "x": 186.07500000000002,
+   "y": 88.5,
+   "w": 10.6,
+   "h": 13.0,
+   "group": "interface",
+   "fill": "#FFFFFF",
+   "stroke": "#D6D3CA",
+   "sw": 0.6,
+   "rx": 3,
+   "lines": [
+    {
+     "text": "\u0644",
+     "size": 7.6,
+     "weight": 400,
+     "color": "#16202A",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 9.5,
+     "italic": false,
+     "family": "verse"
+    }
+   ],
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "letter-3",
+   "kind": "card",
+   "x": 198.47500000000002,
+   "y": 88.5,
+   "w": 10.6,
+   "h": 13.0,
+   "group": "interface",
+   "fill": "#FFFFFF",
+   "stroke": "#D6D3CA",
+   "sw": 0.6,
+   "rx": 3,
+   "lines": [
+    {
+     "text": "\u0639",
+     "size": 7.6,
+     "weight": 400,
+     "color": "#16202A",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 9.5,
+     "italic": false,
+     "family": "verse"
+    }
+   ],
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "letter-4",
+   "kind": "card",
+   "x": 210.875,
+   "y": 88.5,
+   "w": 10.6,
+   "h": 13.0,
+   "group": "interface",
+   "fill": "#FFFFFF",
+   "stroke": "#D6D3CA",
+   "sw": 0.6,
+   "rx": 3,
+   "lines": [
+    {
+     "text": "\u0633",
+     "size": 7.6,
+     "weight": 400,
+     "color": "#16202A",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 9.5,
+     "italic": false,
+     "family": "verse"
+    }
+   ],
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "letter-5",
+   "kind": "card",
+   "x": 223.275,
+   "y": 88.5,
+   "w": 10.6,
+   "h": 13.0,
+   "group": "interface",
+   "fill": "#FFFFFF",
+   "stroke": "#D6D3CA",
+   "sw": 0.6,
+   "rx": 3,
+   "lines": [
+    {
+     "text": "\u0631",
+     "size": 7.6,
+     "weight": 400,
+     "color": "#16202A",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 9.5,
+     "italic": false,
+     "family": "verse"
+    }
+   ],
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "letter-6",
+   "kind": "card",
+   "x": 235.675,
+   "y": 88.5,
+   "w": 10.6,
+   "h": 13.0,
+   "group": "interface",
+   "fill": "#FFFFFF",
+   "stroke": "#D6D3CA",
+   "sw": 0.6,
+   "rx": 3,
+   "lines": [
+    {
+     "text": "\u062f",
+     "size": 7.6,
+     "weight": 400,
+     "color": "#16202A",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 9.5,
+     "italic": false,
+     "family": "verse"
+    }
+   ],
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "letter-7",
+   "kind": "card",
+   "x": 248.075,
+   "y": 88.5,
+   "w": 10.6,
+   "h": 13.0,
+   "group": "interface",
+   "fill": "#0E5E63",
+   "sw": 0.6,
+   "rx": 3,
+   "lines": [
+    {
+     "text": "\u0628",
+     "size": 7.6,
+     "weight": 400,
+     "color": "#FFFFFF",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 9.5,
+     "italic": false,
+     "family": "verse"
+    }
+   ],
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "lab-topic",
+   "kind": "label",
+   "x": 272.45,
+   "y": 80.0,
+   "w": 14.5553,
+   "h": 7.08,
+   "group": "interface",
+   "lines": [
+    {
+     "text": "Topic",
+     "size": 5.9,
+     "weight": 600,
+     "color": "#3C4650",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.08,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "none",
+   "halign": "left",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "topic",
+   "kind": "card",
+   "x": 272.45,
+   "y": 88.5,
+   "w": 38.0,
+   "h": 13.0,
+   "group": "interface",
+   "fill": "#FFFFFF",
+   "stroke": "#D6D3CA",
+   "sw": 0.6,
+   "rx": 4,
+   "lines": [
+    {
+     "text": "\u0639\u0627\u0645",
+     "size": 6.6,
+     "weight": 400,
+     "color": "#16202A",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 8.18,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "top",
+   "halign": "left",
+   "valign": "center",
+   "padx": 5,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "topic-chevron",
+   "kind": "icon",
+   "x": 300.95,
+   "y": 92.5,
+   "w": 5.0,
+   "h": 5.0,
+   "group": "interface",
    "icon": {
-    "name": "globe",
-    "size": 7.6,
-    "color": "#24518A",
-    "badge": "#E1EAF6",
-    "badge_size": 11,
+    "name": "chevron-down",
+    "size": 5.0,
+    "color": "#5B6670",
+    "badge": null,
+    "badge_size": null,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": false,
+    "filled": false
+   },
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "lab-bayts",
+   "kind": "label",
+   "x": 324.225,
+   "y": 80.0,
+   "w": 15.404900000000001,
+   "h": 7.08,
+   "group": "interface",
+   "lines": [
+    {
+     "text": "Bayts",
+     "size": 5.9,
+     "weight": 600,
+     "color": "#3C4650",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.08,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "none",
+   "halign": "left",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "stepper",
+   "kind": "card",
+   "x": 324.225,
+   "y": 88.5,
+   "w": 34.0,
+   "h": 13.0,
+   "group": "interface",
+   "fill": "#FFFFFF",
+   "stroke": "#D6D3CA",
+   "sw": 0.6,
+   "rx": 4,
+   "lines": [
+    {
+     "text": "2",
+     "size": 6.8,
+     "weight": 600,
+     "color": "#16202A",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 8.16,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "stepper-less",
+   "kind": "icon",
+   "x": 327.725,
+   "y": 92.5,
+   "w": 5.0,
+   "h": 5.0,
+   "group": "interface",
+   "icon": {
+    "name": "minus",
+    "size": 5.0,
+    "color": "#0E5E63",
+    "badge": null,
+    "badge_size": null,
+    "badge_stroke": null,
+    "badge_round": false,
+    "filled": false
+   },
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "stepper-more",
+   "kind": "icon",
+   "x": 349.725,
+   "y": 92.5,
+   "w": 5.0,
+   "h": 5.0,
+   "group": "interface",
+   "icon": {
+    "name": "plus",
+    "size": 5.0,
+    "color": "#0E5E63",
+    "badge": null,
+    "badge_size": null,
+    "badge_stroke": null,
+    "badge_round": false,
+    "filled": false
+   },
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "write",
+   "kind": "card",
+   "x": 372.0,
+   "y": 88.5,
+   "w": 71.0,
+   "h": 13.0,
+   "group": "interface",
+   "title": "The studio's primary button",
+   "fill": "#0E5E63",
+   "sw": 0.6,
+   "rx": 4.5,
+   "icon": {
+    "name": "pen-line",
+    "size": 5.6,
+    "color": "#FFFFFF",
+    "badge": null,
+    "badge_size": null,
+    "badge_stroke": null,
+    "badge_round": false,
+    "filled": false
    },
    "lines": [
     {
-     "text": "Poem studio page",
-     "size": 7.4,
+     "text": "Write the poem",
+     "size": 6.5,
      "weight": 600,
-     "color": "#0F172A",
+     "color": "#FFFFFF",
      "tracking": 0.0,
      "upper": false,
-     "lh": 8.88,
-     "italic": false
+     "lh": 7.8,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "left",
    "halign": "center",
    "valign": "center",
-   "pad": 1,
-   "padx": 2,
-   "gap": 3.5,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "ask-0",
-   "kind": "card",
-   "x": 128.9918595703125,
-   "y": 89.5,
-   "w": 70.26418125,
-   "h": 9.6,
-   "group": "interface",
-   "fill": "#E1EAF6",
-   "stroke": "#3A6AA8",
-   "sw": 0.5,
-   "rx": 2.4,
-   "lines": [
-    {
-     "text": "meter: \u0627\u0644\u0637\u0648\u064a\u0644 or \u0627\u0644\u0643\u0627\u0645\u0644",
-     "size": 6.3,
-     "weight": 500,
-     "color": "#0B1F3A",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.56,
-     "italic": false
-    }
-   ],
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "padx": 3.6,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "ask-1",
-   "kind": "card",
-   "x": 202.4560408203125,
-   "y": 89.5,
-   "w": 69.215625,
-   "h": 9.6,
-   "group": "interface",
-   "fill": "#F3F7FC",
-   "stroke": "#C3D5EC",
-   "sw": 0.5,
-   "rx": 2.4,
-   "lines": [
-    {
-     "text": "raw\u012b: one of 8 letters",
-     "size": 6.3,
-     "weight": 500,
-     "color": "#24518A",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.56,
-     "italic": false
-    }
-   ],
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "padx": 3.6,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "ask-2",
-   "kind": "card",
-   "x": 274.8716658203125,
-   "y": 89.5,
-   "w": 22.26708984375,
-   "h": 9.6,
-   "group": "interface",
-   "fill": "#F3F7FC",
-   "stroke": "#C3D5EC",
-   "sw": 0.5,
-   "rx": 2.4,
-   "lines": [
-    {
-     "text": "topic",
-     "size": 6.3,
-     "weight": 500,
-     "color": "#24518A",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.56,
-     "italic": false
-    }
-   ],
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "padx": 3.6,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "ask-3",
-   "kind": "card",
-   "x": 300.3387556640625,
-   "y": 89.5,
-   "w": 36.509765625,
-   "h": 9.6,
-   "group": "interface",
-   "fill": "#F3F7FC",
-   "stroke": "#C3D5EC",
-   "sw": 0.5,
-   "rx": 2.4,
-   "lines": [
-    {
-     "text": "2\u20138 bayts",
-     "size": 6.3,
-     "weight": 500,
-     "color": "#24518A",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.56,
-     "italic": false
-    }
-   ],
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "padx": 3.6,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "ask-4",
-   "kind": "card",
-   "x": 340.0485212890625,
-   "y": 89.5,
-   "w": 21.888720703125,
-   "h": 9.6,
-   "group": "interface",
-   "fill": "#F3F7FC",
-   "stroke": "#C3D5EC",
-   "sw": 0.5,
-   "rx": 2.4,
-   "lines": [
-    {
-     "text": "seed",
-     "size": 6.3,
-     "weight": 500,
-     "color": "#24518A",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.56,
-     "italic": false
-    }
-   ],
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "padx": 3.6,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "ask-5",
-   "kind": "card",
-   "x": 365.13724199218746,
-   "y": 89.5,
-   "w": 31.8708984375,
-   "h": 9.6,
-   "group": "interface",
-   "fill": "#F3F7FC",
-   "stroke": "#C3D5EC",
-   "sw": 0.5,
-   "rx": 2.4,
-   "lines": [
-    {
-     "text": "1\u20138 tries",
-     "size": 6.3,
-     "weight": 500,
-     "color": "#24518A",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.56,
-     "italic": false
-    }
-   ],
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "padx": 3.6,
-   "gap": 3.0,
+   "padx": 7,
+   "gap": 3.2,
    "head_end": true,
    "text_color": "#FFFFFF"
   },
@@ -753,7 +963,7 @@
    "y": 0,
    "group": "interface",
    "title": "Yahia fills in the request",
-   "stroke": "#64748B",
+   "stroke": "#5B6670",
    "sw": 0.75,
    "layout": "top",
    "halign": "center",
@@ -763,53 +973,35 @@
    "pts": [
     [
      61.5,
-     80.0
+     82.0
     ],
     [
      72.8,
-     80.0
+     82.0
     ]
    ],
    "head_end": true,
    "text_color": "#FFFFFF"
   },
   {
-   "id": "sec-inputs-key",
-   "kind": "band",
-   "x": 541.0,
-   "y": 50.245,
-   "w": 3.2,
-   "h": 3.2,
-   "group": "inputs",
-   "fill": "#5B3FB0",
-   "sw": 0.6,
-   "rx": 0.8,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
    "id": "sec-inputs",
    "kind": "label",
-   "x": 546.8000000000001,
-   "y": 48.0,
-   "w": 55.87878515625,
-   "h": 7.69,
+   "x": 541.0,
+   "y": 50.0,
+   "w": 44.884,
+   "h": 8.4,
    "group": "inputs",
    "lines": [
     {
      "text": "Pinned inputs",
-     "size": 6.3,
-     "weight": 700,
-     "color": "#5B3FB0",
-     "tracking": 0.085,
-     "upper": true,
-     "lh": 7.69,
-     "italic": false
+     "size": 7.0,
+     "weight": 600,
+     "color": "#3C4650",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 8.4,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -823,61 +1015,65 @@
    "id": "inputs",
    "kind": "card",
    "x": 541.0,
-   "y": 59.0,
+   "y": 60.0,
    "w": 149.0,
-   "h": 46.0,
+   "h": 48.0,
    "group": "inputs",
    "title": "QCRI's Fanar-2-Diwan at a pinned revision, CATT's release by its SHA-256, CAMeL Tools 1.6.0 with calima-msa-r13; downloaded, never shipped (D-0028)",
-   "fill": "#F7F5FE",
-   "stroke": "#B9A9EA",
+   "fill": "#FFFFFF",
+   "stroke": "#E3E1DA",
    "sw": 0.7,
-   "rx": 4.5,
+   "rx": 9,
    "icon": {
     "name": "package",
-    "size": 9.8,
-    "color": "#5B3FB0",
-    "badge": "#ECE7FB",
-    "badge_size": 15,
+    "size": 10,
+    "color": "#0E5E63",
+    "badge": "#EEF5F5",
+    "badge_size": 16,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": false,
+    "filled": false
    },
    "lines": [
     {
      "text": "Models & tools",
      "size": 7.4,
      "weight": 600,
-     "color": "#0F172A",
+     "color": "#16202A",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.88,
-     "italic": false
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "Fanar-2-Diwan \u00b7 CATT \u00b7 CAMeL Tools",
      "size": 6.3,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "each at a pinned version",
      "size": 6.3,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "left",
    "halign": "left",
    "valign": "center",
    "pad": 4,
-   "padx": 6,
+   "padx": 7,
    "gap": 6,
    "head_end": true,
    "text_color": "#FFFFFF"
@@ -889,7 +1085,7 @@
    "y": 0,
    "group": "inputs",
    "title": "The studio loads the pinned model and tools once, at start",
-   "stroke": "#6E55C8",
+   "stroke": "#5B6670",
    "sw": 0.85,
    "layout": "top",
    "halign": "center",
@@ -899,19 +1095,19 @@
    "pts": [
     [
      540.5,
-     82.0
+     84.0
     ],
     [
      497.0,
-     82.0
+     84.0
     ],
     [
      497.0,
-     149.0
+     152.0
     ],
     [
      451.2,
-     149.0
+     152.0
     ]
    ],
    "head_end": true,
@@ -921,12 +1117,12 @@
    "id": "l-inputs-n",
    "kind": "badge",
    "x": 501.5,
-   "y": 108.145,
+   "y": 111.705,
    "w": 8.4,
    "h": 8.4,
    "group": "inputs",
    "title": "Flow 2",
-   "fill": "#6E55C8",
+   "fill": "#5B6670",
    "rx": 4.2,
    "layout": "top",
    "halign": "center",
@@ -941,30 +1137,32 @@
    "id": "l-inputs",
    "kind": "label",
    "x": 512.3,
-   "y": 108.5,
-   "w": 20.656494140625,
-   "h": 15.38,
+   "y": 112.0,
+   "w": 19.9395,
+   "h": 15.62,
    "group": "inputs",
    "lines": [
     {
      "text": "pinned",
      "size": 6.3,
      "weight": 500,
-     "color": "#334155",
+     "color": "#3C4650",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "inputs",
      "size": 6.3,
      "weight": 500,
-     "color": "#334155",
+     "color": "#3C4650",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -978,34 +1176,14 @@
    "id": "core",
    "kind": "band",
    "x": 10.0,
-   "y": 120.0,
+   "y": 122.0,
    "w": 449.0,
-   "h": 291.0,
+   "h": 293.0,
    "group": "core",
    "title": "The arabic_poetry Python package: the studio and the verifier",
-   "fill": "#FFFFFF",
-   "stroke": "#0D9488",
-   "sw": 1.0,
-   "rx": 7,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "sec-core-key",
-   "kind": "band",
-   "x": 18.0,
-   "y": 127.745,
-   "w": 3.2,
-   "h": 3.2,
-   "group": "core",
-   "fill": "#0F766E",
+   "fill": "#F2F1EC",
    "sw": 0.6,
-   "rx": 0.8,
+   "rx": 11,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -1017,21 +1195,22 @@
   {
    "id": "sec-core",
    "kind": "label",
-   "x": 23.8,
-   "y": 125.5,
-   "w": 171.82044140624998,
-   "h": 7.69,
+   "x": 18.0,
+   "y": 128.5,
+   "w": 60.088,
+   "h": 9.6,
    "group": "core",
    "lines": [
     {
-     "text": "Studio & verifier \u00b7 arabic_poetry package",
-     "size": 6.3,
-     "weight": 700,
-     "color": "#0F766E",
-     "tracking": 0.085,
-     "upper": true,
-     "lh": 7.69,
-     "italic": false
+     "text": "Studio & verifier",
+     "size": 8.0,
+     "weight": 600,
+     "color": "#16202A",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 9.6,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -1044,21 +1223,22 @@
   {
    "id": "core-sub",
    "kind": "label",
-   "x": 327.24013671875,
-   "y": 125.9,
-   "w": 124.75986328125,
-   "h": 7.56,
+   "x": 265.4756,
+   "y": 129.4,
+   "w": 184.5244,
+   "h": 7.69,
    "group": "core",
    "lines": [
     {
-     "text": "Python \u00b7 no GPU, tested on two CPU cores",
+     "text": "arabic_poetry package \u00b7 Python \u00b7 no GPU, tested on two CPU cores",
      "size": 6.2,
      "weight": 400,
-     "color": "#64748B",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.56,
-     "italic": false
+     "lh": 7.69,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -1075,8 +1255,8 @@
    "y": 0,
    "group": "core",
    "title": "The request goes to the studio server",
-   "stroke": "#1E3A5F",
-   "sw": 0.9,
+   "stroke": "#16202A",
+   "sw": 0.95,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -1084,12 +1264,12 @@
    "gap": 3.0,
    "pts": [
     [
-     225.0,
-     105.6
+     132.0,
+     108.6
     ],
     [
-     225.0,
-     136.8
+     132.0,
+     139.8
     ]
    ],
    "head_end": true,
@@ -1098,13 +1278,13 @@
   {
    "id": "l-request-n",
    "kind": "badge",
-   "x": 185.908984375,
-   "y": 108.165,
+   "x": 94.21039999999999,
+   "y": 111.36999999999999,
    "w": 8.4,
    "h": 8.4,
    "group": "core",
    "title": "Flow 1",
-   "fill": "#1E3A5F",
+   "fill": "#16202A",
    "rx": 4.2,
    "layout": "top",
    "halign": "center",
@@ -1118,21 +1298,22 @@
   {
    "id": "l-request",
    "kind": "label",
-   "x": 196.708984375,
-   "y": 108.4,
-   "w": 23.791015625,
-   "h": 7.93,
+   "x": 105.0104,
+   "y": 111.6,
+   "w": 22.4896,
+   "h": 7.94,
    "group": "core",
    "lines": [
     {
      "text": "request",
-     "size": 6.5,
+     "size": 6.4,
      "weight": 500,
-     "color": "#334155",
+     "color": "#3C4650",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.93,
-     "italic": false
+     "lh": 7.94,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -1149,8 +1330,8 @@
    "y": 0,
    "group": "core",
    "title": "The poem and its verdicts come back to the page",
-   "stroke": "#1E3A5F",
-   "sw": 0.9,
+   "stroke": "#16202A",
+   "sw": 0.95,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -1158,12 +1339,12 @@
    "gap": 3.0,
    "pts": [
     [
-     297.0,
-     137.4
+     206.0,
+     140.4
     ],
     [
-     297.0,
-     106.2
+     206.0,
+     109.2
     ]
    ],
    "head_end": true,
@@ -1172,13 +1353,13 @@
   {
    "id": "l-answer-n",
    "kind": "badge",
-   "x": 301.5,
-   "y": 108.165,
+   "x": 210.5,
+   "y": 111.36999999999999,
    "w": 8.4,
    "h": 8.4,
    "group": "core",
    "title": "Flow 5",
-   "fill": "#1E3A5F",
+   "fill": "#16202A",
    "rx": 4.2,
    "layout": "top",
    "halign": "center",
@@ -1192,21 +1373,22 @@
   {
    "id": "l-answer",
    "kind": "label",
-   "x": 312.29999999999995,
-   "y": 108.4,
-   "w": 130.42529296875,
-   "h": 7.93,
+   "x": 221.3,
+   "y": 111.6,
+   "w": 123.9488,
+   "h": 7.94,
    "group": "core",
    "lines": [
     {
      "text": "poem with tashk\u012bl, verdicts, feet, attempts",
-     "size": 6.5,
+     "size": 6.4,
      "weight": 500,
-     "color": "#334155",
+     "color": "#3C4650",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.93,
-     "italic": false
+     "lh": 7.94,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -1220,116 +1402,82 @@
    "id": "server",
    "kind": "card",
    "x": 18.0,
-   "y": 138.0,
+   "y": 141.0,
    "w": 432.0,
    "h": 22.0,
    "group": "core",
    "title": "python -m arabic_poetry.studio (D-0039)",
-   "fill": "#F3F7FC",
-   "stroke": "#9DBBE0",
+   "fill": "#FFFFFF",
+   "stroke": "#D6D3CA",
    "sw": 0.6,
-   "rx": 3.5,
+   "rx": 7,
    "icon": {
     "name": "square-terminal",
-    "size": 8.8,
-    "color": "#24518A",
-    "badge": "#E1EAF6",
-    "badge_size": 13,
+    "size": 9.2,
+    "color": "#0E5E63",
+    "badge": "#EEF5F5",
+    "badge_size": 14,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": false,
+    "filled": false
    },
    "lines": [
     {
      "text": "Studio server  \u203a  standard-library HTTP on 127.0.0.1, one poem at a time",
      "size": 6.8,
      "weight": 600,
-     "color": "#24518A",
+     "color": "#16202A",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.16,
-     "italic": false
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "loads the model once, and checks each request before any work: meter, raw\u012b, topic, 2\u20138 bayts, 1\u20138 tries",
      "size": 6.3,
      "weight": 400,
-     "color": "#24518A",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "left",
    "halign": "left",
    "valign": "center",
    "pad": 2,
-   "padx": 4.5,
-   "gap": 5,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "sec-write-key",
-   "kind": "band",
-   "x": 18.0,
-   "y": 172.245,
-   "w": 3.2,
-   "h": 3.2,
-   "group": "core",
-   "fill": "#0F766E",
-   "sw": 0.6,
-   "rx": 0.8,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
+   "padx": 6,
+   "gap": 5.5,
    "head_end": true,
    "text_color": "#FFFFFF"
   },
   {
    "id": "sec-write",
    "kind": "label",
-   "x": 23.8,
-   "y": 170.0,
-   "w": 62.2159453125,
-   "h": 7.69,
+   "x": 18.0,
+   "y": 173.0,
+   "w": 49.035,
+   "h": 8.4,
    "group": "core",
    "lines": [
     {
      "text": "Write & choose",
-     "size": 6.3,
-     "weight": 700,
-     "color": "#0F766E",
-     "tracking": 0.085,
-     "upper": true,
-     "lh": 7.69,
-     "italic": false
+     "size": 7.0,
+     "weight": 600,
+     "color": "#3C4650",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 8.4,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
    "halign": "left",
    "valign": "center",
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "sec-check-key",
-   "kind": "band",
-   "x": 18.0,
-   "y": 243.245,
-   "w": 3.2,
-   "h": 3.2,
-   "group": "core",
-   "fill": "#047857",
-   "sw": 0.6,
-   "rx": 0.8,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
    "gap": 3.0,
    "head_end": true,
    "text_color": "#FFFFFF"
@@ -1337,21 +1485,22 @@
   {
    "id": "sec-check",
    "kind": "label",
-   "x": 23.8,
-   "y": 241.0,
-   "w": 63.90833203125,
-   "h": 7.69,
+   "x": 18.0,
+   "y": 245.0,
+   "w": 61.313,
+   "h": 8.4,
    "group": "core",
    "lines": [
     {
-     "text": "Check \u00b7 verifier",
-     "size": 6.3,
-     "weight": 700,
-     "color": "#047857",
-     "tracking": 0.085,
-     "upper": true,
-     "lh": 7.69,
-     "italic": false
+     "text": "Check \u00b7 the verifier",
+     "size": 7.0,
+     "weight": 600,
+     "color": "#3C4650",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 8.4,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -1362,42 +1511,24 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "sec-measure-key",
-   "kind": "band",
-   "x": 18.0,
-   "y": 314.245,
-   "w": 3.2,
-   "h": 3.2,
-   "group": "core",
-   "fill": "#24518A",
-   "sw": 0.6,
-   "rx": 0.8,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
    "id": "sec-measure",
    "kind": "label",
-   "x": 23.8,
-   "y": 312.0,
-   "w": 65.05525195312501,
-   "h": 7.69,
+   "x": 18.0,
+   "y": 317.0,
+   "w": 52.871,
+   "h": 8.4,
    "group": "core",
    "lines": [
     {
      "text": "Measure & mark",
-     "size": 6.3,
-     "weight": 700,
-     "color": "#24518A",
-     "tracking": 0.085,
-     "upper": true,
-     "lh": 7.69,
-     "italic": false
+     "size": 7.0,
+     "weight": 600,
+     "color": "#3C4650",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 8.4,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -1411,15 +1542,15 @@
    "id": "m-bank",
    "kind": "band",
    "x": 18.0,
-   "y": 179.0,
+   "y": 183.0,
    "w": 99.0,
    "h": 56.0,
    "group": "core",
    "title": "D-0044: the poem is written after a real bayt, which is not part of it",
    "fill": "#FFFFFF",
-   "stroke": "#B4E2DB",
+   "stroke": "#D6D3CA",
    "sw": 0.6,
-   "rx": 4,
+   "rx": 8,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -1431,89 +1562,95 @@
   {
    "id": "m-bank-head",
    "kind": "card",
-   "x": 23.0,
-   "y": 184.0,
-   "w": 89.0,
+   "x": 24.0,
+   "y": 189.0,
+   "w": 87.0,
    "h": 18,
    "group": "core",
    "sw": 0.6,
    "rx": 4,
    "icon": {
     "name": "library",
-    "size": 9.4,
-    "color": "#0F766E",
-    "badge": "#DDF2EE",
-    "badge_size": 14,
+    "size": 9.6,
+    "color": "#0E5E63",
+    "badge": "#EEF5F5",
+    "badge_size": 15,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": false,
+    "filled": false
    },
    "lines": [
     {
      "text": "Prime Bank",
      "size": 7.4,
      "weight": 600,
-     "color": "#0F172A",
+     "color": "#16202A",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.88,
-     "italic": false
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "of Real Bayts",
      "size": 7.4,
      "weight": 600,
-     "color": "#0F172A",
+     "color": "#16202A",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.88,
-     "italic": false
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "left",
    "halign": "left",
    "valign": "center",
-   "gap": 4.5,
+   "gap": 5,
    "head_end": true,
    "text_color": "#FFFFFF"
   },
   {
    "id": "m-bank-desc",
    "kind": "label",
-   "x": 23.0,
-   "y": 206.5,
-   "w": 89.0,
-   "h": 23.07,
+   "x": 24.0,
+   "y": 212.0,
+   "w": 87.0,
+   "h": 23.43,
    "group": "core",
    "lines": [
     {
      "text": "A real first bayt in the",
      "size": 6.3,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "meter and raw\u012b, by seed;",
      "size": 6.3,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "read first, not part of it",
      "size": 6.3,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -1527,15 +1664,15 @@
    "id": "m-write",
    "kind": "band",
    "x": 129.0,
-   "y": 179.0,
+   "y": 183.0,
    "w": 99.0,
    "h": 56.0,
    "group": "core",
    "title": "D-0037, D-0038, D-0042",
    "fill": "#FFFFFF",
-   "stroke": "#B4E2DB",
+   "stroke": "#D6D3CA",
    "sw": 0.6,
-   "rx": 4,
+   "rx": 8,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -1547,89 +1684,95 @@
   {
    "id": "m-write-head",
    "kind": "card",
-   "x": 134.0,
-   "y": 184.0,
-   "w": 89.0,
+   "x": 135.0,
+   "y": 189.0,
+   "w": 87.0,
    "h": 18,
    "group": "core",
    "sw": 0.6,
    "rx": 4,
    "icon": {
     "name": "sparkles",
-    "size": 9.4,
-    "color": "#0F766E",
-    "badge": "#DDF2EE",
-    "badge_size": 14,
+    "size": 9.6,
+    "color": "#0E5E63",
+    "badge": "#EEF5F5",
+    "badge_size": 15,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": false,
+    "filled": false
    },
    "lines": [
     {
      "text": "Fanar-2-Diwan",
      "size": 7.4,
      "weight": 600,
-     "color": "#0F172A",
+     "color": "#16202A",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.88,
-     "italic": false
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "Writer",
      "size": 7.4,
      "weight": 600,
-     "color": "#0F172A",
+     "color": "#16202A",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.88,
-     "italic": false
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "left",
    "halign": "left",
    "valign": "center",
-   "gap": 4.5,
+   "gap": 5,
    "head_end": true,
    "text_color": "#FFFFFF"
   },
   {
    "id": "m-write-desc",
    "kind": "label",
-   "x": 134.0,
-   "y": 206.5,
-   "w": 89.0,
-   "h": 23.07,
+   "x": 135.0,
+   "y": 212.0,
+   "w": 87.0,
+   "h": 23.43,
    "group": "core",
    "lines": [
     {
      "text": "Forces the request's tags",
      "size": 6.3,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "after every half line;",
      "size": 6.3,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "temperature 0.55, top-p 0.92",
      "size": 6.3,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -1643,15 +1786,15 @@
    "id": "m-copy",
    "kind": "band",
    "x": 240.0,
-   "y": 179.0,
+   "y": 183.0,
    "w": 99.0,
    "h": 56.0,
    "group": "core",
    "title": "P-0060: a copy is never kept while another attempt is left",
    "fill": "#FFFFFF",
-   "stroke": "#B4E2DB",
+   "stroke": "#D6D3CA",
    "sw": 0.6,
-   "rx": 4,
+   "rx": 8,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -1663,89 +1806,95 @@
   {
    "id": "m-copy-head",
    "kind": "card",
-   "x": 245.0,
-   "y": 184.0,
-   "w": 89.0,
+   "x": 246.0,
+   "y": 189.0,
+   "w": 87.0,
    "h": 18,
    "group": "core",
    "sw": 0.6,
    "rx": 4,
    "icon": {
     "name": "shield-check",
-    "size": 9.4,
-    "color": "#0F766E",
-    "badge": "#DDF2EE",
-    "badge_size": 14,
+    "size": 9.6,
+    "color": "#0E5E63",
+    "badge": "#EEF5F5",
+    "badge_size": 15,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": false,
+    "filled": false
    },
    "lines": [
     {
      "text": "Copy",
      "size": 7.4,
      "weight": 600,
-     "color": "#0F172A",
+     "color": "#16202A",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.88,
-     "italic": false
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "Guard",
      "size": 7.4,
      "weight": 600,
-     "color": "#0F172A",
+     "color": "#16202A",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.88,
-     "italic": false
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "left",
    "halign": "left",
    "valign": "center",
-   "gap": 4.5,
+   "gap": 5,
    "head_end": true,
    "text_color": "#FFFFFF"
   },
   {
    "id": "m-copy-desc",
    "kind": "label",
-   "x": 245.0,
-   "y": 206.5,
-   "w": 89.0,
-   "h": 23.07,
+   "x": 246.0,
+   "y": 212.0,
+   "w": 87.0,
+   "h": 23.43,
    "group": "core",
    "lines": [
     {
      "text": "Flags a half that repeats a",
      "size": 6.3,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "known half, or the prime's",
      "size": 6.3,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "poem within two letters",
      "size": 6.3,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -1759,15 +1908,14 @@
    "id": "m-choose",
    "kind": "band",
    "x": 351.0,
-   "y": 179.0,
+   "y": 183.0,
    "w": 99.0,
    "h": 56.0,
    "group": "core",
    "title": "D-0041: meter in the poem's family, then raw\u012b, then a new rhyme word, then likelihood; copies rank last",
-   "fill": "#F3FAF8",
-   "stroke": "#0F766E",
-   "sw": 1.0,
-   "rx": 4,
+   "fill": "#0E5E63",
+   "sw": 0.6,
+   "rx": 8,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -1779,89 +1927,95 @@
   {
    "id": "m-choose-head",
    "kind": "card",
-   "x": 356.0,
-   "y": 184.0,
-   "w": 89.0,
+   "x": 357.0,
+   "y": 189.0,
+   "w": 87.0,
    "h": 18,
    "group": "core",
    "sw": 0.6,
    "rx": 4,
    "icon": {
     "name": "list-ordered",
-    "size": 9.4,
+    "size": 9.6,
     "color": "#FFFFFF",
-    "badge": "#0F766E",
-    "badge_size": 14,
+    "badge": "#0A4549",
+    "badge_size": 15,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": false,
+    "filled": false
    },
    "lines": [
     {
      "text": "Bayt",
      "size": 7.4,
      "weight": 600,
-     "color": "#0F172A",
+     "color": "#FFFFFF",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.88,
-     "italic": false
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "Chooser",
      "size": 7.4,
      "weight": 600,
-     "color": "#0F172A",
+     "color": "#FFFFFF",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.88,
-     "italic": false
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "left",
    "halign": "left",
    "valign": "center",
-   "gap": 4.5,
+   "gap": 5,
    "head_end": true,
    "text_color": "#FFFFFF"
   },
   {
    "id": "m-choose-desc",
    "kind": "label",
-   "x": 356.0,
-   "y": 206.5,
-   "w": 89.0,
-   "h": 23.07,
+   "x": 357.0,
+   "y": 212.0,
+   "w": 87.0,
+   "h": 23.43,
    "group": "core",
    "lines": [
     {
      "text": "Keeps the best attempt:",
      "size": 6.3,
      "weight": 400,
-     "color": "#475569",
+     "color": "#D2E6E7",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "meter, raw\u012b, then a rhyme",
      "size": 6.3,
      "weight": 400,
-     "color": "#475569",
+     "color": "#D2E6E7",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "word not used before",
      "size": 6.3,
      "weight": 400,
-     "color": "#475569",
+     "color": "#D2E6E7",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -1877,7 +2031,7 @@
    "x": 0,
    "y": 0,
    "group": "core",
-   "stroke": "#0D9488",
+   "stroke": "#2E7D81",
    "sw": 0.85,
    "layout": "top",
    "halign": "center",
@@ -1887,11 +2041,11 @@
    "pts": [
     [
      117.5,
-     207.0
+     211.0
     ],
     [
      127.8,
-     207.0
+     211.0
     ]
    ],
    "head_end": true,
@@ -1903,7 +2057,7 @@
    "x": 0,
    "y": 0,
    "group": "core",
-   "stroke": "#0D9488",
+   "stroke": "#2E7D81",
    "sw": 0.85,
    "layout": "top",
    "halign": "center",
@@ -1913,11 +2067,11 @@
    "pts": [
     [
      228.5,
-     207.0
+     211.0
     ],
     [
      238.8,
-     207.0
+     211.0
     ]
    ],
    "head_end": true,
@@ -1929,7 +2083,7 @@
    "x": 0,
    "y": 0,
    "group": "core",
-   "stroke": "#0D9488",
+   "stroke": "#2E7D81",
    "sw": 0.85,
    "layout": "top",
    "halign": "center",
@@ -1939,11 +2093,11 @@
    "pts": [
     [
      339.5,
-     207.0
+     211.0
     ],
     [
      349.8,
-     207.0
+     211.0
     ]
    ],
    "head_end": true,
@@ -1956,7 +2110,7 @@
    "y": 0,
    "group": "core",
    "title": "Another attempt at the same bayt, or the next bayt",
-   "stroke": "#0D9488",
+   "stroke": "#2E7D81",
    "sw": 0.85,
    "layout": "top",
    "halign": "center",
@@ -1966,19 +2120,19 @@
    "pts": [
     [
      400.5,
-     178.4
+     182.4
     ],
     [
      400.5,
-     173.0
+     177.0
     ],
     [
      178.5,
-     173.0
+     177.0
     ],
     [
      178.5,
-     177.8
+     181.8
     ]
    ],
    "head_end": true,
@@ -1987,28 +2141,28 @@
   {
    "id": "l-loop",
    "kind": "label",
-   "x": 183.6350830078125,
-   "y": 164.6,
-   "w": 211.729833984375,
-   "h": 7.69,
+   "x": 188.05425000000002,
+   "y": 168.4,
+   "w": 202.89149999999998,
+   "h": 7.81,
    "group": "core",
    "lines": [
     {
      "text": "next attempt, up to the tries asked (four by default), then the next bayt",
      "size": 6.3,
      "weight": 500,
-     "color": "#334155",
+     "color": "#3C4650",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
    "halign": "center",
    "valign": "center",
    "gap": 3.0,
-   "bg_halo": true,
    "head_end": true,
    "text_color": "#FFFFFF"
   },
@@ -2016,15 +2170,15 @@
    "id": "m-profile",
    "kind": "band",
    "x": 18.0,
-   "y": 250.0,
+   "y": 255.0,
    "w": 99.0,
    "h": 56.0,
    "group": "core",
    "title": "configs/verification/personal-two-meter.yaml",
    "fill": "#FFFFFF",
-   "stroke": "#B5E3CB",
+   "stroke": "#D6D3CA",
    "sw": 0.6,
-   "rx": 4,
+   "rx": 8,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -2036,89 +2190,95 @@
   {
    "id": "m-profile-head",
    "kind": "card",
-   "x": 23.0,
-   "y": 255.0,
-   "w": 89.0,
+   "x": 24.0,
+   "y": 261.0,
+   "w": 87.0,
    "h": 18,
    "group": "core",
    "sw": 0.6,
    "rx": 4,
    "icon": {
     "name": "file-text",
-    "size": 9.4,
-    "color": "#047857",
-    "badge": "#DCF2E6",
-    "badge_size": 14,
+    "size": 9.6,
+    "color": "#0E5E63",
+    "badge": "#EEF5F5",
+    "badge_size": 15,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": false,
+    "filled": false
    },
    "lines": [
     {
      "text": "Personal",
      "size": 7.4,
      "weight": 600,
-     "color": "#0F172A",
+     "color": "#16202A",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.88,
-     "italic": false
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "Profile",
      "size": 7.4,
      "weight": 600,
-     "color": "#0F172A",
+     "color": "#16202A",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.88,
-     "italic": false
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "left",
    "halign": "left",
    "valign": "center",
-   "gap": 4.5,
+   "gap": 5,
    "head_end": true,
    "text_color": "#FFFFFF"
   },
   {
    "id": "m-profile-desc",
    "kind": "label",
-   "x": 23.0,
-   "y": 277.5,
-   "w": 89.0,
-   "h": 23.07,
+   "x": 24.0,
+   "y": 284.0,
+   "w": 87.0,
+   "h": 23.43,
    "group": "core",
    "lines": [
     {
      "text": "A bayt passes when one",
      "size": 6.3,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "reading true to its marks",
      "size": 6.3,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "scans (D-0036)",
      "size": 6.3,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -2132,15 +2292,15 @@
    "id": "m-read",
    "kind": "band",
    "x": 129.0,
-   "y": 250.0,
+   "y": 255.0,
    "w": 99.0,
    "h": 56.0,
    "group": "core",
    "title": "D-0040, D-0043",
    "fill": "#FFFFFF",
-   "stroke": "#B5E3CB",
+   "stroke": "#D6D3CA",
    "sw": 0.6,
-   "rx": 4,
+   "rx": 8,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -2152,89 +2312,95 @@
   {
    "id": "m-read-head",
    "kind": "card",
-   "x": 134.0,
-   "y": 255.0,
-   "w": 89.0,
+   "x": 135.0,
+   "y": 261.0,
+   "w": 87.0,
    "h": 18,
    "group": "core",
    "sw": 0.6,
    "rx": 4,
    "icon": {
     "name": "scan-text",
-    "size": 9.4,
-    "color": "#047857",
-    "badge": "#DCF2E6",
-    "badge_size": 14,
+    "size": 9.6,
+    "color": "#0E5E63",
+    "badge": "#EEF5F5",
+    "badge_size": 15,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": false,
+    "filled": false
    },
    "lines": [
     {
      "text": "Word",
      "size": 7.4,
      "weight": 600,
-     "color": "#0F172A",
+     "color": "#16202A",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.88,
-     "italic": false
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "Readings",
      "size": 7.4,
      "weight": 600,
-     "color": "#0F172A",
+     "color": "#16202A",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.88,
-     "italic": false
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "left",
    "halign": "left",
    "valign": "center",
-   "gap": 4.5,
+   "gap": 5,
    "head_end": true,
    "text_color": "#FFFFFF"
   },
   {
    "id": "m-read-desc",
    "kind": "label",
-   "x": 134.0,
-   "y": 277.5,
-   "w": 89.0,
-   "h": 23.07,
+   "x": 135.0,
+   "y": 284.0,
+   "w": 87.0,
+   "h": 23.43,
    "group": "core",
    "lines": [
     {
      "text": "CAMeL Tools' analyses,",
      "size": 6.3,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "CATT's tashk\u012bl, function",
      "size": 6.3,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "words as verse reads them",
      "size": 6.3,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -2248,14 +2414,14 @@
    "id": "m-prosody",
    "kind": "band",
    "x": 240.0,
-   "y": 250.0,
+   "y": 255.0,
    "w": 99.0,
    "h": 56.0,
    "group": "core",
    "fill": "#FFFFFF",
-   "stroke": "#B5E3CB",
+   "stroke": "#D6D3CA",
    "sw": 0.6,
-   "rx": 4,
+   "rx": 8,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -2267,89 +2433,95 @@
   {
    "id": "m-prosody-head",
    "kind": "card",
-   "x": 245.0,
-   "y": 255.0,
-   "w": 89.0,
+   "x": 246.0,
+   "y": 261.0,
+   "w": 87.0,
    "h": 18,
    "group": "core",
    "sw": 0.6,
    "rx": 4,
    "icon": {
     "name": "scroll-text",
-    "size": 9.4,
-    "color": "#047857",
-    "badge": "#DCF2E6",
-    "badge_size": 14,
+    "size": 9.6,
+    "color": "#0E5E63",
+    "badge": "#EEF5F5",
+    "badge_size": 15,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": false,
+    "filled": false
    },
    "lines": [
     {
      "text": "Prosodic",
      "size": 7.4,
      "weight": 600,
-     "color": "#0F172A",
+     "color": "#16202A",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.88,
-     "italic": false
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "Writing",
      "size": 7.4,
      "weight": 600,
-     "color": "#0F172A",
+     "color": "#16202A",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.88,
-     "italic": false
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "left",
    "halign": "left",
    "valign": "center",
-   "gap": 4.5,
+   "gap": 5,
    "head_end": true,
    "text_color": "#FFFFFF"
   },
   {
    "id": "m-prosody-desc",
    "kind": "label",
-   "x": 245.0,
-   "y": 277.5,
-   "w": 89.0,
-   "h": 23.07,
+   "x": 246.0,
+   "y": 284.0,
+   "w": 87.0,
+   "h": 23.43,
    "group": "core",
    "lines": [
     {
      "text": "Each reading as it is",
      "size": 6.3,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "scanned: \u1e63ila, tanw\u012bn,",
      "size": 6.3,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "wa\u1e63l, the article's l\u0101m",
      "size": 6.3,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -2363,52 +2535,43 @@
    "id": "m-verdict-0",
    "kind": "card",
    "x": 351.0,
-   "y": 250.0,
+   "y": 255.0,
    "w": 99.0,
    "h": 26.0,
    "group": "core",
    "title": "Each half against the feet, \u02bfar\u016b\u1e0d and \u1e0darb of \u0627\u0644\u0637\u0648\u064a\u0644 and \u0627\u0644\u0643\u0627\u0645\u0644",
-   "fill": "#F2FAF5",
-   "stroke": "#8DD3B0",
+   "fill": "#EEF5F5",
    "sw": 0.6,
-   "rx": 4,
-   "icon": {
-    "name": "badge-check",
-    "size": 8.2,
-    "color": "#047857",
-    "badge": "#DCF2E6",
-    "badge_size": 12,
-    "badge_stroke": null,
-    "badge_round": false
-   },
+   "rx": 7,
    "lines": [
     {
-     "text": "Meter Scan",
-     "size": 7.0,
+     "text": "Meter scan \u00b7 \u02bfar\u016b\u1e0d",
+     "size": 6.7,
      "weight": 600,
-     "color": "#0F172A",
+     "color": "#0E5E63",
      "tracking": 0.0,
      "upper": false,
-     "lh": 8.4,
-     "italic": false
+     "lh": 8.04,
+     "italic": false,
+     "family": "sans"
     },
     {
-     "text": "\u02bfar\u016b\u1e0d of \u0627\u0644\u0637\u0648\u064a\u0644 and \u0627\u0644\u0643\u0627\u0645\u0644",
-     "size": 6.2,
+     "text": "\u0627\u0644\u0637\u0648\u064a\u0644  \u00b7  \u0627\u0644\u0643\u0627\u0645\u0644",
+     "size": 7.8,
      "weight": 400,
-     "color": "#475569",
+     "color": "#0E5E63",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.56,
-     "italic": false
+     "lh": 9.75,
+     "italic": false,
+     "family": "verse"
     }
    ],
-   "layout": "left",
-   "halign": "left",
+   "layout": "top",
+   "halign": "center",
    "valign": "center",
-   "pad": 3,
-   "padx": 5,
-   "gap": 4.5,
+   "pad": 2,
+   "padx": 6,
    "head_end": true,
    "text_color": "#FFFFFF"
   },
@@ -2418,7 +2581,7 @@
    "x": 0,
    "y": 0,
    "group": "core",
-   "stroke": "#0D9488",
+   "stroke": "#2E7D81",
    "sw": 0.85,
    "layout": "top",
    "halign": "center",
@@ -2428,11 +2591,11 @@
    "pts": [
     [
      339.5,
-     263.0
+     268.0
     ],
     [
      349.8,
-     263.0
+     268.0
     ]
    ],
    "head_end": true,
@@ -2442,52 +2605,43 @@
    "id": "m-verdict-1",
    "kind": "card",
    "x": 351.0,
-   "y": 280.0,
+   "y": 285.0,
    "w": 99.0,
    "h": 26.0,
    "group": "core",
    "title": "Each bayt's raw\u012b; the poem passes when every bayt rhymes on the requested letter",
-   "fill": "#F2FAF5",
-   "stroke": "#8DD3B0",
+   "fill": "#EEF5F5",
    "sw": 0.6,
-   "rx": 4,
-   "icon": {
-    "name": "badge-check",
-    "size": 8.2,
-    "color": "#047857",
-    "badge": "#DCF2E6",
-    "badge_size": 12,
-    "badge_stroke": null,
-    "badge_round": false
-   },
+   "rx": 7,
    "lines": [
     {
-     "text": "Raw\u012b Rules",
-     "size": 7.0,
+     "text": "Raw\u012b rules \u00b7 RW01\u2013RW10",
+     "size": 6.7,
      "weight": 600,
-     "color": "#0F172A",
+     "color": "#0E5E63",
      "tracking": 0.0,
      "upper": false,
-     "lh": 8.4,
-     "italic": false
+     "lh": 8.04,
+     "italic": false,
+     "family": "sans"
     },
     {
-     "text": "RW01\u2013RW10, 8 letters",
-     "size": 6.2,
+     "text": "\u0628 \u062f \u0631 \u0633 \u0639 \u0644 \u0645 \u0646",
+     "size": 7.8,
      "weight": 400,
-     "color": "#475569",
+     "color": "#0E5E63",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.56,
-     "italic": false
+     "lh": 9.75,
+     "italic": false,
+     "family": "verse"
     }
    ],
-   "layout": "left",
-   "halign": "left",
+   "layout": "top",
+   "halign": "center",
    "valign": "center",
-   "pad": 3,
-   "padx": 5,
-   "gap": 4.5,
+   "pad": 2,
+   "padx": 6,
    "head_end": true,
    "text_color": "#FFFFFF"
   },
@@ -2497,7 +2651,7 @@
    "x": 0,
    "y": 0,
    "group": "core",
-   "stroke": "#0D9488",
+   "stroke": "#2E7D81",
    "sw": 0.85,
    "layout": "top",
    "halign": "center",
@@ -2507,11 +2661,11 @@
    "pts": [
     [
      339.5,
-     293.0
+     298.0
     ],
     [
      349.8,
-     293.0
+     298.0
     ]
    ],
    "head_end": true,
@@ -2523,7 +2677,7 @@
    "x": 0,
    "y": 0,
    "group": "core",
-   "stroke": "#0D9488",
+   "stroke": "#2E7D81",
    "sw": 0.85,
    "layout": "top",
    "halign": "center",
@@ -2533,11 +2687,11 @@
    "pts": [
     [
      117.5,
-     278.0
+     283.0
     ],
     [
      127.8,
-     278.0
+     283.0
     ]
    ],
    "head_end": true,
@@ -2549,7 +2703,7 @@
    "x": 0,
    "y": 0,
    "group": "core",
-   "stroke": "#0D9488",
+   "stroke": "#2E7D81",
    "sw": 0.85,
    "layout": "top",
    "halign": "center",
@@ -2559,11 +2713,11 @@
    "pts": [
     [
      228.5,
-     278.0
+     283.0
     ],
     [
      238.8,
-     278.0
+     283.0
     ]
    ],
    "head_end": true,
@@ -2573,15 +2727,15 @@
    "id": "m-real",
    "kind": "band",
    "x": 18.0,
-   "y": 321.0,
+   "y": 327.0,
    "w": 99.0,
    "h": 56.0,
    "group": "core",
    "title": "docs/measurements/2026-12-23-wikisource-verifier.md",
    "fill": "#FFFFFF",
-   "stroke": "#C3D5EC",
+   "stroke": "#D6D3CA",
    "sw": 0.6,
-   "rx": 4,
+   "rx": 8,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -2593,89 +2747,95 @@
   {
    "id": "m-real-head",
    "kind": "card",
-   "x": 23.0,
-   "y": 326.0,
-   "w": 89.0,
+   "x": 24.0,
+   "y": 333.0,
+   "w": 87.0,
    "h": 18,
    "group": "core",
    "sw": 0.6,
    "rx": 4,
    "icon": {
     "name": "badge-check",
-    "size": 9.4,
-    "color": "#24518A",
-    "badge": "#E1EAF6",
-    "badge_size": 14,
+    "size": 9.6,
+    "color": "#0E5E63",
+    "badge": "#EEF5F5",
+    "badge_size": 15,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": false,
+    "filled": false
    },
    "lines": [
     {
      "text": "Real-Verse",
      "size": 7.4,
      "weight": 600,
-     "color": "#0F172A",
+     "color": "#16202A",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.88,
-     "italic": false
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "Tests",
      "size": 7.4,
      "weight": 600,
-     "color": "#0F172A",
+     "color": "#16202A",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.88,
-     "italic": false
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "left",
    "halign": "left",
    "valign": "center",
-   "gap": 4.5,
+   "gap": 5,
    "head_end": true,
    "text_color": "#FFFFFF"
   },
   {
    "id": "m-real-desc",
    "kind": "label",
-   "x": 23.0,
-   "y": 348.5,
-   "w": 89.0,
-   "h": 23.07,
+   "x": 24.0,
+   "y": 356.0,
+   "w": 87.0,
+   "h": 23.43,
    "group": "core",
    "lines": [
     {
      "text": "The checker on 451",
      "size": 6.3,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "Wikisource poems by 16",
      "size": 6.3,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "poets and 5 of Shawqi's",
      "size": 6.3,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -2689,15 +2849,15 @@
    "id": "m-trials",
    "kind": "band",
    "x": 129.0,
-   "y": 321.0,
+   "y": 327.0,
    "w": 99.0,
    "h": 56.0,
    "group": "core",
    "title": "tools/measurements/fanar_trials.py",
    "fill": "#FFFFFF",
-   "stroke": "#C3D5EC",
+   "stroke": "#D6D3CA",
    "sw": 0.6,
-   "rx": 4,
+   "rx": 8,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -2709,89 +2869,95 @@
   {
    "id": "m-trials-head",
    "kind": "card",
-   "x": 134.0,
-   "y": 326.0,
-   "w": 89.0,
+   "x": 135.0,
+   "y": 333.0,
+   "w": 87.0,
    "h": 18,
    "group": "core",
    "sw": 0.6,
    "rx": 4,
    "icon": {
     "name": "chart-column",
-    "size": 9.4,
-    "color": "#24518A",
-    "badge": "#E1EAF6",
-    "badge_size": 14,
+    "size": 9.6,
+    "color": "#0E5E63",
+    "badge": "#EEF5F5",
+    "badge_size": 15,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": false,
+    "filled": false
    },
    "lines": [
     {
      "text": "Studio",
      "size": 7.4,
      "weight": 600,
-     "color": "#0F172A",
+     "color": "#16202A",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.88,
-     "italic": false
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "Trials",
      "size": 7.4,
      "weight": 600,
-     "color": "#0F172A",
+     "color": "#16202A",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.88,
-     "italic": false
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "left",
    "halign": "left",
    "valign": "center",
-   "gap": 4.5,
+   "gap": 5,
    "head_end": true,
    "text_color": "#FFFFFF"
   },
   {
    "id": "m-trials-desc",
    "kind": "label",
-   "x": 134.0,
-   "y": 348.5,
-   "w": 89.0,
-   "h": 23.07,
+   "x": 135.0,
+   "y": 356.0,
+   "w": 87.0,
+   "h": 23.43,
    "group": "core",
    "lines": [
     {
      "text": "32 requests, 96 bayts,",
      "size": 6.3,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "fixed seeds, the studio's",
      "size": 6.3,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "own plan and chooser",
      "size": 6.3,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -2805,15 +2971,15 @@
    "id": "m-assess",
    "kind": "band",
    "x": 240.0,
-   "y": 321.0,
+   "y": 327.0,
    "w": 99.0,
    "h": 56.0,
    "group": "core",
    "title": "assess_fanar.py and copy_check.py",
    "fill": "#FFFFFF",
-   "stroke": "#C3D5EC",
+   "stroke": "#D6D3CA",
    "sw": 0.6,
-   "rx": 4,
+   "rx": 8,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -2825,89 +2991,95 @@
   {
    "id": "m-assess-head",
    "kind": "card",
-   "x": 245.0,
-   "y": 326.0,
-   "w": 89.0,
+   "x": 246.0,
+   "y": 333.0,
+   "w": 87.0,
    "h": 18,
    "group": "core",
    "sw": 0.6,
    "rx": 4,
    "icon": {
     "name": "git-compare-arrows",
-    "size": 9.4,
-    "color": "#24518A",
-    "badge": "#E1EAF6",
-    "badge_size": 14,
+    "size": 9.6,
+    "color": "#0E5E63",
+    "badge": "#EEF5F5",
+    "badge_size": 15,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": false,
+    "filled": false
    },
    "lines": [
     {
      "text": "Assessment",
      "size": 7.4,
      "weight": 600,
-     "color": "#0F172A",
+     "color": "#16202A",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.88,
-     "italic": false
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "& Copy Search",
      "size": 7.4,
      "weight": 600,
-     "color": "#0F172A",
+     "color": "#16202A",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.88,
-     "italic": false
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "left",
    "halign": "left",
    "valign": "center",
-   "gap": 4.5,
+   "gap": 5,
    "head_end": true,
    "text_color": "#FFFFFF"
   },
   {
    "id": "m-assess-desc",
    "kind": "label",
-   "x": 245.0,
-   "y": 348.5,
-   "w": 89.0,
-   "h": 23.07,
+   "x": 246.0,
+   "y": 356.0,
+   "w": 87.0,
+   "h": 23.43,
    "group": "core",
    "lines": [
     {
      "text": "Each bayt checked as the",
      "size": 6.3,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "studio checks it; halves",
      "size": 6.3,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "searched in 24,210 bayts",
      "size": 6.3,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -2921,15 +3093,15 @@
    "id": "m-review",
    "kind": "band",
    "x": 351.0,
-   "y": 321.0,
+   "y": 327.0,
    "w": 99.0,
    "h": 56.0,
    "group": "core",
    "title": "tools/handoffs/fanar_review_page.py and compare_friend_marks.py",
    "fill": "#FFFFFF",
-   "stroke": "#E8B56E",
+   "stroke": "#D6D3CA",
    "sw": 0.6,
-   "rx": 4,
+   "rx": 8,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -2941,89 +3113,95 @@
   {
    "id": "m-review-head",
    "kind": "card",
-   "x": 356.0,
-   "y": 326.0,
-   "w": 89.0,
+   "x": 357.0,
+   "y": 333.0,
+   "w": 87.0,
    "h": 18,
    "group": "core",
    "sw": 0.6,
    "rx": 4,
    "icon": {
     "name": "arrow-left-right",
-    "size": 9.4,
-    "color": "#975A0E",
-    "badge": "#FBEBD3",
-    "badge_size": 14,
+    "size": 9.6,
+    "color": "#D98E1F",
+    "badge": "#FFF6E6",
+    "badge_size": 15,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": false,
+    "filled": false
    },
    "lines": [
     {
      "text": "Review",
      "size": 7.4,
      "weight": 600,
-     "color": "#0F172A",
+     "color": "#16202A",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.88,
-     "italic": false
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "Pages",
      "size": 7.4,
      "weight": 600,
-     "color": "#0F172A",
+     "color": "#16202A",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.88,
-     "italic": false
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "left",
    "halign": "left",
    "valign": "center",
-   "gap": 4.5,
+   "gap": 5,
    "head_end": true,
    "text_color": "#FFFFFF"
   },
   {
    "id": "m-review-desc",
    "kind": "label",
-   "x": 356.0,
-   "y": 348.5,
-   "w": 89.0,
-   "h": 23.07,
+   "x": 357.0,
+   "y": 356.0,
+   "w": 87.0,
+   "h": 23.43,
    "group": "core",
    "lines": [
     {
      "text": "One page per round: meter,",
      "size": 6.3,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "raw\u012b and the checker's",
      "size": 6.3,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "reading; marks compared",
      "size": 6.3,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -3039,7 +3217,7 @@
    "x": 0,
    "y": 0,
    "group": "core",
-   "stroke": "#0D9488",
+   "stroke": "#2E7D81",
    "sw": 0.85,
    "layout": "top",
    "halign": "center",
@@ -3049,11 +3227,11 @@
    "pts": [
     [
      228.5,
-     349.0
+     355.0
     ],
     [
      238.8,
-     349.0
+     355.0
     ]
    ],
    "head_end": true,
@@ -3065,7 +3243,7 @@
    "x": 0,
    "y": 0,
    "group": "core",
-   "stroke": "#0D9488",
+   "stroke": "#2E7D81",
    "sw": 0.85,
    "layout": "top",
    "halign": "center",
@@ -3075,11 +3253,11 @@
    "pts": [
     [
      339.5,
-     349.0
+     355.0
     ],
     [
      349.8,
-     349.0
+     355.0
     ]
    ],
    "head_end": true,
@@ -3091,7 +3269,7 @@
    "x": 0,
    "y": 0,
    "group": "core",
-   "stroke": "#0D9488",
+   "stroke": "#2E7D81",
    "sw": 0.85,
    "layout": "top",
    "halign": "center",
@@ -3101,11 +3279,11 @@
    "pts": [
     [
      178.5,
-     235.6
+     239.6
     ],
     [
      178.5,
-     248.8
+     253.8
     ]
    ],
    "head_end": true,
@@ -3115,12 +3293,12 @@
    "id": "l-attempt-n",
    "kind": "badge",
    "x": 183.0,
-   "y": 237.365,
+   "y": 241.57000000000002,
    "w": 8.4,
    "h": 8.4,
    "group": "core",
    "title": "Flow 3",
-   "fill": "#0D9488",
+   "fill": "#2E7D81",
    "rx": 4.2,
    "layout": "top",
    "halign": "center",
@@ -3135,20 +3313,21 @@
    "id": "l-attempt",
    "kind": "label",
    "x": 193.8,
-   "y": 237.6,
-   "w": 40.8408203125,
-   "h": 7.93,
+   "y": 241.8,
+   "w": 38.944,
+   "h": 7.94,
    "group": "core",
    "lines": [
     {
      "text": "each attempt",
-     "size": 6.5,
+     "size": 6.4,
      "weight": 500,
-     "color": "#334155",
+     "color": "#3C4650",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.93,
-     "italic": false
+     "lh": 7.94,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -3164,7 +3343,7 @@
    "x": 0,
    "y": 0,
    "group": "core",
-   "stroke": "#0D9488",
+   "stroke": "#2E7D81",
    "sw": 0.85,
    "layout": "top",
    "halign": "center",
@@ -3174,11 +3353,11 @@
    "pts": [
     [
      400.5,
-     249.4
+     254.4
     ],
     [
      400.5,
-     236.2
+     240.2
     ]
    ],
    "head_end": true,
@@ -3187,13 +3366,13 @@
   {
    "id": "l-verdicts-n",
    "kind": "badge",
-   "x": 327.522021484375,
-   "y": 237.365,
+   "x": 330.128,
+   "y": 241.57000000000002,
    "w": 8.4,
    "h": 8.4,
    "group": "core",
    "title": "Flow 4",
-   "fill": "#0D9488",
+   "fill": "#2E7D81",
    "rx": 4.2,
    "layout": "top",
    "halign": "center",
@@ -3207,21 +3386,22 @@
   {
    "id": "l-verdicts",
    "kind": "label",
-   "x": 338.32202148437494,
-   "y": 237.6,
-   "w": 57.677978515625,
-   "h": 7.93,
+   "x": 340.92799999999994,
+   "y": 241.8,
+   "w": 55.072,
+   "h": 7.94,
    "group": "core",
    "lines": [
     {
      "text": "pass \u00b7 fail \u00b7 abstain",
-     "size": 6.5,
+     "size": 6.4,
      "weight": 500,
-     "color": "#334155",
+     "color": "#3C4650",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.93,
-     "italic": false
+     "lh": 7.94,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -3235,34 +3415,36 @@
    "id": "records",
    "kind": "card",
    "x": 18.0,
-   "y": 389.0,
+   "y": 393.0,
    "w": 432.0,
    "h": 14.0,
    "group": "core",
    "title": "Problems, decisions, history and hand-offs are checked Markdown files",
-   "fill": "#F3F7FC",
-   "stroke": "#C3D5EC",
+   "fill": "#FFFFFF",
+   "stroke": "#D6D3CA",
    "sw": 0.6,
-   "rx": 3.2,
+   "rx": 6,
    "icon": {
     "name": "package-check",
-    "size": 7,
-    "color": "#24518A",
-    "badge": "#E1EAF6",
+    "size": 6.8,
+    "color": "#0E5E63",
+    "badge": "#EEF5F5",
     "badge_size": 10,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": false,
+    "filled": false
    },
    "lines": [
     {
      "text": "Checks & records  \u00b7  tools/check.py runs the tests and every guard before each commit and in CI; every number is dated",
-     "size": 6.6,
+     "size": 6.5,
      "weight": 600,
-     "color": "#24518A",
+     "color": "#3C4650",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.92,
-     "italic": false
+     "lh": 7.8,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "left",
@@ -3275,42 +3457,24 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "sec-study-key",
-   "kind": "band",
-   "x": 541.0,
-   "y": 127.745,
-   "w": 3.2,
-   "h": 3.2,
-   "group": "study",
-   "fill": "#475569",
-   "sw": 0.6,
-   "rx": 0.8,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
    "id": "sec-study",
    "kind": "label",
-   "x": 546.8000000000001,
-   "y": 125.5,
-   "w": 101.2424765625,
-   "h": 7.69,
+   "x": 541.0,
+   "y": 128.5,
+   "w": 74.228,
+   "h": 8.4,
    "group": "study",
    "lines": [
     {
      "text": "Kept for a formal study",
-     "size": 6.3,
-     "weight": 700,
-     "color": "#475569",
-     "tracking": 0.085,
-     "upper": true,
-     "lh": 7.69,
-     "italic": false
+     "size": 7.0,
+     "weight": 600,
+     "color": "#3C4650",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 8.4,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -3321,22 +3485,51 @@
    "text_color": "#FFFFFF"
   },
   {
+   "id": "study-status",
+   "kind": "card",
+   "x": 653.282,
+   "y": 127.2,
+   "w": 36.718,
+   "h": 10.0,
+   "group": "study",
+   "title": "Built and tested; the studio does not use it (D-0034)",
+   "fill": "#EEF0F2",
+   "sw": 0.6,
+   "rx": 5.0,
+   "lines": [
+    {
+     "text": "not in use",
+     "size": 6.0,
+     "weight": 500,
+     "color": "#4A5560",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.2,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "padx": 5,
+   "gap": 2.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
    "id": "study",
    "kind": "band",
    "x": 541.0,
-   "y": 138.0,
+   "y": 141.0,
    "w": 149.0,
-   "h": 168.0,
+   "h": 170.0,
    "group": "study",
    "title": "Built, tested and not used by the studio (D-0034)",
-   "fill": "#F8FAFC",
-   "stroke": "#CBD5E1",
+   "fill": "#FFFFFF",
+   "stroke": "#E3E1DA",
    "sw": 0.7,
-   "rx": 4.5,
-   "dash": [
-    2.6,
-    1.8
-   ],
+   "rx": 9,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -3348,42 +3541,45 @@
   {
    "id": "study-head",
    "kind": "card",
-   "x": 547.0,
-   "y": 144.0,
-   "w": 137.0,
+   "x": 548.0,
+   "y": 148.0,
+   "w": 135.0,
    "h": 18,
    "group": "study",
    "sw": 0.6,
    "rx": 4,
    "icon": {
     "name": "graduation-cap",
-    "size": 10.5,
-    "color": "#475569",
-    "badge": "#F1F5F9",
+    "size": 10.4,
+    "color": "#4A5560",
+    "badge": "#EEF0F2",
     "badge_size": 16,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": false,
+    "filled": false
    },
    "lines": [
     {
      "text": "Built, not used by the studio",
      "size": 7.4,
      "weight": 600,
-     "color": "#0F172A",
+     "color": "#16202A",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.88,
-     "italic": false
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "the formal study's reference (D-0034)",
      "size": 6.3,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "left",
@@ -3396,12 +3592,12 @@
   {
    "id": "study-rule",
    "kind": "band",
-   "x": 547.0,
-   "y": 166.0,
-   "w": 137.0,
-   "h": 0.5,
+   "x": 548.0,
+   "y": 171.0,
+   "w": 135.0,
+   "h": 0.6,
    "group": "study",
-   "fill": "#CBD5E1",
+   "fill": "#EEECE6",
    "sw": 0.6,
    "layout": "top",
    "halign": "center",
@@ -3414,13 +3610,13 @@
   {
    "id": "study-b0",
    "kind": "dot",
-   "x": 549.1500000000001,
-   "y": 175.04999999999998,
-   "w": 2.1,
-   "h": 2.1,
+   "x": 549.9,
+   "y": 180.1,
+   "w": 2.2,
+   "h": 2.2,
    "group": "study",
-   "fill": "#64748B",
-   "rx": 1.05,
+   "fill": "#D6D3CA",
+   "rx": 1.1,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -3432,31 +3628,33 @@
   {
    "id": "study-0",
    "kind": "label",
-   "x": 554.5,
-   "y": 172.0,
-   "w": 109.2447265625,
-   "h": 15.599999999999998,
+   "x": 555.5,
+   "y": 177.0,
+   "w": 102.4116,
+   "h": 15.73,
    "group": "study",
    "lines": [
     {
      "text": "arabic-poetry CLI",
      "size": 6.7,
      "weight": 600,
-     "color": "#334155",
+     "color": "#3C4650",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.04,
-     "italic": false
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "data, verify, select, generate, train, \u2026",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.56,
-     "italic": false
+     "lh": 7.69,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -3469,13 +3667,13 @@
   {
    "id": "study-b1",
    "kind": "dot",
-   "x": 549.1500000000001,
-   "y": 199.54999999999998,
-   "w": 2.1,
-   "h": 2.1,
+   "x": 549.9,
+   "y": 204.1,
+   "w": 2.2,
+   "h": 2.2,
    "group": "study",
-   "fill": "#64748B",
-   "rx": 1.05,
+   "fill": "#D6D3CA",
+   "rx": 1.1,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -3487,31 +3685,33 @@
   {
    "id": "study-1",
    "kind": "label",
-   "x": 554.5,
-   "y": 196.5,
-   "w": 116.65869140625,
-   "h": 15.599999999999998,
+   "x": 555.5,
+   "y": 201.0,
+   "w": 108.314,
+   "h": 15.73,
    "group": "study",
    "lines": [
     {
      "text": "Strict verifier profile",
      "size": 6.7,
      "weight": 600,
-     "color": "#334155",
+     "color": "#3C4650",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.04,
-     "italic": false
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "passes only when every reading agrees",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.56,
-     "italic": false
+     "lh": 7.69,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -3524,13 +3724,13 @@
   {
    "id": "study-b2",
    "kind": "dot",
-   "x": 549.1500000000001,
-   "y": 224.04999999999998,
-   "w": 2.1,
-   "h": 2.1,
+   "x": 549.9,
+   "y": 228.1,
+   "w": 2.2,
+   "h": 2.2,
    "group": "study",
-   "fill": "#64748B",
-   "rx": 1.05,
+   "fill": "#D6D3CA",
+   "rx": 1.1,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -3542,31 +3742,33 @@
   {
    "id": "study-2",
    "kind": "label",
-   "x": 554.5,
-   "y": 221.0,
-   "w": 93.8052734375,
-   "h": 15.599999999999998,
+   "x": 555.5,
+   "y": 225.0,
+   "w": 89.3048,
+   "h": 15.73,
    "group": "study",
    "lines": [
     {
      "text": "Qwen3 Base with LoRA",
      "size": 6.7,
      "weight": 600,
-     "color": "#334155",
+     "color": "#3C4650",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.04,
-     "italic": false
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "the study's generators (D-0013)",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.56,
-     "italic": false
+     "lh": 7.69,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -3579,13 +3781,13 @@
   {
    "id": "study-b3",
    "kind": "dot",
-   "x": 549.1500000000001,
-   "y": 248.54999999999998,
-   "w": 2.1,
-   "h": 2.1,
+   "x": 549.9,
+   "y": 252.1,
+   "w": 2.2,
+   "h": 2.2,
    "group": "study",
-   "fill": "#64748B",
-   "rx": 1.05,
+   "fill": "#D6D3CA",
+   "rx": 1.1,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -3597,31 +3799,33 @@
   {
    "id": "study-3",
    "kind": "label",
-   "x": 554.5,
-   "y": 245.5,
-   "w": 106.8591796875,
-   "h": 15.599999999999998,
+   "x": 555.5,
+   "y": 249.0,
+   "w": 101.31420000000001,
+   "h": 15.73,
    "group": "study",
    "lines": [
     {
      "text": "Sealed pools & artifact store",
      "size": 6.7,
      "weight": 600,
-     "color": "#334155",
+     "color": "#3C4650",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.04,
-     "italic": false
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "inputs by digest, manifested outputs",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.56,
-     "italic": false
+     "lh": 7.69,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -3634,13 +3838,13 @@
   {
    "id": "study-b4",
    "kind": "dot",
-   "x": 549.1500000000001,
-   "y": 273.05,
-   "w": 2.1,
-   "h": 2.1,
+   "x": 549.9,
+   "y": 276.09999999999997,
+   "w": 2.2,
+   "h": 2.2,
    "group": "study",
-   "fill": "#64748B",
-   "rx": 1.05,
+   "fill": "#D6D3CA",
+   "rx": 1.1,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -3652,31 +3856,33 @@
   {
    "id": "study-4",
    "kind": "label",
-   "x": 554.5,
-   "y": 270.0,
-   "w": 103.31416015625,
-   "h": 15.599999999999998,
+   "x": 555.5,
+   "y": 273.0,
+   "w": 96.4162,
+   "h": 15.73,
    "group": "study",
    "lines": [
     {
      "text": "Kaggle T4\u00d72 notebooks",
      "size": 6.7,
      "weight": 600,
-     "color": "#334155",
+     "color": "#3C4650",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.04,
-     "italic": false
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "device test and vocalization survey",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.56,
-     "italic": false
+     "lh": 7.69,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -3690,20 +3896,21 @@
    "id": "study-note",
    "kind": "label",
    "x": 550.0,
-   "y": 292.5,
+   "y": 297.5,
    "w": 131.0,
-   "h": 7.32,
+   "h": 7.44,
    "group": "study",
    "lines": [
     {
      "text": "Its design: docs/design; its figure: Git history.",
      "size": 6.0,
      "weight": 400,
-     "color": "#64748B",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.32,
-     "italic": false
+     "lh": 7.44,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -3714,42 +3921,24 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "sec-people-key",
-   "kind": "band",
-   "x": 541.0,
-   "y": 314.245,
-   "w": 3.2,
-   "h": 3.2,
-   "group": "people",
-   "fill": "#975A0E",
-   "sw": 0.6,
-   "rx": 0.8,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
    "id": "sec-people",
    "kind": "label",
-   "x": 546.8000000000001,
-   "y": 312.0,
-   "w": 75.01072851562499,
-   "h": 7.69,
+   "x": 541.0,
+   "y": 317.0,
+   "w": 58.141999999999996,
+   "h": 8.4,
    "group": "people",
    "lines": [
     {
      "text": "People in the loop",
-     "size": 6.3,
-     "weight": 700,
-     "color": "#975A0E",
-     "tracking": 0.085,
-     "upper": true,
-     "lh": 7.69,
-     "italic": false
+     "size": 7.0,
+     "weight": 600,
+     "color": "#3C4650",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 8.4,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -3763,15 +3952,15 @@
    "id": "people",
    "kind": "band",
    "x": 541.0,
-   "y": 321.0,
+   "y": 327.0,
    "w": 149.0,
-   "h": 82.0,
+   "h": 80.0,
    "group": "people",
    "title": "No formal panels in the personal project (D-0034)",
-   "fill": "#FFF8EE",
-   "stroke": "#E8B56E",
+   "fill": "#FFFFFF",
+   "stroke": "#E3E1DA",
    "sw": 0.7,
-   "rx": 4.5,
+   "rx": 9,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -3783,52 +3972,56 @@
   {
    "id": "person-0",
    "kind": "card",
-   "x": 547.0,
-   "y": 327.0,
-   "w": 137.0,
-   "h": 26,
+   "x": 548.0,
+   "y": 334.0,
+   "w": 135.0,
+   "h": 25,
    "group": "people",
    "sw": 0.6,
    "rx": 4,
    "icon": {
     "name": "user-round",
-    "size": 9.8,
-    "color": "#975A0E",
-    "badge": "#FBEBD3",
-    "badge_size": 15,
+    "size": 10,
+    "color": "#0E5E63",
+    "badge": "#EEF5F5",
+    "badge_size": 16,
     "badge_stroke": null,
-    "badge_round": true
+    "badge_round": true,
+    "filled": false
    },
    "lines": [
     {
      "text": "Yahia",
      "size": 7.0,
      "weight": 600,
-     "color": "#0F172A",
+     "color": "#16202A",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.4,
-     "italic": false
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "uses the studio, keeps the real",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.56,
-     "italic": false
+     "lh": 7.69,
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "verse, relays pages and marks",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.56,
-     "italic": false
+     "lh": 7.69,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "left",
@@ -3841,12 +4034,12 @@
   {
    "id": "people-rule",
    "kind": "band",
-   "x": 547.0,
-   "y": 355.5,
-   "w": 137.0,
-   "h": 0.5,
+   "x": 548.0,
+   "y": 361.5,
+   "w": 135.0,
+   "h": 0.6,
    "group": "people",
-   "fill": "#F2D4A4",
+   "fill": "#EEECE6",
    "sw": 0.6,
    "layout": "top",
    "halign": "center",
@@ -3859,52 +4052,56 @@
   {
    "id": "person-1",
    "kind": "card",
-   "x": 547.0,
-   "y": 358.0,
-   "w": 137.0,
-   "h": 26,
+   "x": 548.0,
+   "y": 364.0,
+   "w": 135.0,
+   "h": 25,
    "group": "people",
    "sw": 0.6,
    "rx": 4,
    "icon": {
     "name": "user-round",
-    "size": 9.8,
-    "color": "#975A0E",
-    "badge": "#FBEBD3",
-    "badge_size": 15,
+    "size": 10,
+    "color": "#0E5E63",
+    "badge": "#EEF5F5",
+    "badge_size": 16,
     "badge_stroke": null,
-    "badge_round": true
+    "badge_round": true,
+    "filled": false
    },
    "lines": [
     {
      "text": "A friend who knows \u02bfar\u016b\u1e0d",
      "size": 7.0,
      "weight": 600,
-     "color": "#0F172A",
+     "color": "#16202A",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.4,
-     "italic": false
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "marks each bayt's meter and raw\u012b,",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.56,
-     "italic": false
+     "lh": 7.69,
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "an informal check",
      "size": 6.2,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.56,
-     "italic": false
+     "lh": 7.69,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "left",
@@ -3918,20 +4115,21 @@
    "id": "people-note",
    "kind": "label",
    "x": 550.0,
-   "y": 389.5,
+   "y": 394.0,
    "w": 131.0,
-   "h": 7.32,
+   "h": 7.44,
    "group": "people",
    "lines": [
     {
      "text": "Personal project: no formal panels (D-0034).",
      "size": 6.0,
      "weight": 400,
-     "color": "#64748B",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.32,
-     "italic": false
+     "lh": 7.44,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -3945,45 +4143,48 @@
    "id": "pages",
    "kind": "card",
    "x": 471.0,
-   "y": 329.0,
+   "y": 336.0,
    "w": 58.0,
-   "h": 40.0,
+   "h": 38.0,
    "group": "people",
    "title": "A page made for the friend goes out; his marks come back as JSON",
-   "fill": "#FBEBD3",
-   "stroke": "#C27417",
-   "sw": 0.8,
-   "rx": 20,
+   "fill": "#FFF6E6",
+   "stroke": "#D98E1F",
+   "sw": 0.7,
+   "rx": 19,
    "lines": [
     {
      "text": "Review",
-     "size": 7.2,
+     "size": 7.0,
      "weight": 600,
-     "color": "#975A0E",
+     "color": "#16202A",
      "tracking": 0.0,
      "upper": false,
-     "lh": 8.64,
-     "italic": false
+     "lh": 8.4,
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "pages",
-     "size": 6.3,
-     "weight": 500,
-     "color": "#975A0E",
+     "size": 7.0,
+     "weight": 600,
+     "color": "#16202A",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 8.4,
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "HTML \u00b7 JSON",
-     "size": 6.0,
+     "size": 5.9,
      "weight": 400,
-     "color": "#64748B",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.32,
-     "italic": false
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "top",
@@ -3999,7 +4200,7 @@
    "x": 0,
    "y": 0,
    "group": "people",
-   "stroke": "#C27417",
+   "stroke": "#D98E1F",
    "sw": 0.9,
    "dash": [
     2.4,
@@ -4013,11 +4214,11 @@
    "pts": [
     [
      450.5,
-     343.0
+     349.0
     ],
     [
      469.8,
-     343.0
+     349.0
     ]
    ],
    "head_end": true,
@@ -4029,7 +4230,7 @@
    "x": 0,
    "y": 0,
    "group": "people",
-   "stroke": "#C27417",
+   "stroke": "#D98E1F",
    "sw": 0.9,
    "dash": [
     2.4,
@@ -4043,11 +4244,11 @@
    "pts": [
     [
      529.5,
-     343.0
+     349.0
     ],
     [
      539.8,
-     343.0
+     349.0
     ]
    ],
    "head_end": true,
@@ -4059,7 +4260,7 @@
    "x": 0,
    "y": 0,
    "group": "people",
-   "stroke": "#C27417",
+   "stroke": "#D98E1F",
    "sw": 0.9,
    "dash": [
     2.4,
@@ -4073,11 +4274,11 @@
    "pts": [
     [
      540.5,
-     355.0
+     361.0
     ],
     [
      530.2,
-     355.0
+     361.0
     ]
    ],
    "head_end": true,
@@ -4089,7 +4290,7 @@
    "x": 0,
    "y": 0,
    "group": "people",
-   "stroke": "#C27417",
+   "stroke": "#D98E1F",
    "sw": 0.9,
    "dash": [
     2.4,
@@ -4103,11 +4304,11 @@
    "pts": [
     [
      470.5,
-     355.0
+     361.0
     ],
     [
      451.2,
-     355.0
+     361.0
     ]
    ],
    "head_end": true,
@@ -4116,13 +4317,13 @@
   {
    "id": "l-pages-n",
    "kind": "badge",
-   "x": 477.5503173828125,
-   "y": 318.14500000000004,
+   "x": 478.45625,
+   "y": 325.205,
    "w": 8.4,
    "h": 8.4,
    "group": "people",
    "title": "Flow 6",
-   "fill": "#C27417",
+   "fill": "#D98E1F",
    "rx": 4.2,
    "layout": "top",
    "halign": "center",
@@ -4136,21 +4337,22 @@
   {
    "id": "l-pages",
    "kind": "label",
-   "x": 488.3503173828125,
-   "y": 318.5,
-   "w": 34.099365234375,
-   "h": 7.69,
+   "x": 489.25624999999997,
+   "y": 325.5,
+   "w": 32.2875,
+   "h": 7.81,
    "group": "people",
    "lines": [
     {
      "text": "each round",
      "size": 6.3,
      "weight": 500,
-     "color": "#334155",
+     "color": "#3C4650",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -4163,13 +4365,13 @@
   {
    "id": "l-marks-n",
    "kind": "badge",
-   "x": 480.1127685546875,
-   "y": 371.045,
+   "x": 480.677,
+   "y": 376.10499999999996,
    "w": 8.4,
    "h": 8.4,
    "group": "people",
    "title": "Flow 7",
-   "fill": "#C27417",
+   "fill": "#D98E1F",
    "rx": 4.2,
    "layout": "top",
    "halign": "center",
@@ -4183,21 +4385,22 @@
   {
    "id": "l-marks",
    "kind": "label",
-   "x": 490.91276855468743,
-   "y": 371.4,
-   "w": 28.974462890625,
-   "h": 7.69,
+   "x": 491.477,
+   "y": 376.4,
+   "w": 27.846,
+   "h": 7.81,
    "group": "people",
    "lines": [
     {
      "text": "his marks",
      "size": 6.3,
      "weight": 500,
-     "color": "#334155",
+     "color": "#3C4650",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -4214,7 +4417,7 @@
    "y": 0,
    "group": "store",
    "title": "Real verse is read where it lives, on Yahia's computer",
-   "stroke": "#3A6AA8",
+   "stroke": "#5B6670",
    "sw": 0.9,
    "layout": "top",
    "halign": "center",
@@ -4224,11 +4427,11 @@
    "pts": [
     [
      67.5,
-     426.4
+     430.4
     ],
     [
      67.5,
-     412.2
+     416.2
     ]
    ],
    "head_end": true,
@@ -4238,12 +4441,12 @@
    "id": "l-real-n",
    "kind": "badge",
    "x": 72.5,
-   "y": 412.765,
+   "y": 417.17,
    "w": 8.4,
    "h": 8.4,
    "group": "store",
    "title": "Flow 8",
-   "fill": "#3A6AA8",
+   "fill": "#5B6670",
    "rx": 4.2,
    "layout": "top",
    "halign": "center",
@@ -4258,20 +4461,21 @@
    "id": "l-real",
    "kind": "label",
    "x": 83.30000000000001,
-   "y": 413.0,
-   "w": 91.352294921875,
-   "h": 7.93,
+   "y": 417.4,
+   "w": 85.70240000000001,
+   "h": 7.94,
    "group": "store",
    "lines": [
     {
      "text": "real verse, read where it lives",
-     "size": 6.5,
+     "size": 6.4,
      "weight": 500,
-     "color": "#334155",
+     "color": "#3C4650",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.93,
-     "italic": false
+     "lh": 7.94,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -4285,15 +4489,14 @@
    "id": "store",
    "kind": "band",
    "x": 10.0,
-   "y": 427.0,
+   "y": 431.0,
    "w": 281.0,
-   "h": 74.0,
+   "h": 84.0,
    "group": "store",
    "title": "Classical poems, public domain, kept out of Git; only counts are committed",
-   "fill": "#F3F7FC",
-   "stroke": "#9DBBE0",
-   "sw": 0.7,
-   "rx": 4.5,
+   "fill": "#F2F1EC",
+   "sw": 0.6,
+   "rx": 9,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -4305,79 +4508,84 @@
   {
    "id": "store-head",
    "kind": "card",
-   "x": 16.0,
-   "y": 438.0,
+   "x": 18.0,
+   "y": 443.0,
    "w": 84,
-   "h": 15,
+   "h": 16,
    "group": "store",
    "sw": 0.6,
    "rx": 4,
    "icon": {
     "name": "database",
     "size": 10,
-    "color": "#24518A",
-    "badge": "#E1EAF6",
-    "badge_size": 15,
+    "color": "#0E5E63",
+    "badge": "#FFFFFF",
+    "badge_size": 16,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": false,
+    "filled": false
    },
    "lines": [
     {
      "text": "Real verse",
      "size": 7.4,
      "weight": 600,
-     "color": "#0F172A",
+     "color": "#16202A",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.88,
-     "italic": false
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "left",
    "halign": "left",
    "valign": "center",
-   "gap": 4.5,
+   "gap": 5,
    "head_end": true,
    "text_color": "#FFFFFF"
   },
   {
    "id": "store-desc",
    "kind": "label",
-   "x": 16.0,
-   "y": 459.0,
-   "w": 64.928759765625,
-   "h": 23.07,
+   "x": 18.0,
+   "y": 466.0,
+   "w": 61.859700000000004,
+   "h": 23.43,
    "group": "store",
    "lines": [
     {
      "text": "on Yahia's computer,",
      "size": 6.3,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "out of Git: only",
      "size": 6.3,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     },
     {
      "text": "counts are committed",
      "size": 6.3,
      "weight": 400,
-     "color": "#475569",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -4390,14 +4598,14 @@
   {
    "id": "rec-key-0",
    "kind": "band",
-   "x": 107.0,
-   "y": 441.35,
-   "w": 3.0,
-   "h": 3.0,
+   "x": 109.0,
+   "y": 447.3,
+   "w": 3.2,
+   "h": 3.2,
    "group": "store",
-   "fill": "#9DBBE0",
+   "fill": "#0E5E63",
    "sw": 0.6,
-   "rx": 0.6,
+   "rx": 1.0,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -4409,21 +4617,22 @@
   {
    "id": "rec-0",
    "kind": "label",
-   "x": 112.4,
-   "y": 439.0,
-   "w": 83.6,
-   "h": 7.69,
+   "x": 115.0,
+   "y": 445.0,
+   "w": 81.0,
+   "h": 7.81,
    "group": "store",
    "lines": [
     {
      "text": "Wikisource, 23 Dec",
      "size": 6.3,
      "weight": 400,
-     "color": "#334155",
+     "color": "#3C4650",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -4436,14 +4645,14 @@
   {
    "id": "rec-key-1",
    "kind": "band",
-   "x": 202.0,
-   "y": 441.35,
-   "w": 3.0,
-   "h": 3.0,
+   "x": 201.0,
+   "y": 447.3,
+   "w": 3.2,
+   "h": 3.2,
    "group": "store",
-   "fill": "#9DBBE0",
+   "fill": "#0E5E63",
    "sw": 0.6,
-   "rx": 0.6,
+   "rx": 1.0,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -4455,21 +4664,22 @@
   {
    "id": "rec-1",
    "kind": "label",
-   "x": 207.4,
-   "y": 439.0,
-   "w": 77.6,
-   "h": 7.69,
+   "x": 207.0,
+   "y": 445.0,
+   "w": 76.0,
+   "h": 7.81,
    "group": "store",
    "lines": [
     {
      "text": "prime bank: first bayts",
      "size": 6.3,
      "weight": 400,
-     "color": "#334155",
+     "color": "#3C4650",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -4482,14 +4692,14 @@
   {
    "id": "rec-key-2",
    "kind": "band",
-   "x": 107.0,
-   "y": 454.35,
-   "w": 3.0,
-   "h": 3.0,
+   "x": 109.0,
+   "y": 462.8,
+   "w": 3.2,
+   "h": 3.2,
    "group": "store",
-   "fill": "#9DBBE0",
+   "fill": "#0E5E63",
    "sw": 0.6,
-   "rx": 0.6,
+   "rx": 1.0,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -4501,21 +4711,22 @@
   {
    "id": "rec-2",
    "kind": "label",
-   "x": 112.4,
-   "y": 452.0,
-   "w": 83.6,
-   "h": 7.69,
+   "x": 115.0,
+   "y": 460.5,
+   "w": 81.0,
+   "h": 7.81,
    "group": "store",
    "lines": [
     {
      "text": "1,005 poems, 24,210 bayts",
      "size": 6.3,
      "weight": 400,
-     "color": "#334155",
+     "color": "#3C4650",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -4528,14 +4739,14 @@
   {
    "id": "rec-key-3",
    "kind": "band",
-   "x": 202.0,
-   "y": 454.35,
-   "w": 3.0,
-   "h": 3.0,
+   "x": 201.0,
+   "y": 462.8,
+   "w": 3.2,
+   "h": 3.2,
    "group": "store",
-   "fill": "#9DBBE0",
+   "fill": "#0E5E63",
    "sw": 0.6,
-   "rx": 0.6,
+   "rx": 1.0,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -4547,21 +4758,22 @@
   {
    "id": "rec-3",
    "kind": "label",
-   "x": 207.4,
-   "y": 452.0,
-   "w": 77.6,
-   "h": 7.69,
+   "x": 207.0,
+   "y": 460.5,
+   "w": 76.0,
+   "h": 7.81,
    "group": "store",
    "lines": [
     {
      "text": "copy guard: every half",
      "size": 6.3,
      "weight": 400,
-     "color": "#334155",
+     "color": "#3C4650",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -4574,14 +4786,14 @@
   {
    "id": "rec-key-4",
    "kind": "band",
-   "x": 107.0,
-   "y": 467.35,
-   "w": 3.0,
-   "h": 3.0,
+   "x": 109.0,
+   "y": 478.3,
+   "w": 3.2,
+   "h": 3.2,
    "group": "store",
-   "fill": "#9DBBE0",
+   "fill": "#0E5E63",
    "sw": 0.6,
-   "rx": 0.6,
+   "rx": 1.0,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -4593,21 +4805,22 @@
   {
    "id": "rec-4",
    "kind": "label",
-   "x": 112.4,
-   "y": 465.0,
-   "w": 83.6,
-   "h": 7.69,
+   "x": 115.0,
+   "y": 476.0,
+   "w": 81.0,
+   "h": 7.81,
    "group": "store",
    "lines": [
     {
      "text": "classical, public domain",
      "size": 6.3,
      "weight": 400,
-     "color": "#334155",
+     "color": "#3C4650",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -4620,14 +4833,14 @@
   {
    "id": "rec-key-5",
    "kind": "band",
-   "x": 202.0,
-   "y": 467.35,
-   "w": 3.0,
-   "h": 3.0,
+   "x": 201.0,
+   "y": 478.3,
+   "w": 3.2,
+   "h": 3.2,
    "group": "store",
-   "fill": "#9DBBE0",
+   "fill": "#0E5E63",
    "sw": 0.6,
-   "rx": 0.6,
+   "rx": 1.0,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -4639,21 +4852,22 @@
   {
    "id": "rec-5",
    "kind": "label",
-   "x": 207.4,
-   "y": 465.0,
-   "w": 77.6,
-   "h": 7.69,
+   "x": 207.0,
+   "y": 476.0,
+   "w": 76.0,
+   "h": 7.81,
    "group": "store",
    "lines": [
     {
      "text": "meter test: 451 poems",
      "size": 6.3,
      "weight": 400,
-     "color": "#334155",
+     "color": "#3C4650",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -4666,14 +4880,14 @@
   {
    "id": "rec-key-6",
    "kind": "band",
-   "x": 107.0,
-   "y": 480.35,
-   "w": 3.0,
-   "h": 3.0,
+   "x": 109.0,
+   "y": 493.8,
+   "w": 3.2,
+   "h": 3.2,
    "group": "store",
-   "fill": "#9DBBE0",
+   "fill": "#0E5E63",
    "sw": 0.6,
-   "rx": 0.6,
+   "rx": 1.0,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -4685,21 +4899,22 @@
   {
    "id": "rec-6",
    "kind": "label",
-   "x": 112.4,
-   "y": 478.0,
-   "w": 83.6,
-   "h": 7.69,
+   "x": 115.0,
+   "y": 491.5,
+   "w": 81.0,
+   "h": 7.81,
    "group": "store",
    "lines": [
     {
      "text": "Shawqi: 5 poems",
      "size": 6.3,
      "weight": 400,
-     "color": "#334155",
+     "color": "#3C4650",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -4712,14 +4927,14 @@
   {
    "id": "rec-key-7",
    "kind": "band",
-   "x": 202.0,
-   "y": 480.35,
-   "w": 3.0,
-   "h": 3.0,
+   "x": 201.0,
+   "y": 493.8,
+   "w": 3.2,
+   "h": 3.2,
    "group": "store",
-   "fill": "#9DBBE0",
+   "fill": "#0E5E63",
    "sw": 0.6,
-   "rx": 0.6,
+   "rx": 1.0,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -4731,21 +4946,22 @@
   {
    "id": "rec-7",
    "kind": "label",
-   "x": 207.4,
-   "y": 478.0,
-   "w": 77.6,
-   "h": 7.69,
+   "x": 207.0,
+   "y": 491.5,
+   "w": 76.0,
+   "h": 7.81,
    "group": "store",
    "lines": [
     {
      "text": "raw\u012b test: 688 poems",
      "size": 6.3,
      "weight": 400,
-     "color": "#334155",
+     "color": "#3C4650",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -4758,12 +4974,12 @@
   {
    "id": "rec-divider",
    "kind": "band",
-   "x": 100.5,
-   "y": 434.0,
-   "w": 0.5,
-   "h": 60.0,
+   "x": 101.5,
+   "y": 440.0,
+   "w": 0.6,
+   "h": 66.0,
    "group": "store",
-   "fill": "#C3D5EC",
+   "fill": "#D6D3CA",
    "sw": 0.6,
    "layout": "top",
    "halign": "center",
@@ -4774,22 +4990,50 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "bayt-inset",
+   "id": "bayt-card",
    "kind": "band",
    "x": 303.0,
-   "y": 421.0,
+   "y": 425.0,
    "w": 226.0,
-   "h": 80.0,
+   "h": 90.0,
    "group": "one-bayt",
    "title": "How the chooser kept one bayt in the committed run of 24 December 2026",
-   "fill": "#F3FAF8",
-   "stroke": "#86CFC4",
-   "sw": 0.6,
-   "rx": 4.5,
+   "fill": "#FFFFFF",
+   "stroke": "#E3E1DA",
+   "sw": 0.7,
+   "rx": 10,
    "layout": "top",
    "halign": "center",
    "valign": "center",
    "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "bayt-meta",
+   "kind": "label",
+   "x": 312.0,
+   "y": 431.5,
+   "w": 177.37800000000001,
+   "h": 7.44,
+   "group": "one-bayt",
+   "lines": [
+    {
+     "text": "Request 07 \u00b7 draw 2 \u00b7 \u0627\u0644\u0643\u0627\u0645\u0644 \u00b7 raw\u012b \u0639 \u00b7 four bayts \u00b7 the run of 24 Dec",
+     "size": 6.0,
+     "weight": 400,
+     "color": "#5B6670",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.44,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "none",
+   "halign": "left",
+   "valign": "center",
    "gap": 3.0,
    "head_end": true,
    "text_color": "#FFFFFF"
@@ -4797,21 +5041,22 @@
   {
    "id": "bayt-title",
    "kind": "label",
-   "x": 310.0,
-   "y": 426.5,
-   "w": 96.0704375,
-   "h": 7.2,
+   "x": 312.0,
+   "y": 439.0,
+   "w": 88.072,
+   "h": 9.6,
    "group": "one-bayt",
    "lines": [
     {
      "text": "One bayt, four attempts",
-     "size": 5.9,
-     "weight": 700,
-     "color": "#0F766E",
-     "tracking": 0.085,
-     "upper": true,
-     "lh": 7.2,
-     "italic": false
+     "size": 8.0,
+     "weight": 600,
+     "color": "#16202A",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 9.6,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -4822,325 +5067,834 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "bayt-request",
-   "kind": "label",
-   "x": 310.0,
-   "y": 435.0,
-   "w": 165.540421875,
-   "h": 7.32,
+   "id": "bayt-rule",
+   "kind": "band",
+   "x": 312.0,
+   "y": 451.5,
+   "w": 208.0,
+   "h": 0.6,
    "group": "one-bayt",
-   "lines": [
-    {
-     "text": "Request 07, draw 2: \u0627\u0644\u0643\u0627\u0645\u0644 \u00b7 raw\u012b \u0639 \u00b7 four bayts; its first bayt",
-     "size": 6.0,
-     "weight": 400,
-     "color": "#475569",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.32,
-     "italic": false
-    }
-   ],
-   "layout": "none",
-   "halign": "left",
+   "fill": "#EEECE6",
+   "sw": 0.6,
+   "layout": "top",
+   "halign": "center",
    "valign": "center",
+   "pad": 4.0,
    "gap": 3.0,
    "head_end": true,
    "text_color": "#FFFFFF"
   },
   {
    "id": "try-0",
-   "kind": "card",
-   "x": 310.0,
-   "y": 445.5,
-   "w": 49.0,
-   "h": 19,
+   "kind": "label",
+   "x": 312.0,
+   "y": 455.9,
+   "w": 28.4952,
+   "h": 7.69,
    "group": "one-bayt",
-   "fill": "#FFF8EE",
-   "stroke": "#E8B56E",
-   "sw": 0.6,
-   "rx": 3,
    "lines": [
     {
-     "text": "attempt 1",
-     "size": 6.4,
-     "weight": 600,
-     "color": "#0F172A",
+     "text": "Attempt 1",
+     "size": 6.2,
+     "weight": 500,
+     "color": "#3C4650",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.68,
-     "italic": false
-    },
+     "lh": 7.69,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "none",
+   "halign": "left",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "try-0-sadr",
+   "kind": "band",
+   "x": 347.0,
+   "y": 458.6,
+   "w": 21,
+   "h": 2.4,
+   "group": "one-bayt",
+   "fill": "#E4E1D9",
+   "sw": 0.6,
+   "rx": 1.2,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "try-0-star",
+   "kind": "icon",
+   "x": 370.4,
+   "y": 457.3,
+   "w": 5.0,
+   "h": 5.0,
+   "group": "one-bayt",
+   "icon": {
+    "name": "star-8",
+    "size": 5.0,
+    "color": "#D98E1F",
+    "badge": null,
+    "badge_size": null,
+    "badge_stroke": null,
+    "badge_round": false,
+    "filled": true
+   },
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "try-0-ajuz",
+   "kind": "band",
+   "x": 377.8,
+   "y": 458.6,
+   "w": 21,
+   "h": 2.4,
+   "group": "one-bayt",
+   "fill": "#E4E1D9",
+   "sw": 0.6,
+   "rx": 1.2,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "try-0-v0",
+   "kind": "card",
+   "x": 404.0,
+   "y": 455.5,
+   "w": 29.9542,
+   "h": 8.6,
+   "group": "one-bayt",
+   "fill": "#0E5E63",
+   "sw": 0.6,
+   "rx": 4.3,
+   "icon": {
+    "name": "check",
+    "size": 4.6,
+    "color": "#FFFFFF",
+    "badge": null,
+    "badge_size": null,
+    "badge_stroke": null,
+    "badge_round": false,
+    "filled": false
+   },
+   "lines": [
     {
-     "text": "passes, a copy",
+     "text": "meter",
      "size": 5.9,
      "weight": 500,
-     "color": "#975A0E",
+     "color": "#FFFFFF",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.2,
-     "italic": false
+     "lh": 7.08,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "left",
+   "halign": "center",
+   "valign": "center",
+   "padx": 3.6,
+   "gap": 2.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "try-0-v1",
+   "kind": "card",
+   "x": 436.4542,
+   "y": 455.5,
+   "w": 25.5056,
+   "h": 8.6,
+   "group": "one-bayt",
+   "fill": "#0E5E63",
+   "sw": 0.6,
+   "rx": 4.3,
+   "icon": {
+    "name": "check",
+    "size": 4.6,
+    "color": "#FFFFFF",
+    "badge": null,
+    "badge_size": null,
+    "badge_stroke": null,
+    "badge_round": false,
+    "filled": false
+   },
+   "lines": [
+    {
+     "text": "raw\u012b",
+     "size": 5.9,
+     "weight": 500,
+     "color": "#FFFFFF",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.08,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "left",
+   "halign": "center",
+   "valign": "center",
+   "padx": 3.6,
+   "gap": 2.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "try-0-x",
+   "kind": "card",
+   "x": 464.45980000000003,
+   "y": 455.5,
+   "w": 34.8179,
+   "h": 8.6,
+   "group": "one-bayt",
+   "fill": "#EEF0F2",
+   "sw": 0.6,
+   "rx": 4.3,
+   "lines": [
+    {
+     "text": "copy \u00b7 last",
+     "size": 5.9,
+     "weight": 500,
+     "color": "#4A5560",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.08,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "top",
    "halign": "center",
    "valign": "center",
-   "pad": 1,
+   "padx": 3.6,
+   "gap": 2.0,
    "head_end": true,
    "text_color": "#FFFFFF"
   },
   {
    "id": "try-1",
-   "kind": "card",
-   "x": 364.0,
-   "y": 445.5,
-   "w": 49.0,
-   "h": 19,
+   "kind": "label",
+   "x": 312.0,
+   "y": 466.4,
+   "w": 28.4952,
+   "h": 7.69,
    "group": "one-bayt",
-   "fill": "#FFF5F3",
-   "stroke": "#EDA59B",
-   "sw": 0.6,
-   "rx": 3,
    "lines": [
     {
-     "text": "attempt 2",
-     "size": 6.4,
-     "weight": 600,
-     "color": "#0F172A",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.68,
-     "italic": false
-    },
-    {
-     "text": "fails meter",
-     "size": 5.9,
+     "text": "Attempt 2",
+     "size": 6.2,
      "weight": 500,
-     "color": "#A8281E",
+     "color": "#3C4650",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.2,
-     "italic": false
+     "lh": 7.69,
+     "italic": false,
+     "family": "sans"
     }
    ],
+   "layout": "none",
+   "halign": "left",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "try-1-sadr",
+   "kind": "band",
+   "x": 347.0,
+   "y": 469.1,
+   "w": 21,
+   "h": 2.4,
+   "group": "one-bayt",
+   "fill": "#E4E1D9",
+   "sw": 0.6,
+   "rx": 1.2,
    "layout": "top",
    "halign": "center",
    "valign": "center",
-   "pad": 1,
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "try-1-star",
+   "kind": "icon",
+   "x": 370.4,
+   "y": 467.8,
+   "w": 5.0,
+   "h": 5.0,
+   "group": "one-bayt",
+   "icon": {
+    "name": "star-8",
+    "size": 5.0,
+    "color": "#D98E1F",
+    "badge": null,
+    "badge_size": null,
+    "badge_stroke": null,
+    "badge_round": false,
+    "filled": true
+   },
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "try-1-ajuz",
+   "kind": "band",
+   "x": 377.8,
+   "y": 469.1,
+   "w": 21,
+   "h": 2.4,
+   "group": "one-bayt",
+   "fill": "#E4E1D9",
+   "sw": 0.6,
+   "rx": 1.2,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "try-1-v0",
+   "kind": "card",
+   "x": 404.0,
+   "y": 466.0,
+   "w": 29.9542,
+   "h": 8.6,
+   "group": "one-bayt",
+   "fill": "#FBEDE4",
+   "sw": 0.6,
+   "rx": 4.3,
+   "icon": {
+    "name": "x",
+    "size": 4.6,
+    "color": "#9A3D0D",
+    "badge": null,
+    "badge_size": null,
+    "badge_stroke": null,
+    "badge_round": false,
+    "filled": false
+   },
+   "lines": [
+    {
+     "text": "meter",
+     "size": 5.9,
+     "weight": 500,
+     "color": "#9A3D0D",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.08,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "left",
+   "halign": "center",
+   "valign": "center",
+   "padx": 3.6,
+   "gap": 2.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "try-1-v1",
+   "kind": "card",
+   "x": 436.4542,
+   "y": 466.0,
+   "w": 25.5056,
+   "h": 8.6,
+   "group": "one-bayt",
+   "fill": "#0E5E63",
+   "sw": 0.6,
+   "rx": 4.3,
+   "icon": {
+    "name": "check",
+    "size": 4.6,
+    "color": "#FFFFFF",
+    "badge": null,
+    "badge_size": null,
+    "badge_stroke": null,
+    "badge_round": false,
+    "filled": false
+   },
+   "lines": [
+    {
+     "text": "raw\u012b",
+     "size": 5.9,
+     "weight": 500,
+     "color": "#FFFFFF",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.08,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "left",
+   "halign": "center",
+   "valign": "center",
+   "padx": 3.6,
+   "gap": 2.0,
    "head_end": true,
    "text_color": "#FFFFFF"
   },
   {
    "id": "try-2",
-   "kind": "card",
-   "x": 418.0,
-   "y": 445.5,
-   "w": 49.0,
-   "h": 19,
+   "kind": "label",
+   "x": 312.0,
+   "y": 476.9,
+   "w": 28.4952,
+   "h": 7.69,
    "group": "one-bayt",
-   "fill": "#FFF5F3",
-   "stroke": "#EDA59B",
-   "sw": 0.6,
-   "rx": 3,
    "lines": [
     {
-     "text": "attempt 3",
-     "size": 6.4,
-     "weight": 600,
-     "color": "#0F172A",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.68,
-     "italic": false
-    },
-    {
-     "text": "fails meter",
-     "size": 5.9,
+     "text": "Attempt 3",
+     "size": 6.2,
      "weight": 500,
-     "color": "#A8281E",
+     "color": "#3C4650",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.2,
-     "italic": false
+     "lh": 7.69,
+     "italic": false,
+     "family": "sans"
     }
    ],
+   "layout": "none",
+   "halign": "left",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "try-2-sadr",
+   "kind": "band",
+   "x": 347.0,
+   "y": 479.6,
+   "w": 21,
+   "h": 2.4,
+   "group": "one-bayt",
+   "fill": "#E4E1D9",
+   "sw": 0.6,
+   "rx": 1.2,
    "layout": "top",
    "halign": "center",
    "valign": "center",
-   "pad": 1,
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "try-2-star",
+   "kind": "icon",
+   "x": 370.4,
+   "y": 478.3,
+   "w": 5.0,
+   "h": 5.0,
+   "group": "one-bayt",
+   "icon": {
+    "name": "star-8",
+    "size": 5.0,
+    "color": "#D98E1F",
+    "badge": null,
+    "badge_size": null,
+    "badge_stroke": null,
+    "badge_round": false,
+    "filled": true
+   },
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "try-2-ajuz",
+   "kind": "band",
+   "x": 377.8,
+   "y": 479.6,
+   "w": 21,
+   "h": 2.4,
+   "group": "one-bayt",
+   "fill": "#E4E1D9",
+   "sw": 0.6,
+   "rx": 1.2,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "try-2-v0",
+   "kind": "card",
+   "x": 404.0,
+   "y": 476.5,
+   "w": 29.9542,
+   "h": 8.6,
+   "group": "one-bayt",
+   "fill": "#FBEDE4",
+   "sw": 0.6,
+   "rx": 4.3,
+   "icon": {
+    "name": "x",
+    "size": 4.6,
+    "color": "#9A3D0D",
+    "badge": null,
+    "badge_size": null,
+    "badge_stroke": null,
+    "badge_round": false,
+    "filled": false
+   },
+   "lines": [
+    {
+     "text": "meter",
+     "size": 5.9,
+     "weight": 500,
+     "color": "#9A3D0D",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.08,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "left",
+   "halign": "center",
+   "valign": "center",
+   "padx": 3.6,
+   "gap": 2.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "try-2-v1",
+   "kind": "card",
+   "x": 436.4542,
+   "y": 476.5,
+   "w": 25.5056,
+   "h": 8.6,
+   "group": "one-bayt",
+   "fill": "#0E5E63",
+   "sw": 0.6,
+   "rx": 4.3,
+   "icon": {
+    "name": "check",
+    "size": 4.6,
+    "color": "#FFFFFF",
+    "badge": null,
+    "badge_size": null,
+    "badge_stroke": null,
+    "badge_round": false,
+    "filled": false
+   },
+   "lines": [
+    {
+     "text": "raw\u012b",
+     "size": 5.9,
+     "weight": 500,
+     "color": "#FFFFFF",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.08,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "left",
+   "halign": "center",
+   "valign": "center",
+   "padx": 3.6,
+   "gap": 2.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "kept-row",
+   "kind": "band",
+   "x": 308.0,
+   "y": 485.5,
+   "w": 216.0,
+   "h": 10.5,
+   "group": "one-bayt",
+   "title": "The kept attempt, highlighted as the studio highlights a chosen bayt",
+   "fill": "#FFF6E6",
+   "sw": 0.6,
+   "rx": 5,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
    "head_end": true,
    "text_color": "#FFFFFF"
   },
   {
    "id": "try-3",
-   "kind": "card",
-   "x": 472.0,
-   "y": 445.5,
-   "w": 49.0,
-   "h": 19,
+   "kind": "label",
+   "x": 312.0,
+   "y": 487.4,
+   "w": 28.4952,
+   "h": 7.69,
    "group": "one-bayt",
-   "fill": "#F2FAF5",
-   "stroke": "#8DD3B0",
-   "sw": 0.6,
-   "rx": 3,
    "lines": [
     {
-     "text": "attempt 4",
-     "size": 6.4,
-     "weight": 600,
-     "color": "#0F172A",
+     "text": "Attempt 4",
+     "size": 6.2,
+     "weight": 500,
+     "color": "#3C4650",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.68,
-     "italic": false
-    },
+     "lh": 7.69,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "none",
+   "halign": "left",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "try-3-sadr",
+   "kind": "band",
+   "x": 347.0,
+   "y": 490.1,
+   "w": 21,
+   "h": 2.4,
+   "group": "one-bayt",
+   "fill": "#E4E1D9",
+   "sw": 0.6,
+   "rx": 1.2,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "try-3-star",
+   "kind": "icon",
+   "x": 370.4,
+   "y": 488.8,
+   "w": 5.0,
+   "h": 5.0,
+   "group": "one-bayt",
+   "icon": {
+    "name": "star-8",
+    "size": 5.0,
+    "color": "#D98E1F",
+    "badge": null,
+    "badge_size": null,
+    "badge_stroke": null,
+    "badge_round": false,
+    "filled": true
+   },
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "try-3-ajuz",
+   "kind": "band",
+   "x": 377.8,
+   "y": 490.1,
+   "w": 21,
+   "h": 2.4,
+   "group": "one-bayt",
+   "fill": "#E4E1D9",
+   "sw": 0.6,
+   "rx": 1.2,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "try-3-v0",
+   "kind": "card",
+   "x": 404.0,
+   "y": 487.0,
+   "w": 29.9542,
+   "h": 8.6,
+   "group": "one-bayt",
+   "fill": "#0E5E63",
+   "sw": 0.6,
+   "rx": 4.3,
+   "icon": {
+    "name": "check",
+    "size": 4.6,
+    "color": "#FFFFFF",
+    "badge": null,
+    "badge_size": null,
+    "badge_stroke": null,
+    "badge_round": false,
+    "filled": false
+   },
+   "lines": [
     {
-     "text": "passes both",
+     "text": "meter",
      "size": 5.9,
      "weight": 500,
-     "color": "#047857",
+     "color": "#FFFFFF",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.2,
-     "italic": false
+     "lh": 7.08,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "left",
+   "halign": "center",
+   "valign": "center",
+   "padx": 3.6,
+   "gap": 2.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "try-3-v1",
+   "kind": "card",
+   "x": 436.4542,
+   "y": 487.0,
+   "w": 25.5056,
+   "h": 8.6,
+   "group": "one-bayt",
+   "fill": "#0E5E63",
+   "sw": 0.6,
+   "rx": 4.3,
+   "icon": {
+    "name": "check",
+    "size": 4.6,
+    "color": "#FFFFFF",
+    "badge": null,
+    "badge_size": null,
+    "badge_stroke": null,
+    "badge_round": false,
+    "filled": false
+   },
+   "lines": [
+    {
+     "text": "raw\u012b",
+     "size": 5.9,
+     "weight": 500,
+     "color": "#FFFFFF",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.08,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "left",
+   "halign": "center",
+   "valign": "center",
+   "padx": 3.6,
+   "gap": 2.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "try-3-x",
+   "kind": "card",
+   "x": 464.45980000000003,
+   "y": 487.0,
+   "w": 37.130700000000004,
+   "h": 8.6,
+   "group": "one-bayt",
+   "fill": "#EEF5F5",
+   "sw": 0.6,
+   "rx": 4.3,
+   "lines": [
+    {
+     "text": "new rhyme",
+     "size": 5.9,
+     "weight": 500,
+     "color": "#0E5E63",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.08,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "top",
    "halign": "center",
    "valign": "center",
-   "pad": 1,
+   "padx": 3.6,
+   "gap": 2.0,
    "head_end": true,
    "text_color": "#FFFFFF"
   },
   {
-   "id": "pick-k",
-   "kind": "badge",
-   "x": 515.9,
-   "y": 443.4,
-   "w": 7.2,
-   "h": 7.2,
-   "group": "one-bayt",
-   "title": "Flow K",
-   "fill": "#059669",
-   "rx": 3.6,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "num": "K",
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "pick-c",
-   "kind": "badge",
-   "x": 353.9,
-   "y": 443.4,
-   "w": 7.2,
-   "h": 7.2,
-   "group": "one-bayt",
-   "title": "Flow C",
-   "fill": "#C27417",
-   "rx": 3.6,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "num": "C",
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "line-k-n",
-   "kind": "badge",
-   "x": 310.0,
-   "y": 469.2,
-   "w": 7.2,
-   "h": 7.2,
-   "group": "one-bayt",
-   "title": "Flow K",
-   "fill": "#059669",
-   "rx": 3.6,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "num": "K",
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "line-k",
+   "id": "kept-word",
    "kind": "label",
-   "x": 320.0,
-   "y": 469.0,
-   "w": 202.0,
-   "h": 7.44,
+   "x": 506.2032,
+   "y": 487.4,
+   "w": 12.796800000000001,
+   "h": 7.69,
    "group": "one-bayt",
    "lines": [
     {
-     "text": "Kept: passes in the poem's family on a new rhyme word; tries stop",
-     "size": 6.1,
-     "weight": 500,
-     "color": "#047857",
+     "text": "kept",
+     "size": 6.2,
+     "weight": 600,
+     "color": "#9C6410",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.44,
-     "italic": false
+     "lh": 7.69,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
-   "halign": "left",
-   "valign": "center",
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "line-c-n",
-   "kind": "badge",
-   "x": 310.0,
-   "y": 478.59999999999997,
-   "w": 7.2,
-   "h": 7.2,
-   "group": "one-bayt",
-   "title": "Flow C",
-   "fill": "#C27417",
-   "rx": 3.6,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "num": "C",
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "line-c",
-   "kind": "label",
-   "x": 320.0,
-   "y": 478.4,
-   "w": 202.0,
-   "h": 7.44,
-   "group": "one-bayt",
-   "lines": [
-    {
-     "text": "Its \u02bfajuz repeats real verse, so it ranks last (P-0060)",
-     "size": 6.1,
-     "weight": 500,
-     "color": "#975A0E",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.44,
-     "italic": false
-    }
-   ],
-   "layout": "none",
-   "halign": "left",
+   "halign": "right",
    "valign": "center",
    "gap": 3.0,
    "head_end": true,
@@ -5149,21 +5903,33 @@
   {
    "id": "bayt-foot",
    "kind": "label",
-   "x": 310.0,
-   "y": 488.79999999999995,
-   "w": 212.0,
-   "h": 7.2,
+   "x": 312.0,
+   "y": 499.0,
+   "w": 208.0,
+   "h": 14.64,
    "group": "one-bayt",
    "lines": [
     {
-     "text": "The checker's verdicts as the chooser saw them, in the run of 24 Dec.",
+     "text": "Kept: attempt 4 passes both in the poem's family, on a new rhyme.",
      "size": 5.9,
      "weight": 400,
-     "color": "#64748B",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.2,
-     "italic": false
+     "lh": 7.32,
+     "italic": false,
+     "family": "sans"
+    },
+    {
+     "text": "Attempt 1 passes too, but its \u02bfajuz repeats real verse (P-0060).",
+     "size": 5.9,
+     "weight": 400,
+     "color": "#5B6670",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.32,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -5177,17 +5943,46 @@
    "id": "legend",
    "kind": "band",
    "x": 541.0,
-   "y": 421.0,
+   "y": 425.0,
    "w": 149.0,
-   "h": 80.0,
+   "h": 90.0,
    "group": "legend",
-   "stroke": "#CBD5E1",
-   "sw": 0.5,
-   "rx": 4,
+   "fill": "#FFFFFF",
+   "stroke": "#E3E1DA",
+   "sw": 0.7,
+   "rx": 9,
    "layout": "top",
    "halign": "center",
    "valign": "center",
    "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "legend-title",
+   "kind": "label",
+   "x": 550.0,
+   "y": 432.0,
+   "w": 23.478,
+   "h": 8.4,
+   "group": "legend",
+   "lines": [
+    {
+     "text": "Legend",
+     "size": 7.0,
+     "weight": 600,
+     "color": "#3C4650",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 8.4,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "none",
+   "halign": "left",
+   "valign": "center",
    "gap": 3.0,
    "head_end": true,
    "text_color": "#FFFFFF"
@@ -5198,8 +5993,8 @@
    "x": 0,
    "y": 0,
    "group": "legend",
-   "stroke": "#1E3A5F",
-   "sw": 0.85,
+   "stroke": "#16202A",
+   "sw": 0.95,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -5207,12 +6002,12 @@
    "gap": 3.0,
    "pts": [
     [
-     548.0,
-     437.09999999999997
+     550.0,
+     450.9
     ],
     [
-     564.0,
-     437.09999999999997
+     566.0,
+     450.9
     ]
    ],
    "head_end": true,
@@ -5221,21 +6016,22 @@
   {
    "id": "lg-t0",
    "kind": "label",
-   "x": 568.0,
-   "y": 433.2,
-   "w": 59.8505859375,
-   "h": 7.56,
+   "x": 571.0,
+   "y": 447.0,
+   "w": 56.513000000000005,
+   "h": 7.69,
    "group": "legend",
    "lines": [
     {
      "text": "Request and answer",
      "size": 6.2,
      "weight": 400,
-     "color": "#334155",
+     "color": "#3C4650",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.56,
-     "italic": false
+     "lh": 7.69,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -5251,7 +6047,7 @@
    "x": 0,
    "y": 0,
    "group": "legend",
-   "stroke": "#6E55C8",
+   "stroke": "#2E7D81",
    "sw": 0.85,
    "layout": "top",
    "halign": "center",
@@ -5260,12 +6056,12 @@
    "gap": 3.0,
    "pts": [
     [
-     548.0,
-     446.7
+     550.0,
+     461.9
     ],
     [
-     564.0,
-     446.7
+     566.0,
+     461.9
     ]
    ],
    "head_end": true,
@@ -5274,21 +6070,22 @@
   {
    "id": "lg-t1",
    "kind": "label",
-   "x": 568.0,
-   "y": 442.8,
-   "w": 36.59755859375,
-   "h": 7.56,
+   "x": 571.0,
+   "y": 458.0,
+   "w": 68.0946,
+   "h": 7.69,
    "group": "legend",
    "lines": [
     {
-     "text": "Pinned input",
+     "text": "Data flow in the package",
      "size": 6.2,
      "weight": 400,
-     "color": "#334155",
+     "color": "#3C4650",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.56,
-     "italic": false
+     "lh": 7.69,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -5304,7 +6101,7 @@
    "x": 0,
    "y": 0,
    "group": "legend",
-   "stroke": "#0D9488",
+   "stroke": "#5B6670",
    "sw": 0.85,
    "layout": "top",
    "halign": "center",
@@ -5313,12 +6110,12 @@
    "gap": 3.0,
    "pts": [
     [
-     548.0,
-     456.29999999999995
+     550.0,
+     472.9
     ],
     [
-     564.0,
-     456.29999999999995
+     566.0,
+     472.9
     ]
    ],
    "head_end": true,
@@ -5327,21 +6124,22 @@
   {
    "id": "lg-t2",
    "kind": "label",
-   "x": 568.0,
-   "y": 452.4,
-   "w": 72.62294921875001,
-   "h": 7.56,
+   "x": 571.0,
+   "y": 469.0,
+   "w": 87.3394,
+   "h": 7.69,
    "group": "legend",
    "lines": [
     {
-     "text": "Data flow in the package",
+     "text": "Input from outside the package",
      "size": 6.2,
      "weight": 400,
-     "color": "#334155",
+     "color": "#3C4650",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.56,
-     "italic": false
+     "lh": 7.69,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -5357,8 +6155,8 @@
    "x": 0,
    "y": 0,
    "group": "legend",
-   "stroke": "#C27417",
-   "sw": 0.85,
+   "stroke": "#D98E1F",
+   "sw": 0.9,
    "dash": [
     2.4,
     1.7
@@ -5370,12 +6168,12 @@
    "gap": 3.0,
    "pts": [
     [
-     548.0,
-     465.9
+     550.0,
+     483.9
     ],
     [
-     564.0,
-     465.9
+     566.0,
+     483.9
     ]
    ],
    "head_end": true,
@@ -5384,74 +6182,22 @@
   {
    "id": "lg-t3",
    "kind": "label",
-   "x": 568.0,
-   "y": 462.0,
-   "w": 50.48095703125,
-   "h": 7.56,
+   "x": 571.0,
+   "y": 480.0,
+   "w": 47.244,
+   "h": 7.69,
    "group": "legend",
    "lines": [
     {
      "text": "Pages and marks",
      "size": 6.2,
      "weight": 400,
-     "color": "#334155",
+     "color": "#3C4650",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.56,
-     "italic": false
-    }
-   ],
-   "layout": "none",
-   "halign": "left",
-   "valign": "center",
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "lg-4",
-   "kind": "arrow",
-   "x": 0,
-   "y": 0,
-   "group": "legend",
-   "stroke": "#3A6AA8",
-   "sw": 0.85,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "pts": [
-    [
-     548.0,
-     475.49999999999994
-    ],
-    [
-     564.0,
-     475.49999999999994
-    ]
-   ],
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "lg-t4",
-   "kind": "label",
-   "x": 568.0,
-   "y": 471.59999999999997,
-   "w": 71.9962890625,
-   "h": 7.56,
-   "group": "legend",
-   "lines": [
-    {
-     "text": "Real verse, read in place",
-     "size": 6.2,
-     "weight": 400,
-     "color": "#334155",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.56,
-     "italic": false
+     "lh": 7.69,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -5464,14 +6210,14 @@
   {
    "id": "lg-badge",
    "kind": "badge",
-   "x": 552.3,
-   "y": 481.4,
-   "w": 7.4,
-   "h": 7.4,
+   "x": 554.2,
+   "y": 491.09999999999997,
+   "w": 7.6,
+   "h": 7.6,
    "group": "legend",
    "title": "Flow 1",
-   "fill": "#475569",
-   "rx": 3.7,
+   "fill": "#3C4650",
+   "rx": 3.8,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -5482,23 +6228,24 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "lg-t5",
+   "id": "lg-t4",
    "kind": "label",
-   "x": 568.0,
-   "y": 481.2,
-   "w": 60.77392578125,
-   "h": 7.56,
+   "x": 571.0,
+   "y": 491.0,
+   "w": 57.0214,
+   "h": 7.69,
    "group": "legend",
    "lines": [
     {
      "text": "Numbered key flows",
      "size": 6.2,
      "weight": 400,
-     "color": "#334155",
+     "color": "#3C4650",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.56,
-     "italic": false
+     "lh": 7.69,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
@@ -5512,20 +6259,21 @@
    "id": "footnote",
    "kind": "label",
    "x": 10,
-   "y": 507.5,
-   "w": 502.3125,
-   "h": 7.32,
+   "y": 521.5,
+   "w": 469.45799999999997,
+   "h": 7.44,
    "group": "footnote",
    "lines": [
     {
      "text": "As of 24 December 2026. A pass is strong evidence and a fail weak, and on the chooser's bayts the checker still passes some readings no reader would choose (P-0066, open).",
      "size": 6.0,
      "weight": 400,
-     "color": "#64748B",
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.32,
-     "italic": false
+     "lh": 7.44,
+     "italic": false,
+     "family": "sans"
     }
    ],
    "layout": "none",
