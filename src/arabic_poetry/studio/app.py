@@ -41,12 +41,13 @@ from importlib import resources
 from ..generation import copies
 from ..generation import claude as C
 from ..generation.claude import WriterError
-from ..verification import identify as I
 from ..verification import meter as M
-from ..verification import pasted
 from ..verification import readings as R
 from ..verification import scansion
 from ..verification import verifier as V
+from ..verification import weighing
+from ..verification.scansion import marks
+from ..verification.weighing import STRAINED
 
 METERS = {"taweel": "الطويل", "kamil": "الكامل"}      # Fanar's; Claude's are generation.claude.offered() (D-0055)
 RAWI = ["ب", "د", "ر", "س", "ع", "ل", "م", "ن"]       # the rawī letters of the study's scope (rawi.PILOT_INVENTORY)
@@ -55,8 +56,6 @@ CLAUDE_BAYTS = (2, 6)                                # the trials asked for 2 an
 SUBJECT, SEEN, IMAGE = (2, 120), 60, 200             # a subject's length, and the images a request may name
 TRIES, DEFAULT_TRIES = (1, 8), 4                     # attempts per bayt (D-0041)
 OUTCOME_SCORE = {"pass": 2, "uncertain": 1, "fail": 0}
-STRAINED = 36.0                                      # nats: a reading more surprising than this is seldom the poem's (P-0066)
-WEIGHED = 20                                         # bayts of pasted verse weighed at once
 MAX_BODY = {"/api/poem": 4096, "/api/poems": 32768, "/api/weigh": 32768}
 FIRST_HOLD, HOLD, JOBS_KEPT = 1.0, 20.0, 8           # seconds a page's request may stay silent, and the answers kept (P-0079)
 STATIC = {"/": ("index.html", "text/html; charset=utf-8"), "/studio.css": ("studio.css", "text/css; charset=utf-8"),
@@ -73,19 +72,6 @@ def ending(half: str) -> str:
     """A half's last word without marks, tatweel or a final alif of prolongation: the rhyme word, for īṭāʾ."""
     words = R.strip_marks(half).replace("\u0640", "").split()
     return words[-1].rstrip("ا") if words else ""
-
-
-def marks(pattern: str) -> str:
-    """A foot's ʿarūḍ pattern (1 a moving letter, 0 a still one) as syllables: – long, ∪ short."""
-    out, i = [], 0
-    while i < len(pattern):
-        if pattern[i] == "1" and pattern[i + 1:i + 2] == "0":
-            out.append("–")
-            i += 2
-        else:
-            out.append("∪")
-            i += 1
-    return " ".join(out)
 
 
 class Studio:
@@ -142,7 +128,7 @@ class Studio:
         offered = {"claude": C.offered() if self.claude is not None else {}, "fanar": METERS if self.fanar else {}}
         out = {"meters": [{"id": k, "name": v, "line": C.line(k), "writers": [w for w in offered if k in offered[w]]}
                           for k, v in {**offered["claude"], **offered["fanar"]}.items()], "rawi": RAWI, "writers": [],
-               "weighs": {"bayts": WEIGHED, "marks_only": isinstance(self.reader, R.MarksOnly)} if self.any else None}
+               "weighs": {"bayts": weighing.BAYTS, "marks_only": isinstance(self.reader, R.MarksOnly)} if self.any else None}
         if self.claude is not None:
             out["writers"].append("claude")
             out["claude"] = {"bayts": list(CLAUDE_BAYTS), "subject": list(SUBJECT), "seen": SEEN,
@@ -300,58 +286,17 @@ class Studio:
             self._busy.release()
 
     def weigh(self, req: dict) -> dict:
-        """The meter of verse a person pasted, and every bayt of it cut into its feet (D-0054). A bayt that does not fit the
-        meter of the rest, or fits none, says which of its words keep it from it."""
+        """Verse a person pasted, weighed in every classical meter (D-0054, verification/weighing.py)."""
         if self.any is None:
             raise Unavailable("this studio was started without the other meters")
         text = req.get("text") if isinstance(req, dict) else None
         if not isinstance(text, str):
             raise Invalid("text is the verse to weigh")
-        lines = pasted.bayts(text)
-        if not lines or len(lines) > WEIGHED:
-            raise Invalid(f"text holds 1 to {WEIGHED} bayts, each on a line with something between its halves, or each half on a line")
         with self._weighing:
-            pairs = [(s, a) if a is not None else I.divide(s, self.reader, self.any) or (s, "") for s, a in lines]
-            weighed = [I.weigh(s, a, self.reader, self.any) if a else {"entries": {}, "unread": []} for s, a in pairs]
-            named = I.meter_of(weighed)
-            near = [None if w["entries"] or w["unread"] or not a else I.nearest(s, a, self.reader, self.any)
-                    for w, (s, a) in zip(weighed, pairs)] if not named else []
-            meter = named[0][0] if named else self._nearest_of(near)
-            bayts = [self._weighed(w, *pair, meter, bool(named)) for w, pair in zip(weighed, pairs)]
-        rules = I.tables().grammar.rules["meters"]
-        return {"request": {"text": text}, "bayts": bayts, "fits": bool(named), "marks_only": isinstance(self.reader, R.MarksOnly),
-                "meter": {"id": meter, "of": I.base(meter), "name": rules[meter]["arabic"]} if meter else None,
-                "also": [rules[e]["arabic"] for e, nats, n in named[1:] if n == named[0][2] and round(nats - named[0][1], 6) == 0],
-                "passed": sum(b["meter"] == "pass" for b in bayts)}
-
-    @staticmethod
-    def _nearest_of(near: list) -> str | None:
-        """The entry most of the bayts come nearest to, where none of them fits any; the plainest of those that tie."""
-        votes: dict = {}
-        for n in near:
-            if n:
-                k, nats = votes.get(n.entry, (0, 0.0))
-                votes[n.entry] = (k + 1, nats + n.nats)
-        return min(votes, key=lambda e: (-votes[e][0], votes[e][1]), default=None)
-
-    def _weighed(self, w: dict, sadr: str, ajuz: str, meter: str | None, fits: bool) -> dict:
-        b = {"sadr": sadr, "ajuz": ajuz, "meter": "uncertain", "shown": [sadr, ajuz]}
-        rules = I.tables().grammar.rules
-        if not ajuz:
-            return {**b, "undivided": True}
-        if w["unread"]:
-            return {**b, "unread": w["unread"]}
-        m = w["entries"].get(meter)
-        if m is None:
-            near = I.nearest(sadr, ajuz, self.reader, self.any, I.base(meter)) if meter else None
-            other = next((e for e in w["entries"] if I.base(e) != I.base(meter)), None) if fits else None
-            return {**b, "meter": "fail", "other": rules["meters"][other]["arabic"] if other else None,
-                    "breaks": [{"half": h, "word": k, "text": t} for h, k, t in near.breaks] if near else []}
-        cut = [scansion.taqti(heard, [rules["feet"][f]["pattern"] for f in feet]) for heard, feet in zip(m.heard, I.feet(m))]
-        return {**b, "meter": "pass", "shown": list(m.readings), "reading": list(m.readings), "crossing": m.crossing,
-                "surprise": round(m.nats, 1), "strained": m.nats > STRAINED,
-                "feet": [[{"id": f, "name": rules["feet"][f]["arabic"], "marks": marks(rules["feet"][f]["pattern"]), "heard": x}
-                          for f, x in zip(feet, halves)] for feet, halves in zip(I.feet(m), cut)]}
+            try:
+                return weighing.weigh(text, self.reader, self.any)
+            except ValueError as e:
+                raise Invalid(str(e)) from None
 
     def write(self, req: dict) -> dict:
         if self.fanar is None:

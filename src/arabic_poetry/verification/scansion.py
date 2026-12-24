@@ -45,3 +45,16 @@ def breaks_at(g: Grammar, meter: str, role: str, reading: str, pattern: str, fir
         if last or len(write_words(words[:k + 1])[0].letters) > kept:
             return {"half": role, "word": k, "text": words[k], "kept": kept}
     return None
+
+
+def marks(pattern: str) -> str:
+    """A foot's ʿarūḍ pattern (1 a moving letter, 0 a still one) as syllables: – long, ∪ short."""
+    out, i = [], 0
+    while i < len(pattern):
+        if pattern[i] == "1" and pattern[i + 1:i + 2] == "0":
+            out.append("–")
+            i += 2
+        else:
+            out.append("∪")
+            i += 1
+    return " ".join(out)

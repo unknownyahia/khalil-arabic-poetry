@@ -4,7 +4,7 @@ Khalīl writes classical Arabic verse on a subject you type, and weighs every ba
 
 ![The Khalīl studio: five poems on «ذكرى الطفولة في القرية» in al-ṭawīl on the rawī د, the fourth one open, and the scansion of its second bayt, foot by foot](docs/images/studio-2026-12-24-five.png)
 
-**Look first.** [`docs/index.html`](docs/index.html) is the project's public page (D-0053): forty of these poems with their English, each cut into its feet, a line whose meter breaks when you change one word, a famous line in each of the sixteen meters, and what has been measured. It is one page and two data files, so any static host serves it.
+**Look first.** [`docs/index.html`](docs/index.html) is the project's public page (D-0053): forty of these poems with their English, each cut into its feet, a line whose meter breaks when you change one word, a famous line in each of the sixteen meters, and what has been measured. A visitor can weigh verse of their own there too: the same verifier runs in their browser (D-0056). It is one page and three data files, so any static host serves it; on your own computer, `python -m http.server --directory docs`.
 
 **See it in a minute.** No key, no model and nothing to download but PyYAML: the demo weighs poems that Claude wrote for this project's trials.
 
@@ -61,6 +61,8 @@ The same 32 requests and seeds (96 bayts), each bayt checked as the studio check
 | Temperature 0.55, up to four attempts per bayt (D-0041) | 57 | 9 | 30 | 62 | 27 | 7 | 2,214 s |
 | The same, each poem started from a real bayt, new rhyme words preferred (D-0044) | 87 | 2 | 7 | 77 | 14 | 5 | 1,124 s |
 | The studio as committed: each draw's real bayt from its bank, copies of real verse passed over (P-0060), RW10 (P-0064) | 92 | 1 | 3 | 90 | 2 | 4 | 998 s |
+
+Since then the chooser also prefers a bayt that scans by a plain reading to one that scans only by a strained one (P-0066): 70 of the 96 bayts now do, against 52, for 270 attempts instead of 221 (`docs/measurements/2026-12-24-plain-readings.md`).
 
 These are the checker's verdicts on bare text, and on bayts the chooser picks a pass is weaker evidence than elsewhere: on the second page Yahia's friend scans 7 of the 20 such bayts it passes, since some scan only under a reading nobody would choose (P-0066). On the fourth page, with later fixes, he scans 21 of Fanar's 24. No bayt of these runs passes the meter it was not asked for, and no half repeats a half of the 24,210 Wikisource bayts, exactly or within two letters (`docs/measurements/2026-12-24-fanar-trials-4.md`).
 

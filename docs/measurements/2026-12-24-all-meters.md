@@ -79,7 +79,13 @@ The fourth sample again and again, with the marks taken off and with fewer reade
 
 | Text | Read by | Named as the page does | Another named | Fits none | Cannot be read | Seconds a bayt, one core |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| As printed | CAMeL Tools and CATT | 1,818 (86.6%) | 92 | 190 | 0 | 0.62 |
 | Marks removed | CAMeL Tools and CATT | 1,809 (86.1%) | 155 | 136 | 0 | 0.79 |
+| As printed | CATT | 1,788 (85.1%) | 101 | 211 | 0 | 0.64 |
+| Marks removed | CATT | 1,781 (84.8%) | 175 | 144 | 0 | 0.56 |
+| As printed | nothing but the marks | 804 (38.3%) | 12 | 151 | 1133 | 0.01 |
+
+CATT alone does nearly as well as both readers together. The marks alone read fewer than half of these bayts, because pages leave some words with no mark at all; of the 816 they do read, 98.5% get the page's meter.
 
 ## What it still cannot do
 

@@ -314,6 +314,260 @@
    "ended": "18:10",
    "seconds a bayt (one core)": 0.45
   },
+  "as printed": {
+   "sample": 4,
+   "bare": false,
+   "readers": "camel_mle_calima_msa_r13+catt_eo_v2",
+   "all": {
+    "bayts": 2100,
+    "named right": 1818,
+    "passes, another is plainer": 24,
+    "only another": 68,
+    "none, its halves scan alone": 25,
+    "none": 165,
+    "not read": 0,
+    "with a word across the halves": 52,
+    "fit none, nearest right": 140,
+    "fit none, nearest another": 42
+   },
+   "meters": {
+    "sari": {
+     "bayts": 150,
+     "named right": 124,
+     "passes, another is plainer": 4,
+     "only another": 10,
+     "none, its halves scan alone": 2,
+     "none": 10,
+     "not read": 0,
+     "with a word across the halves": 1,
+     "fit none, nearest right": 8,
+     "fit none, nearest another": 4,
+     "named instead": {
+      "rajaz": 8,
+      "wafir": 4,
+      "basit": 1,
+      "kamil": 1
+     }
+    },
+    "kamil": {
+     "bayts": 150,
+     "named right": 134,
+     "passes, another is plainer": 3,
+     "only another": 3,
+     "none, its halves scan alone": 0,
+     "none": 10,
+     "not read": 0,
+     "with a word across the halves": 4,
+     "fit none, nearest right": 8,
+     "fit none, nearest another": 2,
+     "named instead": {
+      "rajaz": 5,
+      "taweel": 1
+     }
+    },
+    "mutaqarib": {
+     "bayts": 150,
+     "named right": 138,
+     "passes, another is plainer": 0,
+     "only another": 3,
+     "none, its halves scan alone": 0,
+     "none": 9,
+     "not read": 0,
+     "with a word across the halves": 4,
+     "fit none, nearest right": 7,
+     "fit none, nearest another": 1,
+     "named instead": {
+      "mutadarik": 3
+     }
+    },
+    "mutadarik": {
+     "bayts": 150,
+     "named right": 136,
+     "passes, another is plainer": 1,
+     "only another": 5,
+     "none, its halves scan alone": 1,
+     "none": 7,
+     "not read": 0,
+     "with a word across the halves": 4,
+     "fit none, nearest right": 7,
+     "fit none, nearest another": 1,
+     "named instead": {
+      "ramal": 3,
+      "khafif": 1,
+      "mutaqarib": 1,
+      "sari": 1
+     }
+    },
+    "munsarih": {
+     "bayts": 150,
+     "named right": 131,
+     "passes, another is plainer": 0,
+     "only another": 3,
+     "none, its halves scan alone": 0,
+     "none": 16,
+     "not read": 0,
+     "with a word across the halves": 2,
+     "fit none, nearest right": 11,
+     "fit none, nearest another": 4,
+     "named instead": {
+      "basit": 1,
+      "mujtathth": 1,
+      "sari": 1
+     }
+    },
+    "madid": {
+     "bayts": 150,
+     "named right": 131,
+     "passes, another is plainer": 4,
+     "only another": 8,
+     "none, its halves scan alone": 0,
+     "none": 7,
+     "not read": 0,
+     "with a word across the halves": 1,
+     "fit none, nearest right": 5,
+     "fit none, nearest another": 2,
+     "named instead": {
+      "mutadarik": 4,
+      "ramal": 3,
+      "sari": 2,
+      "khafif": 1,
+      "mujtathth": 1,
+      "munsarih": 1
+     }
+    },
+    "mujtathth": {
+     "bayts": 150,
+     "named right": 131,
+     "passes, another is plainer": 0,
+     "only another": 1,
+     "none, its halves scan alone": 0,
+     "none": 18,
+     "not read": 0,
+     "with a word across the halves": 5,
+     "fit none, nearest right": 8,
+     "fit none, nearest another": 7,
+     "named instead": {
+      "mutaqarib": 1
+     }
+    },
+    "ramal": {
+     "bayts": 150,
+     "named right": 130,
+     "passes, another is plainer": 2,
+     "only another": 4,
+     "none, its halves scan alone": 6,
+     "none": 8,
+     "not read": 0,
+     "with a word across the halves": 3,
+     "fit none, nearest right": 11,
+     "fit none, nearest another": 2,
+     "named instead": {
+      "madid": 2,
+      "rajaz": 2,
+      "hazaj": 1,
+      "wafir": 1
+     }
+    },
+    "basit": {
+     "bayts": 150,
+     "named right": 116,
+     "passes, another is plainer": 0,
+     "only another": 1,
+     "none, its halves scan alone": 14,
+     "none": 19,
+     "not read": 0,
+     "with a word across the halves": 4,
+     "fit none, nearest right": 29,
+     "fit none, nearest another": 4,
+     "named instead": {
+      "kamil": 1
+     }
+    },
+    "khafif": {
+     "bayts": 150,
+     "named right": 140,
+     "passes, another is plainer": 0,
+     "only another": 3,
+     "none, its halves scan alone": 0,
+     "none": 7,
+     "not read": 0,
+     "with a word across the halves": 9,
+     "fit none, nearest right": 5,
+     "fit none, nearest another": 1,
+     "named instead": {
+      "basit": 1,
+      "munsarih": 1,
+      "wafir": 1
+     }
+    },
+    "taweel": {
+     "bayts": 150,
+     "named right": 143,
+     "passes, another is plainer": 0,
+     "only another": 0,
+     "none, its halves scan alone": 0,
+     "none": 7,
+     "not read": 0,
+     "with a word across the halves": 1,
+     "fit none, nearest right": 7,
+     "fit none, nearest another": 0,
+     "named instead": {}
+    },
+    "wafir": {
+     "bayts": 150,
+     "named right": 133,
+     "passes, another is plainer": 0,
+     "only another": 2,
+     "none, its halves scan alone": 1,
+     "none": 14,
+     "not read": 0,
+     "with a word across the halves": 0,
+     "fit none, nearest right": 13,
+     "fit none, nearest another": 1,
+     "named instead": {
+      "basit": 1,
+      "rajaz": 1
+     }
+    },
+    "hazaj": {
+     "bayts": 150,
+     "named right": 106,
+     "passes, another is plainer": 8,
+     "only another": 18,
+     "none, its halves scan alone": 1,
+     "none": 17,
+     "not read": 0,
+     "with a word across the halves": 12,
+     "fit none, nearest right": 8,
+     "fit none, nearest another": 10,
+     "named instead": {
+      "wafir": 22,
+      "kamil": 3,
+      "sari": 1
+     }
+    },
+    "rajaz": {
+     "bayts": 150,
+     "named right": 125,
+     "passes, another is plainer": 2,
+     "only another": 7,
+     "none, its halves scan alone": 0,
+     "none": 16,
+     "not read": 0,
+     "with a word across the halves": 2,
+     "fit none, nearest right": 13,
+     "fit none, nearest another": 3,
+     "named instead": {
+      "sari": 6,
+      "khafif": 1,
+      "mujtathth": 1,
+      "munsarih": 1
+     }
+    }
+   },
+   "ended": "18:21",
+   "seconds a bayt (one core)": 0.62
+  },
   "bare, full readers": {
    "sample": 4,
    "bare": true,
@@ -590,6 +844,760 @@
    },
    "ended": "17:49",
    "seconds a bayt (one core)": 0.79
+  },
+  "without the analyzer": {
+   "sample": 4,
+   "bare": false,
+   "readers": "marks_only+catt_eo_v2",
+   "all": {
+    "bayts": 2100,
+    "named right": 1788,
+    "passes, another is plainer": 28,
+    "only another": 73,
+    "none, its halves scan alone": 29,
+    "none": 182,
+    "not read": 0,
+    "with a word across the halves": 53,
+    "fit none, nearest right": 164,
+    "fit none, nearest another": 39
+   },
+   "meters": {
+    "sari": {
+     "bayts": 150,
+     "named right": 121,
+     "passes, another is plainer": 3,
+     "only another": 11,
+     "none, its halves scan alone": 2,
+     "none": 13,
+     "not read": 0,
+     "with a word across the halves": 1,
+     "fit none, nearest right": 11,
+     "fit none, nearest another": 4,
+     "named instead": {
+      "rajaz": 8,
+      "wafir": 4,
+      "basit": 1,
+      "kamil": 1
+     }
+    },
+    "kamil": {
+     "bayts": 150,
+     "named right": 127,
+     "passes, another is plainer": 3,
+     "only another": 6,
+     "none, its halves scan alone": 0,
+     "none": 14,
+     "not read": 0,
+     "with a word across the halves": 4,
+     "fit none, nearest right": 12,
+     "fit none, nearest another": 2,
+     "named instead": {
+      "rajaz": 8,
+      "taweel": 1
+     }
+    },
+    "mutaqarib": {
+     "bayts": 150,
+     "named right": 137,
+     "passes, another is plainer": 0,
+     "only another": 4,
+     "none, its halves scan alone": 0,
+     "none": 9,
+     "not read": 0,
+     "with a word across the halves": 4,
+     "fit none, nearest right": 6,
+     "fit none, nearest another": 2,
+     "named instead": {
+      "mutadarik": 3,
+      "khafif": 1
+     }
+    },
+    "mutadarik": {
+     "bayts": 150,
+     "named right": 134,
+     "passes, another is plainer": 2,
+     "only another": 2,
+     "none, its halves scan alone": 1,
+     "none": 11,
+     "not read": 0,
+     "with a word across the halves": 5,
+     "fit none, nearest right": 11,
+     "fit none, nearest another": 1,
+     "named instead": {
+      "ramal": 2,
+      "basit": 1,
+      "sari": 1
+     }
+    },
+    "munsarih": {
+     "bayts": 150,
+     "named right": 131,
+     "passes, another is plainer": 0,
+     "only another": 3,
+     "none, its halves scan alone": 0,
+     "none": 16,
+     "not read": 0,
+     "with a word across the halves": 3,
+     "fit none, nearest right": 11,
+     "fit none, nearest another": 4,
+     "named instead": {
+      "basit": 1,
+      "mujtathth": 1,
+      "sari": 1
+     }
+    },
+    "madid": {
+     "bayts": 150,
+     "named right": 129,
+     "passes, another is plainer": 4,
+     "only another": 11,
+     "none, its halves scan alone": 1,
+     "none": 5,
+     "not read": 0,
+     "with a word across the halves": 2,
+     "fit none, nearest right": 4,
+     "fit none, nearest another": 2,
+     "named instead": {
+      "mutadarik": 5,
+      "ramal": 3,
+      "khafif": 2,
+      "sari": 2,
+      "munsarih": 1,
+      "rajaz": 1,
+      "wafir": 1
+     }
+    },
+    "mujtathth": {
+     "bayts": 150,
+     "named right": 125,
+     "passes, another is plainer": 1,
+     "only another": 2,
+     "none, its halves scan alone": 1,
+     "none": 21,
+     "not read": 0,
+     "with a word across the halves": 4,
+     "fit none, nearest right": 15,
+     "fit none, nearest another": 4,
+     "named instead": {
+      "kamil": 2,
+      "rajaz": 1
+     }
+    },
+    "ramal": {
+     "bayts": 150,
+     "named right": 130,
+     "passes, another is plainer": 2,
+     "only another": 4,
+     "none, its halves scan alone": 6,
+     "none": 8,
+     "not read": 0,
+     "with a word across the halves": 3,
+     "fit none, nearest right": 11,
+     "fit none, nearest another": 2,
+     "named instead": {
+      "mutadarik": 2,
+      "rajaz": 2,
+      "hazaj": 1,
+      "wafir": 1
+     }
+    },
+    "basit": {
+     "bayts": 150,
+     "named right": 112,
+     "passes, another is plainer": 0,
+     "only another": 1,
+     "none, its halves scan alone": 16,
+     "none": 21,
+     "not read": 0,
+     "with a word across the halves": 4,
+     "fit none, nearest right": 34,
+     "fit none, nearest another": 3,
+     "named instead": {
+      "kamil": 1
+     }
+    },
+    "khafif": {
+     "bayts": 150,
+     "named right": 139,
+     "passes, another is plainer": 0,
+     "only another": 3,
+     "none, its halves scan alone": 0,
+     "none": 8,
+     "not read": 0,
+     "with a word across the halves": 8,
+     "fit none, nearest right": 6,
+     "fit none, nearest another": 1,
+     "named instead": {
+      "basit": 1,
+      "munsarih": 1,
+      "wafir": 1
+     }
+    },
+    "taweel": {
+     "bayts": 150,
+     "named right": 140,
+     "passes, another is plainer": 0,
+     "only another": 0,
+     "none, its halves scan alone": 0,
+     "none": 10,
+     "not read": 0,
+     "with a word across the halves": 1,
+     "fit none, nearest right": 10,
+     "fit none, nearest another": 0,
+     "named instead": {}
+    },
+    "wafir": {
+     "bayts": 150,
+     "named right": 132,
+     "passes, another is plainer": 0,
+     "only another": 1,
+     "none, its halves scan alone": 1,
+     "none": 16,
+     "not read": 0,
+     "with a word across the halves": 1,
+     "fit none, nearest right": 14,
+     "fit none, nearest another": 2,
+     "named instead": {
+      "basit": 1
+     }
+    },
+    "hazaj": {
+     "bayts": 150,
+     "named right": 105,
+     "passes, another is plainer": 10,
+     "only another": 19,
+     "none, its halves scan alone": 1,
+     "none": 15,
+     "not read": 0,
+     "with a word across the halves": 11,
+     "fit none, nearest right": 6,
+     "fit none, nearest another": 10,
+     "named instead": {
+      "wafir": 23,
+      "kamil": 3,
+      "mutadarik": 1,
+      "rajaz": 1,
+      "sari": 1
+     }
+    },
+    "rajaz": {
+     "bayts": 150,
+     "named right": 126,
+     "passes, another is plainer": 3,
+     "only another": 6,
+     "none, its halves scan alone": 0,
+     "none": 15,
+     "not read": 0,
+     "with a word across the halves": 2,
+     "fit none, nearest right": 13,
+     "fit none, nearest another": 2,
+     "named instead": {
+      "sari": 6,
+      "kamil": 1,
+      "khafif": 1,
+      "mujtathth": 1
+     }
+    }
+   },
+   "ended": "18:32",
+   "seconds a bayt (one core)": 0.64
+  },
+  "without the analyzer, bare": {
+   "sample": 4,
+   "bare": true,
+   "readers": "marks_only+catt_eo_v2",
+   "all": {
+    "bayts": 2100,
+    "named right": 1781,
+    "passes, another is plainer": 65,
+    "only another": 110,
+    "none, its halves scan alone": 27,
+    "none": 117,
+    "not read": 0,
+    "with a word across the halves": 75,
+    "fit none, nearest right": 113,
+    "fit none, nearest another": 26
+   },
+   "meters": {
+    "sari": {
+     "bayts": 150,
+     "named right": 117,
+     "passes, another is plainer": 9,
+     "only another": 19,
+     "none, its halves scan alone": 0,
+     "none": 5,
+     "not read": 0,
+     "with a word across the halves": 4,
+     "fit none, nearest right": 4,
+     "fit none, nearest another": 1,
+     "named instead": {
+      "rajaz": 18,
+      "wafir": 5,
+      "mutadarik": 2,
+      "basit": 1,
+      "kamil": 1,
+      "mutaqarib": 1
+     }
+    },
+    "kamil": {
+     "bayts": 150,
+     "named right": 126,
+     "passes, another is plainer": 6,
+     "only another": 7,
+     "none, its halves scan alone": 1,
+     "none": 10,
+     "not read": 0,
+     "with a word across the halves": 6,
+     "fit none, nearest right": 8,
+     "fit none, nearest another": 3,
+     "named instead": {
+      "rajaz": 12,
+      "khafif": 1
+     }
+    },
+    "mutaqarib": {
+     "bayts": 150,
+     "named right": 135,
+     "passes, another is plainer": 0,
+     "only another": 9,
+     "none, its halves scan alone": 1,
+     "none": 5,
+     "not read": 0,
+     "with a word across the halves": 8,
+     "fit none, nearest right": 4,
+     "fit none, nearest another": 2,
+     "named instead": {
+      "mutadarik": 4,
+      "basit": 1,
+      "khafif": 1,
+      "madid": 1,
+      "rajaz": 1,
+      "wafir": 1
+     }
+    },
+    "mutadarik": {
+     "bayts": 150,
+     "named right": 136,
+     "passes, another is plainer": 2,
+     "only another": 3,
+     "none, its halves scan alone": 1,
+     "none": 8,
+     "not read": 0,
+     "with a word across the halves": 5,
+     "fit none, nearest right": 5,
+     "fit none, nearest another": 4,
+     "named instead": {
+      "basit": 1,
+      "madid": 1,
+      "rajaz": 1,
+      "ramal": 1,
+      "sari": 1
+     }
+    },
+    "munsarih": {
+     "bayts": 150,
+     "named right": 128,
+     "passes, another is plainer": 2,
+     "only another": 9,
+     "none, its halves scan alone": 0,
+     "none": 11,
+     "not read": 0,
+     "with a word across the halves": 8,
+     "fit none, nearest right": 7,
+     "fit none, nearest another": 4,
+     "named instead": {
+      "sari": 4,
+      "basit": 2,
+      "rajaz": 2,
+      "khafif": 1,
+      "mujtathth": 1,
+      "mutadarik": 1
+     }
+    },
+    "madid": {
+     "bayts": 150,
+     "named right": 126,
+     "passes, another is plainer": 9,
+     "only another": 15,
+     "none, its halves scan alone": 0,
+     "none": 0,
+     "not read": 0,
+     "with a word across the halves": 4,
+     "fit none, nearest right": 0,
+     "fit none, nearest another": 0,
+     "named instead": {
+      "ramal": 7,
+      "mutadarik": 5,
+      "khafif": 4,
+      "sari": 4,
+      "kamil": 1,
+      "munsarih": 1,
+      "rajaz": 1,
+      "wafir": 1
+     }
+    },
+    "mujtathth": {
+     "bayts": 150,
+     "named right": 128,
+     "passes, another is plainer": 3,
+     "only another": 7,
+     "none, its halves scan alone": 0,
+     "none": 12,
+     "not read": 0,
+     "with a word across the halves": 5,
+     "fit none, nearest right": 7,
+     "fit none, nearest another": 2,
+     "named instead": {
+      "rajaz": 5,
+      "kamil": 3,
+      "khafif": 1,
+      "sari": 1
+     }
+    },
+    "ramal": {
+     "bayts": 150,
+     "named right": 123,
+     "passes, another is plainer": 7,
+     "only another": 7,
+     "none, its halves scan alone": 6,
+     "none": 7,
+     "not read": 0,
+     "with a word across the halves": 5,
+     "fit none, nearest right": 10,
+     "fit none, nearest another": 2,
+     "named instead": {
+      "rajaz": 6,
+      "mutadarik": 3,
+      "wafir": 2,
+      "hazaj": 1,
+      "khafif": 1,
+      "madid": 1
+     }
+    },
+    "basit": {
+     "bayts": 150,
+     "named right": 117,
+     "passes, another is plainer": 0,
+     "only another": 2,
+     "none, its halves scan alone": 17,
+     "none": 14,
+     "not read": 0,
+     "with a word across the halves": 4,
+     "fit none, nearest right": 30,
+     "fit none, nearest another": 1,
+     "named instead": {
+      "kamil": 1,
+      "taweel": 1
+     }
+    },
+    "khafif": {
+     "bayts": 150,
+     "named right": 138,
+     "passes, another is plainer": 0,
+     "only another": 3,
+     "none, its halves scan alone": 0,
+     "none": 9,
+     "not read": 0,
+     "with a word across the halves": 6,
+     "fit none, nearest right": 8,
+     "fit none, nearest another": 0,
+     "named instead": {
+      "basit": 1,
+      "munsarih": 1,
+      "wafir": 1
+     }
+    },
+    "taweel": {
+     "bayts": 150,
+     "named right": 135,
+     "passes, another is plainer": 1,
+     "only another": 1,
+     "none, its halves scan alone": 0,
+     "none": 13,
+     "not read": 0,
+     "with a word across the halves": 3,
+     "fit none, nearest right": 13,
+     "fit none, nearest another": 0,
+     "named instead": {
+      "kamil": 1,
+      "rajaz": 1
+     }
+    },
+    "wafir": {
+     "bayts": 150,
+     "named right": 139,
+     "passes, another is plainer": 0,
+     "only another": 4,
+     "none, its halves scan alone": 1,
+     "none": 6,
+     "not read": 0,
+     "with a word across the halves": 2,
+     "fit none, nearest right": 7,
+     "fit none, nearest another": 0,
+     "named instead": {
+      "basit": 1,
+      "kamil": 1,
+      "ramal": 1,
+      "taweel": 1
+     }
+    },
+    "hazaj": {
+     "bayts": 150,
+     "named right": 99,
+     "passes, another is plainer": 24,
+     "only another": 19,
+     "none, its halves scan alone": 0,
+     "none": 8,
+     "not read": 0,
+     "with a word across the halves": 13,
+     "fit none, nearest right": 2,
+     "fit none, nearest another": 6,
+     "named instead": {
+      "wafir": 35,
+      "kamil": 5,
+      "mutadarik": 1,
+      "mutaqarib": 1,
+      "rajaz": 1
+     }
+    },
+    "rajaz": {
+     "bayts": 150,
+     "named right": 134,
+     "passes, another is plainer": 2,
+     "only another": 5,
+     "none, its halves scan alone": 0,
+     "none": 9,
+     "not read": 0,
+     "with a word across the halves": 2,
+     "fit none, nearest right": 8,
+     "fit none, nearest another": 1,
+     "named instead": {
+      "sari": 5,
+      "kamil": 1,
+      "khafif": 1
+     }
+    }
+   },
+   "ended": "18:42",
+   "seconds a bayt (one core)": 0.56
+  },
+  "marks alone": {
+   "sample": 4,
+   "bare": false,
+   "readers": "marks_only",
+   "all": {
+    "bayts": 2100,
+    "named right": 804,
+    "passes, another is plainer": 0,
+    "only another": 12,
+    "none, its halves scan alone": 7,
+    "none": 144,
+    "not read": 1133,
+    "with a word across the halves": 20,
+    "fit none, nearest right": 290,
+    "fit none, nearest another": 74
+   },
+   "meters": {
+    "sari": {
+     "bayts": 150,
+     "named right": 47,
+     "passes, another is plainer": 0,
+     "only another": 2,
+     "none, its halves scan alone": 1,
+     "none": 14,
+     "not read": 86,
+     "with a word across the halves": 0,
+     "fit none, nearest right": 29,
+     "fit none, nearest another": 4,
+     "named instead": {
+      "basit": 1,
+      "rajaz": 1
+     }
+    },
+    "kamil": {
+     "bayts": 150,
+     "named right": 28,
+     "passes, another is plainer": 0,
+     "only another": 0,
+     "none, its halves scan alone": 0,
+     "none": 2,
+     "not read": 120,
+     "with a word across the halves": 0,
+     "fit none, nearest right": 11,
+     "fit none, nearest another": 2,
+     "named instead": {}
+    },
+    "mutaqarib": {
+     "bayts": 150,
+     "named right": 79,
+     "passes, another is plainer": 0,
+     "only another": 0,
+     "none, its halves scan alone": 0,
+     "none": 12,
+     "not read": 59,
+     "with a word across the halves": 2,
+     "fit none, nearest right": 22,
+     "fit none, nearest another": 4,
+     "named instead": {}
+    },
+    "mutadarik": {
+     "bayts": 150,
+     "named right": 25,
+     "passes, another is plainer": 0,
+     "only another": 0,
+     "none, its halves scan alone": 1,
+     "none": 4,
+     "not read": 120,
+     "with a word across the halves": 1,
+     "fit none, nearest right": 17,
+     "fit none, nearest another": 8,
+     "named instead": {}
+    },
+    "munsarih": {
+     "bayts": 150,
+     "named right": 65,
+     "passes, another is plainer": 0,
+     "only another": 0,
+     "none, its halves scan alone": 2,
+     "none": 13,
+     "not read": 70,
+     "with a word across the halves": 1,
+     "fit none, nearest right": 25,
+     "fit none, nearest another": 9,
+     "named instead": {}
+    },
+    "madid": {
+     "bayts": 150,
+     "named right": 65,
+     "passes, another is plainer": 0,
+     "only another": 0,
+     "none, its halves scan alone": 2,
+     "none": 9,
+     "not read": 74,
+     "with a word across the halves": 0,
+     "fit none, nearest right": 23,
+     "fit none, nearest another": 9,
+     "named instead": {}
+    },
+    "mujtathth": {
+     "bayts": 150,
+     "named right": 63,
+     "passes, another is plainer": 0,
+     "only another": 0,
+     "none, its halves scan alone": 0,
+     "none": 13,
+     "not read": 74,
+     "with a word across the halves": 3,
+     "fit none, nearest right": 16,
+     "fit none, nearest another": 7,
+     "named instead": {}
+    },
+    "ramal": {
+     "bayts": 150,
+     "named right": 39,
+     "passes, another is plainer": 0,
+     "only another": 1,
+     "none, its halves scan alone": 0,
+     "none": 9,
+     "not read": 101,
+     "with a word across the halves": 1,
+     "fit none, nearest right": 26,
+     "fit none, nearest another": 6,
+     "named instead": {
+      "rajaz": 1
+     }
+    },
+    "basit": {
+     "bayts": 150,
+     "named right": 28,
+     "passes, another is plainer": 0,
+     "only another": 0,
+     "none, its halves scan alone": 1,
+     "none": 4,
+     "not read": 117,
+     "with a word across the halves": 0,
+     "fit none, nearest right": 10,
+     "fit none, nearest another": 3,
+     "named instead": {}
+    },
+    "khafif": {
+     "bayts": 150,
+     "named right": 53,
+     "passes, another is plainer": 0,
+     "only another": 1,
+     "none, its halves scan alone": 0,
+     "none": 11,
+     "not read": 85,
+     "with a word across the halves": 4,
+     "fit none, nearest right": 26,
+     "fit none, nearest another": 2,
+     "named instead": {
+      "basit": 1
+     }
+    },
+    "taweel": {
+     "bayts": 150,
+     "named right": 101,
+     "passes, another is plainer": 0,
+     "only another": 0,
+     "none, its halves scan alone": 0,
+     "none": 11,
+     "not read": 38,
+     "with a word across the halves": 0,
+     "fit none, nearest right": 27,
+     "fit none, nearest another": 0,
+     "named instead": {}
+    },
+    "wafir": {
+     "bayts": 150,
+     "named right": 84,
+     "passes, another is plainer": 0,
+     "only another": 1,
+     "none, its halves scan alone": 0,
+     "none": 16,
+     "not read": 49,
+     "with a word across the halves": 0,
+     "fit none, nearest right": 24,
+     "fit none, nearest another": 1,
+     "named instead": {
+      "basit": 1
+     }
+    },
+    "hazaj": {
+     "bayts": 150,
+     "named right": 73,
+     "passes, another is plainer": 0,
+     "only another": 1,
+     "none, its halves scan alone": 0,
+     "none": 18,
+     "not read": 58,
+     "with a word across the halves": 7,
+     "fit none, nearest right": 9,
+     "fit none, nearest another": 16,
+     "named instead": {
+      "wafir": 1
+     }
+    },
+    "rajaz": {
+     "bayts": 150,
+     "named right": 54,
+     "passes, another is plainer": 0,
+     "only another": 6,
+     "none, its halves scan alone": 0,
+     "none": 8,
+     "not read": 82,
+     "with a word across the halves": 1,
+     "fit none, nearest right": 25,
+     "fit none, nearest another": 3,
+     "named instead": {
+      "sari": 4,
+      "khafif": 1,
+      "mujtathth": 1
+     }
+    }
+   },
+   "ended": "18:42",
+   "seconds a bayt (one core)": 0.01
   },
   "first sample": {
    "sample": 1,

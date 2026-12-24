@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Khalīl, Arabic verse weighed</title>
-<meta name="claude:search" content="Khalīl writes classical Arabic verse and weighs every line of it. The page shows forty poems on eight subjects with English beside them, cuts each line into its feet as it is heard, and lets the reader change one word and see the meter break. Teal and saffron, set in Amiri. Also: Arabic prosody, arud, scansion demo, project page.">
+<meta name="claude:search" content="Khalīl writes classical Arabic verse and weighs every line of it. The page shows forty poems on eight subjects with English beside them, cuts each line into its feet as it is heard, lets the reader change one word and see the meter break, and shows a famous line in each of the sixteen classical meters. Teal and saffron, set in Amiri. Also: Arabic prosody, arud, scansion demo, project page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Aref+Ruqaa:wght@700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
 <style>
@@ -45,13 +45,13 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 .five button{width:44px;height:44px;border-radius:50%;background:var(--stone);color:var(--ink);font-weight:500}
 .five [aria-pressed=true]{background:var(--teal);color:var(--paper)}
 #title{font-size:clamp(25px,2.8vw,33px);font-weight:700;line-height:1.5;margin-top:12px}#gloss{color:var(--soft)}
-#bayts{display:grid;gap:6px;margin-top:14px}
-#bayts button{display:block;width:100%;padding:10px 12px 12px;border-radius:14px;transition:background .15s}
-#bayts button:not([aria-pressed=true]):hover{background:var(--stone)}#bayts [aria-pressed=true]{background:var(--lit)}
+.bayts{display:grid;gap:6px;margin-top:14px}
+.bayts button{display:block;width:100%;padding:10px 12px 12px;border-radius:14px;transition:background .15s}
+.bayts button:not([aria-pressed=true]):hover{background:var(--stone)}.bayts [aria-pressed=true]{background:var(--lit)}
 .halves{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;font-size:clamp(20px,2vw,25px);line-height:1.95}
-#bayts small{display:block;font-size:15px;line-height:1.45;color:var(--soft);max-width:44em;margin:2px auto 0;text-wrap:balance}
+.bayts small{display:block;font-size:15px;line-height:1.45;color:var(--soft);max-width:44em;margin:2px auto 0;text-wrap:balance}
 .verdict{margin-top:10px;font-size:15px;color:var(--teal);font-weight:500}
-.scan{background:var(--deep);border-radius:20px;padding:16px clamp(10px,1.6vw,20px) 18px;margin-top:12px}
+.scan{background:var(--deep);color:#fff;border-radius:20px;padding:16px clamp(10px,1.6vw,20px) 18px;margin-top:12px}
 .key{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 24px;font-size:15px;color:#CFE1E0}.key b{color:#fff;font-weight:600}
 .key i{display:inline-block;height:9px;border-radius:5px;margin-inline:0 6px;vertical-align:1px}.key .l{width:26px;background:var(--saffron)}.key .s{width:10px;background:#F6E9D2;margin-inline-start:14px}
 .half{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-top:10px;direction:rtl}
@@ -66,7 +66,7 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 @media(max-width:560px){.halves{grid-template-columns:minmax(0,1fr)}.top nav a:nth-child(n+3){display:none}#subjects .ar{font-size:17px}}
 </style>
 <header class="field">
-  <div class="wrap top"><span class="mark ar" lang="ar">خليل</span><nav aria-label="On this page"><a href="#break">Break a bayt</a><a href="#meters">Sixteen meters</a><a href="#measured">Measured</a><a href="#built">How it is built</a></nav></div>
+  <div class="wrap top"><span class="mark ar" lang="ar">خليل</span><nav aria-label="On this page"><a href="#break">Break a bayt</a><a href="#meters">Sixteen meters</a><!-- python --><a href="#own">Weigh your own</a><!-- /python --><a href="#measured">Measured</a><a href="#built">How it is built</a></nav></div>
   <div class="wrap stage">
     <div class="say">
       <h1>Khalīl writes classical Arabic verse and weighs every line</h1>
@@ -80,7 +80,7 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
       <div class="five" id="five" role="group" aria-label="Five poems on this subject"></div>
       <h2 id="title" class="ar" lang="ar">سلحفاة تحمل بيتها على ظهرها</h2>
       <p id="gloss">A tortoise carries its house on its back</p>
-      <div id="bayts"></div>
+      <div id="bayts" class="bayts"></div>
       <p class="verdict" id="verdict"></p>
     </div>
       <div class="scan" role="group" aria-label="The chosen bayt, cut into its feet">
@@ -144,7 +144,7 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
     <div>
       <h2>Sixteen meters, sixteen lines</h2>
       <p>Arabic verse has sixteen classical meters. Here is a line in each, most of them famous.</p>
-      <p>The verifier was given each line alone, with its vowels marked, and named the meter itself. In the studio you can paste verse of your own, and where a line does not scan it points at the word where it breaks.</p>
+      <p>The verifier was given each line alone, with its vowels marked, and named the meter itself. Where a line does not scan, it points at the word where it breaks.</p>
       <div id="names" role="group" aria-label="The sixteen meters"></div>
     </div>
     <div>
@@ -158,6 +158,38 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
     </div>
   </div>
 </section>
+
+<!-- python -->
+<style>
+.own{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px clamp(24px,4vw,56px);align-items:start}
+.own p{margin-top:14px;max-width:36em}.own label{display:block;margin-top:20px;font-weight:500}
+#mine{display:block;width:100%;min-height:164px;margin-top:8px;padding:8px 16px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);font-size:23px;line-height:1.9;resize:vertical;field-sizing:content}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.pick button{min-height:44px;border-radius:22px;padding:6px 16px;background:var(--stone)}
+#go{min-height:52px;margin-top:16px;padding:8px 28px;border-radius:14px;background:var(--field);color:#fff;font-weight:600}#go:disabled{opacity:.6;cursor:default}
+#found{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px clamp(12px,2.4vw,30px) 20px;text-align:center}
+#found h3{font-size:22px}#found h3 small{font-weight:400;font-size:16px;color:var(--soft)}#found p{margin:6px auto 0;color:var(--soft)}#found p.no{color:var(--fail)}
+#found .halves mark{background:var(--failbg);color:var(--fail);border-radius:8px;padding:0 6px}#found small.no{color:var(--fail)}
+#own .scan:empty{display:none}
+@media(max-width:900px){.own{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="own">
+  <div class="wrap own">
+    <div>
+      <h2>Weigh verse of your own</h2>
+      <p>This is the project's verifier itself, running in your browser, so what you type stays on your computer. The first press fetches Python, about 6.5 MB.</p>
+      <p>It hears only the vowels you write. Where a word has none, it says which.</p>
+      <label for="mine">One bayt on a line, with three dots between its halves</label>
+      <textarea id="mine" class="ar" lang="ar" spellcheck="false" maxlength="4000"></textarea>
+      <div class="pick" id="pick" role="group" aria-label="Examples"></div>
+      <button type="button" id="go">Weigh it</button>
+    </div>
+    <div>
+      <div id="found" aria-live="polite"></div>
+      <div class="scan" id="own-feet" role="group" aria-label="The chosen bayt of yours, cut into its feet"></div>
+    </div>
+  </div>
+</section>
+<!-- /python -->
 
 <style>
 .stone{background:var(--stone)}
@@ -281,8 +313,9 @@ footer .mark{font-size:54px;color:#fff;justify-self:start}footer p+p{margin-top:
     $('known-feet').replaceChildren(...m.feet.map(half));
   };
   fetch('showcase/meters.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(rows => {
+    const own = rows.pop();
     $('names').replaceChildren(...rows.map((m, i) => button(() => showMeter(m, i), verse('span', '', m.meter[0]), make('small', '', m.meter[1]))));
-    showMeter(rows[2], 2);
+    showMeter(rows[2], 2); window.page.own?.(own);
   }).catch(() => { $('known-en').textContent = 'The lines could not be loaded. Reload the page to try again.'; });
 
   fetch('showcase/poems.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(rows => {
@@ -292,7 +325,71 @@ footer .mark{font-size:54px;color:#fff;justify-self:start}footer p+p{margin-top:
     $('words').replaceChildren(...w.words.map((t, i) => button(() => showWord(w, i), verse('span', '', t.word), make('small', '', t.en))));
     showWord(w, 2);
   }).catch(() => { $('verdict').textContent = 'The poems could not be loaded. Reload the page to try again.'; });
+  window.page = { $, make, verse, press, half, button };
 }
 </script>
+<!-- python -->
+<script>
+{
+  const { $, make, verse, press, half, button } = window.page;
+  const PYTHON = 'https://cdn.jsdelivr.net/pyodide/v314.0.8/full/';
+  const EXAMPLES = [
+    ['by al-Mutanabbī', 'الْخَيْلُ وَاللَّيْلُ وَالْبَيْدَاءُ تَعْرِفُنِي ... وَالسَّيْفُ وَالرُّمْحُ وَالْقِرْطَاسُ وَالْقَلَمُ'],
+    ['a word shared by two halves', 'غَيْرُ مُجْدٍ فِي مِلَّتِي وَاعْتِقَادِي ... نَوْحُ بَاكٍ وَلَا تَرَنُّمُ شَادِي\nوَشَبِيهٌ صَوْتُ النَّعِيِّ إِذَا قِيسَ بِصَوْتِ الْبَشِيرِ فِي كُلِّ نَادِي'],
+    ['a line that breaks', 'إِذَا غَامَرْتَ فِي شَرَفٍ مَرُومٍ ... فَلَا تَقْنَعْ بِمَا دُونَ النُّجُومِ\nفَطَعْمُ الْحَيَاةِ فِي أَمْرٍ حَقِيرٍ ... كَطَعْمِ الْمَوْتِ فِي أَمْرٍ عَظِيمِ']];
+
+  // Python, the verifier's own files and nothing else, once
+  let python;
+  const verifier = () => python ??= (async () => {
+    const { loadPyodide } = await import(PYTHON + 'pyodide.mjs');
+    const [py, files] = await Promise.all([loadPyodide({ indexURL: PYTHON }), fetch('showcase/verifier.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })]);
+    for (const [path, text] of files) {
+      py.FS.mkdirTree('/khalil/' + path.slice(0, path.lastIndexOf('/')));
+      py.FS.writeFile('/khalil/' + path, text);
+    }
+    return py.runPython("import sys; sys.path.insert(0, '/khalil/src'); from arabic_poetry.studio.page import weigh; weigh");
+  })().catch(e => { python = null; throw e; });
+
+  const names = list => list.map(w => '«' + w + '»').join(', ');
+  const verdict = b => b.scans ? (b.crossing ? 'It scans, and one word belongs to both halves.' : 'It scans.')
+    : b.why === 'breaks' ? (b.breaks.length ? `It breaks at ${names(b.breaks.map(x => x.text))}.` : 'It does not scan, and no single word is to blame.')
+    : b.why === 'other' ? `It scans in ${b.other}, not in the meter of the rest.`
+    : b.why === 'unread' ? `Not weighed. These words have no vowels: ${names(b.words)}.` : 'Not weighed. Put three dots between its two halves.';
+  // a half, with the word it breaks at marked
+  const text = (b, i) => {
+    const at = (b.breaks || []).find(x => x.half === (i ? 'ajuz' : 'sadr')), words = b.halves[i].split(/\s+/), s = make('span');
+    const k = at ? words.findIndex((w, n) => n >= at.word && w.includes(at.text)) : -1;
+    s.append(...words.flatMap((w, n) => [n ? ' ' : '', n === k ? make('mark', '', w) : w]));
+    return s;
+  };
+  const show = r => {
+    const box = $('found'), n = r.bayts ? r.bayts.length : 0;
+    $('own-feet').replaceChildren();
+    if (r.error) return box.replaceChildren(make('p', 'no', r.error));
+    const head = make('h3'), list = make('div', 'bayts');
+    if (r.meter) head.append(r.fits ? '' : 'Nearest to ', verse('span', '', r.meter[0]), ' ', r.meter[1], ' ', make('small', '', r.meter[2]));
+    else head.textContent = 'No meter yet';
+    const pick = i => { press(list, i); $('own-feet').replaceChildren(...(r.bayts[i].feet || []).map(half)); };
+    list.append(...r.bayts.map((b, i) => {
+      const h = verse('span', 'halves'); h.append(text(b, 0), text(b, 1));
+      return button(() => pick(i), h, make('small', b.scans ? '' : 'no', verdict(b)));
+    }));
+    box.replaceChildren(head, make('p', '', `${r.passed} of ${n} ${n === 1 ? 'bayt scans' : 'bayts scan'}` + (r.also.length ? `, and ${n === 1 ? 'it fits' : 'they fit'} ${r.also.join(' and ')} as well` : '')), list);
+    pick(Math.max(0, r.bayts.findIndex(b => b.scans)));
+  };
+  const weigh = async () => {
+    const go = $('go');
+    if (go.disabled || !$('mine').value.trim()) return $('mine').focus();
+    go.disabled = true; go.textContent = python ? 'Weighing…' : 'Fetching Python, once…';
+    try { show(JSON.parse((await verifier())($('mine').value))); }
+    catch (e) { show({ error: 'Python could not be loaded here, so nothing was weighed. Try again with a connection, or in another browser.' }); }
+    go.disabled = false; go.textContent = 'Weigh it';
+  };
+  $('go').onclick = weigh;
+  $('pick').append(...EXAMPLES.map(([name, lines]) => button(() => { $('mine').value = lines; weigh(); }, name)));
+  window.page.own = row => { if (!$('mine').value) $('mine').value = row.text; show(row.said); };
+}
+</script>
+<!-- /python -->
 </body>
 </html>

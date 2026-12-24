@@ -61,5 +61,6 @@ A decision is never edited away. To change one, write a new record and set the o
 | [D-0053](D-0053-a-public-page.md) | A public page with forty saved poems, their scansion and their English, that needs no key and no server | accepted |
 | [D-0054](D-0054-every-classical-meter.md) | The verifier knows every classical meter and names the one a bayt is in; the study's two stay as they are | accepted |
 | [D-0055](D-0055-claude-in-every-meter.md) | Ask Claude for poems in the other classical meters, and let in the ones that hold | accepted; the meters that join wait for the answers |
+| [D-0056](D-0056-the-verifier-in-the-browser.md) | A visitor weighs verse of their own on the public page, with this project's verifier run by Python in their browser | accepted |
 
 Decisions recorded before this folder existed live in the research plan and the improved design: the study's arms, gates, freeze points and statistics. Those documents give their reasons, and this folder does not repeat them.
