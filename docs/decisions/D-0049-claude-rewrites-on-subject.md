@@ -85,3 +85,19 @@ sha256(salt + ":" + its key) is even.
 
 His marks on the fourth page are in: the rules above decide. Sooner if most rewritten bayts fail both rounds (the
 assessment counts them), which would make option 2 or Claude Fable 5.2 (D-0048) the next thing to measure.
+
+## The fourth page's marks, 24 December 2026
+
+Scored by the rules above (`docs/measurements/2026-12-24-khalil-review-4.md`; one reader, informally):
+
+- **The studio takes up Claude's poems.** He names Claude's closer to the subject in 8 pairs of 8 and the better poetry in 6
+  (Fanar's in 1, the same in 1). 2 of Claude's 24 bayts are marked broken and 3 of Fanar's.
+- **The studio shows Claude's tashkīl.** Of the bayts drawn between two readings that both scan, he marks Claude's right in
+  13 of 16 and the checker's in 1 of 18.
+- Both of Claude's bayts that he calls broken were shown in the checker's tashkīl («لَقَيْظٌ» for «لِقَيْظٍ», «تَتَشَعْشَعْ»
+  for «تَتَشَعْشَعُ»). All 12 shown in Claude's own marks scan, and 10 of the 12 have the right tashkīl.
+- P-0066's surprise rule: all 3 of Fanar's broken bayts that the checker passes are above 36 nats, and so are 10 that he
+  scans. It is no rule for rejecting a bayt. For the reading it is a good one: he marks wrong all 11 of the checker's
+  readings above 36 that the page showed him, and the 2 he marks right are at 7 and 22.
+
+How the studio does both is D-0052's.

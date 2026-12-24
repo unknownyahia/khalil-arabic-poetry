@@ -85,3 +85,37 @@ def test_an_unusable_answer_leaves_its_request_without_poems(tmp_path):
     out = V.assess([settings, *items], {"01.0": cut}, {("dev-readiness-01", d): poem(d) for d in (0, 1)}, {"rows": []}, studio())
     assert out["rows"][0]["problem"] == "unusable answer (max_tokens)" and out["rows"][1]["problem"] == "not answered"
     assert out["fewest passing poems for a request"] == 0 and not any(out["D-0050's tests"].values())
+
+
+def test_from_the_subject_alone_only_the_draft_is_gone_and_used_images_go_to_the_second_request(tmp_path):
+    src, seen = tmp_path / "poems.jsonl", tmp_path / "seen.json"
+    src.write_text("".join(json.dumps(poem(d), ensure_ascii=False) + "\n" for d in (0, 1)), encoding="utf-8")
+    images = {"01.0": ["سطور على الرمل", "صوت الحادي"], "01.1": ["بحر السراب"], "02.0": ["مفتاح البيت"]}
+    seen.write_text(json.dumps({"rows": [{"id": k, "poems": [{"image": x} for x in v]} for k, v in images.items()]}), encoding="utf-8")
+    V.prepare(src, tmp_path / "with.jsonl", 2)
+    V.prepare(src, tmp_path / "alone.jsonl", 2, alone=True, seen=seen)
+    read = lambda n: [json.loads(x) for x in (tmp_path / n).read_text(encoding="utf-8").splitlines()]
+    (theirs, *_), (settings, first, second) = read("with.jsonl"), read("alone.jsonl")
+    assert "draft" not in settings["system"] and "Another model" not in settings["system"] and "صدر من فنار" not in first["user"]
+    rest = lambda t: t[t.index("Asked for a single poem"):t.index("known\npoem.")]                     # every rule in between
+    assert rest(settings["system"]) == rest(theirs["system"])
+    assert {k: v for k, v in settings.items() if k not in ("system", "source")} == \
+        {k: v for k, v in theirs.items() if k not in ("system", "source")}
+    assert first["user"] == "Request: meter الطويل, rawī ب, subject «رحلة القافلة عبر الصحراء», 2 bayts.\n\nWrite 5 poems of 2 bayts each."
+    assert [x for x in ("سطور على الرمل", "صوت الحادي", "بحر السراب") if f"\n- {x}\n" in second["user"]] == images["01.0"] + images["01.1"]
+    assert "مفتاح البيت" not in second["user"]
+
+
+def test_the_requests_already_answered_are_still_the_ones_the_tool_writes(tmp_path):
+    sent = REPO / "docs" / "handoffs" / "claude-variety-3-requests.jsonl"
+    V.prepare(REPO / "docs" / "measurements" / "2026-12-24-fanar-review-3-poems.jsonl", tmp_path / "again.jsonl", 2)
+    assert (tmp_path / "again.jsonl").read_bytes() == sent.read_bytes()
+
+
+def test_the_report_lists_the_repeated_images_of_its_own_run_only():
+    out = {"rows": [{"id": f"01.{d}", "poems": [{"poem": n, "image": f"صورة {d}{n}"} for n in (1, 2)]} for d in (0, 1)]}
+    repeats = {"what": "read by hand", "claude-variety-3: second against first": {"01": [["01.1#2", "01.0#1"]]}, "claude-alone-3: told": {}}
+    text = V.images(out, repeats, "2026-12-24-claude-variety-3.json")
+    assert "- second against first: 1 of 2\n  - 01.1#2 «صورة 12» repeats 01.0#1 «صورة 01»" in text and "told" not in text
+    assert "- told: 0 of 2" in V.images(out, repeats, "2026-12-24-claude-alone-3.json")
+

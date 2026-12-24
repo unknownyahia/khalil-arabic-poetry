@@ -1,0 +1,122 @@
+{
+ "what": "Images of a subject's second request that repeat an earlier one, by Claude's reading of the image lines (not a prosodist's or a reader's); each pair is [poem of the second request, earlier poem], as request#poem",
+ "claude-variety-3: the second requests against the first (nothing was said about images)": {
+  "01": [
+   [
+    "01.1#3",
+    "01.0#1"
+   ]
+  ],
+  "02": [
+   [
+    "02.1#1",
+    "02.0#1"
+   ],
+   [
+    "02.1#2",
+    "02.0#2"
+   ],
+   [
+    "02.1#3",
+    "02.0#5"
+   ]
+  ],
+  "03": [
+   [
+    "03.1#1",
+    "03.0#4"
+   ],
+   [
+    "03.1#2",
+    "03.0#1"
+   ]
+  ],
+  "04": [
+   [
+    "04.1#1",
+    "04.0#2"
+   ],
+   [
+    "04.1#3",
+    "04.0#1"
+   ],
+   [
+    "04.1#4",
+    "04.0#4"
+   ]
+  ],
+  "05": [
+   [
+    "05.1#1",
+    "05.0#2"
+   ],
+   [
+    "05.1#5",
+    "05.0#4"
+   ]
+  ],
+  "06": [
+   [
+    "06.1#1",
+    "06.0#1"
+   ]
+  ],
+  "07": [
+   [
+    "07.1#1",
+    "07.0#4"
+   ],
+   [
+    "07.1#2",
+    "07.0#1"
+   ],
+   [
+    "07.1#3",
+    "07.0#2"
+   ],
+   [
+    "07.1#4",
+    "07.0#3"
+   ]
+  ],
+  "08": [
+   [
+    "08.1#1",
+    "08.0#1"
+   ],
+   [
+    "08.1#3",
+    "08.0#5"
+   ],
+   [
+    "08.1#5",
+    "08.0#4"
+   ]
+  ]
+ },
+ "claude-alone-3: the second requests against the ten images they were told not to use": {},
+ "claude-alone-3: the second requests against the first requests of the same run, which they were not told of": {
+  "01": [
+   [
+    "01.1#1",
+    "01.0#5"
+   ]
+  ],
+  "02": [
+   [
+    "02.1#2",
+    "02.0#4"
+   ]
+  ],
+  "07": [
+   [
+    "07.1#1",
+    "07.0#1"
+   ],
+   [
+    "07.1#2",
+    "07.0#4"
+   ]
+  ]
+ }
+}

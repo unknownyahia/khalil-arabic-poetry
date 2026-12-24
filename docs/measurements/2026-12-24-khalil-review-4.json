@@ -1,0 +1,172 @@
+{
+ "page": "khalil-review-4-b48726bb8b13",
+ "judge of these marks": "one friend who knows ʿarūḍ, informally (D-0034)",
+ "closer to the subject": {
+  "claude": 8,
+  "fanar": 0,
+  "same": 0,
+  "no answer": 0
+ },
+ "better poetry": {
+  "claude": 6,
+  "fanar": 1,
+  "same": 1,
+  "no answer": 0
+ },
+ "meter": {
+  "claude": {
+   "scans": 22,
+   "broken": 2
+  },
+  "fanar": {
+   "scans": 21,
+   "broken": 3
+  }
+ },
+ "tashkīl, the bayts drawn between two readings": {
+  "claude": {
+   "wrong": 3,
+   "right": 13
+  },
+  "checker": {
+   "wrong": 17,
+   "right": 1
+  }
+ },
+ "tashkīl, every bayt": {
+  "claude / checker / wrong": 12,
+  "claude / claude / right": 10,
+  "claude / claude / wrong": 2,
+  "fanar / checker / right": 2,
+  "fanar / checker / wrong": 14,
+  "fanar / claude / right": 6,
+  "fanar / claude / wrong": 2
+ },
+ "surprise of the checker's reading, Fanar's bayts it passes": {
+  "above": {
+   "scans": 10,
+   "broken": 3
+  },
+  "at or below": {
+   "scans": 11
+  }
+ },
+ "decisions": {
+  "the studio takes up Claude's rewrite (D-0049)": true,
+  "Claude's poem closer to the subject in more pairs": true,
+  "at most one more of its bayts broken": true,
+  "the studio shows Claude's tashkīl (D-0049)": true,
+  "the judge may choose among poems (D-0050)": false,
+  "his choices leave the judge untested (one writer in nearly every pair)": true
+ },
+ "pairs": {
+  "01": {
+   "subject": "claude",
+   "poetry": "claude"
+  },
+  "02": {
+   "subject": "claude",
+   "poetry": "claude"
+  },
+  "03": {
+   "subject": "claude",
+   "poetry": "fanar"
+  },
+  "04": {
+   "subject": "claude",
+   "poetry": "claude"
+  },
+  "05": {
+   "subject": "claude",
+   "poetry": "same"
+  },
+  "06": {
+   "subject": "claude",
+   "poetry": "claude"
+  },
+  "07": {
+   "subject": "claude",
+   "poetry": "claude"
+  },
+  "08": {
+   "subject": "claude",
+   "poetry": "claude"
+  }
+ },
+ "notes": {},
+ "judge model": {
+  "model": "claude-sonnet-5-6",
+  "verdicts": {
+   "01": {
+    "subject": "claude",
+    "poetry": "claude",
+    "image": "claude",
+    "language": "claude"
+   },
+   "02": {
+    "subject": "claude",
+    "poetry": "claude",
+    "image": "claude",
+    "language": "claude"
+   },
+   "03": {
+    "subject": "claude",
+    "poetry": "claude",
+    "image": "claude",
+    "language": "claude"
+   },
+   "04": {
+    "subject": "claude",
+    "poetry": "claude",
+    "image": "claude",
+    "language": "claude"
+   },
+   "05": {
+    "subject": "claude",
+    "poetry": "claude",
+    "image": "claude",
+    "language": "claude"
+   },
+   "06": {
+    "subject": "claude",
+    "poetry": "claude",
+    "image": "claude",
+    "language": "claude"
+   },
+   "07": {
+    "subject": "claude",
+    "poetry": "claude",
+    "image": "claude",
+    "language": "claude"
+   },
+   "08": {
+    "subject": "claude",
+    "poetry": "claude",
+    "image": "claude",
+    "language": "claude"
+   }
+  },
+  "agreement": {
+   "his subject, its subject": {
+    "pairs he decides": 8,
+    "it names the same poem": 8,
+    "a judge always naming Claude's would": 8
+   },
+   "his poetry, its poetry": {
+    "pairs he decides": 7,
+    "it names the same poem": 6,
+    "a judge always naming Claude's would": 6
+   },
+   "his poetry, its image": {
+    "pairs he decides": 7,
+    "it names the same poem": 6,
+    "a judge always naming Claude's would": 6
+   },
+   "his poetry, its language": {
+    "pairs he decides": 7,
+    "it names the same poem": 6,
+    "a judge always naming Claude's would": 6
+   }
+  }
+ }
+}

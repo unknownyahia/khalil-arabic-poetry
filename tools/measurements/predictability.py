@@ -15,9 +15,10 @@ distinct word pairs in the 24 bayts of eight poems on eight subjects (one draw, 
 draws of 24 bayts from eight real poems. The two draws are not pooled, since real poems do not come in twos on one
 subject.
 
-    python tools/measurements/predictability.py <rewrite.json> <bayts.jsonl> <labels.json> <out.json>
+    python tools/measurements/predictability.py <rewrite.json> <bayts.jsonl> <labels.json> <out.json> [--variety=<variety.json>]
 
-The output holds numbers only: no Wikisource text.
+--variety adds the passing poems of claude_variety.py's report (D-0050) as a group of their own, for the bits per
+letter only. The output holds numbers only: no Wikisource text.
 """
 from __future__ import annotations
 
@@ -47,12 +48,18 @@ def bare(half: str) -> str:
     return " ".join(strip_marks(half).replace("ٱ", "ا").split())
 
 
-def groups(rewrite: dict, real: list, labels: dict) -> dict:
+UNLIKE = "claude, five unlike"
+
+
+def groups(rewrite: dict, real: list, labels: dict, variety: dict | None = None) -> dict:
     """{group: [(poem id, meter, bayt text)]}"""
     out = {"claude": [], "fanar": [], "real, neoclassical": [], "real, older": []}
     for r in rewrite["rows"]:
         for name, pairs in (("claude", [b["pair"] for b in r["bayts"]]), ("fanar", r["draft"])):
             out[name] += [(r["id"], r["request"]["meter_id"], " ".join(bare(h) for h in p)) for p in pairs]
+    if variety is not None:
+        out[UNLIKE] = [(f"{r['id']}#{x['poem']}", r["request"]["meter_id"], " ".join(bare(h) for h in b))
+                       for r in variety["rows"] for x in r["poems"] if x["passes"] for b in x["lines"]]
     rng = random.Random(SEED)
     for p in real:
         meter = labels.get(str(p["pageid"]))
@@ -123,13 +130,16 @@ def sameness(rewrite: dict) -> dict:
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
+    variety = next((Path(a.split("=", 1)[1]) for a in argv if a.startswith("--variety=")), None)
+    argv = [a for a in argv if not a.startswith("--")]
     rewrite = json.loads(Path(argv[0]).read_text(encoding="utf-8"))
     real = [json.loads(x) for x in Path(argv[1]).read_text(encoding="utf-8").splitlines() if x.strip()]
     labels = json.loads(Path(argv[2]).read_text(encoding="utf-8"))["labels by poem"]
-    g = groups(rewrite, real, labels)
+    g = groups(rewrite, real, labels, json.loads(variety.read_text(encoding="utf-8")) if variety else None)
+    written = [n for n in g if not n.startswith("real")]
     rng = random.Random(SEED)
     flat = [(name, *x) for name, xs in g.items() for x in (rng.sample(xs, SCORED) if len(xs) > SCORED else xs)]
-    out = {"rewrite": Path(argv[0]).name, "real verse": "Wikisource ṭawīl and kāmil poems, labels of 23 December 2026",
+    out = {"rewrite": Path(argv[0]).name, **({"variety": variety.name} if variety else {}), "real verse": "Wikisource ṭawīl and kāmil poems, labels of 23 December 2026",
            "poems scored": {n: len({i for m, i, _, _ in flat if m == n}) for n in g}, "bits per letter": {}}
     for name, revision in SCORERS.items():
         scores = bits_per_letter([t for *_, t in flat], name, revision)
@@ -140,11 +150,14 @@ def main(argv=None):
             "by meter": {f"{n}, {m}": summary([s for (a, _, b, _), s in zip(flat, scores) if (a, b) == (n, m)])
                          for n in g for m in ("taweel", "kamil")},
             "bayts below the neoclassical median": {n: f"{sum(s < real_median for s in table[n])} of {len(table[n])}"
-                                                    for n in ("claude", "fanar")},
+                                                    for n in written},
             "against real, neoclassical": {
                 n: gap([(i, s) for (a, i, *_), s in zip(flat, scores) if a == n],
                        [(i, s) for (a, i, *_), s in zip(flat, scores) if a == "real, neoclassical"], random.Random(SEED))
-                for n in ("claude", "fanar")}}
+                for n in written}}
+        if variety:
+            out["bits per letter"][name]["five unlike against today's rewrites"] = gap(
+                *([(i, s) for (a, i, *_), s in zip(flat, scores) if a == n] for n in (UNLIKE, "claude")), random.Random(SEED))
     rng = random.Random(SEED)
     pools = {}
     for name in ("claude", "fanar"):

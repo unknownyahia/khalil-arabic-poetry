@@ -36,6 +36,14 @@ def test_word_pairs_and_text_are_counted_without_marks():
     assert [len(g[n]) for n in ("claude", "fanar", "real, neoclassical", "real, older")] == [6, 4, 1, 1]
 
 
+def test_the_five_unlike_poems_are_a_group_of_their_own_and_only_the_passing_ones_count():
+    variety = {"rows": [{"id": "02.0", "request": {"meter_id": "taweel"},
+                         "poems": [{"poem": 1, "passes": True, "lines": [A, B]}, {"poem": 2, "passes": False, "lines": [C]}]}]}
+    g = P.groups(rewrite(), [], {}, variety)
+    assert [(i, m) for i, m, _ in g[P.UNLIKE]] == [("02.0#1", "taweel")] * 2
+    assert P.UNLIKE not in P.groups(rewrite(), [], {})
+
+
 def test_the_gap_resamples_whole_poems():
     low, high = [(i, 1.0 + i / 100) for i in range(8)], [(i, 2.0 + i / 100) for i in range(8)]
     d = P.gap(low, high, random.Random(1))

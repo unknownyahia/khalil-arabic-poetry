@@ -78,3 +78,28 @@ Judge, against the friend's marks on the fourth page:
 The answers are in: fewer than two passing poems for some request means the asking costs too much meter. The friend's
 marks are in: the judge's role is decided by the rules above. After the fifth page: the studio takes up the way of
 asking that he prefers.
+
+## Results, 24 December 2026
+
+**Variety: all three tests passed** (`docs/measurements/2026-12-24-claude-variety-3.md`). All 80 poems pass whole, so every
+request has five. Of the 200 pairs of poems on one subject 7 open on the same word (3.5%), and they share 2 halves (0.01
+per pair). The first assessment, on the first seven answers, failed two poems for the checker's own misreading of «أَنَا»
+(P-0074); the count above is with it fixed. A request took 55 to 134 seconds and $0.12 to $0.26.
+
+Against real verse the wording is no longer the more predictable one
+(`docs/measurements/2026-12-24-predictability-variety.json`):
+
+| Median bits per letter | Fanar | Today's rewrites | Five unlike | Neoclassical poets | Older poets |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen3-0.6B-Base | 3.55 | 4.06 | 4.30 | 4.23 | 4.27 |
+| BLOOM-560m | 4.04 | 4.54 | 4.80 | 4.63 | 4.88 |
+
+The gap to the neoclassical poets is +0.07 (95% interval −0.06 to 0.27) under Qwen and +0.17 (0.00 to 0.28) under
+BLOOM. This is a distance, not a mark for quality, which is the friend's to give on the fifth page.
+
+Two things the tests did not ask came out of reading the poems: Fanar's draft leaves nothing in them, and the images
+come back from one request to the next. D-0051 takes up both.
+
+**Judge:** it named Claude's poem in all 8 pairs on all four questions, in both orders
+(`docs/measurements/2026-12-24-claude-judge-4.json`). By the rule above, the fourth page cannot tell it from a judge that
+always names Claude's, so the fifth page is its test.

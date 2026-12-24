@@ -1,0 +1,370 @@
+{
+ "rewrite": "2026-12-24-claude-edit-3.json",
+ "variety": "2026-12-24-claude-variety-3.json",
+ "real verse": "Wikisource ṭawīl and kāmil poems, labels of 23 December 2026",
+ "poems scored": {
+  "claude": 16,
+  "fanar": 16,
+  "real, neoclassical": 8,
+  "real, older": 114,
+  "claude, five unlike": 80
+ },
+ "bits per letter": {
+  "Qwen/Qwen3-0.6B-Base": {
+   "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+   "claude": {
+    "bayts": 48,
+    "median": 4.06,
+    "quartiles": [
+     3.778,
+     4.426
+    ]
+   },
+   "fanar": {
+    "bayts": 48,
+    "median": 3.545,
+    "quartiles": [
+     3.244,
+     3.777
+    ]
+   },
+   "real, neoclassical": {
+    "bayts": 88,
+    "median": 4.228,
+    "quartiles": [
+     3.848,
+     4.493
+    ]
+   },
+   "real, older": {
+    "bayts": 240,
+    "median": 4.274,
+    "quartiles": [
+     3.967,
+     4.6
+    ]
+   },
+   "claude, five unlike": {
+    "bayts": 240,
+    "median": 4.296,
+    "quartiles": [
+     3.992,
+     4.536
+    ]
+   },
+   "by meter": {
+    "claude, taweel": {
+     "bayts": 24,
+     "median": 4.066,
+     "quartiles": [
+      3.795,
+      4.426
+     ]
+    },
+    "claude, kamil": {
+     "bayts": 24,
+     "median": 3.974,
+     "quartiles": [
+      3.76,
+      4.381
+     ]
+    },
+    "fanar, taweel": {
+     "bayts": 24,
+     "median": 3.545,
+     "quartiles": [
+      3.264,
+      3.773
+     ]
+    },
+    "fanar, kamil": {
+     "bayts": 24,
+     "median": 3.517,
+     "quartiles": [
+      3.225,
+      3.858
+     ]
+    },
+    "real, neoclassical, taweel": {
+     "bayts": 64,
+     "median": 4.265,
+     "quartiles": [
+      3.931,
+      4.495
+     ]
+    },
+    "real, neoclassical, kamil": {
+     "bayts": 24,
+     "median": 3.949,
+     "quartiles": [
+      3.752,
+      4.457
+     ]
+    },
+    "real, older, taweel": {
+     "bayts": 189,
+     "median": 4.253,
+     "quartiles": [
+      3.922,
+      4.567
+     ]
+    },
+    "real, older, kamil": {
+     "bayts": 51,
+     "median": 4.463,
+     "quartiles": [
+      4.021,
+      4.802
+     ]
+    },
+    "claude, five unlike, taweel": {
+     "bayts": 120,
+     "median": 4.363,
+     "quartiles": [
+      4.083,
+      4.584
+     ]
+    },
+    "claude, five unlike, kamil": {
+     "bayts": 120,
+     "median": 4.223,
+     "quartiles": [
+      3.91,
+      4.503
+     ]
+    }
+   },
+   "bayts below the neoclassical median": {
+    "claude": "32 of 48",
+    "fanar": "46 of 48",
+    "claude, five unlike": "109 of 240"
+   },
+   "against real, neoclassical": {
+    "claude": {
+     "median difference": -0.167,
+     "95% interval": [
+      -0.418,
+      0.053
+     ]
+    },
+    "fanar": {
+     "median difference": -0.683,
+     "95% interval": [
+      -0.896,
+      -0.443
+     ]
+    },
+    "claude, five unlike": {
+     "median difference": 0.068,
+     "95% interval": [
+      -0.057,
+      0.274
+     ]
+    }
+   },
+   "five unlike against today's rewrites": {
+    "median difference": 0.235,
+    "95% interval": [
+     0.081,
+     0.481
+    ]
+   }
+  },
+  "bigscience/bloom-560m": {
+   "revision": "ac2ae5fab2ce3f9f40dc79b5ca9f637430d24971",
+   "claude": {
+    "bayts": 48,
+    "median": 4.542,
+    "quartiles": [
+     4.256,
+     4.894
+    ]
+   },
+   "fanar": {
+    "bayts": 48,
+    "median": 4.042,
+    "quartiles": [
+     3.755,
+     4.338
+    ]
+   },
+   "real, neoclassical": {
+    "bayts": 88,
+    "median": 4.634,
+    "quartiles": [
+     4.351,
+     4.994
+    ]
+   },
+   "real, older": {
+    "bayts": 240,
+    "median": 4.877,
+    "quartiles": [
+     4.543,
+     5.166
+    ]
+   },
+   "claude, five unlike": {
+    "bayts": 240,
+    "median": 4.801,
+    "quartiles": [
+     4.51,
+     5.023
+    ]
+   },
+   "by meter": {
+    "claude, taweel": {
+     "bayts": 24,
+     "median": 4.542,
+     "quartiles": [
+      4.26,
+      4.709
+     ]
+    },
+    "claude, kamil": {
+     "bayts": 24,
+     "median": 4.579,
+     "quartiles": [
+      4.253,
+      5.032
+     ]
+    },
+    "fanar, taweel": {
+     "bayts": 24,
+     "median": 3.963,
+     "quartiles": [
+      3.719,
+      4.148
+     ]
+    },
+    "fanar, kamil": {
+     "bayts": 24,
+     "median": 4.068,
+     "quartiles": [
+      3.82,
+      4.425
+     ]
+    },
+    "real, neoclassical, taweel": {
+     "bayts": 64,
+     "median": 4.712,
+     "quartiles": [
+      4.398,
+      5.054
+     ]
+    },
+    "real, neoclassical, kamil": {
+     "bayts": 24,
+     "median": 4.447,
+     "quartiles": [
+      4.173,
+      4.835
+     ]
+    },
+    "real, older, taweel": {
+     "bayts": 189,
+     "median": 4.807,
+     "quartiles": [
+      4.508,
+      5.09
+     ]
+    },
+    "real, older, kamil": {
+     "bayts": 51,
+     "median": 5.034,
+     "quartiles": [
+      4.713,
+      5.404
+     ]
+    },
+    "claude, five unlike, taweel": {
+     "bayts": 120,
+     "median": 4.8,
+     "quartiles": [
+      4.56,
+      5.018
+     ]
+    },
+    "claude, five unlike, kamil": {
+     "bayts": 120,
+     "median": 4.801,
+     "quartiles": [
+      4.459,
+      5.071
+     ]
+    }
+   },
+   "bayts below the neoclassical median": {
+    "claude": "28 of 48",
+    "fanar": "45 of 48",
+    "claude, five unlike": "85 of 240"
+   },
+   "against real, neoclassical": {
+    "claude": {
+     "median difference": -0.092,
+     "95% interval": [
+      -0.334,
+      0.093
+     ]
+    },
+    "fanar": {
+     "median difference": -0.591,
+     "95% interval": [
+      -0.816,
+      -0.445
+     ]
+    },
+    "claude, five unlike": {
+     "median difference": 0.167,
+     "95% interval": [
+      0.003,
+      0.284
+     ]
+    }
+   },
+   "five unlike against today's rewrites": {
+    "median difference": 0.259,
+    "95% interval": [
+     0.08,
+     0.442
+    ]
+   }
+  }
+ },
+ "distinct word pairs in 24 bayts of 8 poems": {
+  "claude": 0.9954,
+  "fanar": 0.938,
+  "real, neoclassical": {
+   "mean": 0.9993,
+   "lowest of 500": 0.9909
+  },
+  "real, older": {
+   "mean": 0.9964,
+   "lowest of 500": 0.9401
+  }
+ },
+ "two poems for one request": {
+  "claude": {
+   "pairs of poems": 8,
+   "halves repeated": 3,
+   "same opening word": 5
+  },
+  "fanar": {
+   "pairs of poems": 8,
+   "halves repeated": 0,
+   "same opening word": 0
+  }
+ },
+ "opening words of Claude's 16 poems": {
+  "أحن": 4,
+  "وباسقة": 2,
+  "هطل": 2,
+  "العيد": 2,
+  "سرى": 1,
+  "وقافلة": 1,
+  "قمر": 1,
+  "سكب": 1,
+  "أمعلمي": 1,
+  "علمتني": 1
+ }
+}

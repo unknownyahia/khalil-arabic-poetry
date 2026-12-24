@@ -149,7 +149,8 @@ def build(poems: list, trial: dict, plain: dict, rewrite: dict, draw: int, catt=
     </section>""")
     page_key = f"khalil-review-4-{digest[:12]}"
     page = (TEMPLATE.replace("{{SECTIONS}}", "".join(sections)).replace("{{TOTAL}}", str(total))
-            .replace("{{TOTAL_AR}}", ar(total)).replace("{{PAGE_KEY}}", page_key).replace("{{DIGEST}}", digest[:12]))
+            .replace("{{TOTAL_AR}}", ar(total)).replace("{{PAGE_KEY}}", page_key).replace("{{DIGEST}}", digest[:12])
+            .replace("{{INTRO}}", INTRO).replace("{{COUNT}}", "if (state.marks[k].meter) n++;"))
     return page, {"page": page_key, "salt": SALT, "draw": draw, "pairs": pairs, "bayts": keys}
 
 
@@ -176,6 +177,16 @@ def main(argv=None):
     print(pos[4], len(key["pairs"]), "pairs,", len(key["bayts"]), "bayts; tashkīl shown from", shown)
 
 
+INTRO = """    <p>لكل طلبٍ قصيدتان كُتبتا بطريقتين مختلفتين، ولا نقول أيّهما كُتبت بأيّ طريقة.</p>
+    <ol>
+      <li>لكل بيت: هل هو موزونٌ على البحر المطلوب؟ وهل التشكيل المعروض صحيحٌ لغةً ومعنى؟ قد يكون البيت موزونًا وتشكيله خطأ.</li>
+      <li>لكل طلب: أيّ القصيدتين أقرب إلى الموضوع المطلوب؟ وأيّهما أجود شعرًا؟</li>
+      <li>في آخر الصفحة اضغط «انسخ إجاباتي» وأرسل النص.</li>
+    </ol>
+    <p>قد يتكرّر بيتٌ في القصيدتين، فاحكم عليه في الموضعين.</p>
+"""
+
+# Shared with the fifth page (unlike_review_page.py), which fills in its own introduction and count
 TEMPLATE = """<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -232,14 +243,7 @@ TEMPLATE = """<!DOCTYPE html>
 <main>
   <div class="intro">
     <h1>خليل</h1>
-    <p>لكل طلبٍ قصيدتان كُتبتا بطريقتين مختلفتين، ولا نقول أيّهما كُتبت بأيّ طريقة.</p>
-    <ol>
-      <li>لكل بيت: هل هو موزونٌ على البحر المطلوب؟ وهل التشكيل المعروض صحيحٌ لغةً ومعنى؟ قد يكون البيت موزونًا وتشكيله خطأ.</li>
-      <li>لكل طلب: أيّ القصيدتين أقرب إلى الموضوع المطلوب؟ وأيّهما أجود شعرًا؟</li>
-      <li>في آخر الصفحة اضغط «انسخ إجاباتي» وأرسل النص.</li>
-    </ol>
-    <p>قد يتكرّر بيتٌ في القصيدتين، فاحكم عليه في الموضعين.</p>
-  </div>
+{{INTRO}}  </div>
   {{SECTIONS}}
   <p class="provenance">Fanar-2-Diwan (QCRI, Apache-2.0) · Claude (Anthropic) · Khalīl · page {{DIGEST}}</p>
 </main>
@@ -260,7 +264,7 @@ TEMPLATE = """<!DOCTYPE html>
   function digits(n) { return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); }
   function count() {
     var n = 0;
-    Object.keys(state.marks).forEach(function (k) { if (state.marks[k].meter) n++; });
+    Object.keys(state.marks).forEach(function (k) { {{COUNT}} });
     document.getElementById("count").textContent = digits(n) + " من " + digits(TOTAL);
   }
   document.querySelectorAll("[data-key]").forEach(function (b) {

@@ -56,5 +56,6 @@ A decision is never edited away. To change one, write a new record and set the o
 | [D-0048](D-0048-claude-reader-judge.md) | Bring in Claude as reader and judge beside Fanar-2-Diwan, measured on saved attempts before the studio uses it | accepted; the reviser moved forward in D-0049 |
 | [D-0049](D-0049-claude-rewrites-on-subject.md) | Claude rewrites Fanar-2-Diwan's poems on the subject, a bayt kept only where the studio's checks pass in Claude's marks; the next page sets it blind beside Fanar's | accepted |
 | [D-0050](D-0050-five-unlike-poems-and-a-judge.md) | Ask Claude for five unlike poems with their likelihoods, and test a judge model on the fourth page's pairs before the friend's marks arrive | accepted |
+| [D-0051](D-0051-from-the-subject-alone.md) | Ask Claude for the five poems from the subject alone, and set one beside today's rewrite on the fifth page | accepted |
 
 Decisions recorded before this folder existed live in the research plan and the improved design: the study's arms, gates, freeze points and statistics. Those documents give their reasons, and this folder does not repeat them.
