@@ -90,7 +90,7 @@ Status:
 | P-0068 | The ask script was silent until its last request, so a run of many minutes looked stopped | guarded | Yahia, asking whether his run was running |
 | P-0069 | The ask script told Yahia to install the package into whatever Python ran it, when the environment it needed was in the folder, inactive | guarded | Yahia's run of the rewrite requests |
 | P-0070 | Claude's chat steps used «your-key» as the key's placeholder, and the command was run with it as written | guarded | The run: the API refused the key |
-| P-0071 | The verifier misreads five constructions in fully marked verse, and fails correct bayts on them | open | Claude, reading why rewritten bayts failed |
+| P-0071 | The verifier misreads five constructions in fully marked verse, and fails correct bayts on them | guarded | Claude, reading why rewritten bayts failed |
 
 ## P-0001: A digest in the design package was typed by hand, not computed
 
@@ -1230,9 +1230,9 @@ Correction, 23 December 2026, 07:20: the first fix had a Windows fallback that k
 
 ## P-0071: The verifier misreads five constructions in fully marked verse, and fails correct bayts on them
 
-- Status: open
+- Status: guarded
 - Found: 24 December 2026, by Claude, at 12:24, reading why seven of Claude's rewritten bayts failed every first-round version (D-0049)
-- Area: the verifier's readings and prosodic writing (`src/arabic_poetry/verification/`), with the marks binding (D-0027): every meter verdict on marked text
+- Area: the verifier's readings and prosodic writing (`src/arabic_poetry/verification/`), with the marks binding (D-0027): every meter verdict, since bare text is read through marked readings too
 
 **Identify.** In the first round of Claude's rewrite, no version passed for 7 of the 48 bayts. Claude's feet scanned each in the meter. The verifier's prosodic writing of the failing halves departs from Claude's marks in five ways:
 - «لِلْ» (the preposition and the article) written «لْلِ», the marks swapped, in 4 bayts («يَهْمِسُ لِلْبُذُورِ», «قَطْرٍ لِلْأَشِعَّةِ», «يَهْمِسُ لِلسَّنَابِلِ», «الْفَتَيَاتُ لِلْأَعْرَاسِ»);
@@ -1242,10 +1242,15 @@ Correction, 23 December 2026, 07:20: the first fix had a Windows fallback that k
 - a kasra put on the sākin tāʾ of «تَوَضَّأَتْ» before «بِالنُّورِ».
 Each comes from `claude_edit.py assess` on `docs/measurements/2026-12-24-claude-edit-3-responses.jsonl`.
 
-**Diagnose.** Not yet: the code that builds the prosodic writing has not been read for these cases. What is known: the misreadings make correct bayts fail. All 48 bayts kept after the second round, and all 41 kept after the first, passed on readings equal to Claude's marks, so none of the page's bayts rests on a misreading. How often these constructions fail elsewhere (Fanar's attempts, the Wikisource verse) is not counted yet.
+**Diagnose.** Four faults, found by writing each construction alone with `prosody.write_words` and by reading the readings of the one bayt that still failed:
+1. `prosody.write_word`: with the article's alif unwritten after لِ (لِلْحَقِّ), the moon-letter branch wrote the article's sākin lām before the proclitic letters were added, so «لِلْ» became «لْلِ» (and «وَلِلْ» «لْوَلِ»).
+2. `prosody.write_word`: PW05 (drop the word before's final long vowel) and PW13 (give the word before's final sākin a vowel) fired whenever a word held a waṣl alif, also after a proclitic. Such a word starts with the proclitic's vowel (وَالْحَقْلُ، بِالنُّورِ), so the word before keeps its long vowel (the lengthened hāʾ of «بِهِ», the ā of «النَّدَى») or its sukūn («تَوَضَّأَتْ»). `_wasl_index` returns 0 only for a word-initial waṣl alif; the two rules now need that.
+3. `prosody.write_word`: the seat of tanwīn fatḥ was an alif only; an alif maqṣūra after it (جَنًى، هُدًى) was written as a letter.
+4. `readings._needs_mark`: the article's lām after an alif needs no mark, but after لِ, its alif unwritten, it did, so the mark-led expansion gave the silent lām of «لِلسَّنَابِلِ» a vowel or a sukūn and never its true reading, no mark.
+With the four fixed, all 56 first-round and all 15 second-round versions pass the studio's whole chooser (`docs/measurements/2026-12-24-claude-edit-3-after-p0071.json`, the same answers assessed again): the first round's failures were the verifier's, not Claude's, and the second round was not needed. All 48 bayts kept for the fourth page are among them.
 
-**Design.** Not chosen. First count how many halves of the real-verse set hold each construction and how the checker does on them; then fix each with a replay of the bayt that showed it.
+**Design.** The smallest change for each fault, where it sits: the proclitics written before the article's lām; PW05 and PW13 only when the waṣl alif begins the word; ى beside ا as the tanwīn's seat; the lām after لِ exempt from a mark as the lām after an alif is. Then the checker measured on the Wikisource verse before and after, on the 23 December labels, for recall and for passes in the wrong meter.
 
-**Push through.** Not yet. The fourth page does not wait for it: Claude's second round avoided the constructions.
+**Push through.** `src/arabic_poetry/verification/prosody.py` (faults 1 to 3) and `readings.py` (fault 4); the notebooks that embed the package rebuilt. On the Wikisource verse (`docs/measurements/2026-12-24-verifier-marked-constructions.md`), ṭawīl bayts passing ṭawīl rise from 772 to 855 of 1,195 as the studio reads bare text, and from 788 to 915 fully marked; kāmil from 275 to 284 and 287 to 297 of 401; no ṭawīl or kāmil poem's bayt starts passing in the other meter. The fourth page does not change: it was built before, and its bayts pass with the fixed verifier too.
 
-**Never again.** Not yet: each fix will come with a replay of the bayt that showed it, failing without the fix (rule 5).
+**Never again.** `tests/verification/test_p0071_marked_constructions.py` (run by `check:unit-tests`): the seven bayts as Claude marked them and each construction's prosodic writing, with the rules these faults sat in where they do apply; the old code fails them.

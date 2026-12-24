@@ -168,6 +168,11 @@ def _needs_mark(us: list, k: int) -> bool:
         return False
     if u.ch == "ل" and prev is not None and prev.ch in ("ا", "ٱ") and (k == 1 or (k == 2 and us[0].vowel)):
         return False
+    # the article's lām after لِ, its alif unwritten (لِلسَّنَابِلِ، وَلِلْحَقِّ), as prosody._article_lam finds it: silent
+    # before a sun letter, so no mark is its reading; the expansion gave it a vowel or a sukūn (P-0071)
+    if (u.ch == "ل" and prev is not None and prev.ch == "ل" and prev.vowel == KASRA and k + 1 < len(us)
+            and (k == 1 or (k == 2 and us[0].ch in "وف" and us[0].vowel))):
+        return False
     if u.ch in "اى" and k > 0:
         return False
     # a long ū or ī needs no mark; a doubled wāw or yāʾ is a consonant and does (العَدُوّ، قُضَاعِيّة), P-0051

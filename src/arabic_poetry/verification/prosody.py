@@ -206,6 +206,12 @@ def write_word(reading: str, junction: Junction, final: str | None = None, writt
         w.add("PW03")
         skip |= set(range(wasl + 1))
     if lam is not None:
+        if wasl is None:
+            # لِ before the article, its alif unwritten (لِلْحَقِّ): the proclitics come before the article's lām;
+            # they were written after it, «لْلِحَقْقِ» (P-0071)
+            for u in us[:lam]:
+                w.letters.append((u.ch, u.vowel))
+            skip |= set(range(lam))
         nxt = us[lam + 1]
         if not us[lam].sukun and (nxt.shadda or nxt.ch in SUN):                  # PW04: sun letter
             nxt.shadda = True
@@ -215,15 +221,13 @@ def write_word(reading: str, junction: Junction, final: str | None = None, writt
                 w.add("PW04")
             w.letters.append(("ل", SUKUN))
         skip.add(lam)
-        if wasl is None:
-            for u in us[:lam]:
-                w.letters.append((u.ch, u.vowel))
-            skip |= set(range(lam))
-    if wasl is not None and junction.started and junction.end == "sakin":       # PW13: two sākins never meet
+    # PW13 and PW05 only when the waṣl alif begins the word: after a proclitic (وَالْحَقْلُ، بِالنُّورِ) the word starts
+    # with the proclitic's vowel, and the word before it keeps its long vowel or its sukūn (P-0071)
+    if wasl == 0 and junction.started and junction.end == "sakin":              # PW13: two sākins never meet
         w.vocalize_prev = FATHA if (junction.tail == "min" and article) else \
             (DAMMA if junction.tail == "jam" else KASRA)
         w.add("PW13")
-    if wasl is not None and junction.started and junction.end == "long":
+    if wasl == 0 and junction.started and junction.end == "long":
         first = us[max(skip) + 1] if max(skip) + 1 < len(us) else None
         lam_first = w.letters and w.letters[-1] == ("ل", SUKUN) and wasl + 1 == lam
         if lam_first or (first is not None and (first.shadda or first.sukun or (first.bare and first.ch not in WASL_ALIFS))):
@@ -252,9 +256,10 @@ def write_word(reading: str, junction: Junction, final: str | None = None, writt
         if u.ch == "ا" and i == last and i > 0 and prev.ch == "و" and (prev.sukun or prev.bare):
             w.add("PW06")                                                        # alif after plural wāw
             continue
-        if u.ch == "ا" and i == last and prev is not None and prev.tanwin == FATHA and u.bare:
-            continue                                                             # the tanwīn's seat
-        if u.ch == "ا" and i == last and u.tanwin == FATHA and prev is not None:  # tanwīn written on the alif
+        # the tanwīn's seat, an alif or an alif maqṣūra (هُدًى، جَنًى): «جَنَنْى» counted the ى as a letter (P-0071)
+        if u.ch in "اى" and i == last and prev is not None and prev.tanwin == FATHA and u.bare:
+            continue
+        if u.ch in "اى" and i == last and u.tanwin == FATHA and prev is not None:  # tanwīn written on the seat
             w.letters.pop()
             w.letters.append((prev.ch, FATHA))
             _tanwin(w, final, FATHA)
