@@ -126,7 +126,8 @@ class Studio:
 
     def options(self) -> dict:
         offered = {"claude": C.offered() if self.claude is not None else {}, "fanar": METERS if self.fanar else {}}
-        out = {"meters": [{"id": k, "name": v, "line": C.line(k), "writers": [w for w in offered if k in offered[w]]}
+        rules = self.grammar.rules["meters"]
+        out = {"meters": [{"id": k, "name": v, "line": C.line(k), "short": "of" in rules[k], "writers": [w for w in offered if k in offered[w]]}
                           for k, v in {**offered["claude"], **offered["fanar"]}.items()], "rawi": RAWI, "writers": [],
                "weighs": {"bayts": weighing.BAYTS, "marks_only": isinstance(self.reader, R.MarksOnly)} if self.any else None}
         if self.claude is not None:

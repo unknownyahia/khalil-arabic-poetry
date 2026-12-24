@@ -1,0 +1,53 @@
+{
+ "scanner": "pyarud 2.0.0, MIT, Copyright (c) 2022 Maged Saeed, (c) 2025 Chouaieb Nemri",
+ "reports": {
+  "2026-12-24-claude-meters-1.json": {
+   "poems": 105,
+   "given the meter asked for": 104,
+   "bayts": 315,
+   "bayts accepted": 314,
+   "the others": [
+    {
+     "meter": "wafir_majzu",
+     "poem": 5,
+     "pyarud says": "hazaj majzoo",
+     "bayts refused": [
+      1
+     ]
+    }
+   ]
+  },
+  "2026-12-24-claude-alone-3.json": {
+   "poems": 80,
+   "given the meter asked for": 79,
+   "bayts": 240,
+   "bayts accepted": 239,
+   "the others": [
+    {
+     "meter": "kamil",
+     "poem": 4,
+     "pyarud says": "rajaz tam",
+     "bayts refused": [
+      1
+     ]
+    }
+   ]
+  },
+  "2026-12-24-claude-variety-3.json": {
+   "poems": 80,
+   "given the meter asked for": 80,
+   "bayts": 240,
+   "bayts accepted": 239,
+   "the others": [
+    {
+     "meter": "taweel",
+     "poem": 5,
+     "pyarud says": "taweel tam",
+     "bayts refused": [
+      2
+     ]
+    }
+   ]
+  }
+ }
+}

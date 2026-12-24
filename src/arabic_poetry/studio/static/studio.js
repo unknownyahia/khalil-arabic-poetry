@@ -77,13 +77,15 @@
     $("write-label").textContent = state.writer === "claude" ? (fixed ? "اعرض خمس قصائد" : "اكتب خمس قصائد") : "اكتب القصيدة";
     $("note").textContent = state.writer === "claude" ? "يكتبها Claude بتشكيلها، ويزن خليلٌ كلَّ بيت" : "يكتبها نموذج فنار ديوان، ويزن خليلٌ كلَّ بيت";
     if (fixed) {
-      var list = $("saved"); clear(list);
+      var list = $("saved"), top = list.scrollTop; clear(list);
       if (!state.saved) pickSaved(o.claude.saved[0]);
       o.claude.saved.forEach(function (q) {
         var b = el("button", null, q.subject); b.type = "button"; b.setAttribute("aria-pressed", String(state.saved === q));
+        b.appendChild(el("span", "in-meter", meterName(q.meter_id)));
         b.addEventListener("click", function () { pickSaved(q); renderForm(); });
         list.appendChild(b);
       });
+      list.scrollTop = top;                                                 // the list stays where it was scrolled to
     }
   }
   function renderCount() {
@@ -102,8 +104,13 @@
     var now = list.filter(function (m) { return m.id === state.meter; })[0] || list[0];
     state.meter = now.id; box.hidden = long; menu.hidden = $("meter-line").hidden = !long;
     clear(box); clear(menu);
+    var groups = [["البحور", false], ["صورها القصيرة", true]].map(function (g) {
+      var o = el("optgroup"); o.label = g[0];
+      if (long && list.some(function (m) { return m.short === g[1]; })) menu.appendChild(o);
+      return o;
+    });
     list.forEach(function (m) {
-      if (long) { var op = el("option", null, m.name); op.value = m.id; op.selected = m === now; menu.appendChild(op); return; }
+      if (long) { var op = el("option", null, m.name); op.value = m.id; op.selected = m === now; groups[+m.short].appendChild(op); return; }
       var b = el("button"); b.type = "button"; b.setAttribute("aria-pressed", String(m === now));
       b.appendChild(el("span", "name", m.name)); b.appendChild(el("span", "feet-line", m.line));
       b.addEventListener("click", function () { state.meter = m.id; renderForm(); });

@@ -100,9 +100,13 @@ def test_the_copy_for_a_host_without_python_does_not_offer_it(tmp_path):
 
 def test_the_numbers_on_the_page_are_the_measured_ones():
     said = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", PAGE))
-    runs = [load(f"docs/measurements/2026-12-24-claude-{n}-3.json") for n in ("alone", "variety")]
+    runs = [load(f"docs/measurements/2026-12-24-claude-{n}.json") for n in ("alone-3", "variety-3", "meters-1")]
     passing, poems, bayts = (sum(r["counts"][k] for r in runs) for k in ("poems passing whole", "poems", "bayts"))
-    assert f"{passing} of {poems}" in said and f"{bayts} bayts in all" in said
+    assert f"{passing} of {poems}" in said and f"pass the verifier whole: {bayts} bayts" in said
+    other = load("docs/measurements/2026-12-24-claude-pyarud.json")["reports"].values()                       # and by pyarud's word
+    named, taken = (sum(r[k] for r in other) for k in ("given the meter asked for", "bayts accepted"))
+    assert (sum(r["poems"] for r in other), sum(r["bayts"] for r in other)) == (poems, bayts)
+    assert f"{taken} of {bayts} of the same bayts are accepted by pyarud" in said and f"the right one for {named} of the {poems} poems" in said
     marks = load("docs/measurements/2026-12-24-khalil-review-4.json")
     pairs = sum(marks["closer to the subject"].values())
     assert f"{marks['closer to the subject']['claude']} of {pairs} pairs in which a reader" in said

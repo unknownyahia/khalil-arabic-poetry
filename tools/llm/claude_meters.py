@@ -86,7 +86,8 @@ def assess(requests: list, answers: dict, s=None) -> dict:
     for item in items:
         subject, rawi = ASKED[item["id"]]
         a = answers.get(item["id"])
-        row = {"id": item["id"], "meter": rules[item["id"]]["arabic"], "subject": subject, "rawi": rawi, "poems": []}
+        row = {"id": item["id"], "meter": rules[item["id"]]["arabic"], "subject": subject, "rawi": rawi, "poems": [],
+               "request": {"subject": subject, "meter_id": item["id"], "rawi": rawi, "bayt_count": BAYTS}}
         try:
             poems = C.parse(a["text"]) if a and a.get("stop_reason") == "end_turn" else []
         except ValueError:

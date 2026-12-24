@@ -107,7 +107,7 @@ def test_a_poem_that_fails_comes_last_in_claudes_own_marks_with_the_reason():
 
 
 @pytest.mark.parametrize("change", [{"subject": ""}, {"subject": "١٢٣"}, {"subject": "س" * 121}, {"subject": 5}, {"bayt_count": 7}, {"bayt_count": 1},
-                                    {"bayt_count": True}, {"meter_id": "basit"}, {"rawi": "x"}, {"seen": "صورة"}, {"seen": ["ص"] * 61}, {"seen": [""]}])
+                                    {"bayt_count": True}, {"meter_id": "dubayt"}, {"meter_id": None}, {"rawi": "x"}, {"seen": "صورة"}, {"seen": ["ص"] * 61}, {"seen": [""]}])
 def test_requests_that_cannot_be_sent_are_refused_before_any_is(change):
     s, client = studio()
     with pytest.raises(A.Invalid):
@@ -192,11 +192,15 @@ def test_the_server_with_claude_alone(server):
     assert call(url + "/api/poems", {**long, "subject": "س" * 40000})[0] == 413
 
 
-def test_the_demo_answers_its_own_subjects_and_moves_on_to_new_poems(server):
-    rows = [{"request": r["request"], "poems": r["poems"]} for n in ("alone", "variety") for r in saved(n)["rows"]]
-    url, _ = server(claude=C.Saved(rows, "claude-opus-5-6"))
+def test_the_demo_answers_its_own_subjects_and_moves_on_to_new_poems(server, monkeypatch):
+    from arabic_poetry.studio.__main__ import saved_poems
+    monkeypatch.chdir(REPO)
+    url, _ = server(claude=saved_poems())
     offered = call(url + "/api/options")[1]["claude"]["saved"]
-    assert len(offered) == 8 and offered[1] == ASK
+    assert len(offered) == 29 and offered[1] == ASK and len({q["meter_id"] for q in offered}) == 23        # every meter among them
+    short = next(q for q in offered if q["meter_id"] == "muqtadab")
+    five = call(url + "/api/poems", short)[1]["poems"]
+    assert len(five) == 5 and all(p["passes"] for p in five)
     images = [[p["image"] for p in call(url + "/api/poems", ASK)[1]["poems"]] for _ in range(5)]
     assert images[4] == images[0] and len({tuple(x) for x in images[:4]}) == 4                # four answers, then the first again
     status, out = call(url + "/api/poems", {**ASK, "subject": "موضوع آخر"})
@@ -298,9 +302,20 @@ def test_a_meter_that_joined_is_asked_for_and_weighed_in_its_own_rules(monkeypat
         A.Studio.form({"meter_id": "basit", "rawi": "م", "bayt_count": 2}, A.BAYTS, A.METERS)
 
 
-def test_a_meter_that_has_not_joined_is_refused():
+def test_only_the_meters_whose_trial_held_are_offered():
+    """D-0055's rule, on the trial's own counts: a meter joins when at least four of its five poems pass whole."""
+    trial = json.loads((REPO / "docs/measurements/2026-12-24-claude-meters-1.json").read_text(encoding="utf-8"))["rows"]
+    held = {r["id"] for r in trial if len(r["poems"]) == 5 and sum(p["passes"] for p in r["poems"]) >= 4}
+    assert set(C.JOINED) == held and len(C.JOINED) == len(held) == 21
+    listed = studio()[0].options()["meters"]
+    assert [m["id"] for m in listed][:2] == ["taweel", "kamil"] and len({m["name"] for m in listed}) == 23
+    assert [m["short"] for m in listed] == [False] * 16 + [True] * 7 and all("و" in m["line"] or "ع" in m["line"] for m in listed)
+
+
+def test_a_meter_that_has_not_joined_is_refused(monkeypatch):
+    monkeypatch.setattr(C, "JOINED", ("basit",))
     s, client = studio()
-    assert "madid" not in C.JOINED and all(m["writers"] == ["claude"] for m in s.options()["meters"])
+    assert all(m["writers"] == ["claude"] for m in s.options()["meters"])
     with pytest.raises(A.Invalid):
         s.write_five({"meter_id": "madid", "rawi": "م", "subject": "الفخر", "bayt_count": 2})
     assert client.asked == []

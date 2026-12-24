@@ -121,9 +121,10 @@ def build_expanded(header: bool = True) -> Diagram:
     y0 = draw_header(d, "Khalīl · Arabic Poetry Research Platform",
                      "What runs today: Claude writes five poems on a subject, and a rule-based verifier weighs every "
                      "bayt, foot by foot",
-                     [("Writes in 2 meters · weighs in 16", S["ink2"], S["score"],
-                       "The studio writes poems of 2 to 6 bayts with Claude and 2 to 8 with Fanar, in الطويل or الكامل on the "
-                       "rawī letters ب د ر س ع ل م ن. Verse a person pastes is weighed in every classical meter (D-0054)."),
+                     [("Writes and weighs in all 16 meters", S["ink2"], S["score"],
+                       "The studio writes poems of 2 to 6 bayts with Claude in every classical meter and seven short forms "
+                       "(D-0055), and of 2 to 8 with Fanar in الطويل or الكامل, on the rawī letters ب د ر س ع ل م ن. Verse a "
+                       "person pastes is weighed in every meter too (D-0054)."),
                       ("As of 24 Dec 2026", S["teal"], S["teal_tint"], "The system as committed on 24 December 2026")],
                      W) if header else 10.0
 
@@ -168,7 +169,6 @@ def build_expanded(header: bool = True) -> Diagram:
     d.label("request-url", FX1 - 9, y1a + 7, [desc("the studio page · 127.0.0.1:8765", size=6.0)], halign="right",
             group=g)
     yl, yc, hc = y1a + 20, y1a + 28.5, 13.0
-    meters = [("الكامل", False), ("الطويل", True)]       # right to left, as the studio lays them out
     letters = list("نملعسردب")
     mw, lw, lg = 31.0, 10.6, 1.8
     widths = [72.0, 2 * mw + 2.5, len(letters) * lw + (len(letters) - 1) * lg, 32.0, 75.0]
@@ -179,10 +179,9 @@ def build_expanded(header: bool = True) -> Diagram:
            stroke=S["field"], sw=0.6, rx=4, pad=0, padx=4, group=g, title="Typed by the person, in his own words (D-0052)")
     x += widths[0] + gapc
     k.heading("lab-meter", x, yl, "Meter", size=5.9, group=g)
-    for i, (t, on) in enumerate(meters):
-        d.card(f"meter-{i}", x + i * (mw + 2.5), yc, mw, hc, [verse(t, size=7.4, color="#FFFFFF" if on else S["ink"])],
-               fill=S["teal"] if on else S["surface"], stroke=None if on else S["field"], sw=0.6, rx=4, pad=0,
-               group=g)
+    d.card("meter", x, yc, widths[1], hc, [verse("الطويل", size=7.4, color=S["ink"])], fill=S["surface"], stroke=S["field"], sw=0.6,
+           rx=4, pad=0, padx=4, group=g, title="One of the sixteen meters or of seven short forms, from a list (D-0055)")
+    d.glyph("meter-list", x + 4.0, yc + (hc - 5.0) / 2, Icon("chevron-down", 5.0, S["teal"]), group=g)
     x += widths[1] + gapc
     k.heading("lab-rawi", x, yl, "Rawī", size=5.9, group=g)
     for i, t in enumerate(letters):
@@ -303,8 +302,8 @@ def build_expanded(header: bool = True) -> Diagram:
     hh = (yL2b - yL2a - 4) / 2
     x3 = cols[3]
     for j, (t, sub, tip) in enumerate([("Meter scan · ʿarūḍ", "البحور الستة عشر",
-                                        "Each half against the feet, ʿarūḍ and ḍarb: of الطويل and الكامل for poems written "
-                                        "here, of every classical meter for verse a person pastes (D-0054)"),
+                                        "Each half against the feet, ʿarūḍ and ḍarb of its meter, any of the sixteen or their "
+                                        "short forms (D-0054, D-0055)"),
                                        ("Rawī rules · RW01–RW10", "ب د ر س ع ل م ن",
                                         "Each bayt's rawī; the poem passes when every bayt rhymes on the "
                                         "requested letter")]):
@@ -321,8 +320,8 @@ def build_expanded(header: bool = True) -> Diagram:
            ["451 Wikisource poems by", "16 poets, and unseen", "bayts in 14 meters"], "badge-check",
            title="docs/measurements/2026-12-24-verifier-typed-text.md and 2026-12-24-all-meters.md")
     module("m-trials", 1, yL3a, yL3b, ["Studio", "Trials"],
-           ["160 poems by Claude and", "Fanar's 96 bayts, by the", "studio's own rule"], "chart-column",
-           title="tools/llm/claude_variety.py and tools/measurements/fanar_trials.py")
+           ["265 poems by Claude and", "Fanar's 96 bayts, by the", "studio's own rule"], "chart-column",
+           title="tools/llm/claude_variety.py, claude_meters.py and tools/measurements/fanar_trials.py")
     module("m-assess", 2, yL3a, yL3b, ["Assessment", "& Copy Search"],
            ["Each bayt checked as the", "studio checks it; halves", "searched in 24,210 bayts"],
            "git-compare-arrows", title="assess_fanar.py and copy_check.py")

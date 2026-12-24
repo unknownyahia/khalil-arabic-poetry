@@ -1,5 +1,6 @@
 """D-0055: Claude asked for poems in the other classical meters. No key and no credit: the answers are verse by al-Mutanabbī,
 written here as Claude would answer, and every verdict comes from the marks alone (D-0027)."""
+import importlib.util
 import json
 import sys
 from pathlib import Path
@@ -69,3 +70,23 @@ def test_a_poem_that_changes_its_ending_or_repeats_a_rhyme_word_does_not_pass(mo
     assert [f["why"] for f in again["failed"]] == ["repeats a rhyme word"]
     maqtu = ["الْخَيْلُ وَاللَّيْلُ وَالْبَيْدَاءُ تَعْرِفُنِي", "وَالسَّيْفُ وَالرُّمْحُ وَالْقِرْطَاسُ وَالْعَزْمُ"]          # فعْلن after فعِلن
     assert [f["why"] for f in T.check_poem(s, "basit", "م", [BASIT[0], BASIT[1], maqtu])["failed"]] == ["scans with another ending than the bayts before it"]
+
+
+def test_another_scanner_is_asked_without_the_meter_and_its_word_is_counted():
+    """tools/measurements/pyarud_agreement.py, with a scanner that calls every poem majzūʾ al-wāfir and refuses second bayts."""
+    spec = importlib.util.spec_from_file_location("pyarud_agreement", REPO / "tools/measurements/pyarud_agreement.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    asked = []
+
+    def scan(lines):
+        asked.append(lines)
+        return {"meter": "wafer", "bahr_type": "majzoo", "verses": [{"is_valid": i != 1} for i in range(len(lines))]}
+
+    report = {"rows": [{"request": {"meter_id": x}, "poems": [{"poem": 1, "lines": [["أ", "ب"]] * n}]} for x, n in (("wafir_majzu", 1), ("wafir", 1), ("hazaj", 3))]}
+    out = m.agreement(report, scan)
+    assert asked[0] == [["أ", "ب"]] and (out["poems"], out["given the meter asked for"], out["bayts"], out["bayts accepted"]) == (3, 1, 5, 4)
+    assert [(x["meter"], x["bayts refused"]) for x in out["the others"]] == [("wafir", []), ("hazaj", [2])]
+    kept = json.loads((REPO / "docs/measurements/2026-12-24-claude-pyarud.json").read_text(encoding="utf-8"))["reports"]
+    assert {x["meter"] for r in kept.values() for x in r["the others"]} == {"wafir_majzu", "kamil", "taweel"} and set(m.NAMES) | {
+        k for k in C.offered() if any(k.endswith(e) for e in m.SHORT)} == set(C.offered())

@@ -8,7 +8,8 @@ Run from the repository root (see the README for the three ways to start it, D-0
   tools/studio/requirements-studio.txt with CAMeL Tools' data. The first start downloads the model (about 3.2 GB) and
   CATT's diacritizer (72 MB, D-0040), both checked against their pinned digests.
 - `--writer both`: the two side by side; Fanar loads on its first request.
-- `--demo`: no key and no cost: the poems Claude wrote for the project's trials, on their eight subjects.
+- `--demo`: no key and no cost. The poems are the ones Claude wrote for the project's trials, on eight subjects in al-ṭawīl
+  and al-kāmil and on one in each of the other meters and short forms.
 
 Whichever it is, «زِن شعرًا» weighs verse that a person pastes, in every classical meter (D-0054). From its marks alone, unless
 Fanar's readers are there or `--read-bare` adds CATT's diacritizer (tools/studio/requirements-weigh.txt), which reads verse
@@ -27,7 +28,8 @@ import yaml
 
 CLAUDE = "configs/external/claude.yaml"
 ANY = "configs/verification/any-meter.yaml"                      # how verse a person pastes is weighed (D-0054)
-DEMO = ("docs/measurements/2026-12-24-claude-alone-3.json", "docs/measurements/2026-12-24-claude-variety-3.json")
+DEMO = ("docs/measurements/2026-12-24-claude-alone-3.json", "docs/measurements/2026-12-24-claude-variety-3.json",
+        "docs/measurements/2026-12-24-claude-meters-1.json")
 SERVICE, ACCOUNT = "khalil-studio", "anthropic-api-key"          # the key's place in the computer's own keychain
 SETUP = "pip install -r tools/studio/requirements-claude.txt"
 SETUP_BARE = "pip install -r tools/studio/requirements-weigh.txt and then pip install --no-deps catt-tashkeel==1.0.2"
@@ -135,7 +137,7 @@ def fanar_parts(cfg: dict, profile_cfg: dict, any_cfg: dict, prime_bank) -> tupl
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python -m arabic_poetry.studio", description="Khalīl studio: write poems and weigh every bayt")
     ap.add_argument("--writer", choices=("claude", "fanar", "both"), default="claude")
-    ap.add_argument("--demo", action="store_true", help="saved poems on eight subjects: no key, no cost")
+    ap.add_argument("--demo", action="store_true", help="saved poems, one subject or more in every meter: no key, no cost")
     ap.add_argument("--read-bare", action="store_true", help="also weigh verse without marks, with CATT's diacritizer (72 MB once)")
     ap.add_argument("--open", action="store_true", help="open the page in the browser once the studio is up")
     ap.add_argument("--forget-key", action="store_true", help="remove the API key from this computer's keychain, and stop")

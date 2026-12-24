@@ -92,7 +92,7 @@ def test_the_demo_starts_without_a_key_or_a_model(started, monkeypatch):
     assert S.main(["--demo"]) == 0 and opened == []
     assert S.main(["--demo", "--open"]) == 0 and len(opened) == 1 and opened[0].startswith("http://127.0.0.1:")
     s = started["studio"]
-    assert s.claude.name == "saved" and s.fanar is None and started["host"] == "127.0.0.1" and len(s.claude.requests()) == 8
+    assert s.claude.name == "saved" and s.fanar is None and started["host"] == "127.0.0.1" and len(s.claude.requests()) == 29
 
 
 def test_claude_is_the_default_and_says_what_is_missing(started, monkeypatch, capsys):

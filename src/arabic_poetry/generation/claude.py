@@ -1,4 +1,4 @@
-"""Claude as the poet (D-0050 to D-0052): five unlike poems on a subject, in one answer, each with full tashkīl.
+"""Claude as the poet (D-0050 to D-0055): five unlike poems on a subject, in any classical meter, in one answer, each with full tashkīl.
 
 The system text, the schema and the request here are the tested ones: tools/llm/claude_variety.py writes its trials' requests
 from them, and the studio sends the same. `Writer` asks through the anthropic package, prices each answer and stops
@@ -16,7 +16,10 @@ import time
 from collections import OrderedDict
 
 METERS = {"taweel": "الطويل", "kamil": "الكامل"}         # asked for by name alone, as their trials were (D-0050, D-0051)
-JOINED = ()                                              # the other meters whose trial held, as the studio lists them (D-0055)
+# the other meters and short forms, all of whose trials held (D-0055): the meters in the order handbooks give them, then the forms
+JOINED = ("madid", "basit", "wafir", "hazaj", "rajaz", "ramal", "sari", "munsarih", "khafif", "mudari", "muqtadab", "mujtathth",
+          "mutaqarib", "mutadarik", "kamil_majzu", "basit_mukhalla", "wafir_majzu", "rajaz_majzu", "ramal_majzu", "khafif_majzu",
+          "mutaqarib_majzu")
 POEMS = 5
 
 TEXT = """You are a master poet and prosodist of classical Arabic: ʿarūḍ, grammar and rhetoric. {opening}
