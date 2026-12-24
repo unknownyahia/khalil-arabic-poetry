@@ -10,7 +10,8 @@ each later line is one request. The API key is read from the environment variabl
 (ANTHROPIC_API_KEY): set it in your terminal before you run this. It is never printed or written anywhere.
 
 Every answer is appended to the responses file as one JSON line, with its token counts and its cost, so a run that
-stops can be started again with the same command: requests already answered are skipped.
+stops can be started again with the same command: requests already answered are skipped. Each answer also prints a
+line (P-0068: the first version was silent until the end, and a run of 48 requests takes many minutes).
 
 The run stops, saying why, when:
 - the next request could take the spend past the cap, at its worst case (all of max_tokens used);
@@ -78,7 +79,9 @@ def main(argv=None, client=None) -> int:
             print(f"refused: set {settings['key_env']} in this terminal first (the key is never written anywhere)")
             return 2
         client = anthropic.Anthropic(api_key=key, timeout=settings["timeout_seconds"], max_retries=settings["retries"])
-    answered = 0
+    answered, todo = 0, sum(1 for item in items if item["id"] not in done)
+    print(f"{todo} of {len(items)} requests to ask {settings['model']}, ${spent:.2f} spent so far; one line per answer"
+          " follows (P-0068)", flush=True)
     with responses_path.open("a", encoding="utf-8") as out:
         for item in items:
             if item["id"] in done:
@@ -103,6 +106,8 @@ def main(argv=None, client=None) -> int:
                 if r["final"]:
                     break
             answered += 1
+            print(f"{item['id']}: {r['stop_reason']} in {r['seconds']} s, ${r['usd']:.3f}; {answered} of {todo} done, "
+                  f"${spent:.2f} in all", flush=True)
     print(f"{answered} answered in this run, {len(items) - len(done) - answered} left, ${spent:.2f} spent in all")
     return 0
 

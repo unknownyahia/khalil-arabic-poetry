@@ -87,6 +87,7 @@ Status:
 | P-0065 | P-0063 was committed without its row in the problem index, and the check passed | guarded | Claude, adding the next row |
 | P-0066 | On the second page, the checker passed 13 bayts that Yahia's friend calls broken, against 7 he scans | open | Claude, comparing page 2's marks |
 | P-0067 | The studio showed the first reading that scans, often a strained one, where a plain reading also scans | guarded | Claude, after the friend said the tashkīl is the problem |
+| P-0068 | The ask script was silent until its last request, so a run of many minutes looked stopped | guarded | Yahia, asking whether his run was running |
 
 ## P-0001: A digest in the design package was typed by hand, not computed
 
@@ -1175,3 +1176,19 @@ Correction, 23 December 2026, 07:20: the first fix had a Windows fallback that k
 **Push through.** `verifier.plainest_match` and `CattEO.surprise`; `Studio.check` and `assess_fanar.passing_reading` call it. Measured with the package's own function by `tools/measurements/studio_shown_reading.py`.
 
 **Never again.** `tests/verification/test_shown_reading.py` (run by `check:unit-tests`): the choice on 03.0.1's two readings, the fall-backs, and a check that `Studio.check` takes its reading from `plainest_match` and never from the first match, which fails on the studio as it was.
+
+## P-0068: The ask script was silent until its last request, so a run of many minutes looked stopped
+
+- Status: guarded
+- Found: 24 December 2026, by Claude, at 11:38, when Yahia asked during his first run whether it was running
+- Area: `tools/llm/ask_claude.py`, the script Yahia runs with his key (H-015)
+
+**Identify.** The first version printed a line only when it stopped or finished. With 48 requests, each answered after the model's thinking, a run takes many minutes, and Yahia, seeing only the package's install log, asked whether it was running.
+
+**Diagnose.** The script was written for its records (the responses file, one line per answer, which lets a run resume) and not for the person watching it. Nothing told him how far it had got.
+
+**Design.** A line when the run starts (how many requests are left, the model, the spend so far) and one per answer (its stop reason, seconds and cost, how many are done, the spend in all), each flushed at once.
+
+**Push through.** `tools/llm/ask_claude.py`. The run already started with the silent version still writes its responses file, so its progress shows as the file's line count.
+
+**Never again.** `tests/llm/test_claude_trial.py` (run by `check:unit-tests`), which checks the start line and a line per answer, and fails on the silent version.

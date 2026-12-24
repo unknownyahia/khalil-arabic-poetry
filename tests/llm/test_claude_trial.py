@@ -1,7 +1,7 @@
 """D-0048: Claude reads and judges Fanar's attempts, measured before the studio uses it. These tests need no key and
 no credit: a fake client stands in for the API, and a fixed provider for CAMeL Tools. They hold the parts that cost
 money if they go wrong: what goes into the requests, the spend cap, the resume after a stop, the replies that miss
-the schema; and the part that decides what Claude's answers mean: a reading counts only if it keeps the letters,
+the schema, and a line printed for each answer (P-0068); and the part that decides what Claude's answers mean: a reading counts only if it keeps the letters,
 and then only the verifier's verdict on it."""
 import json
 import sys
@@ -81,6 +81,9 @@ def test_ask_records_costs_retries_a_missed_schema_once_and_resumes(tmp_path, ca
     call = fake.calls[0]
     assert call["output_config"]["effort"] == "medium" and call["output_config"]["format"]["type"] == "json_schema"
     assert not {"temperature", "top_p", "top_k"} & set(call)
+    printed = capsys.readouterr().out
+    assert "2 of 2 requests to ask claude-opus-5-6" in printed                      # P-0068: a line at the start
+    assert "07.0.1: end_turn in" in printed and "1 of 2 done" in printed and "2 of 2 done" in printed
     again = Fake([])
     assert ask_claude.main([str(req), str(resp)], client=again) == 0 and again.calls == []   # nothing asked twice
     assert "0 left" in capsys.readouterr().out
