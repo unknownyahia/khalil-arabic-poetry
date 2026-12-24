@@ -103,6 +103,8 @@ rawi = [
     {"id": "pronoun_hah_after_vowel", "ending": "قَدْرَهُ", "source": "synthetic", "expected": {"rawi": "ر", "suffix": "هُ", "rule": "RW07", "confirm": "hāʾ after a mutaḥarrik is waṣl; prosodist to confirm"}},
     {"id": "pronoun_hah_after_sukun", "ending": "مِنْهُ", "source": "synthetic", "expected": {"rawi": None, "outcome": "uncertain", "reason": "rawi.ambiguous_suffix", "rule": "RW08"}},
     {"id": "ta_marbuta_final", "ending": "رَحْمَةْ", "source": "synthetic", "expected": {"rawi": None, "outcome": "uncertain", "reason": "rawi.unresolved", "rule": "RW09", "note": "out of pilot scope"}},
+    {"id": "written_long_i_after_rawi", "ending": "مِحْمَلِي", "source": "Imruʾ al-Qays, muʿallaqa (Wikisource page 1437)", "expected": {"rawi": "ل", "suffix": "ي", "rule": "RW10", "note": "P-0064: the long ī written out is the waṣl"}},
+    {"id": "written_long_u_after_rawi", "ending": "يَدْعُو", "source": "synthetic", "expected": {"rawi": "ع", "suffix": "و", "rule": "RW10"}},
 ]
 dump("rawi_cases.draft.json", {"note": "DRAFT pending prosodist sign-off. Grades the rawī as a letter only; other rhyme defects are recorded separately. Shawqi-derived endings are internal rule-author examples. The expected answers were typed by hand from 03 §9 (P-0028); rawi, suffix, rule, outcome and reason are binding, while lengthening, confirm and note are commentary.",
                                "cases": rawi})

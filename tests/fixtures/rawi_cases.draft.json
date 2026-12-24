@@ -108,6 +108,27 @@
     "rule": "RW09",
     "note": "out of pilot scope"
    }
+  },
+  {
+   "id": "written_long_i_after_rawi",
+   "ending": "مِحْمَلِي",
+   "source": "Imruʾ al-Qays, muʿallaqa (Wikisource page 1437)",
+   "expected": {
+    "rawi": "ل",
+    "suffix": "ي",
+    "rule": "RW10",
+    "note": "P-0064: the long ī written out is the waṣl"
+   }
+  },
+  {
+   "id": "written_long_u_after_rawi",
+   "ending": "يَدْعُو",
+   "source": "synthetic",
+   "expected": {
+    "rawi": "ع",
+    "suffix": "و",
+    "rule": "RW10"
+   }
   }
  ]
 }

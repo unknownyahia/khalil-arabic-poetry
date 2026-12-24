@@ -34,7 +34,7 @@ OUT = REPO / "docs" / "handoffs" / "prosodist-review-packet.html"
 SECTIONS = (
     ("03§1", VERIFIER, "1", "What the sign-off covers", "ما الذي يُعتمد", "03 §1"),
     ("03§4", VERIFIER, "4", "Prosodic writing, PW01–PW13", "الكتابة العروضية", "03 §4"),
-    ("03§9", VERIFIER, "9", "Rawī, RW01–RW09", "حرف الرويّ", "03 §9"),
+    ("03§9", VERIFIER, "9", "Rawī, RW01–RW10", "حرف الرويّ", "03 §9"),
     ("05§2", EVALUATION, "2", "Prosody reader instructions", "تعليمات القرّاء", "05 §2"),
 )
 

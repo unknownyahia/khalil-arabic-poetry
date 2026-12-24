@@ -251,6 +251,69 @@
     "stopped_early": 64
    },
    "same_poems_as_D-0044's run, one bayt per request from choose_primes.py": 4
+  },
+  {
+   "run": "the same with RW10, a written long ī or ū read as the waṣl (P-0064)",
+   "poems": 32,
+   "bayts": 96,
+   "meter": {
+    "fail": 1,
+    "pass": 92,
+    "uncertain": 3
+   },
+   "rawi": {
+    "fail": 2,
+    "pass": 90,
+    "uncertain": 4
+   },
+   "wrong_meter": {
+    "fail": 72,
+    "uncertain": 24
+   },
+   "poem_meter": {
+    "fail": 1,
+    "pass": 28,
+    "uncertain": 3
+   },
+   "poem_rawi": {
+    "fail": 2,
+    "pass": 27,
+    "uncertain": 3
+   },
+   "cut_at_limit": 0,
+   "copied": 0,
+   "seconds": 997.8,
+   "settings": {
+    "top_p": 0.92,
+    "temperature": 0.55,
+    "repetition_penalty": 1.0,
+    "penalize_structure": false,
+    "no_repeat_ngram_size": 6,
+    "max_half_tokens": 40,
+    "start": "eos",
+    "first_rawi_tries": 8,
+    "prime": "bank",
+    "bayt_tries": 4
+   },
+   "text": {
+    "words": 1108,
+    "distinct_words": 539,
+    "words_reused_within_a_poem": 174,
+    "bayts_ending_on_a_word_already_ending_a_bayt": 1,
+    "bayts": 96
+   },
+   "halves_repeating_wikisource": {
+    "exact": 0,
+    "within two letters": 0,
+    "of": 192
+   },
+   "primed_poems": 32,
+   "tries": {
+    "bayts": 96,
+    "total": 221,
+    "stopped_early": 68
+   },
+   "same_poems_as_D-0044's run, one bayt per request from choose_primes.py": 4
   }
  ]
 }

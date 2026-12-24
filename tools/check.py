@@ -173,7 +173,7 @@ def parameters_vs_measurements():
 ID = re.compile(r"\b[PD]-\d{4}\b")
 
 
-@check("problem-log", guards=["P-0014"])
+@check("problem-log", guards=["P-0014", "P-0065"])
 def problem_log():
     """Every problem has the five steps; every fixed one names a guard that exists and mentions its ID."""
     text = (REPO / "docs" / "problems" / "PROBLEMS.md").read_text(encoding="utf-8")
@@ -206,7 +206,25 @@ def problem_log():
     for pid in guarded_by_checks:
         if f"## {pid}" not in text:
             errors.append(f"a check guards {pid}, which is not in the log")
+    errors += index_errors(text, entries)
     return not errors, f"{len(entries)} problems, {guarded} closed with guards" + (f"; {errors}" if errors else "")
+
+
+def index_errors(text: str, entries: list) -> list:
+    """The index at the top lists every entry once, with the entry's status (P-0065: P-0063 had no row)."""
+    rows = re.findall(r"^\| (P-\d{4}) \| .+ \| (\w+) \| .+ \|$", text, flags=re.M)
+    index, errors = dict(rows), []
+    if len(index) != len(rows):
+        errors.append("an ID appears twice in the index")
+    for e in entries:
+        pid, status = e[:6], re.search(r"^- Status: (\w+)", e, flags=re.M)
+        if pid not in index:
+            errors.append(f"{pid} is not in the index")
+        elif status and index[pid] != status.group(1):
+            errors.append(f"{pid}: the index says {index[pid]}, the entry {status.group(1)}")
+    for pid in set(index) - {e[:6] for e in entries}:
+        errors.append(f"{pid} is in the index but not in the log")
+    return errors
 
 
 @check("decision-records", guards=["P-0015"])
@@ -303,7 +321,7 @@ def no_ignored_sources():
     return not hidden, "none hidden" if not hidden else f"ignored by .gitignore: {hidden[:8]}"
 
 
-@check("unit-tests", guards=["P-0022", "P-0023", "P-0025", "P-0026", "P-0027", "P-0028", "P-0029", "P-0031", "P-0032", "P-0033", "P-0034", "P-0024", "P-0036", "P-0038", "P-0039", "P-0040", "P-0041", "P-0042", "P-0043", "P-0044", "P-0045", "P-0046", "P-0047", "P-0048", "P-0049", "P-0050", "P-0051", "P-0052", "P-0053", "P-0054", "P-0055", "P-0056", "P-0057", "P-0058", "P-0059", "P-0060", "P-0061", "P-0062"])
+@check("unit-tests", guards=["P-0022", "P-0023", "P-0025", "P-0026", "P-0027", "P-0028", "P-0029", "P-0031", "P-0032", "P-0033", "P-0034", "P-0024", "P-0036", "P-0038", "P-0039", "P-0040", "P-0041", "P-0042", "P-0043", "P-0044", "P-0045", "P-0046", "P-0047", "P-0048", "P-0049", "P-0050", "P-0051", "P-0052", "P-0053", "P-0054", "P-0055", "P-0056", "P-0057", "P-0058", "P-0059", "P-0060", "P-0061", "P-0062", "P-0064", "P-0065"])
 def unit_tests():
     """The package's tests (python -m pytest): contracts, generation, evaluation, states and CLI."""
     try:

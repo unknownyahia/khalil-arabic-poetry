@@ -1,5 +1,6 @@
 """The rawī (03 §9) against rawi_cases.draft.json. Binding: rawi, suffix, rule, outcome and reason; ridf and
-pilot_inventory where a case gives them. Commentary fields (lengthening, confirm, note) are not compared (P-0028)."""
+pilot_inventory where a case gives them. Commentary fields (lengthening, confirm, note) are not compared (P-0028).
+The RW10 cases replay P-0064: a long ī or ū written out at the end was taken for the rawī."""
 import pytest
 
 from arabic_poetry.verification.rawi import Rawi, check_rawi, rawi_of

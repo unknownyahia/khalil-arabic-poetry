@@ -43,7 +43,7 @@ These are decisions, not implementation work. The code reads them from configura
 
 | Item | Who | Needed by |
 | --- | --- | --- |
-| Sign-off of `rules/meters.draft.yaml`, PW01–PW13, RW01–RW09 and the reader instructions (03 §1, 05 §2) | A prosodist who is not a qualification reader | `qualification_frozen` |
+| Sign-off of `rules/meters.draft.yaml`, PW01–PW13, RW01–RW10 and the reader instructions (03 §1, 05 §2) | A prosodist who is not a qualification reader | `qualification_frozen` |
 | Reading provider, search caps and spelling map (03 §5) | Rule author, on calibration data | `qualification_frozen` |
 | Permissions for every source, including `shawqi-local` (04 §2) | Rights reviewer | Any use beyond local fixtures |
 | The first bayt of Ahmed02 is quoted in `scansion_examples.json`, `vocalization_cases.json` and `schema_examples.json`: clear it, or swap in the same bayt from a cleared edition | Rights reviewer | Making the repository public |

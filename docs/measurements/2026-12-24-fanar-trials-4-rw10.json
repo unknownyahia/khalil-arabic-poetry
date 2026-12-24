@@ -1,0 +1,319 @@
+{
+ "rows": [
+  {
+   "run": "D-0044's run, one bayt per request from choose_primes.py",
+   "poems": 32,
+   "bayts": 96,
+   "meter": {
+    "fail": 2,
+    "pass": 87,
+    "uncertain": 7
+   },
+   "rawi": {
+    "fail": 10,
+    "pass": 81,
+    "uncertain": 5
+   },
+   "wrong_meter": {
+    "fail": 71,
+    "uncertain": 25
+   },
+   "poem_meter": {
+    "fail": 2,
+    "pass": 26,
+    "uncertain": 4
+   },
+   "poem_rawi": {
+    "fail": 6,
+    "pass": 21,
+    "uncertain": 5
+   },
+   "cut_at_limit": 0,
+   "copied": 0,
+   "seconds": 1123.8,
+   "settings": {
+    "top_p": 0.92,
+    "temperature": 0.55,
+    "repetition_penalty": 1.0,
+    "penalize_structure": false,
+    "no_repeat_ngram_size": 6,
+    "max_half_tokens": 40,
+    "start": "eos",
+    "first_rawi_tries": 8,
+    "prime": "first bayt",
+    "bayt_tries": 4
+   },
+   "text": {
+    "words": 1095,
+    "distinct_words": 568,
+    "words_reused_within_a_poem": 158,
+    "bayts_ending_on_a_word_already_ending_a_bayt": 7,
+    "bayts": 96
+   },
+   "halves_repeating_wikisource": {
+    "exact": 0,
+    "within two letters": 0,
+    "of": 192
+   },
+   "primed_poems": 28,
+   "tries": {
+    "bayts": 96,
+    "total": 239,
+    "stopped_early": 60
+   },
+   "same_poems_as_final_run": 0
+  },
+  {
+   "run": "the studio's primes, picked from its bank by each draw's seed",
+   "poems": 32,
+   "bayts": 96,
+   "meter": {
+    "fail": 1,
+    "pass": 93,
+    "uncertain": 2
+   },
+   "rawi": {
+    "fail": 4,
+    "pass": 87,
+    "uncertain": 5
+   },
+   "wrong_meter": {
+    "fail": 78,
+    "uncertain": 18
+   },
+   "poem_meter": {
+    "fail": 1,
+    "pass": 29,
+    "uncertain": 2
+   },
+   "poem_rawi": {
+    "fail": 3,
+    "pass": 25,
+    "uncertain": 4
+   },
+   "cut_at_limit": 0,
+   "copied": 0,
+   "seconds": 992.4,
+   "settings": {
+    "top_p": 0.92,
+    "temperature": 0.55,
+    "repetition_penalty": 1.0,
+    "penalize_structure": false,
+    "no_repeat_ngram_size": 6,
+    "max_half_tokens": 40,
+    "start": "eos",
+    "first_rawi_tries": 8,
+    "prime": "bank",
+    "bayt_tries": 4
+   },
+   "text": {
+    "words": 1101,
+    "distinct_words": 566,
+    "words_reused_within_a_poem": 154,
+    "bayts_ending_on_a_word_already_ending_a_bayt": 2,
+    "bayts": 96
+   },
+   "halves_repeating_wikisource": {
+    "exact": 1,
+    "within two letters": 0,
+    "of": 192
+   },
+   "primed_poems": 32,
+   "tries": {
+    "bayts": 96,
+    "total": 222,
+    "stopped_early": 69
+   },
+   "same_poems_as_D-0044's run, one bayt per request from choose_primes.py": 6
+  },
+  {
+   "run": "the same, with the copy check in the chooser (P-0060)",
+   "poems": 32,
+   "bayts": 96,
+   "meter": {
+    "fail": 1,
+    "pass": 92,
+    "uncertain": 3
+   },
+   "rawi": {
+    "fail": 4,
+    "pass": 87,
+    "uncertain": 5
+   },
+   "wrong_meter": {
+    "fail": 78,
+    "uncertain": 18
+   },
+   "poem_meter": {
+    "fail": 1,
+    "pass": 28,
+    "uncertain": 3
+   },
+   "poem_rawi": {
+    "fail": 3,
+    "pass": 25,
+    "uncertain": 4
+   },
+   "cut_at_limit": 0,
+   "copied": 0,
+   "seconds": 972.0,
+   "settings": {
+    "top_p": 0.92,
+    "temperature": 0.55,
+    "repetition_penalty": 1.0,
+    "penalize_structure": false,
+    "no_repeat_ngram_size": 6,
+    "max_half_tokens": 40,
+    "start": "eos",
+    "first_rawi_tries": 8,
+    "prime": "bank",
+    "bayt_tries": 4
+   },
+   "text": {
+    "words": 1099,
+    "distinct_words": 565,
+    "words_reused_within_a_poem": 159,
+    "bayts_ending_on_a_word_already_ending_a_bayt": 2,
+    "bayts": 96
+   },
+   "halves_repeating_wikisource": {
+    "exact": 0,
+    "within two letters": 0,
+    "of": 192
+   },
+   "primed_poems": 32,
+   "tries": {
+    "bayts": 96,
+    "total": 225,
+    "stopped_early": 67
+   },
+   "same_poems_as_D-0044's run, one bayt per request from choose_primes.py": 6
+  },
+  {
+   "run": "the studio as committed at 1918362, its bank built by the committed tool (179 first bayts)",
+   "poems": 32,
+   "bayts": 96,
+   "meter": {
+    "fail": 1,
+    "pass": 92,
+    "uncertain": 3
+   },
+   "rawi": {
+    "fail": 4,
+    "pass": 88,
+    "uncertain": 4
+   },
+   "wrong_meter": {
+    "fail": 75,
+    "uncertain": 21
+   },
+   "poem_meter": {
+    "fail": 1,
+    "pass": 28,
+    "uncertain": 3
+   },
+   "poem_rawi": {
+    "fail": 3,
+    "pass": 26,
+    "uncertain": 3
+   },
+   "cut_at_limit": 0,
+   "copied": 0,
+   "seconds": 1005.3,
+   "settings": {
+    "top_p": 0.92,
+    "temperature": 0.55,
+    "repetition_penalty": 1.0,
+    "penalize_structure": false,
+    "no_repeat_ngram_size": 6,
+    "max_half_tokens": 40,
+    "start": "eos",
+    "first_rawi_tries": 8,
+    "prime": "bank",
+    "bayt_tries": 4
+   },
+   "text": {
+    "words": 1105,
+    "distinct_words": 536,
+    "words_reused_within_a_poem": 182,
+    "bayts_ending_on_a_word_already_ending_a_bayt": 2,
+    "bayts": 96
+   },
+   "halves_repeating_wikisource": {
+    "exact": 0,
+    "within two letters": 0,
+    "of": 192
+   },
+   "primed_poems": 32,
+   "tries": {
+    "bayts": 96,
+    "total": 231,
+    "stopped_early": 64
+   },
+   "same_poems_as_D-0044's run, one bayt per request from choose_primes.py": 4
+  },
+  {
+   "run": "the same with RW10 in the chooser too (P-0064)",
+   "poems": 32,
+   "bayts": 96,
+   "meter": {
+    "fail": 1,
+    "pass": 92,
+    "uncertain": 3
+   },
+   "rawi": {
+    "fail": 2,
+    "pass": 90,
+    "uncertain": 4
+   },
+   "wrong_meter": {
+    "fail": 72,
+    "uncertain": 24
+   },
+   "poem_meter": {
+    "fail": 1,
+    "pass": 28,
+    "uncertain": 3
+   },
+   "poem_rawi": {
+    "fail": 2,
+    "pass": 27,
+    "uncertain": 3
+   },
+   "cut_at_limit": 0,
+   "copied": 0,
+   "seconds": 997.8,
+   "settings": {
+    "top_p": 0.92,
+    "temperature": 0.55,
+    "repetition_penalty": 1.0,
+    "penalize_structure": false,
+    "no_repeat_ngram_size": 6,
+    "max_half_tokens": 40,
+    "start": "eos",
+    "first_rawi_tries": 8,
+    "prime": "bank",
+    "bayt_tries": 4
+   },
+   "text": {
+    "words": 1108,
+    "distinct_words": 539,
+    "words_reused_within_a_poem": 174,
+    "bayts_ending_on_a_word_already_ending_a_bayt": 1,
+    "bayts": 96
+   },
+   "halves_repeating_wikisource": {
+    "exact": 0,
+    "within two letters": 0,
+    "of": 192
+   },
+   "primed_poems": 32,
+   "tries": {
+    "bayts": 96,
+    "total": 221,
+    "stopped_early": 68
+   },
+   "same_poems_as_D-0044's run, one bayt per request from choose_primes.py": 4
+  }
+ ]
+}

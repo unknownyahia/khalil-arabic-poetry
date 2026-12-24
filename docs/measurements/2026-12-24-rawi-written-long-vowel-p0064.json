@@ -1,0 +1,101 @@
+{
+ "what": "P-0064: rule RW10, a long ī or ū written at the end of the ʿajuz is the waṣl, not the rawī. Wikisource: tools/measurements/rawi_wikisource.py at commit ac2fd81 and with the rule. Generated text: the final Fanar run (96 bayts, the friend's rawī marks on 47) and the studio's run of 1918362 (96 bayts as chosen then), assessed as the studio checks them.",
+ "wikisource rhymes": {
+  "before (ac2fd81)": {
+   "poems of 4 bayts or more": 751,
+   "poems with a clear rawī": 688,
+   "their endings": 17316,
+   "their endings graded as the poem's rawī": 16518,
+   "endings in a written long ī or ū": 108,
+   "  of those, graded as the poem's rawī": 6
+  },
+  "after": {
+   "poems of 4 bayts or more": 751,
+   "poems with a clear rawī": 688,
+   "their endings": 17316,
+   "their endings graded as the poem's rawī": 16617,
+   "endings in a written long ī or ū": 108,
+   "  of those, graded as the poem's rawī": 104
+  }
+ },
+ "friend's rawī marks": {
+  "before": {
+   "friend not marked / verifier fail": 1,
+   "friend not marked / verifier pass": 2,
+   "friend right / verifier fail": 1,
+   "friend right / verifier pass": 14,
+   "friend right / verifier uncertain": 1,
+   "friend wrong / verifier fail": 22,
+   "friend wrong / verifier pass": 3,
+   "friend wrong / verifier uncertain": 4
+  },
+  "after": {
+   "friend not marked / verifier fail": 1,
+   "friend not marked / verifier pass": 2,
+   "friend right / verifier fail": 1,
+   "friend right / verifier pass": 14,
+   "friend right / verifier uncertain": 1,
+   "friend wrong / verifier fail": 21,
+   "friend wrong / verifier pass": 3,
+   "friend wrong / verifier uncertain": 5
+  }
+ },
+ "final run, bayt rawī": {
+  "before": {
+   "fail": 51,
+   "pass": 36,
+   "uncertain": 9
+  },
+  "after": {
+   "fail": 48,
+   "pass": 37,
+   "uncertain": 11
+  }
+ },
+ "studio run of 1918362, bayt rawī": {
+  "before": {
+   "fail": 6,
+   "pass": 86,
+   "uncertain": 4
+  },
+  "after": {
+   "fail": 4,
+   "pass": 88,
+   "uncertain": 4
+  }
+ },
+ "studio run of 1918362, poem rawī": {
+  "before": {
+   "fail": 5,
+   "pass": 25,
+   "uncertain": 2
+  },
+  "after": {
+   "fail": 3,
+   "pass": 26,
+   "uncertain": 3
+  }
+ },
+ "the studio's run again with RW10 in its chooser (fanar_trials.py, 997.8 s)": {
+  "bayt meter": {
+   "fail": 1,
+   "pass": 92,
+   "uncertain": 3
+  },
+  "bayt rawi": {
+   "fail": 2,
+   "pass": 90,
+   "uncertain": 4
+  },
+  "poem rawi": {
+   "fail": 2,
+   "pass": 27,
+   "uncertain": 3
+  },
+  "the run of 1918362 checked with RW10, bayt rawi": {
+   "fail": 4,
+   "pass": 88,
+   "uncertain": 4
+  }
+ }
+}

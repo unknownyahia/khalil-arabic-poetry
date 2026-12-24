@@ -1,4 +1,4 @@
-"""The rawī of an ʿajuz ending (03 §9, rules RW01–RW09). DRAFT until a prosodist signs off. Grades the rawī as
+"""The rawī of an ʿajuz ending (03 §9, rules RW01–RW10). DRAFT until a prosodist signs off. Grades the rawī as
 a letter only; ridf and other rhyme features are evidence and never change the verdict."""
 from __future__ import annotations
 
@@ -67,6 +67,10 @@ def rawi_of(ending: str) -> Rawi:
         return Rawi(_letter(us[n - 2]), "ى", "RW03", None, _ridf(us, n - 2))
     if last.ch == "ا" and n >= 2 and (last.bare or last.tanwin == FATHA):
         return Rawi(_letter(us[n - 2]), "ا", "RW02", None, _ridf(us, n - 2))
+    if n >= 2 and (last.bare or last.sukun) and ((last.ch == "ي" and us[n - 2].vowel == KASRA)
+                                                 or (last.ch == "و" and us[n - 2].vowel == DAMMA)):
+        # a long ī or ū written out after its short vowel is the waṣl, as RW02's alif is (P-0064)
+        return Rawi(_letter(us[n - 2]), last.ch, "RW10", None, _ridf(us, n - 2))
     if last.sukun:
         return Rawi(_letter(last), "", "RW06", None, _ridf(us, n - 1))
     return Rawi(_letter(last), "", "RW01", None, _ridf(us, n - 1))

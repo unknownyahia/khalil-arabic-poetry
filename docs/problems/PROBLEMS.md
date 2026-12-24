@@ -82,6 +82,9 @@ Status:
 | P-0060 | D-0044's trials measured primes the studio does not use, and the studio kept a real ʿajuz as its own | guarded | Claude, comparing the bank with the trials' primes |
 | P-0061 | Bare «لئن» was read only as «لَئِنَّ», and bare «أما» never as «أَمَا» | guarded | Claude, reading a failed attempt that scans |
 | P-0062 | A ḍamma written on mīm al-jamʿ was read short, never with its ṣila | guarded | Claude, reading the coverage measurement's blamed words |
+| P-0063 | A question Yahia had answered was opened again as a new hand-off | fixed | Claude, listing open hand-offs |
+| P-0064 | A long ī or ū written at the end of the ʿajuz was taken for the rawī | guarded | Claude, reading the studio's rawī failures |
+| P-0065 | P-0063 was committed without its row in the problem index, and the check passed | guarded | Claude, adding the next row |
 
 ## P-0001: A digest in the design package was typed by hand, not computed
 
@@ -1106,3 +1109,35 @@ Correction, 23 December 2026, 07:20: the first fix had a Windows fallback that k
 **Push through.** H-012 is dropped, pointing to H-007's answer; the register's opening paragraph has the rule.
 
 **Never again.** `docs/handoffs/README.md`, whose opening paragraph says to read the done and dropped entries before opening a request (P-0063).
+
+## P-0064: A long ī or ū written at the end of the ʿajuz was taken for the rawī
+
+- Status: guarded
+- Found: 24 December 2026, by Claude, reading the rawī verdicts of the studio's run that did not pass
+- Area: the rawī rules (`verification.rawi`, 03 §9): every rawī verdict, the studio's chooser and its page, and the prime bank
+
+**Identify.** In the studio's run, «...لك في قلبي مكانك عندي» (rawī د) and «...منقبضا على أنفاسي» (rawī س) failed the rawī: the rules gave «عِنْدِي» and «أَنْفَاسِي» the rawī ي. Counted on the Wikisource verse (`tools/measurements/rawi_wikisource.py`): in the 688 poems whose rawī is clear (one letter in at least 60% of their bayts), 108 bayts end in a long ī or ū written out after its short vowel, and the rules graded 6 of them as the poem's rawī; in the muʿallaqa of Imruʾ al-Qays, «مِحْمَلِي», «مُرْجِلِي» and «تَنْجَلِي» were given ي instead of ل.
+
+**Diagnose.** The table of 03 §9 has the written alif of iṭlāq (RW02) but not its two siblings, the written yāʾ and wāw of a long vowel at the end, so such an ending fell to RW01, which takes the last letter. Nothing had compared the rules with real rhymes.
+
+**Design.** RW10: a consonant with kasra followed by a written ي, or with ḍamma followed by a written و, unmarked or with a sukūn, has that consonant as its rawī and the long vowel as its suffix, as RW02 has for the alif. A yāʾ or wāw that carries its own vowel or a shadda, or follows a fatha (a diphthong), keeps the rules it had. The design table, its fixture (from `tools/design/make_fixtures_more.py`) and the Arabic packet carry the new row.
+
+**Push through.** RW10 in `rawi.rawi_of`, the design's table (03 §9) and its fixture, and the Arabic packet. On the Wikisource rhymes: 104 of the 108 endings in a written long vowel are now graded as their poem's rawī, and 16,617 of the 17,316 bayts of those 688 poems against 16,518 (`docs/measurements/2026-12-24-rawi-written-long-vowel-p0064.json`). On generated text: the final run's rawī passes 36 → 37 and fails 51 → 48 («الجاني» now passes on ن, and «وحدي» and «شمسي» are uncertain, because a reading with a fatha on the yāʾ still competes); the studio's run of 1918362 rechecked, 86 → 88 passing of 96; and the studio run again with RW10 in its chooser, 90 passing, 2 failing and 4 uncertain, with the meter as before (92 / 1 / 3), no wrong-meter pass and no copy (`docs/measurements/2026-12-24-fanar-trials-4-rw10.md`). The friend's rawī marks were unchanged except one bayt he calls wrong that moved from fail to uncertain («وحدي»; his notes judge the rhyme's vowel too, which the rules record but do not grade). His «العربي» (rawī ب right, the rules fail it) is a different case: the analyzer reads the nisba yāʾ with a shadda, and only a reading «الْعَرَبِي» would end in a written long ī.
+
+**Never again.** `tests/verification/test_rawi.py` (run by `check:unit-tests`) runs the fixture's two new cases, «مِحْمَلِي» from the muʿallaqa and «يَدْعُو»; both failed with the rule removed. `tools/measurements/rawi_wikisource.py` measures the rules on real rhymes again whenever they change (P-0064).
+
+## P-0065: P-0063 was committed without its row in the problem index, and the check passed
+
+- Status: guarded
+- Found: 24 December 2026, by Claude, at 05:13, adding P-0064's row next to it
+- Area: the problem log's index (`docs/problems/PROBLEMS.md`) and `check:problem-log`
+
+**Identify.** Commit db685f0 added P-0063's entry but not its row in the index at the top of the log. `check:problem-log` passed, and the row was missing until P-0064's was added.
+
+**Diagnose.** P-0063's entry was appended with `tools/stamp.py problem`, which refused the first attempt (a time of the day before without its date), and the index row was to be added by the next command in the same chain, which never ran; the retry appended the entry alone. The check compared each entry with its five steps and its guards, never with the index, so nothing noticed.
+
+**Design.** The check also compares the index with the entries: every entry has one row, with the entry's status, and every row has an entry.
+
+**Push through.** `index_errors` in `tools/check.py`, called by `check:problem-log`. The log of db685f0 fails it ("P-0063 is not in the index"); the current log passes.
+
+**Never again.** `check:problem-log` and `tests/test_problem_index.py` (run by `check:unit-tests`), which removes P-0063's row from the current log and changes its status, and expects both to be refused.

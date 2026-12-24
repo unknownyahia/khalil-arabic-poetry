@@ -8,7 +8,7 @@ Everything marked **DRAFT** here encodes classical prosody as commonly taught, s
 
 1. every foot, variation and (ʿarūḍ, ḍarb) family in `rules/meters.draft.yaml`, including its `confirm:` items;
 2. prosodic-writing rules PW01–PW13 (§4), especially PW03 at the start of the ʿajuz, PW08 and PW09 at the end of the ṣadr;
-3. rawī rules RW01–RW09 (§9), especially RW07 and RW08;
+3. rawī rules RW01–RW10 (§9), especially RW07 and RW08;
 4. the expert labeling instructions (05 §2), so readers and checker share one construct.
 
 After sign-off the file is renamed `rules/meters.yaml`, its status becomes `signed_off`, and `meter_dictionary.json` is regenerated. The worked examples in this package are rule-author material and stay out of qualification clusters.
@@ -174,6 +174,7 @@ Work on the paused ending of each ʿajuz reading (after PW09/PW11).
 | RW07 | Consonant with a vowel + pronoun هُ/هِ/ها | consonant | the pronoun. **Confirm.** |
 | RW08 | Sākin letter + pronoun هُ | ambiguous: `uncertain`, `rawi.ambiguous_suffix` | |
 | RW09 | Final tāʾ marbūṭa | `uncertain`, `rawi.unresolved` (out of pilot scope) | |
+| RW10 | Consonant + kasra + a written long ي, or ḍamma + a written long و (the long vowel written out, as RW02's alif; P-0064) | that consonant | ي or و |
 
 ```python
 def check_rawi(requested, bayts):
