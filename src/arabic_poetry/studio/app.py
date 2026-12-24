@@ -1,10 +1,14 @@
-"""The studio's work and its HTTP API (D-0039).
+"""The studio's work and its HTTP API (D-0039, D-0052).
 
-`Studio` writes a poem for a request and checks it. `serve()` puts it behind a standard-library HTTP server:
+`Studio` writes poems for a request and checks them. `serve()` puts it behind a standard-library HTTP server:
 
 - `GET /` and its static files: the poem-studio page, ported from the approved design;
-- `GET /api/options`: the meters, rawī letters and topics a request may use, with the poet and era tags;
-- `GET /api/health`: whether the model has loaded;
+- `GET /api/options`: who writes here (Claude, Fanar or both), and the meters, rawī letters, topics and lengths a request
+  may use;
+- `GET /api/health`: whether the studio is ready to write;
+- `POST /api/poems`: `{"meter_id", "rawi", "subject", "bayt_count", "seen"?}` to five poems by Claude on the subject
+  (D-0052), those that pass every check first. Each has its image, its verdicts and its bayts in Claude's own marks,
+  which bind the check (D-0027). `seen` lists the images already shown for the subject, which the five avoid (D-0051);
 - `POST /api/poem`: `{"meter_id", "rawi", "topic", "bayt_count", "seed"?, "tries"?}` to a poem and its verdicts.
   Each bayt is written up to `tries` times (default 4) and the best attempt kept: meter and rawī passed, in a family
   the poem's earlier bayts share, then a rhyme word not used before, then the model's own likelihood (D-0041). When
@@ -12,8 +16,12 @@
   and which is not part of the poem (D-0044). An attempt that repeats real verse the bank knows is never kept while
   another is left, and a kept one is flagged `copied` (P-0060).
 
-One poem at a time: a second request while one is being written gets 429. Bodies over 4 KB get 413. The server binds
-127.0.0.1 unless told otherwise, and every response says `Cache-Control: no-store`.
+A poem request that carries `Prefer: respond-async`, as the page's do, is not waited on (P-0079): when it is not done within
+a second the answer is 202 with `{"job": id}`, and `GET /api/jobs/<id>` holds for up to 20 seconds and gives the same answer
+the request would have had, or 202 again.
+
+One request at a time: a second while one is being written gets 429. Bodies over 4 KB (32 KB for /api/poems, which carries
+`seen`) get 413. The server binds 127.0.0.1 unless told otherwise, and every response says `Cache-Control: no-store`.
 """
 from __future__ import annotations
 
@@ -21,11 +29,14 @@ import json
 import secrets
 import threading
 import time
+import traceback
+import unicodedata
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib import resources
 
 from ..generation import copies
+from ..generation.claude import WriterError
 from ..verification import meter as M
 from ..verification import readings as R
 from ..verification import verifier as V
@@ -33,9 +44,12 @@ from ..verification import verifier as V
 METERS = {"taweel": "الطويل", "kamil": "الكامل"}      # the two meters the verifier's rules cover
 RAWI = ["ب", "د", "ر", "س", "ع", "ل", "م", "ن"]       # the rawī letters of the study's scope (rawi.PILOT_INVENTORY)
 BAYTS = (2, 8)
+CLAUDE_BAYTS = (2, 6)                                # the trials asked for 2 and 4 (D-0052)
+SUBJECT, SEEN, IMAGE = (2, 120), 60, 200             # a subject's length, and the images a request may name
 TRIES, DEFAULT_TRIES = (1, 8), 4                     # attempts per bayt (D-0041)
 OUTCOME_SCORE = {"pass": 2, "uncertain": 1, "fail": 0}
-MAX_BODY = 4096
+MAX_BODY = {"/api/poem": 4096, "/api/poems": 32768}
+FIRST_HOLD, HOLD, JOBS_KEPT = 1.0, 20.0, 8           # seconds a page's request may stay silent, and the answers kept (P-0079)
 STATIC = {"/": ("index.html", "text/html; charset=utf-8"), "/studio.css": ("studio.css", "text/css; charset=utf-8"),
           "/studio.js": ("studio.js", "text/javascript; charset=utf-8")}
 CSP = ("default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; "
@@ -66,22 +80,27 @@ def marks(pattern: str) -> str:
 
 
 class Studio:
-    """writer: a callable that loads the model on first use and returns (model, tokenizer, report);
-    provider: the reading provider (CAMeL Tools in use, a fixed table in tests)."""
+    """writer: a callable that loads Fanar on first use and returns (model, tokenizer, report), with cfg its settings;
+    both None for a studio without it. provider: the reading provider (CAMeL Tools for Fanar's bare text; the written
+    marks alone are enough for Claude's; a fixed table in tests). claude: generation.claude's Writer or Saved, or None."""
 
-    def __init__(self, cfg: dict, profile_cfg: dict, writer, provider, device="cpu", prime_bank: dict | None = None):
-        from ..generation import fanar
-        self.fanar, self.cfg, self.device, self.bank = fanar, cfg, device, prime_bank
+    def __init__(self, cfg: dict | None, profile_cfg: dict, writer, provider, device="cpu", prime_bank: dict | None = None, claude=None):
+        self.cfg, self.device, self.bank, self.claude, self.fanar = cfg, device, prime_bank, claude, None
+        if cfg is not None:
+            from ..generation import fanar
+            self.fanar = fanar
         self.known = frozenset((prime_bank or {}).get("known_halves", ()))     # real verse, folded (P-0060)
         self.profile = R.profile_from(profile_cfg, getattr(provider, "profile", "fixture"))
         self.provider, self.grammar = provider, M.load()
         self.feet = self.grammar.rules["feet"]
-        self.settings = fanar.Settings.from_dict(cfg["decoding"])
+        self.settings = self.fanar.Settings.from_dict(cfg["decoding"]) if self.fanar else None
         self._writer, self._loaded, self._error = writer, None, None
         self._load_lock, self._busy = threading.Lock(), threading.Lock()
 
     # --- the model -------------------------------------------------------------------------------------------
     def load(self):
+        if self.fanar is None:
+            raise RuntimeError("this studio was started without Fanar")
         with self._load_lock:
             if self._loaded is None and self._error is None:
                 try:
@@ -99,30 +118,64 @@ class Studio:
         return self._loaded
 
     def health(self) -> dict:
-        return {"ready": self._loaded is not None, "error": self._error, "busy": self._busy.locked(),
-                "model": self._loaded[3] if self._loaded else None, "decision_rule": self.profile.decision_rule}
+        fanar = {"ready": self._loaded is not None, "error": self._error, "model": self._loaded[3] if self._loaded else None}
+        return {"ready": self.claude is not None or fanar["ready"], "error": None if self.claude is not None else self._error,
+                "busy": self._busy.locked(), "fanar": fanar if self.fanar else None, "model": fanar["model"],
+                "decision_rule": self.profile.decision_rule}
 
     def options(self) -> dict:
-        t = self.cfg["tags"]
-        return {"meters": [{"id": k, "name": v} for k, v in METERS.items()], "rawi": RAWI,
-                "topics": self.cfg["vocabulary"]["topics"], "bayts": list(BAYTS), "era": t["era"], "poet": t["poet"],
-                "model": {"repo": self.cfg["model"]["hf_repo"], "revision": self.cfg["model"]["revision"],
-                          "license": self.cfg["model"]["license"]}}
+        out = {"meters": [{"id": k, "name": v} for k, v in METERS.items()], "rawi": RAWI, "writers": []}
+        if self.claude is not None:
+            out["writers"].append("claude")
+            out["claude"] = {"bayts": list(CLAUDE_BAYTS), "subject": list(SUBJECT), "seen": SEEN,
+                             "saved": self.claude.requests() if self.claude.name == "saved" else None}
+        if self.fanar:
+            t = self.cfg["tags"]
+            out["writers"].append("fanar")
+            out.update(topics=self.cfg["vocabulary"]["topics"], bayts=list(BAYTS), era=t["era"], poet=t["poet"],
+                       model={"repo": self.cfg["model"]["hf_repo"], "revision": self.cfg["model"]["revision"],
+                              "license": self.cfg["model"]["license"]})
+        return out
 
     # --- a poem -----------------------------------------------------------------------------------------------
-    def validate(self, req: dict) -> dict:
+    @staticmethod
+    def form(req: dict, bayts: tuple) -> dict:
+        """The part of a request both writers share."""
         if not isinstance(req, dict):
             raise Invalid("the request is a JSON object")
-        meter, rawi, topic = req.get("meter_id"), req.get("rawi"), req.get("topic")
-        count, seed = req.get("bayt_count"), req.get("seed")
+        meter, rawi, count = req.get("meter_id"), req.get("rawi"), req.get("bayt_count")
         if meter not in METERS:
             raise Invalid(f"meter_id is one of {sorted(METERS)}")
         if rawi not in RAWI:
             raise Invalid("rawi is one of " + " ".join(RAWI))
+        if not isinstance(count, int) or isinstance(count, bool) or not bayts[0] <= count <= bayts[1]:
+            raise Invalid(f"bayt_count is a whole number from {bayts[0]} to {bayts[1]}")
+        return {"meter_id": meter, "rawi": rawi, "bayt_count": count}
+
+    @staticmethod
+    def one_line(text, limits: tuple, what: str) -> str:
+        """Text a person typed, on one line: no control character or line break reaches the request."""
+        if not isinstance(text, str):
+            raise Invalid(f"{what} is text")
+        text = " ".join("".join(" " if unicodedata.category(c).startswith("C") else c for c in text).split())
+        if not limits[0] <= len(text) <= limits[1] or not any(c.isalpha() for c in text):
+            raise Invalid(f"{what} is {limits[0]} to {limits[1]} characters, with letters among them")
+        return text
+
+    def validate_subject(self, req: dict) -> dict:
+        """A request to Claude."""
+        out = {**self.form(req, CLAUDE_BAYTS), "subject": self.one_line(req.get("subject"), SUBJECT, "subject")}
+        seen = req.get("seen") or []
+        if not isinstance(seen, list) or len(seen) > SEEN:
+            raise Invalid(f"seen is a list of at most {SEEN} images")
+        return {**out, "seen": list(dict.fromkeys(self.one_line(x, (1, IMAGE), "an image in seen") for x in seen))}
+
+    def validate(self, req: dict) -> dict:
+        """A request to Fanar."""
+        form = self.form(req, BAYTS)
+        meter, rawi, count, topic, seed = form["meter_id"], form["rawi"], form["bayt_count"], req.get("topic"), req.get("seed")
         if topic not in self.cfg["vocabulary"]["topics"]:
             raise Invalid("topic is one of the model's topics (GET /api/options)")
-        if not isinstance(count, int) or isinstance(count, bool) or not BAYTS[0] <= count <= BAYTS[1]:
-            raise Invalid(f"bayt_count is a whole number from {BAYTS[0]} to {BAYTS[1]}")
         if seed is None:
             seed = secrets.randbelow(2 ** 31)
         if not isinstance(seed, int) or isinstance(seed, bool) or not 0 <= seed < 2 ** 31:
@@ -188,7 +241,38 @@ class Studio:
 
         return choose
 
+    def write_five(self, req: dict) -> dict:
+        """Claude's five poems on the subject, each weighed by the chooser's rule, as the trials counted them (D-0050):
+        every bayt passes in the poem's family, on the rawī and a new rhyme word, and repeats no real verse the studio
+        knows. Those that pass come first, in Claude's order."""
+        if self.claude is None:
+            raise Unavailable("this studio was started without Claude")
+        req = self.validate_subject(req)
+        if not self._busy.acquire(blocking=False):
+            raise BusyError()
+        try:
+            answer, t0, poems = self.claude.write(**req), time.time(), []
+            for p in answer["poems"]:
+                lines, choose = p["lines"], self.chooser(req["meter_id"], req["rawi"])
+                said = [choose(i, pair, 0.0, lines[:i]) for i, pair in enumerate(lines)]
+                checked = self.check(lines, req["meter_id"], req["rawi"])
+                for b, pair, c in zip(checked["bayts"], lines, said):
+                    b["shown"] = list(pair)                               # Claude's marks, whatever the verdict
+                    b["copied"] = c.get("copy", False)
+                    b["other_family"] = c["meter"] == "pass" and not c["in_family"]
+                    b["repeated_rhyme"] = c.get("new_rhyme_word") is False
+                poems.append({"image": p["image"], "poem": checked,
+                              "passes": len(lines) == req["bayt_count"] and all(c["done"] for c in said)})
+            poems.sort(key=lambda p: not p["passes"])
+            return {"writer": self.claude.name, "request": {k: v for k, v in req.items() if k != "seen"}, "poems": poems,
+                    "model": answer["model"], "usd": answer["usd"], "session_usd": round(self.claude.spent, 4),
+                    "seconds": {"write": answer["seconds"], "check": round(time.time() - t0, 2)}}
+        finally:
+            self._busy.release()
+
     def write(self, req: dict) -> dict:
+        if self.fanar is None:
+            raise Unavailable("this studio was started without Fanar")
         req = self.validate(req)
         model, tok, st, _ = self.load()
         if not self._busy.acquire(blocking=False):
@@ -261,7 +345,61 @@ class BusyError(Exception):
     """Another poem is being written (429)."""
 
 
+class Unavailable(Exception):
+    """A writer this studio was started without (404)."""
+
+
+def answer(work) -> tuple:
+    """(status, object) for a poem request, whatever way its work ends."""
+    try:
+        return HTTPStatus.OK, work()
+    except Invalid as e:
+        return HTTPStatus.UNPROCESSABLE_ENTITY, {"error": "invalid", "detail": str(e)}
+    except Unavailable as e:
+        return HTTPStatus.NOT_FOUND, {"error": "no_writer", "detail": str(e)}
+    except WriterError as e:
+        return HTTPStatus.BAD_GATEWAY, {"error": "writer", "kind": e.kind, "detail": str(e)}
+    except BusyError:
+        return HTTPStatus.TOO_MANY_REQUESTS, {"error": "busy"}
+    except RuntimeError as e:
+        return HTTPStatus.SERVICE_UNAVAILABLE, {"error": "model_unavailable", "detail": str(e)}
+    except Exception as e:  # noqa: BLE001 - a mistake of the studio's own: shown in the terminal, and the page is told
+        traceback.print_exc()
+        return HTTPStatus.INTERNAL_SERVER_ERROR, {"error": "internal", "detail": type(e).__name__}
+
+
+class Jobs:
+    """Requests that are written while the page asks for them again and again (P-0079). Five poems take one to two
+    minutes, and a browser may close a request that stays silent that long: the answer, already paid for, would be lost.
+    The last answers are kept, so a page that was closed or reloaded still gets its own."""
+
+    def __init__(self):
+        self.lock, self.jobs = threading.Lock(), {}
+
+    def start(self, work) -> str:
+        job, name = {"done": threading.Event(), "answer": None}, secrets.token_urlsafe(9)
+
+        def run():
+            job["answer"] = answer(work)
+            job["done"].set()
+        with self.lock:
+            self.jobs[name] = job
+            for old in [k for k, v in self.jobs.items() if v["done"].is_set()][:max(0, len(self.jobs) - JOBS_KEPT)]:
+                del self.jobs[old]
+        threading.Thread(target=run, daemon=True).start()
+        return name
+
+    def wait(self, name: str, seconds: float) -> tuple:
+        """The job's answer, or 202 when it is still being written after so many seconds."""
+        job = self.jobs.get(name)
+        if job is None:
+            return HTTPStatus.NOT_FOUND, {"error": "no_job"}
+        return job["answer"] if job["done"].wait(seconds) else (HTTPStatus.ACCEPTED, {"job": name})
+
+
 def handler(studio: Studio):
+    jobs = Jobs()
+
     class Handler(BaseHTTPRequestHandler):
         server_version = "KhalilStudio"
         sys_version = ""
@@ -278,8 +416,11 @@ def handler(studio: Studio):
             self.send_header("Referrer-Policy", "no-referrer")
             for k, v in (extra or {}).items():
                 self.send_header(k, v)
-            self.end_headers()
-            self.wfile.write(body)
+            try:
+                self.end_headers()
+                self.wfile.write(body)
+            except ConnectionError:                           # the page was closed or reloaded: its next request gets it
+                self.close_connection = True
 
         def _json(self, status, obj):
             self._send(status, json.dumps(obj, ensure_ascii=False).encode("utf-8"))
@@ -294,13 +435,16 @@ def handler(studio: Studio):
                 return self._json(HTTPStatus.OK, studio.options())
             if path == "/api/health":
                 return self._json(HTTPStatus.OK, studio.health())
+            if path.startswith("/api/jobs/"):
+                return self._json(*jobs.wait(path[len("/api/jobs/"):], HOLD))
             return self._json(HTTPStatus.NOT_FOUND, {"error": "not_found"})
 
         def do_POST(self):  # noqa: N802
-            if self.path.split("?", 1)[0] != "/api/poem":
+            path = self.path.split("?", 1)[0]
+            if path not in MAX_BODY:
                 return self._json(HTTPStatus.NOT_FOUND, {"error": "not_found"})
             length = int(self.headers.get("Content-Length") or 0)
-            if length > MAX_BODY:
+            if length > MAX_BODY[path]:
                 return self._json(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, {"error": "too_large"})
             if not (self.headers.get("Content-Type") or "").startswith("application/json"):
                 return self._json(HTTPStatus.UNSUPPORTED_MEDIA_TYPE, {"error": "json_only"})
@@ -308,14 +452,10 @@ def handler(studio: Studio):
                 req = json.loads(self.rfile.read(length) or b"null")
             except ValueError:
                 return self._json(HTTPStatus.BAD_REQUEST, {"error": "bad_json"})
-            try:
-                return self._json(HTTPStatus.OK, studio.write(req))
-            except Invalid as e:
-                return self._json(HTTPStatus.UNPROCESSABLE_ENTITY, {"error": "invalid", "detail": str(e)})
-            except BusyError:
-                return self._json(HTTPStatus.TOO_MANY_REQUESTS, {"error": "busy"})
-            except RuntimeError as e:
-                return self._json(HTTPStatus.SERVICE_UNAVAILABLE, {"error": "model_unavailable", "detail": str(e)})
+            work = lambda: studio.write(req) if path == "/api/poem" else studio.write_five(req)  # noqa: E731
+            if "respond-async" in (self.headers.get("Prefer") or ""):
+                return self._json(*jobs.wait(jobs.start(work), FIRST_HOLD))
+            return self._json(*answer(work))
 
         def do_PUT(self):  # noqa: N802
             self._json(HTTPStatus.METHOD_NOT_ALLOWED, {"error": "method"})
@@ -329,7 +469,7 @@ def serve(studio: Studio, host="127.0.0.1", port=8765, preload=True):
     """The server, already listening; the caller runs serve_forever(). preload starts loading the model at once."""
     server = ThreadingHTTPServer((host, port), handler(studio))
     server.daemon_threads = True
-    if preload:
+    if preload and studio.fanar and studio.claude is None:    # beside Claude, Fanar loads on its first request
         threading.Thread(target=lambda: _quiet(studio.load), daemon=True).start()
     return server
 

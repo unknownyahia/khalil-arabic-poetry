@@ -71,3 +71,8 @@ Option 2: `arabic_poetry.studio`, started with `python -m arabic_poetry.studio` 
 - The rules gain a third meter or more rawī letters.
 - Yahia's friend's marks show the verdicts the page shows are misleading.
 - The studio is tried on Windows. It has run only on this Linux workspace so far.
+
+## Amended 24 December 2026
+
+D-0052 makes Claude the studio's poet, so the design's subject box is back for it, and the default start needs neither the
+model nor CAMeL Tools. Fanar's studio, as decided here, is `--writer fanar`.

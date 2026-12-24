@@ -1,25 +1,50 @@
-# Khalīl
+# Khalīl · خليل
 
-Khalīl is a research platform for controllable classical Arabic poetry. A request names a subject, a meter, a rawī and a number of bayts. The platform generates a sealed pool of candidates and checks meter and rawī with a qualified formal verifier. It then compares verification-guided selection with likelihood selection on that same pool, judged by blind expert review.
+Khalīl writes classical Arabic verse on a subject you type, and weighs every bayt. A poet, Claude or a model that runs on your own computer, proposes the poems. A rule-based verifier written for this project scans each bayt against the grammar of ʿarūḍ, foot by foot, and says when it cannot decide.
+
+![The Khalīl studio: five poems on «ذكرى الطفولة في القرية» in al-ṭawīl on the rawī د, the fourth one open, and the scansion of its second bayt, foot by foot](docs/images/studio-2026-12-24-five.png)
+
+**See it in a minute.** No key, no model and nothing to download but PyYAML: the demo weighs poems that Claude wrote for this project's trials.
+
+```
+pip install PyYAML
+PYTHONPATH=src python -m arabic_poetry.studio --demo --open
+```
+
+The page opens at http://127.0.0.1:8765/. In PowerShell, set the path first: `$env:PYTHONPATH = "src"`. To write on your own subjects, see [Run the studio](#run-the-studio).
 
 ## What runs today
 
-Khalīl is Yahia's personal project (D-0034). It runs end to end without a GPU, tested on two CPU cores:
+Khalīl is Yahia's personal project (D-0034).
 
-1. **Write.** QCRI's [Fanar-2-Diwan](https://huggingface.co/QCRI/Fanar-2-Diwan) (Apache-2.0) writes short poems for each request. Its meter, era, topic, poet and rawī tags are forced after every half line (`arabic_poetry.generation.fanar`, D-0037). The decoding was chosen by measured trials: no repetition penalty, the first ʿajuz resampled until it can end on the rawī (D-0038), and temperature 0.55 (D-0042). In the studio, each poem starts after a real classical bayt in the requested meter and rawī, which is not part of the poem (D-0044), each bayt is written up to four times and the attempt the verifier rates best is kept (D-0041), and an attempt that repeats real verse the studio knows is never kept while another is left (P-0060).
-2. **Check.** Khalīl's own rule-based verifier checks every bayt's meter (الطويل, الكامل) and rawī. It reads words through CAMeL Tools, adds the reading of CATT's diacritizer beside them (D-0040), and scans them against an ʿarūḍ grammar. It has been measured on 451 classical poems by 16 poets from Arabic Wikisource, with their marks removed as Fanar writes none (`docs/measurements/2026-12-23-wikisource-verifier.md`, D-0043):
-   - **A pass is strong evidence:** 2 of 1,770 ṭawīl and kāmil bayts passed the other meter; on Shawqi's verse, 1 bayt in 1,154 checks; and 0 of 96 generated bayts checked against the other meter.
-   - **A fail is weak evidence:** of 1,357 ṭawīl bayts it passes 849, fails 173 and abstains on 335; on Shawqi's ṭawīl poem it passes 194 of 260. Fixing words it misread in every poem (P-0045 to P-0056) raised ṭawīl passes on the same Wikisource poems from 517 to 748 of 1,195 without adding a pass in the wrong meter, and reading function words as verse reads them (D-0043, P-0061) added 24 more (`docs/measurements/2026-12-24-stricter-readings.json`, `2026-12-24-function-words-p0061.json`). Giving CATT more say, with its second choices and the letters it leaves unmarked, would add 62 more, but on generated bayts it mostly rescued broken ones, so it was measured and left out (D-0045). Its rawī rules give 16,617 of the 17,316 bayts of the 688 Wikisource poems whose rawī is clear the same rawī as most of their poem's bayts; a long ī or ū written at the end is read as the waṣl, as a written alif is (P-0064).
-3. **Use.** The studio (`python -m arabic_poetry.studio`, D-0039) puts both behind the poem-studio page: pick a meter, a rawī, a topic and a number of bayts, and read the poem with each bayt's verdicts, the reading that scans and its feet. Of the readings that scan, the studio shows the one CATT's model finds least surprising, the plainest it has (P-0067).
-4. **Mark.** A friend who knows ʿarūḍ marks the poems on a page made for him (H-006, H-010, H-014). He asked for tashkīl, so the second and third pages have CATT's, and the third also shows, for each bayt the checker passes, the reading it scanned the bayt with and asks whether that reading is right (P-0066).
+1. **Write.** You give a subject in your own words, a meter (الطويل or الكامل), a rhyme letter and a length. Claude Opus 5.6 answers with five poems that are unlike one another, each on an image of its own and with full tashkīl (D-0050 to D-0052). Ask again and it is told which images you have already seen.
+2. **Weigh.** The verifier reads each bayt exactly as it is marked and accepts it only when both halves fit the meter's feet, the bayts share one ending, and each ends on the rhyme letter with a new rhyme word. Nothing Claude says about its own scansion is used or shown.
+3. **Read.** The studio shows the five by their images, each bayt's verdicts, and the feet of any bayt you pick.
+4. **Be judged.** A friend of Yahia's who knows ʿarūḍ marks poems on pages that do not say who wrote what. The rules that turn his marks into decisions are written down, and in code, before he answers.
 
-![Khalīl's architecture as it runs today: the studio page, the studio server, the prime bank, the Fanar-2-Diwan writer, the copy guard, the chooser, the verifier's stages, Claude reading and rewriting beside them from Yahia's computer (not yet in the studio), and the trials, real-verse tests and review pages that measure them](docs/architecture/png/arabic-poetry_architecture_expanded_600dpi.png)
+Without a key, [Fanar-2-Diwan](https://huggingface.co/QCRI/Fanar-2-Diwan), a small Arabic poetry model by QCRI, writes on your own computer instead ([below](#writing-without-a-key)).
+
+## What has been measured
+
+| Question | Result on 24 December 2026 | Where |
+| --- | --- | --- |
+| Do the poems keep the meter and the rhyme? | All 160 poems (480 bayts) written this way pass the verifier | D-0050, D-0051 |
+| Does a reader agree? | On the page he marked, all 12 of Claude's bayts shown in Claude's own tashkīl scan. One reader, informally | `docs/measurements/2026-12-24-khalil-review-4.md` |
+| Are they about the subject? | Not knowing the writers, he names Claude's poem the closer to it in 8 pairs of 8, and the better poetry in 6, against Fanar's | the same page |
+| Is the tashkīl right? | Where the page chose between two readings that both scan, Claude's was right in 13 bayts of 16, the verifier's own in 1 of 18 | the same page |
+| Do poems on one subject repeat each other? | 2% of pairs open on the same word (62.5% before D-0050), and none of 40 new images repeats one Claude was told of | D-0051 |
+| Is the wording fresh? | As hard for a language model to predict as real verse: 4.30 bits per letter, against 4.23 for neoclassical poets (Qwen3-0.6B) | `docs/measurements/2026-12-24-predictability-variety.json` |
+| Does the verifier know real verse? | Of real ṭawīl bayts as their editors marked them it passes 979 of 1,195, and of real kāmil 315 of 401. None passes the other meter | `docs/measurements/2026-12-24-verifier-misread-words.md` |
+
+What these numbers do not say: one friend is not a panel, and quality beyond these pairs is his to judge on the next page (H-020). A pass is strong evidence. A fail on real verse is weaker: the verifier still misreads or cannot read about a fifth of it.
+
+![Khalīl's architecture as it runs today](docs/architecture/png/arabic-poetry_architecture_expanded_600dpi.png)
 
 The architecture as it runs today (`docs/architecture/`, D-0046).
 
-![The Khalīl studio with a kāmil poem on the rawī م: each bayt's verdicts, and the scansion of the bayt that scans](docs/images/studio-2026-12-24-primed.png)
+## Writing without a key
 
-Every bayt is shown with tashkīl: the reading that scans when there is one, otherwise CATT's. Under each bayt's scansion, the studio says how many times the bayt was written and which attempt it kept (D-0041), and under the poem it names the real bayt the poem started from (D-0044), here one of ʿAntara's. This poem of three bayts (seed 11) took 25 seconds to write and under a second to check, on two CPU cores; the same request took 68 seconds before the prime.
+Fanar-2-Diwan (Apache-2.0) runs on two CPU cores. Its meter, era, topic, poet and rawī tags are forced after every half line (`arabic_poetry.generation.fanar`, D-0037). The decoding was chosen by measured trials: no repetition penalty, the first ʿajuz resampled until it can end on the rawī (D-0038), and temperature 0.55 (D-0042). Each poem starts after a real classical bayt in the requested meter and rawī, which is not part of the poem (D-0044), each bayt is written up to four times and the attempt the verifier rates best is kept (D-0041), and an attempt that repeats real verse the studio knows is never kept while another is left (P-0060). It writes on a topic from a list, never on a subject of your own, and without tashkīl: the verifier then reads the words through CAMeL Tools and CATT's diacritizer (D-0040) and shows the plainest reading that scans (P-0067).
 
 The same 32 requests and seeds (96 bayts), each bayt checked as the studio checks it (`docs/measurements/2026-12-24-fanar-trials-3.md`; the last row from `2026-12-24-fanar-trials-4.md`, whose runs `2026-12-24-fanar-trials-4-rw10.md` checks again with the current rawī rules):
 
@@ -31,9 +56,9 @@ The same 32 requests and seeds (96 bayts), each bayt checked as the studio check
 | The same, each poem started from a real bayt, new rhyme words preferred (D-0044) | 87 | 2 | 7 | 77 | 14 | 5 | 1,124 s |
 | The studio as committed: each draw's real bayt from its bank, copies of real verse passed over (P-0060), RW10 (P-0064) | 92 | 1 | 3 | 90 | 2 | 4 | 998 s |
 
-These are the checker's verdicts, and the friend's second page shows that on chosen bayts they count too many passes (P-0066). No bayt of these runs passes the meter it was not asked for. With the studio's own primes, one ʿajuz repeated real verse: after the first bayt of a famous two-bayt poem, the model wrote that poem's second ʿajuz. The studio now passes over such attempts, and with that check no half repeats a half of the 24,210 Wikisource bayts, exactly or within two letters (`docs/measurements/2026-12-24-fanar-trials-4.md`, P-0060).
+These are the checker's verdicts on bare text, and on bayts the chooser picks a pass is weaker evidence than elsewhere: on the second page Yahia's friend scans 7 of the 20 such bayts it passes, since some scan only under a reading nobody would choose (P-0066). On the fourth page, with later fixes, he scans 21 of Fanar's 24. No bayt of these runs passes the meter it was not asked for, and no half repeats a half of the 24,210 Wikisource bayts, exactly or within two letters (`docs/measurements/2026-12-24-fanar-trials-4.md`).
 
-Yahia's friend, who knows ʿarūḍ, marked 47 bayts of the final run for meter: 11 scan (some only in their first half) and 36 are broken. The verifier now passes 6 of the 11 he scans (3 on 23 December) and 2 of the 36 he calls broken: 08.1.4 only by reading «رثى» as «رَثِّي», which no reader would choose, and 06.0.2, where he has been asked to point to the break (H-011) (`docs/measurements/2026-12-23-friend-vs-verifier-after-fixes.md`, D-0043). On the second page, from the four-attempt run, he scans 8 of 47 bayts; the verifier passes 20 of them, 7 he scans and 13 he calls broken, and 6 of those 13 pass only through readings no reader would choose (`docs/measurements/2026-12-24-friend2-vs-verifier.md`, P-0066). So on the chooser's bayts a pass is not yet good evidence: the chooser keeps attempts that scan under any reading, however strained. The third page asks him about the readings themselves (H-014). On real verse the passes are a lower bound: the verifier abstains when no reading it has scans and its search was incomplete. The literature behind these changes is in `docs/reviews/2026-12-23-literature-review.md`.
+The verifier's own record on bare verse is in `docs/measurements/2026-12-23-wikisource-verifier.md` and the reports after it, and the literature behind the project in `docs/reviews/2026-12-23-literature-review.md` and `docs/reviews/2026-12-24-ideas-review.md`.
 
 ## Where things are
 
@@ -47,7 +72,8 @@ Yahia's friend, who knows ʿarūḍ, marked 47 bayts of the final run for meter:
 | `notebooks/kaggle_t4x2_smoke_test.ipynb` | Device check for the `kaggle-t4x2` profile: GPUs, model digests, fp16 training, speed, resume test. Generated by `tools/notebooks/` |
 | `notebooks/kaggle_vocalization_survey.ipynb` | Readiness check and vocalization survey on both pilot checkpoints, through the platform's own worker (the package is embedded). Generated by `tools/notebooks/build_kaggle_survey.py` |
 | `notebooks/kaggle_fanar_poems.ipynb` | Poems from QCRI's Fanar-2-Diwan for the readiness requests, with each request's meter and rawī forced as the model's tags (D-0037, D-0038). Runs on Kaggle or on a CPU. Generated by `tools/notebooks/build_kaggle_fanar.py` |
-| `src/arabic_poetry/studio/` | The studio (D-0039): a local web app on the approved design. Fanar-2-Diwan writes, the verifier weighs every bayt under the personal profile (D-0036). Its environment: `tools/studio/requirements-studio.txt` |
+| `src/arabic_poetry/studio/` | The studio (D-0039, D-0052): a local web app on the approved design. Claude or Fanar-2-Diwan writes, the verifier weighs every bayt under the personal profile (D-0036). Its environments: `tools/studio/requirements-claude.txt` and `requirements-studio.txt` |
+| `tools/llm/` | The trials with Claude: the requests, the script Yahia runs with his own key, and the assessments (D-0048 to D-0051) |
 | `docs/measurements/` | Device tests, corpus token counts, and estimates against actuals |
 | `docs/handoffs/` | What Yahia does next: each request with its file, commands or question and numbered steps (P-0020), checked by `check:handoffs`; and the prosodist's review packet, built by `tools/handoffs/prosodist_packet.py` |
 | `docs/PRINCIPLES.md` | How this project works: the problem loop, evolution, history, decisions, transparency, measurement |
@@ -95,19 +121,34 @@ Import the notebook, not the results write-up. The names are similar, and the wr
 
 ## Run the studio
 
-The studio runs on a CPU. On two cores a poem of three bayts takes about 80 seconds, because each bayt is written up to four times (D-0041); a request with `"tries": 1` takes about a quarter of that. Tested on Linux only so far (D-0039, H-008).
+From the repository root, with Python 3.12 or newer. The page is at http://127.0.0.1:8765/ and reaches this computer only.
 
-1. From the repository root, in a new environment with Python 3.11 or newer:
+**With Claude, on any subject** (D-0052). You need an [Anthropic API key](https://platform.claude.com/settings/keys). Five poems take one to two minutes and cost $0.11 to $0.26, as measured on the trials' 32 requests.
 
-   ```
-   pip install -r tools/studio/requirements-studio.txt --extra-index-url https://download.pytorch.org/whl/cpu
-   pip install -e . --no-deps
-   pip install --no-deps catt-tashkeel==1.0.2
-   camel_data -i morphology-db-msa-r13
-   camel_data -i disambig-mle-calima-msa-r13
-   ```
+```
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\Activate.ps1
+pip install -r tools/studio/requirements-claude.txt
+pip install -e . --no-deps
+python -m arabic_poetry.studio --open
+```
 
-2. `python -m arabic_poetry.studio`, then open http://127.0.0.1:8765/. The first start downloads the model (about 3.2 GB) and CATT's diacritizer (72 MB, D-0040), and checks every pinned digest; the status at the top says «جاهز» when it is ready.
+It asks for the key and shows nothing while you paste it, then offers to keep it in the computer's own keychain (`--forget-key` removes it). The key is never printed, logged or sent to the page. You can reload or close the page while it writes: the answer waits for it (P-0079). A session stops before it can spend more than $10 (`configs/external/claude.yaml`).
+
+**With saved poems, no key:** `python -m arabic_poetry.studio --demo`.
+
+**With Fanar, on this computer, no key:** a poem of three bayts takes about 80 seconds on two cores. The first start downloads the model (about 3.2 GB) and CATT's diacritizer (72 MB, D-0040) and checks every pinned digest.
+
+```
+pip install -r tools/studio/requirements-studio.txt --extra-index-url https://download.pytorch.org/whl/cpu
+pip install -e . --no-deps
+pip install --no-deps catt-tashkeel==1.0.2
+camel_data -i morphology-db-msa-r13
+camel_data -i disambig-mle-calima-msa-r13
+python -m arabic_poetry.studio --writer fanar        # or --writer both, with Claude's requirements installed too
+```
+
+Run on Linux only so far; a try on Yahia's Mac is H-021, and on Windows H-008.
 
 ## Write poems with Fanar-2-Diwan
 

@@ -59,3 +59,7 @@ A new stage, as "Revisit when" names: Claude's reading and rewriting of Fanar's 
 Yahia's computer and are measured, so the figure shows them beside the package, fed and returned by files Yahia
 carries, and marked "not yet in the studio". The formal-study panel is smaller to make room. If the friend's marks on
 the fourth page do not support the rewrite under D-0049's rules, the panel goes.
+
+Later the same day the marks came in and Claude became the studio's poet (D-0052). The figure now shows it inside the
+main flow, from the subject the person types to five weighed poems. Fanar's loop stays as the way to write without a
+key, and the inset shows one subject's five poems instead of one bayt's four attempts.

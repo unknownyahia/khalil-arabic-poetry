@@ -25,23 +25,40 @@
     <form id="request" class="panel" autocomplete="off">
       <h2>طلب قصيدة</h2>
 
-      <fieldset class="field">
+      <fieldset class="field" id="writer-field" hidden>
+        <legend class="label">الشاعر</legend>
+        <div id="writers" class="seg"></div>
+      </fieldset>
+
+      <div class="field" data-for="claude" hidden>
+        <label class="label" for="subject">الموضوع</label>
+        <input id="subject" class="input" maxlength="120" placeholder="اكتبه بكلماتك">
+        <div id="examples" class="picks inline" role="group" aria-label="أمثلة على المواضيع"></div>
+      </div>
+
+      <fieldset class="field" data-for="saved" hidden>
+        <legend class="label">الموضوع</legend>
+        <div id="saved" class="picks"></div>
+        <span class="hint">هذا عرضٌ بلا مفتاح: قصائد محفوظة كتبها Claude لهذه المواضيع، ويزنها خليلٌ الآن أمامك.</span>
+      </fieldset>
+
+      <fieldset class="field" id="meter-field">
         <legend class="label">البحر</legend>
         <div id="meters" class="seg"></div>
       </fieldset>
 
-      <fieldset class="field">
+      <fieldset class="field" id="rawi-field">
         <legend class="label">الرويّ</legend>
         <div id="letters" class="letters"></div>
       </fieldset>
 
-      <label class="field">
+      <label class="field" data-for="fanar">
         <span class="label">التصنيف</span>
         <select id="topic" class="input"></select>
         <span class="hint">يكتب النموذج على التصنيف، فهو ما يفهمه من الموضوع.</span>
       </label>
 
-      <label class="field">
+      <label class="field" data-for="fanar">
         <span class="label">العنوان <span class="optional">(اختياري، لك وحدك)</span></span>
         <input id="title" class="input" maxlength="60" placeholder="مثلًا: نور القمر فوق المدينة">
       </label>
@@ -57,9 +74,9 @@
 
       <button type="submit" id="write" class="primary">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
-        <span>اكتب القصيدة</span>
+        <span id="write-label">اكتب القصيدة</span>
       </button>
-      <p class="note">يكتبها نموذج فنار ديوان، ويزن خليلٌ كلَّ بيت</p>
+      <p id="note" class="note">يزن خليلٌ كلَّ بيت</p>
     </form>
 
     <section class="history" aria-labelledby="history-h">
@@ -70,6 +87,17 @@
   </aside>
 
   <section id="poem" class="content" aria-live="polite">
+    <article id="five" class="card five" hidden>
+      <div class="fivehead">
+        <div>
+          <span id="five-meta" class="meta"></span>
+          <h2 id="five-title"></h2>
+        </div>
+        <button type="button" id="again" class="secondary">خمس أفكارٍ أخرى</button>
+      </div>
+      <ol id="ideas" class="ideas"></ol>
+    </article>
+
     <article class="card poemcard">
       <div class="poemhead">
         <div>
@@ -81,8 +109,9 @@
           <span id="score-rawi" class="score stone"></span>
         </div>
       </div>
-      <div id="state" class="state">اختر البحر والرويّ والتصنيف، ثم اضغط «اكتب القصيدة».</div>
+      <div id="state" class="state">اختر ما تريد من القصيدة، ثم اضغط زرّ الكتابة.</div>
       <ol id="bayts" class="bayts"></ol>
+      <div id="poem-actions" class="actions" hidden><button type="button" id="copy" class="secondary">انسخ القصيدة</button></div>
     </article>
 
     <article id="mizan" class="card mizan" hidden>
@@ -103,7 +132,7 @@
       <p id="copy-line" class="rawiline" hidden></p>
     </article>
 
-    <p id="credits" class="credits">الشعر من Fanar‑2‑Diwan (معهد قطر لبحوث الحوسبة، رخصة Apache‑2.0)، والوزن والرويّ من ميزان خليل. «لم يقطع» تعني أن خليل لم يجد قراءةً يحكم بها.</p>
+    <p id="credits" class="credits">الوزن والرويّ من ميزان خليل. «لم يقطع» تعني أن خليل لم يجد قراءةً يحكم بها.</p>
   </section>
 </main>
 <script src="/studio.js"></script>

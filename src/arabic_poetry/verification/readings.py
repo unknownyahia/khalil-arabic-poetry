@@ -11,8 +11,8 @@ import unicodedata
 from dataclasses import dataclass, field
 from typing import Protocol
 
-from .prosody import (DAMMA, FATHA, KASRA, MARKS, START, SUKUN, TATWEEL, Junction, Written, _starts_sakin,
-                      is_arabic_letter, units, write_word)
+from .prosody import (DAMMA, FATHA, KASRA, MARKS, START, SUKUN, TATWEEL, Junction, Written, _article_lam,
+                      _starts_sakin, _wasl_index, is_arabic_letter, units, write_word)
 
 # Words whose classical reading the analyzer lacks, read instead of its analyses. «بن» between two names is «ابن»
 # without its alif, its bāʾ sākin (يَزِيدُ بْنُ الْمُهَلَّبِ); CAMeL Tools reads it «بِن», as in Modern Standard Arabic
@@ -58,6 +58,15 @@ BINDING = ("vowel", "tanwin", "sukun", "shadda")
 
 class Provider(Protocol):
     def analyses(self, words: list[str], top: int) -> list[list[tuple[str, float]]]: ...
+
+
+class MarksOnly:
+    """No analyzer: every word is read from its written marks alone (D-0027). Enough for verse with full tashkīl, such as
+    Claude's (D-0052), and it needs nothing installed; a word without marks has no reading."""
+    profile = "marks_only"
+
+    def analyses(self, words: list[str], top: int) -> list:
+        return [[] for _ in words]
 
 
 UNANIMOUS, EXISTENTIAL = "unanimous_plausible_readings_v1", "existential_plausible_readings_v1"
@@ -186,12 +195,12 @@ def _needs_mark(us: list, k: int) -> bool:
     # a doubled lām there is not the article's sākin one: «الّذي» lacks its vowel, الَّذي (P-0075)
     if u.ch == "ل" and not u.shadda and prev is not None and prev.ch in ("ا", "ٱ") and (k == 1 or (k == 2 and us[0].vowel)):
         return False
-    # the article's lām after لِ, its alif unwritten (لِلسَّنَابِلِ، وَلِلْحَقِّ), as prosody._article_lam finds it: silent
-    # before a sun letter, so no mark is its reading; the expansion gave it a vowel or a sukūn (P-0071)
-    if (u.ch == "ل" and prev is not None and prev.ch == "ل" and prev.vowel == KASRA and k + 1 < len(us)
-            and (k == 1 or (k == 2 and us[0].ch in "وف" and us[0].vowel))):
+    # the article's lām wherever the prosodic writing finds it: after two proclitics (وَبِالنُّجُومِ, P-0078), and after لِ
+    # with its alif unwritten (لِلسَّنَابِلِ). It is silent before a sun letter, so no mark is its reading; the expansion
+    # gave it a vowel or a sukūn (P-0071)
+    if u.ch == "ل" and k == _article_lam(us, _wasl_index(us)):
         return False
-    if u.ch in "اى" and k > 0:
+    if u.ch == "آ" or (u.ch in "اى" and k > 0):                            # آ is a hamza and its ā, whatever is on it (P-0078)
         return False
     # a long ū or ī needs no mark; a doubled wāw or yāʾ is a consonant and does (العَدُوّ، قُضَاعِيّة), P-0051
     if u.ch == "و" and prev is not None and prev.vowel == DAMMA and not u.shadda:

@@ -31,61 +31,24 @@ sys.path[:0] = [str(REPO / "src"), str(REPO / "tools" / "measurements"), str(Pat
 
 import claude_edit as E  # noqa: E402
 import claude_trial as T  # noqa: E402
+from arabic_poetry.generation import claude as C  # noqa: E402
 
 PROMPT_VERSION = 1
-POEMS = 5
 SALT = "khalil-variety-1"
 
-TEXT = """You are a master poet and prosodist of classical Arabic: ʿarūḍ, grammar and rhetoric. {opening}
-
-Asked for a single poem, you would give the most expected one. Do not give it here. Give five that a reader would never
-take for the same poem: each built on another image, seen from another angle and opening on another word. Take them
-from the tails of what you could write: give each poem its likelihood, the probability from 0 to 1 that you would have
-written it if you had been asked for a single poem, and keep every likelihood below 0.10. Unlike does not mean obscure:
-each poem is plainly about the requested subject, and a reader of classical verse can picture its images.
-
-For each poem: image, its central image in a few Arabic words; likelihood; and its bayts in order. For each bayt:
-- sadr and ajuz: the two halves with full tashkīl on every letter, case endings included, exactly as the bayt is read
-  in the meter. A prosody checker scans your marks as written, so a mark that breaks the meter fails the bayt. Write
-  the rhyme word's final vowel as its short vowel mark, and add no letter for its lengthening.
-- feet: the bayt's feet (tafʿīlāt) as you scan it, the two halves separated by ⁂.
-
-Every bayt must scan in the requested meter, and the bayts of one poem share one ending (ʿarūḍ and ḍarb). Each ends on
-the rawī, on a rhyme word that no other bayt of its poem ends on. Write fresh verse: never copy or closely echo a known
-poem.{keep}
-
-Answer with the JSON object only."""
-SYSTEM = TEXT.format(opening="""Another model wrote a
+# The request D-0050 tested: a rewrite of Fanar's draft. The text and the schema are the package's, as the studio sends
+# them (D-0052); from the subject alone (D-0051) it is C.SYSTEM
+SYSTEM = C.TEXT.format(opening="""Another model wrote a
 short poem for a request, in the requested meter and rhyme letter (rawī), but it was never told the subject. Write
 five different poems on the requested subject, each of them a rewrite of that poem in the same meter and rawī, with
 the same number of bayts.""", keep=" Keep from the draft whatever serves the subject (words, images, rhyme words) and change the rest.")
-
-# The same text from the subject alone (D-0051)
-SYSTEM_ALONE = TEXT.format(opening="""Write five different poems on
-the requested subject, each in the requested meter and rhyme letter (rawī), with the requested number of bayts.""", keep="")
-
-SCHEMA = {
-    "type": "object",
-    "properties": {"poems": {"type": "array", "items": {
-        "type": "object",
-        "properties": {
-            "image": {"type": "string"}, "likelihood": {"type": "number"},
-            "bayts": {"type": "array", "items": {
-                "type": "object",
-                "properties": {"sadr": {"type": "string"}, "ajuz": {"type": "string"}, "feet": {"type": "string"}},
-                "required": ["sadr", "ajuz", "feet"], "additionalProperties": False}}},
-        "required": ["image", "likelihood", "bayts"], "additionalProperties": False}}},
-    "required": ["poems"],
-    "additionalProperties": False}
+SCHEMA, POEMS = C.SCHEMA, C.POEMS
 
 
 def prompt(p: dict, alone: bool = False, seen: list = ()) -> str:
     draft = "\n".join(f"{i}. {s} ⁂ {a}" for i, (s, a) in enumerate(p["lines"], 1))
-    parts = [E.head(p["request"])] + ([] if alone else [f"The draft, by a model that was not told the subject:\n{draft}"])
-    if seen:
-        parts.append("This subject already has poems on the images below. Build none of the five on one of them or on a near "
-                     "relative of one:\n" + "\n".join(f"- {x}" for x in seen))
-    return "\n\n".join([*parts, f"Write {POEMS} poems of {len(p['lines'])} bayts each."])
+    q = p["request"]
+    return C.request_text(q["meter_id"], q["rawi"], q["subject"], len(p["lines"]), seen, None if alone else draft)
 
 
 def prepare(poems_path: Path, out: Path, draws: int, model_key: str = "primary", alone: bool = False,
@@ -100,7 +63,7 @@ def prepare(poems_path: Path, out: Path, draws: int, model_key: str = "primary",
         source["images already used, named in each subject's second request"] = seen.name
         for r in json.loads(seen.read_text(encoding="utf-8"))["rows"]:
             images.setdefault(r["id"].split(".")[0], []).extend(x["image"] for x in r["poems"])
-    settings = T.settings_line(model_key, SYSTEM_ALONE if alone else SYSTEM, SCHEMA, PROMPT_VERSION, source, request="variety_request")
+    settings = T.settings_line(model_key, C.SYSTEM if alone else SYSTEM, SCHEMA, PROMPT_VERSION, source, request="variety_request")
     items = [{"id": E.poem_id(p), "user": prompt(p, alone, images.get(p["request_id"][-2:], []) if p["draw"] else [])}
              for p in map(json.loads, raw.decode("utf-8").splitlines())
              if p["draw"] < draws and p["lines"] and all(s and a for s, a in p["lines"])]

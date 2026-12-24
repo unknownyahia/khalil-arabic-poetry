@@ -1,36 +1,101 @@
-// Khalīl studio page: the request form, the poem with each bayt's verdicts, and the selected bayt's scansion.
+// Khalīl studio page: the request form, Claude's five poems on a subject (D-0052) or Fanar's poem on a topic, each
+// bayt's verdicts, and the selected bayt's scansion.
 // Everything from the server is set with textContent, never as markup.
 "use strict";
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var KEY = "khalil-studio-history-v1";
+  var KEY = "khalil-studio-history-v2";
   var AR = "٠١٢٣٤٥٦٧٨٩";
   var ORD = ["الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن"];
+  var ORDF = ["الأولى", "الثانية", "الثالثة", "الرابعة", "الخامسة"];
   var FEET = { taweel: "فعولن مفاعيلن فعولن مفاعلن", kamil: "متفاعلن متفاعلن متفاعلن" };
-  var state = { options: null, meter: "taweel", rawi: "ب", topic: "عام", count: 2, current: null, sel: 0, history: [], busy: false };
+  var EXAMPLES = ["حنين الغريب إلى بيته", "مطر الربيع على الحقول", "شكر المعلم الأول"];
+  var LABELS = { claude: ["Claude", "خمس قصائد على موضوعك"], fanar: ["فنار ديوان", "على جهازك، بلا مفتاح"] };
+  var state = { options: null, writer: null, meter: "taweel", rawi: "ب", topic: "عام", count: 2, saved: null, current: null, sel: 0, history: [], busy: false };
 
   function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
   function secs(s) { return s < 1 ? "أقل من ثانية" : ar(Math.round(s)) + " ث"; }
   function baytsWord(n) { return n === 2 ? "بيتان" : ar(n) + " أبيات"; }
+  function dollars(x) { return ar(x.toFixed(2)).replace(".", "٫") + " دولار"; }
+  function oneLine(s) { return String(s || "").replace(/\s+/g, " ").trim(); }
+  function onTopic(t) { return t === "عام" ? "قصيدة عامة" : t === "رومانسية" ? "قصيدة رومانسية" : "قصيدة في ال" + t; }
+  function isFive(entry) { return !!entry.result.poems; }
+  function poemOf(entry) { return isFive(entry) ? entry.result.poems[entry.pick || 0].poem : entry.result.poem; }
   function meterName(id) { var m = (state.options && state.options.meters || []).filter(function (x) { return x.id === id; })[0]; return m ? m.name : id; }
 
   try { var saved = JSON.parse(localStorage.getItem(KEY) || "[]"); if (Array.isArray(saved)) state.history = saved; } catch (e) { /* storage may be off */ }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state.history.slice(0, 12))); } catch (e) { /* fine */ } }
 
+  // Writing takes a minute or two, so no request waits for it in silence: the server answers 202 with the job's name, and
+  // the page asks for the job until the answer is there (P-0079).
   function api(path, body) {
-    var init = body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {};
+    var init = body ? { method: "POST", headers: { "Content-Type": "application/json", "Prefer": "respond-async" }, body: JSON.stringify(body) } : {};
     return fetch(path, init).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (data) {
-        if (!r.ok) { var e = new Error(data.detail || data.error || String(r.status)); e.status = r.status; throw e; }
+        if (r.status === 202) { if (body) remember(data.job, body); return follow(data.job, 0); }
+        if (!r.ok) { var e = new Error(data.detail || data.error || String(r.status)); e.status = r.status; e.kind = data.kind; throw e; }
         return data;
       });
     });
   }
 
+  function follow(job, lost) {                      // a dropped connection is tried again: the answer is kept, and paid for
+    return api("/api/jobs/" + job).catch(function (err) {
+      if (err.status || lost >= 5) throw err;
+      return new Promise(function (go) { setTimeout(go, 3000); }).then(function () { return follow(job, lost + 1); });
+    });
+  }
+  // the request being written, so a page that was closed or reloaded picks its answer up
+  var PENDING = "khalil-studio-pending";
+  function remember(job, request) { try { localStorage.setItem(PENDING, JSON.stringify({ job: job, request: request, at: Date.now() })); } catch (e) { /* fine */ } }
+  function forget() { try { localStorage.removeItem(PENDING); } catch (e) { /* fine */ } }
+  function pending() { try { return JSON.parse(localStorage.getItem(PENDING) || "null"); } catch (e) { return null; } }
+
   // --- the form --------------------------------------------------------------------------------------------
+  function limits() { return state.writer === "claude" ? state.options.claude.bayts : state.options.bayts; }
+  function demo() { return state.writer === "claude" && !!state.options.claude.saved; }
+  function pickSaved(q) { state.saved = q; state.meter = q.meter_id; state.rawi = q.rawi; state.count = q.bayt_count; }
+  function renderWriter() {
+    var o = state.options, box = $("writers"), fixed = demo();
+    clear(box);
+    $("writer-field").hidden = o.writers.length < 2;
+    o.writers.forEach(function (w) {
+      var b = el("button"); b.type = "button"; b.setAttribute("aria-pressed", String(state.writer === w));
+      b.appendChild(el("span", "name", LABELS[w][0])); b.appendChild(el("span", "feet-line", LABELS[w][1]));
+      b.addEventListener("click", function () { state.writer = w; renderForm(); });
+      box.appendChild(b);
+    });
+    document.querySelectorAll("[data-for]").forEach(function (e) {
+      e.hidden = e.dataset.for !== (state.writer === "claude" ? (fixed ? "saved" : "claude") : state.writer);
+    });
+    $("meter-field").disabled = $("rawi-field").disabled = fixed;           // a saved poem keeps the request it was written for
+    $("write-label").textContent = state.writer === "claude" ? (fixed ? "اعرض خمس قصائد" : "اكتب خمس قصائد") : "اكتب القصيدة";
+    $("note").textContent = state.writer === "claude" ? "يكتبها Claude بتشكيلها، ويزن خليلٌ كلَّ بيت" : "يكتبها نموذج فنار ديوان، ويزن خليلٌ كلَّ بيت";
+    if (fixed) {
+      var list = $("saved"); clear(list);
+      if (!state.saved) pickSaved(o.claude.saved[0]);
+      o.claude.saved.forEach(function (q) {
+        var b = el("button", null, q.subject); b.type = "button"; b.setAttribute("aria-pressed", String(state.saved === q));
+        b.addEventListener("click", function () { pickSaved(q); renderForm(); });
+        list.appendChild(b);
+      });
+    }
+  }
+  function renderCount() {
+    var l = limits();
+    state.count = Math.max(l[0], Math.min(l[1], state.count));
+    $("count").textContent = ar(state.count);
+    $("less").disabled = demo() || state.count <= l[0]; $("more").disabled = demo() || state.count >= l[1];
+  }
+  EXAMPLES.forEach(function (s) {
+    var b = el("button", null, s); b.type = "button";
+    b.addEventListener("click", function () { $("subject").value = s; $("subject").focus(); });
+    $("examples").appendChild(b);
+  });
   function renderForm() {
+    renderWriter();
     var o = state.options, meters = $("meters"), letters = $("letters"), topic = $("topic");
     clear(meters); clear(letters); clear(topic);
     o.meters.forEach(function (m) {
@@ -45,17 +110,18 @@
       b.addEventListener("click", function () { state.rawi = c; renderForm(); });
       letters.appendChild(b);
     });
-    o.topics.forEach(function (t) { var op = el("option", null, t); op.value = t; op.selected = t === state.topic; topic.appendChild(op); });
-    $("count").textContent = ar(state.count);
+    (o.topics || []).forEach(function (t) { var op = el("option", null, t); op.value = t; op.selected = t === state.topic; topic.appendChild(op); });
+    renderCount();
   }
   $("topic").addEventListener("change", function (e) { state.topic = e.target.value; });
-  $("less").addEventListener("click", function () { state.count = Math.max(state.options ? state.options.bayts[0] : 2, state.count - 1); $("count").textContent = ar(state.count); });
-  $("more").addEventListener("click", function () { state.count = Math.min(state.options ? state.options.bayts[1] : 8, state.count + 1); $("count").textContent = ar(state.count); });
+  $("less").addEventListener("click", function () { if (state.options) { state.count -= 1; renderCount(); } });
+  $("more").addEventListener("click", function () { if (state.options) { state.count += 1; renderCount(); } });
 
   // --- the model's status ----------------------------------------------------------------------------------
   function poll() {
     api("/api/health").then(function (h) {
       var s = $("status");
+      state.fanarReady = !!(h.fanar && h.fanar.ready);
       if (h.error) { s.className = "status failed"; s.textContent = "تعذّر تحميل النموذج"; s.title = h.error; return; }
       if (h.ready) { s.className = "status ready"; s.textContent = "جاهز"; return; }
       s.className = "status loading"; s.textContent = "يحمّل النموذج…"; setTimeout(poll, 2000);
@@ -63,17 +129,54 @@
   }
 
   // --- writing ---------------------------------------------------------------------------------------------
-  $("request").addEventListener("submit", function (e) {
-    e.preventDefault();
+  var WRITER_ERRORS = {
+    key: "رفضت خدمة Claude المفتاح: حُذف أو نُسخ ناقصًا. أوقف الاستوديو، وشغّله من جديد، وألصق مفتاحًا صحيحًا.",
+    credit: "لا يكفي رصيد حساب Claude لهذا الطلب.",
+    limit: "خدمة Claude مشغولةٌ الآن. حاول بعد دقيقة.",
+    network: "تعذّر الوصول إلى خدمة Claude، أو طال جوابها. تأكد من الإنترنت ثم حاول من جديد.",
+    refused: "لم يكتب Claude على هذا الموضوع. جرّب موضوعًا آخر.",
+    cut: "انقطع جواب Claude قبل تمامه. اطلب أبياتًا أقل، أو حاول من جديد.",
+    answer: "لم يأتِ جواب Claude على صورة قصائد. حاول من جديد.",
+    cap: "بلغت هذه الجلسة حدّ إنفاقها. أوقف الاستوديو وشغّله من جديد لتبدأ جلسةً أخرى.",
+    service: "في خدمة Claude عطلٌ الآن. حاول بعد قليل." };
+  function explainError(err) {
+    if (err.kind && WRITER_ERRORS[err.kind]) return WRITER_ERRORS[err.kind];
+    if (!err.status) return "لا يجيب الاستوديو. تأكد أنه ما زال يعمل في نافذة الطرفية، ثم حاول من جديد.";
+    if (err.message === "no_job") return "توقّف الاستوديو قبل تمام الطلب السابق. أرسله من جديد.";
+    return err.status === 429 ? "خليل مشغول بطلبٍ آخر، حاول بعد لحظة."
+      : err.status === 503 ? "النموذج غير جاهز بعد: " + err.message
+      : err.status === 422 ? "الطلب غير صالح: " + err.message : "تعذّرت الكتابة: " + err.message;
+  }
+  // the images already shown for a subject, which a new request stays away from (D-0051)
+  function shownImages(subject) {
+    var seen = [];
+    state.history.forEach(function (e) {
+      if (isFive(e) && e.result.request.subject === subject) e.result.poems.forEach(function (p) { if (seen.indexOf(p.image) < 0) seen.push(p.image); });
+    });
+    return seen.slice(0, state.options.claude.seen);
+  }
+
+  function send(request) {
     if (state.busy || !state.options) return;
-    state.busy = true; $("write").disabled = true;
-    var started = Date.now(), st = $("state");
+    track(request, api(request.subject ? "/api/poems" : "/api/poem", request), Date.now());
+  }
+  function track(request, answer, started) {
+    var five = !!request.subject, loading = !five && !state.fanarReady, st = $("state");
+    state.busy = true; $("write").disabled = true; $("again").disabled = true;
     st.className = "state"; st.hidden = false; clear($("bayts")); $("mizan").hidden = true; $("scores").hidden = true;
-    var tick = function () { st.textContent = "يكتب فنار ديوان كل بيتٍ حتى أربع مرات، ويزنها خليل ليختار أفضلها… " + ar(Math.round((Date.now() - started) / 1000)) + " ث"; };
+    $("five").hidden = true; $("poem-actions").hidden = true;
+    $("meta").textContent = meterName(request.meter_id) + " · رويّ " + request.rawi + " · " + baytsWord(request.bayt_count);
+    $("poem-title").textContent = request.subject || onTopic(request.topic);
+    var tick = function () {
+      st.textContent = (five ? "يكتب Claude خمس قصائد لا تتشابه، بتشكيلها، ثم يزن خليلٌ كلَّ بيت. يأخذ ذلك عادةً من دقيقةٍ إلى دقيقتين… "
+        : (loading ? "يحمّل الاستوديو فنار ديوان أولًا، وينزّله إن كانت هذه أول مرة، ثم " : "") + "يكتب فنار ديوان كل بيتٍ حتى أربع مرات، ويزنها خليل ليختار أفضلها… ")
+        + ar(Math.round((Date.now() - started) / 1000)) + " ث";
+    };
     tick(); var timer = setInterval(tick, 1000);
-    var title = $("title").value.trim();
-    api("/api/poem", { meter_id: state.meter, rawi: state.rawi, topic: state.topic, bayt_count: state.count }).then(function (r) {
-      var entry = { title: title, at: new Date().toISOString(), result: r };
+    var own = five ? "" : $("title").value.trim();                        // a title for the person alone
+    answer.then(function (r) {
+      if (!five) state.fanarReady = true;
+      var entry = { title: own, at: new Date().toISOString(), result: r, pick: 0 };
       state.history.unshift(entry); state.history = state.history.slice(0, 12); save();
       show(entry);
       if (window.innerWidth < 760) {                   // on a phone the poem is below the form
@@ -81,26 +184,70 @@
         $("poem").scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
       }
     }).catch(function (err) {
-      st.className = "state error";
-      st.textContent = err.status === 429 ? "خليل مشغول بقصيدةٍ أخرى، حاول بعد لحظة."
-        : err.status === 503 ? "النموذج غير جاهز بعد: " + err.message
-        : err.status === 422 ? "الطلب غير صالح: " + err.message : "تعذّرت الكتابة: " + err.message;
-    }).then(function () { clearInterval(timer); state.busy = false; $("write").disabled = false; renderHistory(); });
+      st.className = "state error"; st.textContent = explainError(err);
+    }).then(function () { clearInterval(timer); forget(); state.busy = false; $("write").disabled = false; $("again").disabled = false; renderHistory(); });
+  }
+  function ask(subject, q) {
+    send({ meter_id: q.meter_id, rawi: q.rawi, subject: subject, bayt_count: q.bayt_count, seen: shownImages(subject) });
+  }
+  $("request").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (state.busy || !state.options) return;
+    if (state.writer !== "claude") return send({ meter_id: state.meter, rawi: state.rawi, topic: state.topic, bayt_count: state.count });
+    var subject = demo() ? state.saved.subject : oneLine($("subject").value);
+    if (!subject) { $("subject").focus(); $("state").className = "state error"; $("state").hidden = false; $("state").textContent = "اكتب الموضوع أولًا."; return; }
+    ask(subject, { meter_id: state.meter, rawi: state.rawi, bayt_count: state.count });
+  });
+  $("again").addEventListener("click", function () {                        // five more on the shown request, on other images
+    if (state.current && isFive(state.current)) ask(state.current.result.request.subject, state.current.result.request);
+  });
+  $("copy").addEventListener("click", function () {
+    var btn = this, text = poemOf(state.current).bayts.map(function (b) { var s = b.shown || [b.sadr, b.ajuz]; return s[0] + "\n      " + s[1]; }).join("\n");
+    var done = function (t) { btn.textContent = t; setTimeout(function () { btn.textContent = "انسخ القصيدة"; }, 2000); };
+    try { navigator.clipboard.writeText(text).then(function () { done("نُسخت ✓"); }, function () { done("تعذّر النسخ"); }); } catch (e) { done("تعذّر النسخ"); }
   });
 
   // --- the poem --------------------------------------------------------------------------------------------
+  function title(entry) { return isFive(entry) ? entry.result.request.subject : entry.title || onTopic(entry.result.request.topic); }
+  function modelName(id) { return id === "claude-opus-5-6" ? "Claude Opus 5.6" : id; }
+
+  function renderFive() {
+    var entry = state.current, five = isFive(entry), list = $("ideas");
+    $("five").hidden = !five; clear(list);
+    if (!five) return;
+    var q = entry.result.request, poems = entry.result.poems;
+    $("five-meta").textContent = meterName(q.meter_id) + " · رويّ " + q.rawi + " · " + baytsWord(q.bayt_count);
+    $("five-title").textContent = (poems.length === 5 ? "خمس قصائد" : ar(poems.length) + " قصائد") + " في «" + q.subject + "»";
+    poems.forEach(function (p, i) {
+      var li = el("li"), b = el("button", "idea"); b.type = "button"; b.setAttribute("aria-pressed", String(i === (entry.pick || 0)));
+      b.appendChild(el("span", "n", ar(i + 1)));
+      var words = el("span"); words.appendChild(el("span", "image", p.image)); words.appendChild(el("span", "opening", p.poem.bayts.length ? p.poem.bayts[0].shown[0] : "—"));
+      b.appendChild(words);
+      b.appendChild(el("span", "chip " + (p.passes ? "pass" : "fail"), p.passes ? "موزونة ✓" : "فيها خلل ✗"));
+      b.addEventListener("click", function () { entry.pick = i; save(); show(entry); });
+      li.appendChild(b); list.appendChild(li);
+    });
+  }
+
   function show(entry) {
     state.current = entry; state.sel = 0;
-    var r = entry.result, q = r.request, p = r.poem, n = p.bayts.length;
-    $("state").hidden = true;
-    $("meta").textContent = meterName(q.meter_id) + " · رويّ " + q.rawi + " · تصنيف «" + q.topic + "» · " + baytsWord(n);
-    $("poem-title").textContent = entry.title || "قصيدة في " + q.topic;
+    var r = entry.result, q = r.request, p = poemOf(entry), n = p.bayts.length, five = isFive(entry);
+    $("state").hidden = true; $("poem-actions").hidden = false;
+    renderFive();
+    $("meta").textContent = five ? "القصيدة " + (ORDF[entry.pick || 0] || ar(entry.pick + 1)) + " · على موضوع «" + q.subject + "»"
+      : meterName(q.meter_id) + " · رويّ " + q.rawi + " · تصنيف «" + q.topic + "» · " + baytsWord(n);
+    if (n !== q.bayt_count) $("meta").textContent += " · جاءت في " + (n === 1 ? "بيتٍ واحد" : n === 2 ? "بيتين" : ar(n) + " أبيات") + "، والمطلوب " + baytsWord(q.bayt_count);
+    $("poem-title").textContent = five ? r.poems[entry.pick || 0].image : title(entry);
     $("score-meter").textContent = "الوزن " + ar(p.passed.meter) + " من " + ar(n);
     $("score-rawi").textContent = "الرويّ " + ar(p.passed.rawi) + " من " + ar(n);
     $("scores").hidden = false;
-    $("credits").textContent = "الشعر من Fanar‑2‑Diwan (معهد قطر لبحوث الحوسبة، رخصة Apache‑2.0)، والوزن والرويّ من ميزان خليل. البذرة "
+    if (five) $("credits").textContent = r.writer === "saved"
+      ? "قصائد محفوظة كتبها " + modelName(r.model) + " (Anthropic) بتشكيلها في تجارب المشروع، والوزن والرويّ من ميزان خليل: يقرأ التشكيل كما كُتب، ويزنه الآن."
+      : "الشعر والتشكيل من " + modelName(r.model) + " (Anthropic)، والوزن والرويّ من ميزان خليل، يقرأ التشكيل كما كُتب. الكتابة " + secs(r.seconds.write)
+        + "، وكلفتها " + dollars(r.usd) + "، وفي هذه الجلسة " + dollars(r.session_usd) + ".";
+    else $("credits").textContent = "الشعر من Fanar‑2‑Diwan (معهد قطر لبحوث الحوسبة، رخصة Apache‑2.0)، والوزن والرويّ من ميزان خليل. البذرة "
       + q.seed + "، الكتابة " + secs(r.seconds.write) + " والوزن " + secs(r.seconds.check) + ". «لم يقطع» تعني أن خليل لم يجد قراءةً يحكم بها."
-      + (r.prime ? " بدأ النموذج بعد بيتٍ حقيقي لـ" + r.prime.poet + " على البحر والرويّ نفسيهما (ويكي مصدر، الصفحة " + r.prime.pageid
+      + (r.prime ? " بدأ النموذج بعد بيتٍ حقيقي على البحر والرويّ نفسيهما (" + r.prime.poet + "، ويكي مصدر، الصفحة " + r.prime.pageid
         + ")، لا يدخل في القصيدة: «" + r.prime.bayt[0] + " ... " + r.prime.bayt[1] + "»." : "");   // D-0044
     renderBayts(); renderMizan(); renderHistory();
   }
@@ -109,7 +256,7 @@
   function chip(label, outcome) { return el("span", "chip " + outcome, label + " " + SIGN[outcome]); }
 
   function renderBayts() {
-    var list = $("bayts"), bayts = state.current.result.poem.bayts;
+    var list = $("bayts"), bayts = poemOf(state.current).bayts;
     clear(list);
     bayts.forEach(function (b, i) {
       var li = el("li"), btn = el("button", "bayt"); btn.type = "button";
@@ -129,7 +276,10 @@
   function words(list) { return (list || []).map(function (w) { return "«" + w + "»"; }).join("، "); }
   function explain(b, meter) {
     var r = (b.meter_reasons || [])[0];
+    if (b.meter === "pass" && b.other_family) return "استقام البيت على " + meter + "، لكن عروضه أو ضربه يخالف ما قبله من القصيدة:";
+    if (b.meter === "pass" && isFive(state.current)) return "يستقيم البيت كما شُكِّل على " + meter + "، تفعيلةً تفعيلة:";
     if (b.meter === "pass") return "وجد خليل قراءةً يستقيم بها البيت على " + meter + "، تفعيلةً تفعيلة:";
+    if (r === "meter.no_allowed_pattern" && isFive(state.current)) return "لا يستقيم البيت كما شُكِّل على تفاعيل " + meter + ".";
     if (r === "meter.no_allowed_pattern") return "جرّب خليل قراءات الكلمات، فلم تستقم واحدةٌ منها لأحد الشطرين على تفاعيل " + meter + ".";
     if (r === "meter.ending_pair") return "استقام الشطران، لكن عروض البيت وضربه لا يجتمعان في " + meter + ".";
     if (r === "meter.inconsistent_family") return "استقام البيت على صورةٍ من " + meter + " تخالف صورة القصيدة.";
@@ -144,7 +294,7 @@
   }
 
   function renderMizan() {
-    var r = state.current.result, q = r.request, b = r.poem.bayts[state.sel], meter = meterName(q.meter_id);
+    var r = state.current.result, q = r.request, b = poemOf(state.current).bayts[state.sel], meter = meterName(q.meter_id);
     $("mizan").hidden = false;
     $("mizan-title").textContent = "ميزان البيت " + (ORD[state.sel] || ar(state.sel + 1));
     var v = $("verdict");
@@ -168,6 +318,7 @@
     $("rawi-line").textContent = b.rawi === "pass" ? "الرويّ: ينتهي البيت على «" + q.rawi + "» كما طُلب."
       : b.rawi === "fail" ? "الرويّ: ينتهي البيت على «" + (endings || "؟") + "»، والمطلوب «" + q.rawi + "»."
       : "الرويّ: لم يقطع خليل في حرف الرويّ لهذا البيت.";
+    if (b.repeated_rhyme) $("rawi-line").textContent += " وكلمة القافية تكرّرت من بيتٍ قبله.";
     var a = b.attempts, tl = $("tries-line");             // D-0041: how many times the bayt was written
     tl.hidden = !(a && a.tries > 1);
     if (a && a.tries > 1) {
@@ -178,7 +329,8 @@
     }
     var skipped = a ? a.verdicts.filter(function (v) { return v.copy; }).length : 0, cl = $("copy-line");   // P-0060
     cl.hidden = !(b.copied || skipped);
-    cl.textContent = b.copied ? "تنبيه: في هذا البيت شطرٌ منقولٌ من شعرٍ حقيقيٍّ يعرفه خليل، ولم تكن هناك محاولةٌ غيرُ منقولة."
+    cl.textContent = b.copied && isFive(state.current) ? "تنبيه: في هذا البيت شطرٌ منقولٌ من شعرٍ حقيقيٍّ يعرفه خليل."
+      : b.copied ? "تنبيه: في هذا البيت شطرٌ منقولٌ من شعرٍ حقيقيٍّ يعرفه خليل، ولم تكن هناك محاولةٌ غيرُ منقولة."
       : skipped === 1 ? "تُركت محاولةٌ منها لأنها نقلت شعرًا حقيقيًّا يعرفه خليل."
       : skipped === 2 ? "تُركت محاولتان منها لأنهما نقلتا شعرًا حقيقيًّا يعرفه خليل."
       : skipped ? "تُركت " + ar(skipped) + " محاولات منها لأنها نقلت شعرًا حقيقيًّا يعرفه خليل." : "";
@@ -188,12 +340,13 @@
     var list = $("history"); clear(list);
     $("history-empty").hidden = state.history.length > 0;
     state.history.forEach(function (entry) {
-      var r = entry.result, q = r.request, p = r.poem, n = p.bayts.length;
+      var r = entry.result, q = r.request, p = poemOf(entry), n = p.bayts.length;
       var li = el("li"), btn = el("button"); btn.type = "button";
       btn.setAttribute("aria-current", String(entry === state.current));
       var l1 = el("span", "line1");
-      l1.appendChild(el("span", null, entry.title || "قصيدة في " + q.topic));
-      l1.appendChild(el("span", "score-small", "وزن " + ar(p.passed.meter) + "/" + ar(n) + " · رويّ " + ar(p.passed.rawi) + "/" + ar(n)));
+      l1.appendChild(el("span", null, title(entry)));
+      l1.appendChild(el("span", "score-small", isFive(entry) ? ar(r.poems.filter(function (x) { return x.passes; }).length) + " من " + ar(r.poems.length) + " موزونة"
+        : "وزن " + ar(p.passed.meter) + "/" + ar(n) + " · رويّ " + ar(p.passed.rawi) + "/" + ar(n)));
       btn.appendChild(l1);
       btn.appendChild(el("span", "line2", meterName(q.meter_id) + " · رويّ " + q.rawi + " · " + baytsWord(n)));
       btn.addEventListener("click", function () { show(entry); });
@@ -202,8 +355,10 @@
   }
 
   api("/api/options").then(function (o) {
-    state.options = o;
-    if (o.topics.indexOf(state.topic) < 0) state.topic = o.topics[0];
+    state.options = o; state.writer = o.writers[0];
+    if (o.topics && o.topics.indexOf(state.topic) < 0) state.topic = o.topics[0];
     renderForm(); renderHistory(); poll();
+    var p = pending();                              // left by a page that was closed or reloaded while it waited
+    if (p && p.request) track(p.request, follow(p.job, 0), p.at);
   }).catch(function () { $("state").textContent = "تعذّر الاتصال بالخادم."; $("state").className = "state error"; });
 })();

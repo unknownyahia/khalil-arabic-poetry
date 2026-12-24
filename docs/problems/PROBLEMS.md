@@ -97,6 +97,8 @@ Status:
 | P-0075 | Three habits of typed verse were misread: «إلاّ», «الّذي» and «امرىء» | guarded | Claude, asking after P-0074 which other words are misread |
 | P-0076 | «فيك» was read as fāʾ and «يَكُ», «عمرو» without its tanwīn, and «وكائن» only as a noun | guarded | Claude, searching bare verse for misread words |
 | P-0077 | A plural pronoun at the end of a half was always read sākin, and one typed with its mark agreed with no analysis | guarded | Claude, reading the halves no single change frees |
+| P-0078 | Words with every mark written were taken for unmarked ones: «وَبِالنُّجُومِ» and «الْمَآذِنُ» | guarded | Claude, reading 160 poems from their marks alone |
+| P-0079 | The page waited for its poems in one silent request, which a browser may close before they come | guarded | Claude, reading the studio before its first run on a Mac |
 
 ## P-0001: A digest in the design package was typed by hand, not computed
 
@@ -1356,3 +1358,35 @@ With the four fixed, all 56 first-round and all 15 second-round versions pass th
 **Push through.** `prosody.write_word`, `readings.agrees_with_marks` and `readings.with_jam_vowel`. Measured with P-0074 to P-0076 (`docs/measurements/2026-12-24-verifier-misread-words.md`): one more bare ṭawīl bayt passes as kāmil (3 of 1,195), and it is one of these: «يلتفتن إليكم» with its ṣila, on a strained reading of its first word (P-0066). No marked bayt of either meter passes in the other.
 
 **Never again.** `tests/verification/test_p0076_p0077_words.py` (run by `check:unit-tests`): a bare half and a marked one that end in the pronoun, the pronoun with a written sukūn left sākin, and typed marks on it that agree. Each fails with its fix removed.
+
+## P-0078: Words with every mark written were taken for unmarked ones: «وَبِالنُّجُومِ» and «الْمَآذِنُ»
+
+- Status: guarded
+- Found: 24 December 2026, by Claude, at 14:56, running the 160 poems of D-0050 and D-0051 through the studio without an analyzer (D-0052)
+- Area: `readings._needs_mark` (D-0027), so every place that reads verse from its marks
+
+**Identify.** From Claude's marks alone, 2 of the 160 poems failed that pass with CAMeL Tools beside them: «وَبِالنَّبَاتِ» and «وَبِالنُّجُومِ» each broke its half. Of the 4,813 words of the 160 poems, 20 were counted as lacking a mark: these 2, and 18 with the letter آ («الْمَآذِنُ», «آخِرَ»).
+
+**Diagnose.** A word is read as written when no letter needs a mark. The article's lām needs none, and the test for it looked at the start of the word or after one letter: after «وَبِ» it asked for a mark and tried the lām with each vowel and with a sukūn, never silent before the sun letter. P-0071 had found the same mistake after «لِ» and «وَلِ», and fixed that form with a condition of its own instead of asking the prosodic writing, which has always found the article after two proclitics. The letter آ was never exempt, although it is a hamza and its long ā whatever is written on it: it scanned the same, but the studio would have shown it with a stray vowel. With the analyzer beside the marks neither showed, since the analyzer knows these words.
+
+**Design.** One question, one answer: a lām needs no mark when it is the article's lām where the prosodic writing finds it. آ needs no mark.
+
+**Push through.** `readings._needs_mark`. From their marks alone, all 160 poems pass. On the Wikisource verse one more marked bayt passes in each meter (ṭawīl 979 of 1,195, kāmil 315 of 401) and four more bare ṭawīl bayts, where CATT writes such words with all their marks (893); no bayt starts passing in the other meter (`docs/measurements/2026-12-24-verifier-misread-words.md`).
+
+**Never again.** `tests/verification/test_p0078_fully_marked.py` replays the words, and `tests/studio/test_claude_studio.py` runs all 160 poems from their marks alone (both run by `check:unit-tests`). Both were seen failing with the fix removed.
+
+## P-0079: The page waited for its poems in one silent request, which a browser may close before they come
+
+- Status: guarded
+- Found: 24 December 2026, by Claude, at 15:18, reading the studio once more before it runs on a Mac for the first time (H-021)
+- Area: the studio's page and HTTP API (D-0039, D-0052)
+
+**Identify.** The page sent `POST /api/poems` and waited for the answer on that one connection, on which nothing moves until the poems are written. The 32 requests of the trials took 52 to 134 seconds, and 28 of them more than 60 (`docs/measurements/2026-12-24-claude-alone-3-responses.jsonl` and `…-variety-3-responses.jsonl`). WebKit's own bug tracker names 60 seconds as the default idle limit of `fetch` (bug 164542, open since 2016). The studio has only ever run in Chrome on Linux, and a Mac's own browser is Safari. Whether today's Safari closes such a request is not known here, since nobody has opened the studio in it. In any browser, a page that was reloaded or closed lost the answer.
+
+**Diagnose.** The answer lived only on the open connection, so whatever closed it lost the poems, while the request went on and was paid for. The tests and the demo answer in seconds, so nothing in them contained what triggers the problem (rule 4).
+
+**Design.** No request of the page stays silent for long. It says `Prefer: respond-async`; the server starts the work and answers within a second, with the poems if they are there and else with 202 and the job's name; the page then asks for the job, each time for 20 seconds at most, until the answer comes. The last eight answers are kept, and the page remembers what it is waiting for. A script that posts without the header is answered as before.
+
+**Push through.** `Jobs` and `answer` in `src/arabic_poetry/studio/app.py`; `api`, `follow` and `pending` in the page's script. The same path serves Fanar, whose first request may load or even download the model. Clicked through in Chrome with a stand-in that writes for 7 seconds under holds of 2: a page reloaded while it waits, and one closed and opened again, each show their five poems, and Claude is asked once for each. A studio that was restarted, or is not running, is named in words. A page that goes away leaves no traceback in the terminal.
+
+**Never again.** `tests/studio/test_claude_studio.py` (run by `check:unit-tests`) holds the writer back and asks as the page does: each request must be answered within its hold, and the answer must still be there afterwards. It also holds the page to its one way to the server. Both were seen failing with the fix removed.

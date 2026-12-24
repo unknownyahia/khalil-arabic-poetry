@@ -1,7 +1,7 @@
 {
  "name": "arabic-poetry-expanded-slide",
  "title": "Khal\u012bl, the Arabic Poetry Research Platform: system architecture",
- "description": "The studio writes each bayt with Fanar-2-Diwan after a real first bayt, checks every attempt's meter and raw\u012b with Khal\u012bl's rule-based verifier, passes over attempts that repeat real verse, and keeps the best of its attempts, four by default. Claude, run from Yahia's computer, reads the poems' tashk\u012bl and rewrites them on their subjects, each bayt checked by the same chooser; it is measured and not yet in the studio. Trials, real verse and a friend's marks measure the result.",
+ "description": "In the studio, Claude writes five unlike poems on a subject the person types, with full tashk\u012bl, and Khal\u012bl's rule-based verifier weighs every bayt's meter and raw\u012b in those marks. Without a key, Fanar-2-Diwan writes on the person's own computer, one bayt at a time after a real first bayt, and the studio keeps the best of its attempts. Trials, real verse and a friend's marks measure the result.",
  "units": "pt (1/72 in)",
  "width": 700.0,
  "height": 496.9,
@@ -153,9 +153,71 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "lab-meter",
+   "id": "lab-subject",
    "kind": "label",
    "x": 83.0,
+   "y": 40.0,
+   "w": 20.768,
+   "h": 7.08,
+   "group": "interface",
+   "lines": [
+    {
+     "text": "Subject",
+     "size": 5.9,
+     "weight": 600,
+     "color": "#3C4650",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.08,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "none",
+   "halign": "left",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "subject",
+   "kind": "card",
+   "x": 83.0,
+   "y": 48.5,
+   "w": 72.0,
+   "h": 13.0,
+   "group": "interface",
+   "title": "Typed by the person, in his own words (D-0052)",
+   "fill": "#FFFFFF",
+   "stroke": "#D6D3CA",
+   "sw": 0.6,
+   "rx": 4,
+   "lines": [
+    {
+     "text": "\u0630\u0643\u0631\u0649 \u0627\u0644\u0637\u0641\u0648\u0644\u0629 \u0641\u064a \u0627\u0644\u0642\u0631\u064a\u0629",
+     "size": 7.0,
+     "weight": 400,
+     "color": "#16202A",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 8.75,
+     "italic": false,
+     "family": "verse"
+    }
+   ],
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "padx": 4,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "lab-meter",
+   "kind": "label",
+   "x": 159.775,
    "y": 40.0,
    "w": 15.9005,
    "h": 7.08,
@@ -183,7 +245,7 @@
   {
    "id": "meter-0",
    "kind": "card",
-   "x": 83.0,
+   "x": 159.775,
    "y": 48.5,
    "w": 31.0,
    "h": 13.0,
@@ -215,7 +277,7 @@
   {
    "id": "meter-1",
    "kind": "card",
-   "x": 116.5,
+   "x": 193.275,
    "y": 48.5,
    "w": 31.0,
    "h": 13.0,
@@ -246,7 +308,7 @@
   {
    "id": "lab-rawi",
    "kind": "label",
-   "x": 161.275,
+   "x": 229.05,
    "y": 40.0,
    "w": 13.5877,
    "h": 7.08,
@@ -274,7 +336,7 @@
   {
    "id": "letter-0",
    "kind": "card",
-   "x": 161.275,
+   "x": 229.05,
    "y": 48.5,
    "w": 10.6,
    "h": 13.0,
@@ -306,7 +368,7 @@
   {
    "id": "letter-1",
    "kind": "card",
-   "x": 173.675,
+   "x": 241.45000000000002,
    "y": 48.5,
    "w": 10.6,
    "h": 13.0,
@@ -338,7 +400,7 @@
   {
    "id": "letter-2",
    "kind": "card",
-   "x": 186.07500000000002,
+   "x": 253.85000000000002,
    "y": 48.5,
    "w": 10.6,
    "h": 13.0,
@@ -370,7 +432,7 @@
   {
    "id": "letter-3",
    "kind": "card",
-   "x": 198.47500000000002,
+   "x": 266.25,
    "y": 48.5,
    "w": 10.6,
    "h": 13.0,
@@ -402,7 +464,7 @@
   {
    "id": "letter-4",
    "kind": "card",
-   "x": 210.875,
+   "x": 278.65000000000003,
    "y": 48.5,
    "w": 10.6,
    "h": 13.0,
@@ -434,7 +496,7 @@
   {
    "id": "letter-5",
    "kind": "card",
-   "x": 223.275,
+   "x": 291.05,
    "y": 48.5,
    "w": 10.6,
    "h": 13.0,
@@ -466,39 +528,7 @@
   {
    "id": "letter-6",
    "kind": "card",
-   "x": 235.675,
-   "y": 48.5,
-   "w": 10.6,
-   "h": 13.0,
-   "group": "interface",
-   "fill": "#FFFFFF",
-   "stroke": "#D6D3CA",
-   "sw": 0.6,
-   "rx": 3,
-   "lines": [
-    {
-     "text": "\u062f",
-     "size": 7.6,
-     "weight": 400,
-     "color": "#16202A",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 9.5,
-     "italic": false,
-     "family": "verse"
-    }
-   ],
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "letter-7",
-   "kind": "card",
-   "x": 248.075,
+   "x": 303.45000000000005,
    "y": 48.5,
    "w": 10.6,
    "h": 13.0,
@@ -508,7 +538,7 @@
    "rx": 3,
    "lines": [
     {
-     "text": "\u0628",
+     "text": "\u062f",
      "size": 7.6,
      "weight": 400,
      "color": "#FFFFFF",
@@ -527,88 +557,33 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "lab-topic",
-   "kind": "label",
-   "x": 272.45,
-   "y": 40.0,
-   "w": 14.5553,
-   "h": 7.08,
-   "group": "interface",
-   "lines": [
-    {
-     "text": "Topic",
-     "size": 5.9,
-     "weight": 600,
-     "color": "#3C4650",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.08,
-     "italic": false,
-     "family": "sans"
-    }
-   ],
-   "layout": "none",
-   "halign": "left",
-   "valign": "center",
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "topic",
+   "id": "letter-7",
    "kind": "card",
-   "x": 272.45,
+   "x": 315.85,
    "y": 48.5,
-   "w": 38.0,
+   "w": 10.6,
    "h": 13.0,
    "group": "interface",
    "fill": "#FFFFFF",
    "stroke": "#D6D3CA",
    "sw": 0.6,
-   "rx": 4,
+   "rx": 3,
    "lines": [
     {
-     "text": "\u0639\u0627\u0645",
-     "size": 6.6,
+     "text": "\u0628",
+     "size": 7.6,
      "weight": 400,
      "color": "#16202A",
      "tracking": 0.0,
      "upper": false,
-     "lh": 8.18,
+     "lh": 9.5,
      "italic": false,
-     "family": "sans"
+     "family": "verse"
     }
    ],
    "layout": "top",
-   "halign": "left",
-   "valign": "center",
-   "padx": 5,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "topic-chevron",
-   "kind": "icon",
-   "x": 300.95,
-   "y": 52.5,
-   "w": 5.0,
-   "h": 5.0,
-   "group": "interface",
-   "icon": {
-    "name": "chevron-down",
-    "size": 5.0,
-    "color": "#5B6670",
-    "badge": null,
-    "badge_size": null,
-    "badge_stroke": null,
-    "badge_round": false,
-    "filled": false
-   },
-   "layout": "top",
    "halign": "center",
    "valign": "center",
-   "pad": 4.0,
    "gap": 3.0,
    "head_end": true,
    "text_color": "#FFFFFF"
@@ -616,7 +591,7 @@
   {
    "id": "lab-bayts",
    "kind": "label",
-   "x": 324.225,
+   "x": 331.225,
    "y": 40.0,
    "w": 15.404900000000001,
    "h": 7.08,
@@ -644,9 +619,9 @@
   {
    "id": "stepper",
    "kind": "card",
-   "x": 324.225,
+   "x": 331.225,
    "y": 48.5,
-   "w": 34.0,
+   "w": 32.0,
    "h": 13.0,
    "group": "interface",
    "fill": "#FFFFFF",
@@ -655,7 +630,7 @@
    "rx": 4,
    "lines": [
     {
-     "text": "2",
+     "text": "4",
      "size": 6.8,
      "weight": 600,
      "color": "#16202A",
@@ -676,7 +651,7 @@
   {
    "id": "stepper-less",
    "kind": "icon",
-   "x": 327.725,
+   "x": 334.725,
    "y": 52.5,
    "w": 5.0,
    "h": 5.0,
@@ -702,7 +677,7 @@
   {
    "id": "stepper-more",
    "kind": "icon",
-   "x": 349.725,
+   "x": 354.725,
    "y": 52.5,
    "w": 5.0,
    "h": 5.0,
@@ -728,9 +703,9 @@
   {
    "id": "write",
    "kind": "card",
-   "x": 372.0,
+   "x": 368.0,
    "y": 48.5,
-   "w": 71.0,
+   "w": 75.0,
    "h": 13.0,
    "group": "interface",
    "title": "The studio's primary button",
@@ -749,7 +724,7 @@
    },
    "lines": [
     {
-     "text": "Write the poem",
+     "text": "Write five poems",
      "size": 6.5,
      "weight": 600,
      "color": "#FFFFFF",
@@ -870,7 +845,7 @@
      "family": "sans"
     },
     {
-     "text": "each at a pinned version",
+     "text": "pinned; not needed with Claude",
      "size": 6.3,
      "weight": 400,
      "color": "#5B6670",
@@ -896,7 +871,7 @@
    "x": 0,
    "y": 0,
    "group": "inputs",
-   "title": "The studio loads the pinned model and tools once, at start",
+   "title": "Loaded once, when Fanar is one of the studio's writers",
    "stroke": "#5B6670",
    "sw": 0.85,
    "layout": "top",
@@ -915,47 +890,27 @@
     ],
     [
      497.0,
-     112.0
+     106.5
     ],
     [
      451.2,
-     112.0
+     106.5
     ]
    ],
    "head_end": true,
    "text_color": "#FFFFFF"
   },
   {
-   "id": "l-inputs-n",
-   "kind": "badge",
-   "x": 501.5,
-   "y": 71.705,
-   "w": 8.4,
-   "h": 8.4,
-   "group": "inputs",
-   "title": "Flow 2",
-   "fill": "#5B6670",
-   "rx": 4.2,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "num": "2",
-   "text_color": "#FFFFFF"
-  },
-  {
    "id": "l-inputs",
    "kind": "label",
-   "x": 512.3,
+   "x": 501.5,
    "y": 72.0,
-   "w": 19.9395,
+   "w": 25.893,
    "h": 15.62,
    "group": "inputs",
    "lines": [
     {
-     "text": "pinned",
+     "text": "for Fanar",
      "size": 6.3,
      "weight": 500,
      "color": "#3C4650",
@@ -966,7 +921,7 @@
      "family": "sans"
     },
     {
-     "text": "inputs",
+     "text": "only",
      "size": 6.3,
      "weight": 500,
      "color": "#3C4650",
@@ -1035,14 +990,14 @@
   {
    "id": "core-sub",
    "kind": "label",
-   "x": 265.4756,
+   "x": 244.6436,
    "y": 89.4,
-   "w": 184.5244,
+   "w": 205.3564,
    "h": 7.69,
    "group": "core",
    "lines": [
     {
-     "text": "arabic_poetry package \u00b7 Python \u00b7 no GPU, tested on two CPU cores",
+     "text": "arabic_poetry package \u00b7 Python \u00b7 with Claude it needs two small packages",
      "size": 6.2,
      "weight": 400,
      "color": "#5B6670",
@@ -1170,7 +1125,7 @@
    "w": 8.4,
    "h": 8.4,
    "group": "core",
-   "title": "Flow 5",
+   "title": "Flow 6",
    "fill": "#16202A",
    "rx": 4.2,
    "layout": "top",
@@ -1179,7 +1134,7 @@
    "pad": 4.0,
    "gap": 3.0,
    "head_end": true,
-   "num": "5",
+   "num": "6",
    "text_color": "#FFFFFF"
   },
   {
@@ -1187,12 +1142,12 @@
    "kind": "label",
    "x": 221.3,
    "y": 71.6,
-   "w": 123.9488,
+   "w": 120.04480000000001,
    "h": 7.94,
    "group": "core",
    "lines": [
     {
-     "text": "poem with tashk\u012bl, verdicts, feet, attempts",
+     "text": "five poems with tashk\u012bl, verdicts and feet",
      "size": 6.4,
      "weight": 500,
      "color": "#3C4650",
@@ -1218,7 +1173,7 @@
    "w": 432.0,
    "h": 22.0,
    "group": "core",
-   "title": "python -m arabic_poetry.studio (D-0039)",
+   "title": "python -m arabic_poetry.studio (D-0039, D-0052)",
    "fill": "#FFFFFF",
    "stroke": "#D6D3CA",
    "sw": 0.6,
@@ -1235,7 +1190,7 @@
    },
    "lines": [
     {
-     "text": "Studio server  \u203a  standard-library HTTP on 127.0.0.1, one poem at a time",
+     "text": "Studio server  \u203a  standard-library HTTP on 127.0.0.1, one request at a time",
      "size": 6.8,
      "weight": 600,
      "color": "#16202A",
@@ -1246,7 +1201,7 @@
      "family": "sans"
     },
     {
-     "text": "loads the model once, and checks each request before any work: meter, raw\u012b, topic, 2\u20138 bayts, 1\u20138 tries",
+     "text": "checks each request before any work, prices each answer, and stops a session at $10; the key stays with it",
      "size": 6.3,
      "weight": 400,
      "color": "#5B6670",
@@ -1291,6 +1246,39 @@
    "halign": "left",
    "valign": "center",
    "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "write-status",
+   "kind": "card",
+   "x": 74.0,
+   "y": 131.7,
+   "w": 64.99600000000001,
+   "h": 10.0,
+   "group": "core",
+   "title": "--writer fanar, or both (D-0052)",
+   "fill": "#EEF0F2",
+   "sw": 0.6,
+   "rx": 5.0,
+   "lines": [
+    {
+     "text": "Fanar, without a key",
+     "size": 6.0,
+     "weight": 500,
+     "color": "#4A5560",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.2,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "padx": 5,
+   "gap": 2.0,
    "head_end": true,
    "text_color": "#FFFFFF"
   },
@@ -1724,7 +1712,7 @@
    "w": 99.0,
    "h": 56.0,
    "group": "core",
-   "title": "D-0041: meter in the poem's family, then raw\u012b, then a new rhyme word, then likelihood; copies rank last",
+   "title": "D-0041: a poem of Claude's passes when every bayt does; of Fanar's attempts the best is kept, and copies rank last",
    "fill": "#0E5E63",
    "sw": 0.6,
    "rx": 8,
@@ -1797,7 +1785,7 @@
    "group": "core",
    "lines": [
     {
-     "text": "Keeps the best attempt:",
+     "text": "Meter in the poem's family,",
      "size": 6.3,
      "weight": 400,
      "color": "#D2E6E7",
@@ -1808,7 +1796,7 @@
      "family": "sans"
     },
     {
-     "text": "meter, raw\u012b, then a rhyme",
+     "text": "raw\u012b, a new rhyme word,",
      "size": 6.3,
      "weight": 400,
      "color": "#D2E6E7",
@@ -1819,7 +1807,7 @@
      "family": "sans"
     },
     {
-     "text": "word not used before",
+     "text": "no half of known verse",
      "size": 6.3,
      "weight": 400,
      "color": "#D2E6E7",
@@ -1953,14 +1941,14 @@
   {
    "id": "l-loop",
    "kind": "label",
-   "x": 188.05425000000002,
+   "x": 217.7808,
    "y": 128.4,
-   "w": 202.89149999999998,
+   "w": 143.4384,
    "h": 7.81,
    "group": "core",
    "lines": [
     {
-     "text": "next attempt, up to the tries asked (four by default), then the next bayt",
+     "text": "Fanar: next attempt, up to four, then the next bayt",
      "size": 6.3,
      "weight": 500,
      "color": "#3C4650",
@@ -2108,7 +2096,7 @@
    "w": 99.0,
    "h": 56.0,
    "group": "core",
-   "title": "D-0040, D-0043",
+   "title": "D-0027, D-0040, D-0043",
    "fill": "#FFFFFF",
    "stroke": "#D6D3CA",
    "sw": 0.6,
@@ -2182,7 +2170,7 @@
    "group": "core",
    "lines": [
     {
-     "text": "CAMeL Tools' analyses,",
+     "text": "Claude's marks as written;",
      "size": 6.3,
      "weight": 400,
      "color": "#5B6670",
@@ -2193,7 +2181,7 @@
      "family": "sans"
     },
     {
-     "text": "CATT's tashk\u012bl, function",
+     "text": "bare text by CAMeL Tools",
      "size": 6.3,
      "weight": 400,
      "color": "#5B6670",
@@ -2204,7 +2192,7 @@
      "family": "sans"
     },
     {
-     "text": "words as verse reads them",
+     "text": "and CATT's tashk\u012bl",
      "size": 6.3,
      "weight": 400,
      "color": "#5B6670",
@@ -2665,7 +2653,7 @@
    "w": 99.0,
    "h": 56.0,
    "group": "core",
-   "title": "tools/measurements/fanar_trials.py",
+   "title": "tools/llm/claude_variety.py and tools/measurements/fanar_trials.py",
    "fill": "#FFFFFF",
    "stroke": "#D6D3CA",
    "sw": 0.6,
@@ -2739,7 +2727,7 @@
    "group": "core",
    "lines": [
     {
-     "text": "32 requests, 96 bayts,",
+     "text": "160 poems by Claude and",
      "size": 6.3,
      "weight": 400,
      "color": "#5B6670",
@@ -2750,7 +2738,7 @@
      "family": "sans"
     },
     {
-     "text": "fixed seeds, the studio's",
+     "text": "Fanar's 96 bayts, by the",
      "size": 6.3,
      "weight": 400,
      "color": "#5B6670",
@@ -2761,7 +2749,7 @@
      "family": "sans"
     },
     {
-     "text": "own plan and chooser",
+     "text": "studio's own rule",
      "size": 6.3,
      "weight": 400,
      "color": "#5B6670",
@@ -2909,7 +2897,7 @@
    "w": 99.0,
    "h": 56.0,
    "group": "core",
-   "title": "tools/handoffs/fanar_review_page.py, ab_review_page.py and compare_friend_marks.py",
+   "title": "tools/handoffs/ab_review_page.py and unlike_review_page.py; scored by rules written before the marks",
    "fill": "#FFFFFF",
    "stroke": "#D6D3CA",
    "sw": 0.6,
@@ -2983,7 +2971,7 @@
    "group": "core",
    "lines": [
     {
-     "text": "One page per round; the",
+     "text": "One page per round: two",
      "size": 6.3,
      "weight": 400,
      "color": "#5B6670",
@@ -2994,7 +2982,7 @@
      "family": "sans"
     },
     {
-     "text": "fourth sets Claude's poem",
+     "text": "poems side by side, never",
      "size": 6.3,
      "weight": 400,
      "color": "#5B6670",
@@ -3005,7 +2993,7 @@
      "family": "sans"
     },
     {
-     "text": "beside Fanar's, unnamed",
+     "text": "saying which is which",
      "size": 6.3,
      "weight": 400,
      "color": "#5B6670",
@@ -3109,7 +3097,7 @@
    "w": 8.4,
    "h": 8.4,
    "group": "core",
-   "title": "Flow 3",
+   "title": "Flow 4",
    "fill": "#2E7D81",
    "rx": 4.2,
    "layout": "top",
@@ -3118,7 +3106,7 @@
    "pad": 4.0,
    "gap": 3.0,
    "head_end": true,
-   "num": "3",
+   "num": "4",
    "text_color": "#FFFFFF"
   },
   {
@@ -3126,12 +3114,12 @@
    "kind": "label",
    "x": 193.8,
    "y": 201.8,
-   "w": 38.944,
+   "w": 28.4416,
    "h": 7.94,
    "group": "core",
    "lines": [
     {
-     "text": "each attempt",
+     "text": "each bayt",
      "size": 6.4,
      "weight": 500,
      "color": "#3C4650",
@@ -3183,7 +3171,7 @@
    "w": 8.4,
    "h": 8.4,
    "group": "core",
-   "title": "Flow 4",
+   "title": "Flow 5",
    "fill": "#2E7D81",
    "rx": 4.2,
    "layout": "top",
@@ -3192,7 +3180,7 @@
    "pad": 4.0,
    "gap": 3.0,
    "head_end": true,
-   "num": "4",
+   "num": "5",
    "text_color": "#FFFFFF"
   },
   {
@@ -3273,12 +3261,12 @@
    "kind": "label",
    "x": 541.0,
    "y": 88.5,
-   "w": 66.08,
+   "w": 28.399,
    "h": 8.4,
    "group": "claude",
    "lines": [
     {
-     "text": "Claude beside Fanar",
+     "text": "The poet",
      "size": 7.0,
      "weight": 600,
      "color": "#3C4650",
@@ -3299,21 +3287,21 @@
   {
    "id": "claude-status",
    "kind": "card",
-   "x": 625.532,
+   "x": 600.914,
    "y": 87.2,
-   "w": 64.46799999999999,
+   "w": 89.086,
    "h": 10.0,
    "group": "claude",
-   "title": "Measured on 24 December; the friend's marks on the fourth page decide whether the studio takes it up (D-0049)",
-   "fill": "#EEF0F2",
+   "title": "On the fourth page he names Claude's poem the closer to the subject in 8 pairs of 8 (D-0049)",
+   "fill": "#EEF5F5",
    "sw": 0.6,
    "rx": 5.0,
    "lines": [
     {
-     "text": "not yet in the studio",
+     "text": "chosen on the friend's marks",
      "size": 6.0,
      "weight": 500,
-     "color": "#4A5560",
+     "color": "#0E5E63",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.2,
@@ -3337,7 +3325,7 @@
    "w": 149.0,
    "h": 98.0,
    "group": "claude",
-   "title": "tools/llm: Claude Opus 5.6 through its API, from Yahia's computer with his key",
+   "title": "arabic_poetry.generation.claude: one request, five poems (D-0050 to D-0052)",
    "fill": "#FFFFFF",
    "stroke": "#E3E1DA",
    "sw": 0.7,
@@ -3383,7 +3371,7 @@
      "family": "sans"
     },
     {
-     "text": "from Yahia's computer, his key",
+     "text": "through its API, with the person's key",
      "size": 6.3,
      "weight": 400,
      "color": "#5B6670",
@@ -3442,12 +3430,12 @@
    "kind": "label",
    "x": 555.5,
    "y": 137.0,
-   "w": 86.87440000000001,
+   "w": 92.8084,
    "h": 15.73,
    "group": "claude",
    "lines": [
     {
-     "text": "Reads each bayt",
+     "text": "Five poems, none like another",
      "size": 6.7,
      "weight": 600,
      "color": "#3C4650",
@@ -3458,7 +3446,7 @@
      "family": "sans"
     },
     {
-     "text": "its tashk\u012bl, scanned in its marks",
+     "text": "each on an image of its own",
      "size": 6.2,
      "weight": 400,
      "color": "#5B6670",
@@ -3499,12 +3487,12 @@
    "kind": "label",
    "x": 555.5,
    "y": 157.0,
-   "w": 100.17960000000001,
+   "w": 104.78,
    "h": 15.73,
    "group": "claude",
    "lines": [
     {
-     "text": "Rewrites on the subject",
+     "text": "From the subject alone",
      "size": 6.7,
      "weight": 600,
      "color": "#3C4650",
@@ -3515,7 +3503,7 @@
      "family": "sans"
     },
     {
-     "text": "Fanar gets a topic, never the subject",
+     "text": "told which images were shown before",
      "size": 6.2,
      "weight": 400,
      "color": "#5B6670",
@@ -3556,12 +3544,12 @@
    "kind": "label",
    "x": 555.5,
    "y": 177.0,
-   "w": 80.8976,
+   "w": 82.5034,
    "h": 15.73,
    "group": "claude",
    "lines": [
     {
-     "text": "Checked by the chooser",
+     "text": "With full tashk\u012bl",
      "size": 6.7,
      "weight": 600,
      "color": "#3C4650",
@@ -3572,7 +3560,7 @@
      "family": "sans"
     },
     {
-     "text": "a bayt is kept only if it passes",
+     "text": "and its marks bind the verifier",
      "size": 6.2,
      "weight": 400,
      "color": "#5B6670",
@@ -3596,13 +3584,9 @@
    "x": 0,
    "y": 0,
    "group": "claude",
-   "title": "Fanar's poems go out as requests (tools/llm/claude_edit.py prepare)",
-   "stroke": "#D98E1F",
-   "sw": 0.9,
-   "dash": [
-    2.4,
-    1.7
-   ],
+   "title": "The subject, meter, raw\u012b and length, and the images already shown for the subject",
+   "stroke": "#16202A",
+   "sw": 0.95,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -3611,11 +3595,11 @@
    "pts": [
     [
      450.5,
-     165.0
+     117.5
     ],
     [
      539.8,
-     165.0
+     117.5
     ]
    ],
    "head_end": true,
@@ -3627,13 +3611,9 @@
    "x": 0,
    "y": 0,
    "group": "claude",
-   "title": "Each rewritten bayt is put to the chooser in Claude's marks (claude_edit.py assess)",
-   "stroke": "#D98E1F",
-   "sw": 0.9,
-   "dash": [
-    2.4,
-    1.7
-   ],
+   "title": "Five poems; each bayt goes to the verifier in Claude's marks",
+   "stroke": "#16202A",
+   "sw": 0.95,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -3642,27 +3622,47 @@
    "pts": [
     [
      540.5,
-     177.0
+     171.0
     ],
     [
      451.2,
-     177.0
+     171.0
     ]
    ],
    "head_end": true,
    "text_color": "#FFFFFF"
   },
   {
+   "id": "l-claude-out-n",
+   "kind": "badge",
+   "x": 466.28755,
+   "y": 120.205,
+   "w": 8.4,
+   "h": 8.4,
+   "group": "claude",
+   "title": "Flow 2",
+   "fill": "#16202A",
+   "rx": 4.2,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "num": "2",
+   "text_color": "#FFFFFF"
+  },
+  {
    "id": "l-claude-out",
    "kind": "label",
-   "x": 478.9202,
-   "y": 156.0,
-   "w": 42.1596,
+   "x": 477.08754999999996,
+   "y": 120.5,
+   "w": 60.6249,
    "h": 7.81,
    "group": "claude",
    "lines": [
     {
-     "text": "Fanar's poems",
+     "text": "subject, used images",
      "size": 6.3,
      "weight": 500,
      "color": "#3C4650",
@@ -3674,23 +3674,43 @@
     }
    ],
    "layout": "none",
-   "halign": "center",
+   "halign": "left",
    "valign": "center",
    "gap": 3.0,
    "head_end": true,
    "text_color": "#FFFFFF"
   },
   {
+   "id": "l-claude-in-n",
+   "kind": "badge",
+   "x": 480.89725,
+   "y": 173.705,
+   "w": 8.4,
+   "h": 8.4,
+   "group": "claude",
+   "title": "Flow 3",
+   "fill": "#16202A",
+   "rx": 4.2,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "num": "3",
+   "text_color": "#FFFFFF"
+  },
+  {
    "id": "l-claude-in",
    "kind": "label",
-   "x": 488.07095,
-   "y": 179.4,
-   "w": 23.8581,
+   "x": 491.69724999999994,
+   "y": 174.0,
+   "w": 31.4055,
    "h": 7.81,
    "group": "claude",
    "lines": [
     {
-     "text": "rewrites",
+     "text": "five poems",
      "size": 6.3,
      "weight": 500,
      "color": "#3C4650",
@@ -3702,7 +3722,7 @@
     }
    ],
    "layout": "none",
-   "halign": "center",
+   "halign": "left",
    "valign": "center",
    "gap": 3.0,
    "head_end": true,
@@ -3973,7 +3993,7 @@
      "family": "sans"
     },
     {
-     "text": "uses the studio, runs Claude,",
+     "text": "uses the studio with his own key,",
      "size": 6.2,
      "weight": 400,
      "color": "#5B6670",
@@ -4053,7 +4073,7 @@
      "family": "sans"
     },
     {
-     "text": "marks meter and tashk\u012bl, picks",
+     "text": "marks mistakes, picks the better",
      "size": 6.2,
      "weight": 400,
      "color": "#5B6670",
@@ -4064,7 +4084,7 @@
      "family": "sans"
     },
     {
-     "text": "the better poem; informal",
+     "text": "poem; informal",
      "size": 6.2,
      "weight": 400,
      "color": "#5B6670",
@@ -4293,7 +4313,7 @@
    "w": 8.4,
    "h": 8.4,
    "group": "people",
-   "title": "Flow 6",
+   "title": "Flow 7",
    "fill": "#D98E1F",
    "rx": 4.2,
    "layout": "top",
@@ -4302,7 +4322,7 @@
    "pad": 4.0,
    "gap": 3.0,
    "head_end": true,
-   "num": "6",
+   "num": "7",
    "text_color": "#FFFFFF"
   },
   {
@@ -4341,7 +4361,7 @@
    "w": 8.4,
    "h": 8.4,
    "group": "people",
-   "title": "Flow 7",
+   "title": "Flow 8",
    "fill": "#D98E1F",
    "rx": 4.2,
    "layout": "top",
@@ -4350,7 +4370,7 @@
    "pad": 4.0,
    "gap": 3.0,
    "head_end": true,
-   "num": "7",
+   "num": "8",
    "text_color": "#FFFFFF"
   },
   {
@@ -4416,7 +4436,7 @@
    "w": 8.4,
    "h": 8.4,
    "group": "store",
-   "title": "Flow 8",
+   "title": "Flow 9",
    "fill": "#5B6670",
    "rx": 4.2,
    "layout": "top",
@@ -4425,7 +4445,7 @@
    "pad": 4.0,
    "gap": 3.0,
    "head_end": true,
-   "num": "8",
+   "num": "9",
    "text_color": "#FFFFFF"
   },
   {
@@ -4961,14 +4981,14 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "bayt-card",
+   "id": "five-card",
    "kind": "band",
    "x": 303.0,
    "y": 385.0,
    "w": 226.0,
    "h": 90.0,
-   "group": "one-bayt",
-   "title": "How the chooser kept one bayt in the committed run of 24 December 2026",
+   "group": "five-poems",
+   "title": "The answer to request 03 in the committed run of D-0051 (24 December 2026)",
    "fill": "#FFFFFF",
    "stroke": "#E3E1DA",
    "sw": 0.7,
@@ -4982,44 +5002,16 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "bayt-meta",
+   "id": "five-title",
    "kind": "label",
    "x": 312.0,
    "y": 391.5,
-   "w": 177.37800000000001,
-   "h": 7.44,
-   "group": "one-bayt",
-   "lines": [
-    {
-     "text": "Request 07 \u00b7 draw 2 \u00b7 \u0627\u0644\u0643\u0627\u0645\u0644 \u00b7 raw\u012b \u0639 \u00b7 four bayts \u00b7 the run of 24 Dec",
-     "size": 6.0,
-     "weight": 400,
-     "color": "#5B6670",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.44,
-     "italic": false,
-     "family": "sans"
-    }
-   ],
-   "layout": "none",
-   "halign": "left",
-   "valign": "center",
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "bayt-title",
-   "kind": "label",
-   "x": 312.0,
-   "y": 399.0,
-   "w": 88.072,
+   "w": 88.624,
    "h": 9.6,
-   "group": "one-bayt",
+   "group": "five-poems",
    "lines": [
     {
-     "text": "One bayt, four attempts",
+     "text": "One subject, five poems",
      "size": 8.0,
      "weight": 600,
      "color": "#16202A",
@@ -5038,828 +5030,22 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "bayt-rule",
-   "kind": "band",
-   "x": 312.0,
-   "y": 411.5,
-   "w": 208.0,
-   "h": 0.6,
-   "group": "one-bayt",
-   "fill": "#EEECE6",
-   "sw": 0.6,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "try-0",
+   "id": "five-meta",
    "kind": "label",
-   "x": 312.0,
-   "y": 415.9,
-   "w": 28.4952,
-   "h": 7.69,
-   "group": "one-bayt",
+   "x": 437.824,
+   "y": 393.2,
+   "w": 82.176,
+   "h": 7.44,
+   "group": "five-poems",
    "lines": [
     {
-     "text": "Attempt 1",
-     "size": 6.2,
-     "weight": 500,
-     "color": "#3C4650",
+     "text": "\u0627\u0644\u0637\u0648\u064a\u0644 \u00b7 raw\u012b \u062f \u00b7 four bayts each",
+     "size": 6.0,
+     "weight": 400,
+     "color": "#5B6670",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
-     "italic": false,
-     "family": "sans"
-    }
-   ],
-   "layout": "none",
-   "halign": "left",
-   "valign": "center",
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "try-0-sadr",
-   "kind": "band",
-   "x": 347.0,
-   "y": 418.6,
-   "w": 21,
-   "h": 2.4,
-   "group": "one-bayt",
-   "fill": "#E4E1D9",
-   "sw": 0.6,
-   "rx": 1.2,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "try-0-star",
-   "kind": "icon",
-   "x": 370.4,
-   "y": 417.3,
-   "w": 5.0,
-   "h": 5.0,
-   "group": "one-bayt",
-   "icon": {
-    "name": "star-8",
-    "size": 5.0,
-    "color": "#D98E1F",
-    "badge": null,
-    "badge_size": null,
-    "badge_stroke": null,
-    "badge_round": false,
-    "filled": true
-   },
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "try-0-ajuz",
-   "kind": "band",
-   "x": 377.8,
-   "y": 418.6,
-   "w": 21,
-   "h": 2.4,
-   "group": "one-bayt",
-   "fill": "#E4E1D9",
-   "sw": 0.6,
-   "rx": 1.2,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "try-0-v0",
-   "kind": "card",
-   "x": 404.0,
-   "y": 415.5,
-   "w": 29.9542,
-   "h": 8.6,
-   "group": "one-bayt",
-   "fill": "#0E5E63",
-   "sw": 0.6,
-   "rx": 4.3,
-   "icon": {
-    "name": "check",
-    "size": 4.6,
-    "color": "#FFFFFF",
-    "badge": null,
-    "badge_size": null,
-    "badge_stroke": null,
-    "badge_round": false,
-    "filled": false
-   },
-   "lines": [
-    {
-     "text": "meter",
-     "size": 5.9,
-     "weight": 500,
-     "color": "#FFFFFF",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.08,
-     "italic": false,
-     "family": "sans"
-    }
-   ],
-   "layout": "left",
-   "halign": "center",
-   "valign": "center",
-   "padx": 3.6,
-   "gap": 2.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "try-0-v1",
-   "kind": "card",
-   "x": 436.4542,
-   "y": 415.5,
-   "w": 25.5056,
-   "h": 8.6,
-   "group": "one-bayt",
-   "fill": "#0E5E63",
-   "sw": 0.6,
-   "rx": 4.3,
-   "icon": {
-    "name": "check",
-    "size": 4.6,
-    "color": "#FFFFFF",
-    "badge": null,
-    "badge_size": null,
-    "badge_stroke": null,
-    "badge_round": false,
-    "filled": false
-   },
-   "lines": [
-    {
-     "text": "raw\u012b",
-     "size": 5.9,
-     "weight": 500,
-     "color": "#FFFFFF",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.08,
-     "italic": false,
-     "family": "sans"
-    }
-   ],
-   "layout": "left",
-   "halign": "center",
-   "valign": "center",
-   "padx": 3.6,
-   "gap": 2.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "try-0-x",
-   "kind": "card",
-   "x": 464.45980000000003,
-   "y": 415.5,
-   "w": 34.8179,
-   "h": 8.6,
-   "group": "one-bayt",
-   "fill": "#EEF0F2",
-   "sw": 0.6,
-   "rx": 4.3,
-   "lines": [
-    {
-     "text": "copy \u00b7 last",
-     "size": 5.9,
-     "weight": 500,
-     "color": "#4A5560",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.08,
-     "italic": false,
-     "family": "sans"
-    }
-   ],
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "padx": 3.6,
-   "gap": 2.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "try-1",
-   "kind": "label",
-   "x": 312.0,
-   "y": 426.4,
-   "w": 28.4952,
-   "h": 7.69,
-   "group": "one-bayt",
-   "lines": [
-    {
-     "text": "Attempt 2",
-     "size": 6.2,
-     "weight": 500,
-     "color": "#3C4650",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.69,
-     "italic": false,
-     "family": "sans"
-    }
-   ],
-   "layout": "none",
-   "halign": "left",
-   "valign": "center",
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "try-1-sadr",
-   "kind": "band",
-   "x": 347.0,
-   "y": 429.1,
-   "w": 21,
-   "h": 2.4,
-   "group": "one-bayt",
-   "fill": "#E4E1D9",
-   "sw": 0.6,
-   "rx": 1.2,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "try-1-star",
-   "kind": "icon",
-   "x": 370.4,
-   "y": 427.8,
-   "w": 5.0,
-   "h": 5.0,
-   "group": "one-bayt",
-   "icon": {
-    "name": "star-8",
-    "size": 5.0,
-    "color": "#D98E1F",
-    "badge": null,
-    "badge_size": null,
-    "badge_stroke": null,
-    "badge_round": false,
-    "filled": true
-   },
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "try-1-ajuz",
-   "kind": "band",
-   "x": 377.8,
-   "y": 429.1,
-   "w": 21,
-   "h": 2.4,
-   "group": "one-bayt",
-   "fill": "#E4E1D9",
-   "sw": 0.6,
-   "rx": 1.2,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "try-1-v0",
-   "kind": "card",
-   "x": 404.0,
-   "y": 426.0,
-   "w": 29.9542,
-   "h": 8.6,
-   "group": "one-bayt",
-   "fill": "#FBEDE4",
-   "sw": 0.6,
-   "rx": 4.3,
-   "icon": {
-    "name": "x",
-    "size": 4.6,
-    "color": "#9A3D0D",
-    "badge": null,
-    "badge_size": null,
-    "badge_stroke": null,
-    "badge_round": false,
-    "filled": false
-   },
-   "lines": [
-    {
-     "text": "meter",
-     "size": 5.9,
-     "weight": 500,
-     "color": "#9A3D0D",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.08,
-     "italic": false,
-     "family": "sans"
-    }
-   ],
-   "layout": "left",
-   "halign": "center",
-   "valign": "center",
-   "padx": 3.6,
-   "gap": 2.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "try-1-v1",
-   "kind": "card",
-   "x": 436.4542,
-   "y": 426.0,
-   "w": 25.5056,
-   "h": 8.6,
-   "group": "one-bayt",
-   "fill": "#0E5E63",
-   "sw": 0.6,
-   "rx": 4.3,
-   "icon": {
-    "name": "check",
-    "size": 4.6,
-    "color": "#FFFFFF",
-    "badge": null,
-    "badge_size": null,
-    "badge_stroke": null,
-    "badge_round": false,
-    "filled": false
-   },
-   "lines": [
-    {
-     "text": "raw\u012b",
-     "size": 5.9,
-     "weight": 500,
-     "color": "#FFFFFF",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.08,
-     "italic": false,
-     "family": "sans"
-    }
-   ],
-   "layout": "left",
-   "halign": "center",
-   "valign": "center",
-   "padx": 3.6,
-   "gap": 2.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "try-2",
-   "kind": "label",
-   "x": 312.0,
-   "y": 436.9,
-   "w": 28.4952,
-   "h": 7.69,
-   "group": "one-bayt",
-   "lines": [
-    {
-     "text": "Attempt 3",
-     "size": 6.2,
-     "weight": 500,
-     "color": "#3C4650",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.69,
-     "italic": false,
-     "family": "sans"
-    }
-   ],
-   "layout": "none",
-   "halign": "left",
-   "valign": "center",
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "try-2-sadr",
-   "kind": "band",
-   "x": 347.0,
-   "y": 439.6,
-   "w": 21,
-   "h": 2.4,
-   "group": "one-bayt",
-   "fill": "#E4E1D9",
-   "sw": 0.6,
-   "rx": 1.2,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "try-2-star",
-   "kind": "icon",
-   "x": 370.4,
-   "y": 438.3,
-   "w": 5.0,
-   "h": 5.0,
-   "group": "one-bayt",
-   "icon": {
-    "name": "star-8",
-    "size": 5.0,
-    "color": "#D98E1F",
-    "badge": null,
-    "badge_size": null,
-    "badge_stroke": null,
-    "badge_round": false,
-    "filled": true
-   },
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "try-2-ajuz",
-   "kind": "band",
-   "x": 377.8,
-   "y": 439.6,
-   "w": 21,
-   "h": 2.4,
-   "group": "one-bayt",
-   "fill": "#E4E1D9",
-   "sw": 0.6,
-   "rx": 1.2,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "try-2-v0",
-   "kind": "card",
-   "x": 404.0,
-   "y": 436.5,
-   "w": 29.9542,
-   "h": 8.6,
-   "group": "one-bayt",
-   "fill": "#FBEDE4",
-   "sw": 0.6,
-   "rx": 4.3,
-   "icon": {
-    "name": "x",
-    "size": 4.6,
-    "color": "#9A3D0D",
-    "badge": null,
-    "badge_size": null,
-    "badge_stroke": null,
-    "badge_round": false,
-    "filled": false
-   },
-   "lines": [
-    {
-     "text": "meter",
-     "size": 5.9,
-     "weight": 500,
-     "color": "#9A3D0D",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.08,
-     "italic": false,
-     "family": "sans"
-    }
-   ],
-   "layout": "left",
-   "halign": "center",
-   "valign": "center",
-   "padx": 3.6,
-   "gap": 2.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "try-2-v1",
-   "kind": "card",
-   "x": 436.4542,
-   "y": 436.5,
-   "w": 25.5056,
-   "h": 8.6,
-   "group": "one-bayt",
-   "fill": "#0E5E63",
-   "sw": 0.6,
-   "rx": 4.3,
-   "icon": {
-    "name": "check",
-    "size": 4.6,
-    "color": "#FFFFFF",
-    "badge": null,
-    "badge_size": null,
-    "badge_stroke": null,
-    "badge_round": false,
-    "filled": false
-   },
-   "lines": [
-    {
-     "text": "raw\u012b",
-     "size": 5.9,
-     "weight": 500,
-     "color": "#FFFFFF",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.08,
-     "italic": false,
-     "family": "sans"
-    }
-   ],
-   "layout": "left",
-   "halign": "center",
-   "valign": "center",
-   "padx": 3.6,
-   "gap": 2.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "kept-row",
-   "kind": "band",
-   "x": 308.0,
-   "y": 445.5,
-   "w": 216.0,
-   "h": 10.5,
-   "group": "one-bayt",
-   "title": "The kept attempt, highlighted as the studio highlights a chosen bayt",
-   "fill": "#FFF6E6",
-   "sw": 0.6,
-   "rx": 5,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "try-3",
-   "kind": "label",
-   "x": 312.0,
-   "y": 447.4,
-   "w": 28.4952,
-   "h": 7.69,
-   "group": "one-bayt",
-   "lines": [
-    {
-     "text": "Attempt 4",
-     "size": 6.2,
-     "weight": 500,
-     "color": "#3C4650",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.69,
-     "italic": false,
-     "family": "sans"
-    }
-   ],
-   "layout": "none",
-   "halign": "left",
-   "valign": "center",
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "try-3-sadr",
-   "kind": "band",
-   "x": 347.0,
-   "y": 450.1,
-   "w": 21,
-   "h": 2.4,
-   "group": "one-bayt",
-   "fill": "#E4E1D9",
-   "sw": 0.6,
-   "rx": 1.2,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "try-3-star",
-   "kind": "icon",
-   "x": 370.4,
-   "y": 448.8,
-   "w": 5.0,
-   "h": 5.0,
-   "group": "one-bayt",
-   "icon": {
-    "name": "star-8",
-    "size": 5.0,
-    "color": "#D98E1F",
-    "badge": null,
-    "badge_size": null,
-    "badge_stroke": null,
-    "badge_round": false,
-    "filled": true
-   },
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "try-3-ajuz",
-   "kind": "band",
-   "x": 377.8,
-   "y": 450.1,
-   "w": 21,
-   "h": 2.4,
-   "group": "one-bayt",
-   "fill": "#E4E1D9",
-   "sw": 0.6,
-   "rx": 1.2,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "try-3-v0",
-   "kind": "card",
-   "x": 404.0,
-   "y": 447.0,
-   "w": 29.9542,
-   "h": 8.6,
-   "group": "one-bayt",
-   "fill": "#0E5E63",
-   "sw": 0.6,
-   "rx": 4.3,
-   "icon": {
-    "name": "check",
-    "size": 4.6,
-    "color": "#FFFFFF",
-    "badge": null,
-    "badge_size": null,
-    "badge_stroke": null,
-    "badge_round": false,
-    "filled": false
-   },
-   "lines": [
-    {
-     "text": "meter",
-     "size": 5.9,
-     "weight": 500,
-     "color": "#FFFFFF",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.08,
-     "italic": false,
-     "family": "sans"
-    }
-   ],
-   "layout": "left",
-   "halign": "center",
-   "valign": "center",
-   "padx": 3.6,
-   "gap": 2.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "try-3-v1",
-   "kind": "card",
-   "x": 436.4542,
-   "y": 447.0,
-   "w": 25.5056,
-   "h": 8.6,
-   "group": "one-bayt",
-   "fill": "#0E5E63",
-   "sw": 0.6,
-   "rx": 4.3,
-   "icon": {
-    "name": "check",
-    "size": 4.6,
-    "color": "#FFFFFF",
-    "badge": null,
-    "badge_size": null,
-    "badge_stroke": null,
-    "badge_round": false,
-    "filled": false
-   },
-   "lines": [
-    {
-     "text": "raw\u012b",
-     "size": 5.9,
-     "weight": 500,
-     "color": "#FFFFFF",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.08,
-     "italic": false,
-     "family": "sans"
-    }
-   ],
-   "layout": "left",
-   "halign": "center",
-   "valign": "center",
-   "padx": 3.6,
-   "gap": 2.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "try-3-x",
-   "kind": "card",
-   "x": 464.45980000000003,
-   "y": 447.0,
-   "w": 37.130700000000004,
-   "h": 8.6,
-   "group": "one-bayt",
-   "fill": "#EEF5F5",
-   "sw": 0.6,
-   "rx": 4.3,
-   "lines": [
-    {
-     "text": "new rhyme",
-     "size": 5.9,
-     "weight": 500,
-     "color": "#0E5E63",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.08,
-     "italic": false,
-     "family": "sans"
-    }
-   ],
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "padx": 3.6,
-   "gap": 2.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "kept-word",
-   "kind": "label",
-   "x": 506.2032,
-   "y": 447.4,
-   "w": 12.796800000000001,
-   "h": 7.69,
-   "group": "one-bayt",
-   "lines": [
-    {
-     "text": "kept",
-     "size": 6.2,
-     "weight": 600,
-     "color": "#9C6410",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.69,
+     "lh": 7.44,
      "italic": false,
      "family": "sans"
     }
@@ -5872,27 +5058,714 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "bayt-foot",
-   "kind": "label",
+   "id": "five-rule",
+   "kind": "band",
    "x": 312.0,
-   "y": 459.0,
+   "y": 404.5,
    "w": 208.0,
-   "h": 14.64,
-   "group": "one-bayt",
+   "h": 0.6,
+   "group": "five-poems",
+   "fill": "#EEECE6",
+   "sw": 0.6,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "five-0",
+   "kind": "label",
+   "x": 430.1392,
+   "y": 408.0,
+   "w": 77.8608,
+   "h": 9.0,
+   "group": "five-poems",
    "lines": [
     {
-     "text": "Kept: attempt 4 passes both in the poem's family, on a new rhyme.",
-     "size": 5.9,
+     "text": "\u062f\u0644\u0648 \u0641\u064a \u0628\u0626\u0631 \u0627\u0644\u0642\u0631\u064a\u0629 \u064a\u0639\u0648\u062f \u0628\u0648\u062c\u0647 \u0627\u0644\u0637\u0641\u0644",
+     "size": 7.2,
      "weight": 400,
-     "color": "#5B6670",
+     "color": "#16202A",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.32,
+     "lh": 9.0,
+     "italic": false,
+     "family": "verse"
+    }
+   ],
+   "layout": "none",
+   "halign": "right",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "five-n0",
+   "kind": "badge",
+   "x": 512.3,
+   "y": 409.20000000000005,
+   "w": 7.4,
+   "h": 7.4,
+   "group": "five-poems",
+   "title": "Flow 1",
+   "fill": "#4A5560",
+   "rx": 3.7,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "num": "1",
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "five-0-v0",
+   "kind": "card",
+   "x": 312.0,
+   "y": 408.6,
+   "w": 40.886900000000004,
+   "h": 8.6,
+   "group": "five-poems",
+   "fill": "#0E5E63",
+   "sw": 0.6,
+   "rx": 4.3,
+   "icon": {
+    "name": "check",
+    "size": 4.6,
+    "color": "#FFFFFF",
+    "badge": null,
+    "badge_size": null,
+    "badge_stroke": null,
+    "badge_round": false,
+    "filled": false
+   },
+   "lines": [
+    {
+     "text": "meter 4/4",
+     "size": 5.9,
+     "weight": 500,
+     "color": "#FFFFFF",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.08,
      "italic": false,
      "family": "sans"
-    },
+    }
+   ],
+   "layout": "left",
+   "halign": "center",
+   "valign": "center",
+   "padx": 3.6,
+   "gap": 2.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "five-0-v1",
+   "kind": "card",
+   "x": 355.3869,
+   "y": 408.6,
+   "w": 36.4383,
+   "h": 8.6,
+   "group": "five-poems",
+   "fill": "#0E5E63",
+   "sw": 0.6,
+   "rx": 4.3,
+   "icon": {
+    "name": "check",
+    "size": 4.6,
+    "color": "#FFFFFF",
+    "badge": null,
+    "badge_size": null,
+    "badge_stroke": null,
+    "badge_round": false,
+    "filled": false
+   },
+   "lines": [
     {
-     "text": "Attempt 1 passes too, but its \u02bfajuz repeats real verse (P-0060).",
+     "text": "raw\u012b 4/4",
+     "size": 5.9,
+     "weight": 500,
+     "color": "#FFFFFF",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.08,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "left",
+   "halign": "center",
+   "valign": "center",
+   "padx": 3.6,
+   "gap": 2.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "five-1",
+   "kind": "label",
+   "x": 452.8048,
+   "y": 418.6,
+   "w": 55.19520000000001,
+   "h": 9.0,
+   "group": "five-poems",
+   "lines": [
+    {
+     "text": "\u062a\u0646\u0648\u0631 \u0627\u0644\u0623\u0645 \u0648\u0631\u063a\u064a\u0641 \u0627\u0644\u0641\u062c\u0631",
+     "size": 7.2,
+     "weight": 400,
+     "color": "#16202A",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 9.0,
+     "italic": false,
+     "family": "verse"
+    }
+   ],
+   "layout": "none",
+   "halign": "right",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "five-n1",
+   "kind": "badge",
+   "x": 512.3,
+   "y": 419.80000000000007,
+   "w": 7.4,
+   "h": 7.4,
+   "group": "five-poems",
+   "title": "Flow 2",
+   "fill": "#4A5560",
+   "rx": 3.7,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "num": "2",
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "five-1-v0",
+   "kind": "card",
+   "x": 312.0,
+   "y": 419.20000000000005,
+   "w": 40.886900000000004,
+   "h": 8.6,
+   "group": "five-poems",
+   "fill": "#0E5E63",
+   "sw": 0.6,
+   "rx": 4.3,
+   "icon": {
+    "name": "check",
+    "size": 4.6,
+    "color": "#FFFFFF",
+    "badge": null,
+    "badge_size": null,
+    "badge_stroke": null,
+    "badge_round": false,
+    "filled": false
+   },
+   "lines": [
+    {
+     "text": "meter 4/4",
+     "size": 5.9,
+     "weight": 500,
+     "color": "#FFFFFF",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.08,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "left",
+   "halign": "center",
+   "valign": "center",
+   "padx": 3.6,
+   "gap": 2.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "five-1-v1",
+   "kind": "card",
+   "x": 355.3869,
+   "y": 419.20000000000005,
+   "w": 36.4383,
+   "h": 8.6,
+   "group": "five-poems",
+   "fill": "#0E5E63",
+   "sw": 0.6,
+   "rx": 4.3,
+   "icon": {
+    "name": "check",
+    "size": 4.6,
+    "color": "#FFFFFF",
+    "badge": null,
+    "badge_size": null,
+    "badge_stroke": null,
+    "badge_round": false,
+    "filled": false
+   },
+   "lines": [
+    {
+     "text": "raw\u012b 4/4",
+     "size": 5.9,
+     "weight": 500,
+     "color": "#FFFFFF",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.08,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "left",
+   "halign": "center",
+   "valign": "center",
+   "padx": 3.6,
+   "gap": 2.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "five-2",
+   "kind": "label",
+   "x": 420.1384,
+   "y": 429.2,
+   "w": 87.8616,
+   "h": 9.0,
+   "group": "five-poems",
+   "lines": [
+    {
+     "text": "\u0637\u0627\u0626\u0631\u0629 \u0648\u0631\u0642\u064a\u0629 \u0623\u0641\u0644\u062a \u062e\u064a\u0637\u0647\u0627 \u0641\u0648\u0642 \u0627\u0644\u0633\u0646\u0627\u0628\u0644",
+     "size": 7.2,
+     "weight": 400,
+     "color": "#16202A",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 9.0,
+     "italic": false,
+     "family": "verse"
+    }
+   ],
+   "layout": "none",
+   "halign": "right",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "five-n2",
+   "kind": "badge",
+   "x": 512.3,
+   "y": 430.40000000000003,
+   "w": 7.4,
+   "h": 7.4,
+   "group": "five-poems",
+   "title": "Flow 3",
+   "fill": "#4A5560",
+   "rx": 3.7,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "num": "3",
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "five-2-v0",
+   "kind": "card",
+   "x": 312.0,
+   "y": 429.8,
+   "w": 40.886900000000004,
+   "h": 8.6,
+   "group": "five-poems",
+   "fill": "#0E5E63",
+   "sw": 0.6,
+   "rx": 4.3,
+   "icon": {
+    "name": "check",
+    "size": 4.6,
+    "color": "#FFFFFF",
+    "badge": null,
+    "badge_size": null,
+    "badge_stroke": null,
+    "badge_round": false,
+    "filled": false
+   },
+   "lines": [
+    {
+     "text": "meter 4/4",
+     "size": 5.9,
+     "weight": 500,
+     "color": "#FFFFFF",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.08,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "left",
+   "halign": "center",
+   "valign": "center",
+   "padx": 3.6,
+   "gap": 2.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "five-2-v1",
+   "kind": "card",
+   "x": 355.3869,
+   "y": 429.8,
+   "w": 36.4383,
+   "h": 8.6,
+   "group": "five-poems",
+   "fill": "#0E5E63",
+   "sw": 0.6,
+   "rx": 4.3,
+   "icon": {
+    "name": "check",
+    "size": 4.6,
+    "color": "#FFFFFF",
+    "badge": null,
+    "badge_size": null,
+    "badge_stroke": null,
+    "badge_round": false,
+    "filled": false
+   },
+   "lines": [
+    {
+     "text": "raw\u012b 4/4",
+     "size": 5.9,
+     "weight": 500,
+     "color": "#FFFFFF",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.08,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "left",
+   "halign": "center",
+   "valign": "center",
+   "padx": 3.6,
+   "gap": 2.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "open-row",
+   "kind": "band",
+   "x": 308.0,
+   "y": 439.40000000000003,
+   "w": 216.0,
+   "h": 10.6,
+   "group": "five-poems",
+   "title": "The poem the person opens, highlighted as the studio highlights it",
+   "fill": "#FFF6E6",
+   "sw": 0.6,
+   "rx": 5,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "five-3",
+   "kind": "label",
+   "x": 419.8576,
+   "y": 439.8,
+   "w": 88.14240000000001,
+   "h": 9.0,
+   "group": "five-poems",
+   "lines": [
+    {
+     "text": "\u0634\u062c\u0631\u0629 \u0627\u0644\u062a\u0648\u062a \u0648\u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u0645\u0646\u0642\u0648\u0634 \u0639\u0644\u0649 \u0633\u0627\u0642\u0647\u0627",
+     "size": 7.2,
+     "weight": 400,
+     "color": "#16202A",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 9.0,
+     "italic": false,
+     "family": "verse"
+    }
+   ],
+   "layout": "none",
+   "halign": "right",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "five-n3",
+   "kind": "badge",
+   "x": 512.3,
+   "y": 441.00000000000006,
+   "w": 7.4,
+   "h": 7.4,
+   "group": "five-poems",
+   "title": "Flow 4",
+   "fill": "#D98E1F",
+   "rx": 3.7,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "num": "4",
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "five-3-v0",
+   "kind": "card",
+   "x": 312.0,
+   "y": 440.40000000000003,
+   "w": 40.886900000000004,
+   "h": 8.6,
+   "group": "five-poems",
+   "fill": "#0E5E63",
+   "sw": 0.6,
+   "rx": 4.3,
+   "icon": {
+    "name": "check",
+    "size": 4.6,
+    "color": "#FFFFFF",
+    "badge": null,
+    "badge_size": null,
+    "badge_stroke": null,
+    "badge_round": false,
+    "filled": false
+   },
+   "lines": [
+    {
+     "text": "meter 4/4",
+     "size": 5.9,
+     "weight": 500,
+     "color": "#FFFFFF",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.08,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "left",
+   "halign": "center",
+   "valign": "center",
+   "padx": 3.6,
+   "gap": 2.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "five-3-v1",
+   "kind": "card",
+   "x": 355.3869,
+   "y": 440.40000000000003,
+   "w": 36.4383,
+   "h": 8.6,
+   "group": "five-poems",
+   "fill": "#0E5E63",
+   "sw": 0.6,
+   "rx": 4.3,
+   "icon": {
+    "name": "check",
+    "size": 4.6,
+    "color": "#FFFFFF",
+    "badge": null,
+    "badge_size": null,
+    "badge_stroke": null,
+    "badge_round": false,
+    "filled": false
+   },
+   "lines": [
+    {
+     "text": "raw\u012b 4/4",
+     "size": 5.9,
+     "weight": 500,
+     "color": "#FFFFFF",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.08,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "left",
+   "halign": "center",
+   "valign": "center",
+   "padx": 3.6,
+   "gap": 2.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "five-4",
+   "kind": "label",
+   "x": 431.7664,
+   "y": 450.4,
+   "w": 76.2336,
+   "h": 9.0,
+   "group": "five-poems",
+   "lines": [
+    {
+     "text": "\u0644\u0642\u0627\u0621 \u0627\u0644\u0634\u064a\u062e \u0628\u0637\u0641\u0648\u0644\u062a\u0647 \u0639\u0644\u0649 \u0639\u062a\u0628\u0629 \u0627\u0644\u062f\u0627\u0631",
+     "size": 7.2,
+     "weight": 400,
+     "color": "#16202A",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 9.0,
+     "italic": false,
+     "family": "verse"
+    }
+   ],
+   "layout": "none",
+   "halign": "right",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "five-n4",
+   "kind": "badge",
+   "x": 512.3,
+   "y": 451.6,
+   "w": 7.4,
+   "h": 7.4,
+   "group": "five-poems",
+   "title": "Flow 5",
+   "fill": "#4A5560",
+   "rx": 3.7,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "num": "5",
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "five-4-v0",
+   "kind": "card",
+   "x": 312.0,
+   "y": 451.0,
+   "w": 40.886900000000004,
+   "h": 8.6,
+   "group": "five-poems",
+   "fill": "#0E5E63",
+   "sw": 0.6,
+   "rx": 4.3,
+   "icon": {
+    "name": "check",
+    "size": 4.6,
+    "color": "#FFFFFF",
+    "badge": null,
+    "badge_size": null,
+    "badge_stroke": null,
+    "badge_round": false,
+    "filled": false
+   },
+   "lines": [
+    {
+     "text": "meter 4/4",
+     "size": 5.9,
+     "weight": 500,
+     "color": "#FFFFFF",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.08,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "left",
+   "halign": "center",
+   "valign": "center",
+   "padx": 3.6,
+   "gap": 2.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "five-4-v1",
+   "kind": "card",
+   "x": 355.3869,
+   "y": 451.0,
+   "w": 36.4383,
+   "h": 8.6,
+   "group": "five-poems",
+   "fill": "#0E5E63",
+   "sw": 0.6,
+   "rx": 4.3,
+   "icon": {
+    "name": "check",
+    "size": 4.6,
+    "color": "#FFFFFF",
+    "badge": null,
+    "badge_size": null,
+    "badge_stroke": null,
+    "badge_round": false,
+    "filled": false
+   },
+   "lines": [
+    {
+     "text": "raw\u012b 4/4",
+     "size": 5.9,
+     "weight": 500,
+     "color": "#FFFFFF",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.08,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "left",
+   "halign": "center",
+   "valign": "center",
+   "padx": 3.6,
+   "gap": 2.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "five-foot",
+   "kind": "label",
+   "x": 312.0,
+   "y": 463.20000000000005,
+   "w": 208.0,
+   "h": 7.32,
+   "group": "five-poems",
+   "lines": [
+    {
+     "text": "Ask again, and Claude is told to stay away from these five images.",
      "size": 5.9,
      "weight": 400,
      "color": "#5B6670",
@@ -6155,12 +6028,12 @@
    "kind": "label",
    "x": 571.0,
    "y": 440.0,
-   "w": 102.29379999999999,
+   "w": 90.04260000000001,
    "h": 7.69,
    "group": "legend",
    "lines": [
     {
-     "text": "Through Yahia: pages, marks, Claude",
+     "text": "Through Yahia: pages and marks",
      "size": 6.2,
      "weight": 400,
      "color": "#3C4650",
@@ -6231,12 +6104,12 @@
    "kind": "label",
    "x": 10,
    "y": 481.5,
-   "w": 469.45799999999997,
+   "w": 489.072,
    "h": 7.44,
    "group": "footnote",
    "lines": [
     {
-     "text": "As of 24 December 2026. A pass is strong evidence and a fail weak, and on the chooser's bayts the checker still passes some readings no reader would choose (P-0066, open).",
+     "text": "As of 24 December 2026. A pass is strong evidence. A fail on real verse is weaker: the verifier misreads or cannot read about a fifth of it. The poems' quality is one reader's word so far.",
      "size": 6.0,
      "weight": 400,
      "color": "#5B6670",

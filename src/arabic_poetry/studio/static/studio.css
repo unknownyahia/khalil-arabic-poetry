@@ -49,12 +49,23 @@ a:hover { color: var(--teal-dark); }
 .letters button { height: 44px; border-radius: 10px; font-family: var(--verse); font-size: 22px; background: var(--surface); border: 1px solid var(--field); }
 .letters button[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: #FFFFFF; }
 .input { height: 48px; border-radius: 12px; border: 1px solid var(--field); background: var(--surface); padding: 0 14px; font-size: 16px; }
+.picks { display: flex; flex-direction: column; gap: 8px; }
+.picks.inline { flex-direction: row; flex-wrap: wrap; gap: 6px; }
+.picks button { border-radius: 12px; padding: 10px 14px; text-align: right; background: var(--surface); border: 1px solid var(--field); }
+.picks.inline button { border-radius: 999px; padding: 6px 12px; font-size: 13px; color: var(--ink2); min-height: 36px; }
+.picks button[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: #FFFFFF; }
+fieldset:disabled .seg button, fieldset:disabled .letters button { cursor: default; }
+fieldset:disabled button:not([aria-pressed="true"]) { opacity: .45; }
+.stepper button:disabled { opacity: .35; cursor: default; }
 .stepper { display: flex; align-items: center; gap: 4px; background: var(--surface); border: 1px solid var(--field); border-radius: 12px; padding: 3px; }
 .stepper button { width: 44px; height: 40px; border: 0; border-radius: 9px; background: transparent; font-size: 20px; color: var(--teal); }
 .stepper output { min-width: 32px; text-align: center; font-weight: 600; font-size: 17px; }
 .primary { height: 54px; border: 0; border-radius: 14px; background: var(--teal); color: #FFFFFF; font-size: 17px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px; }
 .primary:hover { background: var(--teal-dark); }
 .primary:disabled { opacity: .6; cursor: progress; }
+.secondary { min-height: 44px; border-radius: 12px; border: 1px solid var(--teal); background: var(--surface); color: var(--teal); padding: 8px 18px; font-size: 15px; font-weight: 600; }
+.secondary:hover { background: var(--teal-tint); }
+.secondary:disabled { opacity: .55; cursor: progress; }
 .note { margin: -8px 0 0; font-size: 13px; color: var(--muted); text-align: center; }
 
 .history { display: flex; flex-direction: column; gap: 10px; }
@@ -68,6 +79,18 @@ a:hover { color: var(--teal-dark); }
 .history-list .line2 { font-size: 13px; color: var(--muted); }
 
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; }
+.five { padding: 24px 28px 18px; display: flex; flex-direction: column; gap: 14px; }
+.fivehead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.fivehead h2 { margin: 2px 0 0; font-size: 20px; font-weight: 600; }
+.ideas { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.idea { width: 100%; display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 14px; border: 1px solid transparent; border-radius: 14px; background: transparent; text-align: right; }
+.idea:hover { background: #F7F6F2; }
+.idea[aria-pressed="true"] { background: var(--saffron-tint); border-color: #F0DDB6; }
+.idea .n { width: 32px; height: 32px; border-radius: 999px; display: grid; place-items: center; background: var(--stone); color: var(--ink2); font-weight: 600; }
+.idea[aria-pressed="true"] .n { background: var(--saffron); color: #FFFFFF; }
+.idea .image { display: block; font-weight: 500; line-height: 1.5; }
+.idea .opening { display: block; font-family: var(--verse); font-size: 18px; line-height: 1.8; color: var(--muted); }
+.actions { display: flex; justify-content: center; gap: 10px; padding: 14px 0 8px; }
 .poemcard { padding: 28px 36px 20px; }
 .poemhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid #EEECE6; }
 .meta { font-size: 13px; color: var(--muted); }
@@ -104,3 +127,4 @@ a:hover { color: var(--teal-dark); }
 .foot .fname { font-family: var(--verse); font-size: 19px; color: var(--teal); }
 .foot .fmarks { font-size: 15px; letter-spacing: 2px; color: var(--ink2); }
 .credits { margin: 0; font-size: 13px; color: var(--muted); }
+@media (max-width: 760px) { .poemcard { padding: 22px 16px 16px; } .five { padding: 20px 12px 14px; } .mizan { padding: 20px 16px; } .poemtitle { font-size: 28px; } }
