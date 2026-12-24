@@ -14,7 +14,10 @@ retrieval 32, paths 256, mark-led expansion of up to two letters. Prints counts 
 
 Usage (an environment with camel_tools and its data, onnxruntime and catt-tashkeel 1.0.2 installed --no-deps):
     PYTHONPATH=src python tools/measurements/try_diacritizer.py <Shawqi corpus dir> <CATT eo model dir> > out.json
-        [--endings] [--function-words]
+        [--endings] [--function-words] [--diacritizer-expand] [--catt-alternatives=N]
+
+--catt-alternatives=N measures only the package's path, with up to N readings from CATT for each half
+(`CattEO.alternatives`: its second choices where it is least sure), as `verify_wikisource.py` does.
 """
 import json
 import sys
@@ -27,8 +30,10 @@ from arabic_poetry.verification import camel, meter as M, readings as R
 
 PROFILE = R.Profile(window_per_token=8, retrieval_bound=32, paths_per_half=256,
                     provider_profile=camel.CamelMLE.profile, decision_rule=R.EXISTENTIAL, expand_unmarked=2,
-                    function_words="--function-words" in sys.argv[3:])     # FUNCTION_WORDS' readings (D-0043)
+                    function_words="--function-words" in sys.argv[3:],     # FUNCTION_WORDS' readings (D-0043)
+                    diacritizer_expand="--diacritizer-expand" in sys.argv[3:])  # CATT's unmarked letters expanded
 TAWEEL_POEM = "Ahmed02"
+CATT_K = next((int(a.split("=", 1)[1]) for a in sys.argv[3:] if a.startswith("--catt-alternatives=")), 1)
 
 
 def bayts(path: Path):
@@ -179,6 +184,13 @@ def main():
     variants = ("camel", "camel+catt as-is", "camel+catt full", "camel+catt expand", "package")
     if "--endings" in sys.argv[3:]:
         variants = ("package", "package+endings", "package+endings+tanwin")
+    if CATT_K > 1:
+        import yaml
+        from arabic_poetry.verification import diacritizer as D
+        dcfg = yaml.safe_load(Path("configs/external/catt-eo.yaml").read_text(encoding="utf-8"))
+        package = WithDiacritizer(provider, D.CattEO(dcfg, model_dir), dcfg["name"], alternatives=CATT_K)
+        variants = ("package",)
+        report["catt alternatives"] = CATT_K
     for variant in variants:
         STATS.clear()
         cache, words_of, wrong_passes = {}, {}, []

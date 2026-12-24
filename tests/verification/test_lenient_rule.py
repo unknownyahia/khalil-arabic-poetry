@@ -143,3 +143,21 @@ def test_function_words_are_read_as_verse_reads_them_when_the_profile_says_so():
     assert R.function_word("وهو") == ("وَهُوَ", "وَهْوَ") and R.function_word("هو") == ("هُوَ",)
     assert R.function_word("فقد") is None and R.function_word("وبل") is None      # «فَقَدَ» lost, «وَبْلُ» rain
     assert R.function_word("قَدِ") is None                                          # only bare letters are looked up
+
+
+def test_laain_and_ama_are_read_as_verse_reads_them():
+    """P-0061: CAMeL Tools reads «لئن» only as «لَئِنَّ», and «أما» only as «أَمَّا» or «أُمًّا» (listed from
+    `camel.CamelMLE` on 24 December). In the Wikisource verse, alone or after وَ or فَ, the editors put a sukūn on the
+    nūn of «لئن» 60 times and a shadda never, and marked «أَمَا» at least 12 times beside «أَمَّا» 26 times. Each bayt
+    below has the word bare and every other word marked; the first is the studio's attempt 04.0, bayt 1, of the primed
+    four-attempt run, which scans with «أَمَا لَكَ»."""
+    on = R.Profile(8, 32, 256, decision_rule=R.EXISTENTIAL, expand_unmarked=2, function_words=True)
+    off = R.Profile(8, 32, 256, decision_rule=R.EXISTENTIAL, expand_unmarked=2)
+    camel_said = Fixed({"لئن": [("لَئِنَّ", 0.9)], "أما": [("أَمَّا", 0.9), ("أُمّاً", 0.5)]})
+    cases = [(("أما لَكَ يَا ابْنَ الْجِدِّ مِنْ قَبْلِ هَٰذِهِ", "عَلَى النَّاسِ مِنْ بَعْدِ النَّبِيِّ احْتِلَالُهَا"), "ل"),
+             (("لئن كَانَ هَذَا الدَّهْرُ أَبْدَى صُرُوفَهُ", "فَإِنِّي عَلَى مَا كَانَ مِنْهُ لَصَابِرُ"), "ر")]
+    for pair, rawi in cases:
+        assert [R.fully_marked(w) for w in pair[0].split()[1:] + pair[1].split()] == [True] * (len(pair[0].split()) - 1 + len(pair[1].split()))
+        assert V.verify([pair], "taweel", rawi, camel_said, off, starts_poem=False)["meter"]["outcome"] == "fail"
+        assert V.verify([pair], "taweel", rawi, camel_said, on, starts_poem=False)["meter"]["outcome"] == "pass"
+    assert R.function_word("ولئن") == ("وَلَئِنْ",) and R.function_word("فأما") == ("فَأَمَا", "فَأَمَّا", "فَأُمًّا")

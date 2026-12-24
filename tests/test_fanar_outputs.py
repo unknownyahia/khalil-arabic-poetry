@@ -78,3 +78,22 @@ def test_the_second_page_with_tashkil_rebuilds_where_catt_is_installed(tmp_path)
                     str(m / "2026-12-23-fanar-review-2-poems.jsonl"), str(m / "2026-12-23-fanar-review-2-assessment.json"),
                     str(out), "2", "--tashkil"], check=True, capture_output=True, cwd=REPO)
     assert out.read_bytes() == (REPO / "docs" / "handoffs" / "fanar-review-2-tashkil.html").read_bytes()
+
+
+def test_the_third_page_rebuilds_where_catt_is_installed(tmp_path):
+    """H-014 as it will be sent: the primed poems of D-0044, with CATT's marks, from the committed poems."""
+    pytest = __import__("pytest")
+    pytest.importorskip("catt_tashkeel")
+    import yaml
+    sys.path.insert(0, str(REPO / "src"))
+    from arabic_poetry.verification import diacritizer as D
+    cfg = yaml.safe_load((REPO / "configs" / "external" / "catt-eo.yaml").read_text(encoding="utf-8"))
+    try:
+        D.check_files(cfg, D.folder_of(cfg))
+    except RuntimeError as e:
+        pytest.skip(f"CATT files not fetched: {e}")
+    m, out = REPO / "docs" / "measurements", tmp_path / "p3.html"
+    subprocess.run([sys.executable, str(REPO / "tools" / "handoffs" / "fanar_review_page.py"),
+                    str(m / "2026-12-24-fanar-review-3-poems.jsonl"), str(m / "2026-12-24-fanar-review-3-assessment.json"),
+                    str(out), "2", "--tashkil"], check=True, capture_output=True, cwd=REPO)
+    assert out.read_bytes() == (REPO / "docs" / "handoffs" / "fanar-review-3-tashkil.html").read_bytes()

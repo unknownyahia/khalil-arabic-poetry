@@ -1,0 +1,61 @@
+{
+ "what": "P-0061: «لئن» and «أما» added to the function-word table, against the personal profile of d23ba63. Wikisource: bare odd bayts of the poems as labelled in 2026-12-23-wikisource-verifier-own-labels.json, CAMeL Tools with CATT; Shawqi: try_diacritizer.py --function-words, the package path; the friend: his 47 marked bayts of the final Fanar run.",
+ "wikisource": {
+  "before": {
+   "taweel pass": 848,
+   "taweel uncertain": 335,
+   "taweel fail": 174,
+   "kamil pass": 284,
+   "kamil uncertain": 78,
+   "kamil fail": 51,
+   "taweel bayts passing kamil": 2,
+   "kamil bayts passing taweel": 0,
+   "seconds": 548.5
+  },
+  "after": {
+   "taweel pass": 849,
+   "taweel uncertain": 335,
+   "taweel fail": 173,
+   "kamil pass": 284,
+   "kamil uncertain": 78,
+   "kamil fail": 51,
+   "taweel bayts passing kamil": 2,
+   "kamil bayts passing taweel": 0,
+   "seconds": 521.2
+  }
+ },
+ "shawqi": {
+  "before": {
+   "Ahmed02 taweel": {
+    "pass": 194,
+    "fail": 33,
+    "uncertain": 33
+   },
+   "wrong-meter passes": 1,
+   "wrong-meter checks": 1154
+  },
+  "after": {
+   "Ahmed02 taweel": {
+    "pass": 194,
+    "fail": 33,
+    "uncertain": 33
+   },
+   "wrong-meter passes": 1,
+   "wrong-meter checks": 1154
+  }
+ },
+ "friend": {
+  "before": {
+   "scans: pass": 6,
+   "scans: total": 11,
+   "broken: pass": 2,
+   "broken: total": 36
+  },
+  "after": {
+   "scans: pass": 6,
+   "scans: total": 11,
+   "broken: pass": 2,
+   "broken: total": 36
+  }
+ }
+}

@@ -24,3 +24,21 @@ def test_marks_and_spelling_aside_a_half_is_found_exactly_or_near(tmp_path, monk
     assert counts == {"halves": 4, "repeats a half of its prime": 1, "repeats a Wikisource half": 1,
                       "within two letters of a Wikisource half": 1}
     assert C.near("abcdefgh", "abcdefxy") and not C.near("abcdefgh", "abxyzfgh")
+
+
+def test_a_poem_that_goes_on_with_its_primes_poem_is_caught():
+    """P-0060: prime_copy_risk.py must see a model that continues the poem it was primed with: here the muʿallaqa's
+    second bayt as the first generated bayt, one half retyped with a letter changed, and a new bayt that is no copy."""
+    spec = importlib.util.spec_from_file_location(
+        "prime_copy_risk", Path(__file__).resolve().parents[1] / "tools" / "measurements" / "prime_copy_risk.py")
+    R = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(R)
+    source = [["قِفَا نَبْكِ مِنْ ذِكْرَى حَبِيبٍ وَمَنْزِلِ", "بِسِقْطِ اللِّوَى بَيْنَ الدَّخُولِ فَحَوْمَلِ"],
+              ["فَتُوضِحَ فَالْمِقْرَاةِ لَمْ يَعْفُ رَسْمُهَا", "لِمَا نَسَجَتْهَا مِنْ جَنُوبٍ وَشَمْأَلِ"]]
+    corpus, by_length = R.index({1437: source})
+    lines = [["فتوضح فالمقراة لم يعف رسمها", "لما نسجتها من جنوب وشمألي"],
+             ["كلام جديد لم يقله احد من قبل", "ونهر يسير الى الغيب"]]
+    found = R.copies(lines, source, corpus, by_length)
+    assert [(h["bayt"], h["half"], h["source poem"][0], h["wikisource"][0]) for h in found] == \
+        [(0, "sadr", "exact", "exact"), (0, "ajuz", "near", "near")]
+    assert R.copies(lines[1:], source, corpus, by_length) == []

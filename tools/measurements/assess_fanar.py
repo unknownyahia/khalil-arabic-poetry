@@ -11,7 +11,8 @@ Usage (an environment with camel_tools and its calima-msa-r13 data):
 
 With --profile=<verifier yaml>, every bayt is checked as the studio checks it: `verifier.verify` under that profile,
 for the meter and the rawī. --catt adds CATT's reading of each word (`diacritizer.WithDiacritizer`, D-0040), with
-the files from `configs/external/catt-eo.yaml`. Without --profile the output is the committed assessment's.
+the files from `configs/external/catt-eo.yaml`; --catt-alternatives=N gives up to N of its readings for each half
+(`CattEO.alternatives`), as `verify_wikisource.py` does. Without --profile the output is the committed assessment's.
 """
 import json
 import re
@@ -24,6 +25,7 @@ ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
 POEMS_ONLY = "--poems" in sys.argv[1:]
 PROFILE_YAML = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--profile=")), None)
 USE_CATT = "--catt" in sys.argv[1:]
+CATT_K = next((int(a.split("=", 1)[1]) for a in sys.argv[1:] if a.startswith("--catt-alternatives=")), 1)
 sys.argv = [sys.argv[0], "--paths=256", "--window=8"]           # try_reading_rules reads the D-0036 setting from argv
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import try_reading_rules as T  # noqa: E402
@@ -60,7 +62,7 @@ def main():
         from arabic_poetry.verification import diacritizer as D
         if USE_CATT:
             catt_cfg = yaml.safe_load(Path("configs/external/catt-eo.yaml").read_text(encoding="utf-8"))
-            provider = D.WithDiacritizer(provider, D.CattEO(catt_cfg), catt_cfg["name"])
+            provider = D.WithDiacritizer(provider, D.CattEO(catt_cfg), catt_cfg["name"], alternatives=CATT_K)
         studio_profile = R.profile_from(yaml.safe_load(Path(PROFILE_YAML).read_text(encoding="utf-8")), provider.profile)
     counts = {k: Counter() for k in ("bayt meter", "bayt rawi", "first bayt meter", "first bayt rawi",
                                      "later bayt meter", "later bayt rawi", "poem meter", "poem rawi", "bayts")}

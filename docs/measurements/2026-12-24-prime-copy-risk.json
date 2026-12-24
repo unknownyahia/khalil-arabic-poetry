@@ -1,0 +1,402 @@
+{
+ "what": "prime-bank entries whose poem has 30 to 1000000 bayts; a 2-bayt poem after each, as the studio writes one (4 tries per bayt, topic عام); halves compared as copy_check.py does",
+ "bank": {
+  "source": "bayts.jsonl",
+  "built": "2026-12-24"
+ },
+ "settings": {
+  "top_p": 0.92,
+  "temperature": 0.55,
+  "repetition_penalty": 1.0,
+  "no_repeat_ngram_size": 6,
+  "max_half_tokens": 40,
+  "start": "eos",
+  "penalize_structure": false,
+  "first_rawi_tries": 8
+ },
+ "counts": {
+  "halves": 116,
+  "poems": 29,
+  "poems with a half from the source poem": 0
+ },
+ "seconds": 590.2,
+ "poems": [
+  {
+   "meter_id": "kamil",
+   "rawi": "ر",
+   "pageid": 64005,
+   "poet": "الفرزدق",
+   "poem_bayts": 99,
+   "seed": 2026,
+   "copies": [],
+   "tries": [
+    3,
+    1
+   ]
+  },
+  {
+   "meter_id": "kamil",
+   "rawi": "ر",
+   "pageid": 65591,
+   "poet": "الفرزدق",
+   "poem_bayts": 40,
+   "seed": 2027,
+   "copies": [],
+   "tries": [
+    1,
+    1
+   ]
+  },
+  {
+   "meter_id": "kamil",
+   "rawi": "ر",
+   "pageid": 65599,
+   "poet": "الفرزدق",
+   "poem_bayts": 31,
+   "seed": 2028,
+   "copies": [],
+   "tries": [
+    2,
+    3
+   ]
+  },
+  {
+   "meter_id": "kamil",
+   "rawi": "س",
+   "pageid": 64072,
+   "poet": "البحتري",
+   "poem_bayts": 84,
+   "seed": 2029,
+   "copies": [],
+   "tries": [
+    1,
+    3
+   ]
+  },
+  {
+   "meter_id": "kamil",
+   "rawi": "ل",
+   "pageid": 64004,
+   "poet": "الفرزدق",
+   "poem_bayts": 92,
+   "seed": 2030,
+   "copies": [],
+   "tries": [
+    3,
+    2
+   ]
+  },
+  {
+   "meter_id": "kamil",
+   "rawi": "ل",
+   "pageid": 64036,
+   "poet": "جرير",
+   "poem_bayts": 61,
+   "seed": 2031,
+   "copies": [],
+   "tries": [
+    1,
+    2
+   ]
+  },
+  {
+   "meter_id": "kamil",
+   "rawi": "ل",
+   "pageid": 64251,
+   "poet": "الأعشى",
+   "poem_bayts": 54,
+   "seed": 2032,
+   "copies": [],
+   "tries": [
+    3,
+    3
+   ]
+  },
+  {
+   "meter_id": "kamil",
+   "rawi": "م",
+   "pageid": 20863,
+   "poet": "امرؤ القيس",
+   "poem_bayts": 42,
+   "seed": 2033,
+   "copies": [],
+   "tries": [
+    1,
+    1
+   ]
+  },
+  {
+   "meter_id": "kamil",
+   "rawi": "ن",
+   "pageid": 64063,
+   "poet": "ابن الرومي",
+   "poem_bayts": 152,
+   "seed": 2034,
+   "copies": [],
+   "tries": [
+    1,
+    4
+   ]
+  },
+  {
+   "meter_id": "taweel",
+   "rawi": "ب",
+   "pageid": 3788,
+   "poet": "المتنبي",
+   "poem_bayts": 47,
+   "seed": 2035,
+   "copies": [],
+   "tries": [
+    1,
+    1
+   ]
+  },
+  {
+   "meter_id": "taweel",
+   "rawi": "ب",
+   "pageid": 64043,
+   "poet": "ابن الرومي",
+   "poem_bayts": 182,
+   "seed": 2036,
+   "copies": [],
+   "tries": [
+    2,
+    3
+   ]
+  },
+  {
+   "meter_id": "taweel",
+   "rawi": "د",
+   "pageid": 64048,
+   "poet": "ابن الرومي",
+   "poem_bayts": 280,
+   "seed": 2037,
+   "copies": [],
+   "tries": [
+    1,
+    4
+   ]
+  },
+  {
+   "meter_id": "taweel",
+   "rawi": "ر",
+   "pageid": 64010,
+   "poet": "الفرزدق",
+   "poem_bayts": 71,
+   "seed": 2038,
+   "copies": [],
+   "tries": [
+    4,
+    2
+   ]
+  },
+  {
+   "meter_id": "taweel",
+   "rawi": "ر",
+   "pageid": 65747,
+   "poet": "الفرزدق",
+   "poem_bayts": 40,
+   "seed": 2039,
+   "copies": [],
+   "tries": [
+    2,
+    2
+   ]
+  },
+  {
+   "meter_id": "taweel",
+   "rawi": "ر",
+   "pageid": 65750,
+   "poet": "الفرزدق",
+   "poem_bayts": 32,
+   "seed": 2040,
+   "copies": [],
+   "tries": [
+    1,
+    4
+   ]
+  },
+  {
+   "meter_id": "taweel",
+   "rawi": "ر",
+   "pageid": 65878,
+   "poet": "الفرزدق",
+   "poem_bayts": 30,
+   "seed": 2041,
+   "copies": [],
+   "tries": [
+    3,
+    1
+   ]
+  },
+  {
+   "meter_id": "taweel",
+   "rawi": "ر",
+   "pageid": 65896,
+   "poet": "الفرزدق",
+   "poem_bayts": 42,
+   "seed": 2042,
+   "copies": [],
+   "tries": [
+    2,
+    2
+   ]
+  },
+  {
+   "meter_id": "taweel",
+   "rawi": "ع",
+   "pageid": 64016,
+   "poet": "جرير",
+   "poem_bayts": 66,
+   "seed": 2043,
+   "copies": [],
+   "tries": [
+    2,
+    1
+   ]
+  },
+  {
+   "meter_id": "taweel",
+   "rawi": "ع",
+   "pageid": 64020,
+   "poet": "جرير",
+   "poem_bayts": 64,
+   "seed": 2044,
+   "copies": [],
+   "tries": [
+    2,
+    2
+   ]
+  },
+  {
+   "meter_id": "taweel",
+   "rawi": "ع",
+   "pageid": 65539,
+   "poet": "الفرزدق",
+   "poem_bayts": 37,
+   "seed": 2045,
+   "copies": [],
+   "tries": [
+    2,
+    2
+   ]
+  },
+  {
+   "meter_id": "taweel",
+   "rawi": "ع",
+   "pageid": 65541,
+   "poet": "الفرزدق",
+   "poem_bayts": 41,
+   "seed": 2046,
+   "copies": [],
+   "tries": [
+    1,
+    2
+   ]
+  },
+  {
+   "meter_id": "taweel",
+   "rawi": "ل",
+   "pageid": 1437,
+   "poet": "امرؤ القيس",
+   "poem_bayts": 78,
+   "seed": 2047,
+   "copies": [],
+   "tries": [
+    2,
+    1
+   ]
+  },
+  {
+   "meter_id": "taweel",
+   "rawi": "ل",
+   "pageid": 6342,
+   "poet": "الشنفرى",
+   "poem_bayts": 69,
+   "seed": 2048,
+   "copies": [],
+   "tries": [
+    1,
+    2
+   ]
+  },
+  {
+   "meter_id": "taweel",
+   "rawi": "ل",
+   "pageid": 64248,
+   "poet": "الأعشى",
+   "poem_bayts": 32,
+   "seed": 2049,
+   "copies": [],
+   "tries": [
+    2,
+    2
+   ]
+  },
+  {
+   "meter_id": "taweel",
+   "rawi": "م",
+   "pageid": 64061,
+   "poet": "ابن الرومي",
+   "poem_bayts": 303,
+   "seed": 2050,
+   "copies": [],
+   "tries": [
+    4,
+    4
+   ]
+  },
+  {
+   "meter_id": "taweel",
+   "rawi": "م",
+   "pageid": 65676,
+   "poet": "الفرزدق",
+   "poem_bayts": 38,
+   "seed": 2051,
+   "copies": [],
+   "tries": [
+    3,
+    2
+   ]
+  },
+  {
+   "meter_id": "taweel",
+   "rawi": "م",
+   "pageid": 65903,
+   "poet": "الفرزدق",
+   "poem_bayts": 34,
+   "seed": 2052,
+   "copies": [],
+   "tries": [
+    4,
+    2
+   ]
+  },
+  {
+   "meter_id": "taweel",
+   "rawi": "ن",
+   "pageid": 20856,
+   "poet": "امرؤ القيس",
+   "poem_bayts": 34,
+   "seed": 2053,
+   "copies": [],
+   "tries": [
+    1,
+    1
+   ]
+  },
+  {
+   "meter_id": "taweel",
+   "rawi": "ن",
+   "pageid": 20857,
+   "poet": "امرؤ القيس",
+   "poem_bayts": 32,
+   "seed": 2054,
+   "copies": [],
+   "tries": [
+    4,
+    4
+   ]
+  }
+ ]
+}

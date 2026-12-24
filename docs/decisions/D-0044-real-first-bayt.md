@@ -63,3 +63,10 @@ spelling aside, nor a half of its prime (`tools/measurements/copy_check.py`).
   request names was not measured; the prime's own subject may pull the poem away from it.
 - Copying: only the Wikisource bayts were searched; the model was trained on AlDiwan's 118K poems, which may hold the
   prime's poem and its continuation.
+
+Amended 24 December 2026 (P-0060): the trials above took one bayt per request from `choose_primes.py`, while the
+studio picks any entry of its bank by the request's seed. With the studio's own primes the same 32 requests gave
+meter 93 / 1 / 2 and rawī 86 / 5 / 5, and one ʿajuz that repeats the second ʿajuz of the prime's own two-bayt poem.
+The studio's chooser now passes over an attempt that repeats real verse the bank knows; with it, meter 92 / 1 / 3,
+rawī 86 / 5 / 5 and no repeated half (`docs/measurements/2026-12-24-fanar-trials-4.md`). Trials take their primes
+and chooser from the studio's own plan.

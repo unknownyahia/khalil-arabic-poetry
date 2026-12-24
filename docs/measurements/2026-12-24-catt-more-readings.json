@@ -1,0 +1,185 @@
+{
+ "what": "More readings from CATT for bare words (not adopted, D-0045): its reading with unmarked letters expanded (diacritizer_expand), its second choices where it is least sure (CattEO.alternatives, 3 or 5 readings), and both, against the personal profile of d23ba63 (D-0043). Wikisource: bare odd bayts of the poems as labelled in 2026-12-23-wikisource-verifier-own-labels.json, CAMeL Tools with CATT; Shawqi: try_diacritizer.py's package path; generated text: the final Fanar run (96 bayts, 47 marked by Yahia's friend) and every attempt the chooser judged in the primed four-attempt run (239), each verdict that changed read by hand by Claude.",
+ "wikisource": {
+  "profile of d23ba63": {
+   "taweel pass": 848,
+   "taweel uncertain": 335,
+   "taweel fail": 174,
+   "kamil pass": 284,
+   "kamil uncertain": 78,
+   "kamil fail": 51,
+   "taweel bayts passing kamil": 2,
+   "kamil bayts passing taweel": 0,
+   "passes in poems labelled neither": 30,
+   "of those, in poems Claude read as another meter": 3,
+   "seconds": 548.5,
+   "run": "one process, bare only"
+  },
+  "expanded": {
+   "taweel pass": 866,
+   "taweel uncertain": 320,
+   "taweel fail": 171,
+   "kamil pass": 291,
+   "kamil uncertain": 75,
+   "kamil fail": 47,
+   "taweel bayts passing kamil": 2,
+   "kamil bayts passing taweel": 0,
+   "passes in poems labelled neither": 31,
+   "of those, in poems Claude read as another meter": 3,
+   "seconds": 649.3,
+   "run": "two processes at once (with the next)"
+  },
+  "3 readings": {
+   "taweel pass": 894,
+   "taweel uncertain": 300,
+   "taweel fail": 163,
+   "kamil pass": 297,
+   "kamil uncertain": 73,
+   "kamil fail": 43,
+   "taweel bayts passing kamil": 2,
+   "kamil bayts passing taweel": 0,
+   "passes in poems labelled neither": 32,
+   "of those, in poems Claude read as another meter": 3,
+   "seconds": 651.1,
+   "run": "two processes at once"
+  },
+  "3 readings, expanded": {
+   "taweel pass": 910,
+   "taweel uncertain": 288,
+   "taweel fail": 159,
+   "kamil pass": 301,
+   "kamil uncertain": 71,
+   "kamil fail": 41,
+   "taweel bayts passing kamil": 2,
+   "kamil bayts passing taweel": 0,
+   "passes in poems labelled neither": 32,
+   "of those, in poems Claude read as another meter": 3,
+   "seconds": 676.1,
+   "run": "two processes at once (with the next)"
+  },
+  "5 readings": {
+   "taweel pass": 905,
+   "taweel uncertain": 292,
+   "taweel fail": 160,
+   "kamil pass": 303,
+   "kamil uncertain": 68,
+   "kamil fail": 42,
+   "taweel bayts passing kamil": 2,
+   "kamil bayts passing taweel": 0,
+   "passes in poems labelled neither": 32,
+   "of those, in poems Claude read as another meter": 3,
+   "seconds": 670.6,
+   "run": "two processes at once"
+  }
+ },
+ "shawqi": {
+  "profile of d23ba63": {
+   "Ahmed02 taweel": {
+    "pass": 194,
+    "fail": 33,
+    "uncertain": 33
+   },
+   "wrong-meter passes": 1,
+   "wrong-meter checks": 1154
+  },
+  "3 readings, expanded": {
+   "Ahmed02 taweel": {
+    "pass": 198,
+    "fail": 28,
+    "uncertain": 34
+   },
+   "wrong-meter passes": 1,
+   "wrong-meter checks": 1154
+  },
+  "expanded": {
+   "Ahmed02 taweel": {
+    "pass": 195,
+    "fail": 32,
+    "uncertain": 33
+   },
+   "wrong-meter passes": 1,
+   "wrong-meter checks": 1154
+  }
+ },
+ "friend": {
+  "profile of d23ba63": {
+   "scans: pass": 6,
+   "scans: total": 11,
+   "broken: pass": 2,
+   "broken: total": 36
+  },
+  "3 readings, expanded": {
+   "scans: pass": 6,
+   "scans: total": 11,
+   "broken: pass": 2,
+   "broken: total": 36
+  },
+  "expanded": {
+   "scans: pass": 6,
+   "scans: total": 11,
+   "broken: pass": 2,
+   "broken: total": 36
+  }
+ },
+ "generated text": {
+  "final Fanar run (96 bayts), verdicts changed": {
+   "expanded": [
+    {
+     "bayt": "01.3.0",
+     "rawi": "uncertain -> fail",
+     "reading by Claude": "the ʿajuz ends in «هذي», not the rawī ب: right"
+    }
+   ],
+   "3 readings, expanded": [
+    {
+     "bayt": "01.3.0",
+     "rawi": "uncertain -> fail",
+     "reading by Claude": "right, as above"
+    },
+    {
+     "bayt": "06.1.0",
+     "rawi": "pass -> uncertain",
+     "reading by Claude": "the added «حَوْذَانِهْ» conflicts with «حَوْذَانِهِ»; the friend marked this rawī right"
+    },
+    {
+     "bayt": "06.2.0",
+     "meter": "fail -> pass",
+     "reading by Claude": "passes only with «دَاوٍ»; a reader reads «دَاوِ» (treat), which breaks the first foot; not marked by the friend (draw 2)"
+    }
+   ]
+  },
+  "chooser attempts of the primed four-attempt run (239), verdicts changed": {
+   "expanded": [
+    {
+     "attempt": "02.2, bayt 1",
+     "meter": "uncertain -> pass",
+     "reading by Claude": "passes with «لَكْ» and «وَقَارً»: no reader's reading"
+    },
+    {
+     "attempt": "07.0, bayt 2",
+     "meter": "fail -> pass",
+     "reading by Claude": "passes with «مُشَبَّعُ»: a reading a reader may choose («مُشْبِع» breaks it)"
+    }
+   ],
+   "3 readings": [
+    {
+     "attempt": "04.0, bayt 1",
+     "meter": "fail -> pass",
+     "reading by Claude": "scans with «أَمَا لَكَ», which CAMeL Tools does not offer (it gives «أَمَّا» and «أُمًّا»); CATT's second reading supplied «أَمَا»"
+    },
+    {
+     "attempt": "07.2, bayt 0",
+     "meter": "fail -> pass",
+     "reading by Claude": "passes with «لَمْ يَطْعَ»: not a word"
+    },
+    {
+     "attempt": "08.3, bayt 1",
+     "meter": "fail -> pass",
+     "reading by Claude": "passes with «الْغَلْسِ»; the word is «الغَلَس», which breaks the last foot"
+    }
+   ],
+   "3 readings, expanded": "the five above, and one fail -> uncertain"
+  },
+  "summary by Claude's reading": "of the 6 distinct new meter passes on generated text with 3 readings and expansion, 1 scans with a reading readers use, 1 with a reading a reader may choose, and 4 only with readings no reader would choose"
+ }
+}

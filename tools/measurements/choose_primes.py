@@ -6,6 +6,10 @@ Usage (an environment with camel_tools and its data):
     PYTHONPATH=src python tools/measurements/choose_primes.py <bayts.jsonl> <labels.json>[,<labels.json>...] <out.json>
 The chosen poem is the shortest of those that qualify (ties to the lower page id): a long famous poem, such as a
 muʿallaqa, is the likeliest to be in the model's memory and continued word for word.
+
+D-0044's trials used these choices, through `fanar_trials.py --primes=` at commit d23ba63. Trials now take each
+draw's bayt from the studio's bank, as the studio does (`fanar_trials.py --prime-bank=`, P-0060); this tool is kept
+as the record of how D-0044's primes were chosen.
 """
 import json
 import sys

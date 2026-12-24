@@ -79,6 +79,8 @@ Status:
 | P-0057 | A Fanar run started beside two measurement runs on two cores, and wrote nothing in 28 minutes | guarded | Claude, checking a run |
 | P-0058 | The stamp tool could not cross midnight | guarded | Claude, filling estimates after midnight |
 | P-0059 | CI stopped running on 23 December, and eight hours of pushes went unchecked by it | guarded | Claude, listing CI runs |
+| P-0060 | D-0044's trials measured primes the studio does not use, and the studio kept a real ʿajuz as its own | guarded | Claude, comparing the bank with the trials' primes |
+| P-0061 | Bare «لئن» was read only as «لَئِنَّ», and bare «أما» never as «أَمَا» | guarded | Claude, reading a failed attempt that scans |
 
 ## P-0001: A digest in the design package was typed by hand, not computed
 
@@ -1039,3 +1041,35 @@ Correction, 23 December 2026, 07:20: the first fix had a Windows fallback that k
 **Push through.** `tools/ci_status.py`, `CLAUDE.md`, `.github/workflows/checks.yml`, and hand-off H-012.
 
 **Never again.** `tests/test_ci_status.py` (run by `check:unit-tests`) replays the response for a99cc9d, whose runs never started, and checks the reason is reported.
+
+## P-0060: D-0044's trials measured primes the studio does not use, and the studio kept a real ʿajuz as its own
+
+- Status: guarded
+- Found: 24 December 2026, by Claude, comparing the studio's prime bank with the poems the trials' primes came from
+- Area: generation: the studio's priming (D-0044, `Studio.write`), `tools/measurements/fanar_trials.py`, `tools/corpus/build_prime_bank.py`
+
+**Identify.** D-0044's trials primed each request with one bayt from `tools/measurements/choose_primes.py`: the first bayt of the shortest poem that the checker labels in the request's meter (28 of the 32 poems had one). The studio instead picks any of the 178 first bayts in its bank by the request's seed (`primes.pick`), labelled or not; 29 of them come from poems of 30 bayts or more, among them the muʿallaqa of Imruʾ al-Qays (78 bayts) and Lāmiyyat al-ʿArab (69), which `choose_primes.py` kept out on purpose. So D-0044's numbers were not the studio's. Measured: after each of the 29 long-poem entries, written as the studio writes, none of the 116 halves repeated its poem or any Wikisource half (`tools/measurements/prime_copy_risk.py`, 590 s). Then the primed four-attempt trial with the studio's own primes: meter 93 / 1 / 2 and rawī 86 / 5 / 5 of 96 bayts, but one ʿajuz of 192 halves repeats a real one word for word. In request 07, draw 2, after the first bayt of a two-bayt poem (Wikisource page 64395), the model wrote that poem's second ʿajuz, «إن المحب لمن يحب مطيع», and the chooser kept it on the first try, since a real bayt passes both checks.
+
+**Diagnose.** Two tools chose primes by two rules, written an hour apart, and D-0044 was recorded from the first while the studio shipped the second; nothing tied the trials to the studio's choice. The chooser rewards bayts that pass, and nothing in the studio knew real verse, so a remembered bayt was the easiest pass. Length was the wrong guard against remembered verse: the copy came after a two-bayt poem.
+
+**Design.** One plan for both: `Studio.plan` picks the bank's bayt with `primes.pick` and builds the chooser, and `Studio.write` and `fanar_trials.py` both take them from it (`--primes=` is gone). The bank, now format 2, keeps every half of the pages it was built from and each entry's own poem, folded (`arabic_poetry.generation.copies`, which `copy_check.py` now uses too). The chooser ranks an attempt that repeats one of those halves, or comes within two letters of a half of the prime's own poem, below every other, and never stops on it; a kept copy is flagged in the answer and on the page. A bank of the old format is refused with the command to build it again. Not chosen: keeping long poems out of the bank (the copy came after a short one), or famous poems (no measure of fame).
+
+**Push through.** `Studio.plan`, `Studio.copied`, the chooser's copy rank, the `copied` flag and the page's line for it (`studio/app.py`, `studio/static/studio.js`); `generation.copies`; the bank's format 2 (`primes.py`, `build_prime_bank.py`); `fanar_trials.py --prime-bank=`. The bank built again here has the same 178 entries and 39,937 folded halves (2.2 MB). The primed four-attempt trial with the copy check (`docs/measurements/2026-12-24-fanar-trials-4.md`, 972 s): meter 92 / 1 / 3 and rawī 86 / 5 / 5 of 96 bayts, no wrong-meter pass; the chooser passed over one of 225 attempts as a copy, request 07's, the same attempt as before, and no half of the 192 repeats a Wikisource half, exactly or within two letters. The marking page for Yahia's friend (H-014) now holds this run's poems.
+
+**Never again.** `tests/test_trial_primes.py` (run by `check:unit-tests`): the studio writes from its plan, its plan picks from the bank, and the trial tool takes its primes and chooser from the plan; the trial tool of commit d23ba63 fails it. `tests/studio/test_studio.py` replays request 07's attempt against the bank's halves of page 64395 (`test_an_attempt_that_repeats_real_verse_is_never_kept_while_another_is_left`, seen failing with the check removed), flags a kept copy (`test_a_kept_copy_is_flagged_in_the_answer`) and refuses an old bank (`test_a_bank_without_the_copy_checks_halves_is_refused`). `tests/test_copy_check.py` checks that `tools/measurements/prime_copy_risk.py` sees a poem continued from its prime.
+
+## P-0061: Bare «لئن» was read only as «لَئِنَّ», and bare «أما» never as «أَمَا»
+
+- Status: guarded
+- Found: 24 December 2026, by Claude, reading why the checker failed one of the chooser's attempts that scans by hand, while measuring D-0045
+- Area: readings of bare words (`readings.FUNCTION_WORDS`, D-0043): the studio's checks and chooser, and every bare-text measurement
+
+**Identify.** The chooser's attempt 04.0, bayt 1, in the primed four-attempt run («أما لك يا ابن الجد من قبل هذه / على الناس من بعد النبي احتلالها», ṭawīl) failed the meter, yet the verifier passes it when «أَمَا لَكَ» is typed in with the other words as it read them. CAMeL Tools gives bare «أما» only «أَمَّا», «إِمَّا» and «أُمًّا», and bare «لئن» only «لَئِنَّ» (listed from `camel.CamelMLE` with 30 other particles). In the Wikisource verse, alone or after وَ or فَ, the editors put a sukūn on the nūn of «لئن» 60 times and a shadda never, and marked «أَمَا» at least 12 times beside «أَمَّا» 26 times and «أُمًّا» 4 times. So every bare «لئن» was read with a syllable too many, and «أَمَا» was never read.
+
+**Diagnose.** D-0043's table took its words from the passes that rested on wrong readings. Nobody had listed what the analyzer gives the other common particles, so its gaps there were never seen. Of the 30 others, «إذن» also lacks the particle «إِذَنْ», which the editors marked 4 times; «أنى», «كلا» and «أنما» lack a reading that weighs the same as one they have, which the meter cannot tell apart.
+
+**Design.** Add «لئن» → «لَئِنْ» and «أما» → «أَمَا», «أَمَّا», «أُمًّا» to the table, with وَ and فَ as before. «إذن» waits: four marked cases, and the noun «إِذْن» would need its forms listed too. For the class, measure over every word the editors marked in full how often the profile's readings of its bare letters hold one that agrees with every mark (`tools/measurements/analyzer_coverage.py`), and read the words it misses most.
+
+**Push through.** `readings.FUNCTION_WORDS` has «لئن» → «لَئِنْ» and «أما» → «أَمَا», «أَمَّا», «أُمًّا». Measured as D-0043 was (`docs/measurements/2026-12-24-function-words-p0061.json`): the Wikisource ṭawīl bayts, bare with CATT, 848 → 849 passing of 1,357, kāmil 284 of 413 and the two wrong-meter passes unchanged; Shawqi's ṭawīl poem (194 of 260) and his wrong-meter passes (1 of 1,154) unchanged; the friend's bayts unchanged (6 of 11 scanning and 2 of 36 broken pass). For the class: of the 598 Wikisource halves whose every word the editors marked in full, the bare half can give the editors' pattern in 447; in 137 the editors' reading of one word would be enough, and in 14 more than one (`docs/measurements/2026-12-24-analyzer-coverage.json`). The words to blame are mostly single names and rare words; the one repeated kind is mīm al-jamʿ read with its ṣila («فِيهِمُ», «وَهُمُ», «سَقَاهُمُ» and six more), which became P-0062.
+
+**Never again.** `tests/verification/test_lenient_rule.py` (`test_laain_and_ama_are_read_as_verse_reads_them`, run by `check:unit-tests`) replays attempt 04.0's bayt and a «لئن» bayt with CAMeL Tools' readings as listed: both fail without the table's two entries and pass with them. It was seen failing with the entries removed.

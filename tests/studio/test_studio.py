@@ -217,3 +217,47 @@ def test_a_poem_starts_from_a_real_bayt_when_there_is_a_bank():
     assert plain["prime"] is None and primed["prime"] == {"poet": "شاعر", "pageid": 1, "bayt": bank["meters"]["kamil"]["م"][0]["bayt"]}
     assert len(primed["poem"]["bayts"]) == 2
     assert all("قفا نبك" not in b["sadr"] + b["ajuz"] for b in primed["poem"]["bayts"])
+
+
+def test_an_attempt_that_repeats_real_verse_is_never_kept_while_another_is_left():
+    """P-0060 as it happened: after the first bayt of a two-bayt poem (Wikisource page 64395), the trial with the
+    studio's primes wrote that poem's second ʿajuz word for word (request 07, draw 2) and kept it on the first try.
+    With the bank's halves, the same attempt is a copy: it ranks below a written bayt that fails and stops nothing.
+    Within two letters of a half of the prime's own poem counts too; without the bank nothing is a copy."""
+    from arabic_poetry.generation import copies
+    source = [["تَعْصِي الإِلَهَ وَأَنْتَ تُظْهِرُ حُبَّهُ", "هَذَا لَعَمْرِي فِي القِيَاسِ بَدِيعُ"],
+              ["لَوْ كَانَ حُبُّكَ صَادِقًا لَأَطَعْتَهُ", "إِنَّ المُحِبَّ لِمَنْ يُحِبُّ مُطِيعُ"]]
+    poem = tuple(sorted({copies.key(h) for pair in source for h in pair}))
+    bank = {"known_halves": list(poem), "meters": {}}
+    attempt = ["وأراك تعشق كل ما هو معجب", "إن المحب لمن يحب مطيع"]
+    prime = [[R.strip_marks(h) for h in source[0]]]
+    studio = A.Studio(CFG, PROFILE, tiny, PROVIDER, prime_bank=bank)
+    copy = studio.chooser("kamil", "ع", prime, poem)(0, attempt, -1.9, [])
+    written = studio.chooser("kamil", "ع", prime, poem)(0, ["وأراك تعشق كل ما هو معجب", "كلام جديد لم يقله احد"], -3.0, [])
+    assert copy["copy"] and not copy["done"] and copy["key"] < written["key"] and not written["copy"]
+    nearly = A.Studio(CFG, PROFILE, tiny, PROVIDER).chooser("kamil", "ع", prime, poem)
+    assert nearly(0, [attempt[0], "ان المحب لمن يحب مطيعا"], -1.9, [])["copy"]
+    assert not A.Studio(CFG, PROFILE, tiny, PROVIDER).chooser("kamil", "ع", prime)(0, attempt, -1.9, [])["copy"]
+
+
+def test_a_kept_copy_is_flagged_in_the_answer():
+    """With one try there is no other attempt, so a bayt that repeats real verse is kept, and the answer says so."""
+    from arabic_poetry.generation import copies
+    req = {"meter_id": "kamil", "rawi": "م", "topic": "شوق", "bayt_count": 2, "seed": 7, "tries": 1}
+    first = A.Studio(CFG, PROFILE, tiny, PROVIDER).write(req)
+    sadr = first["poem"]["bayts"][0]["sadr"]
+    bank = {"known_halves": [copies.key(sadr)], "meters": {}}
+    again = A.Studio(CFG, PROFILE, tiny, PROVIDER, prime_bank=bank).write(req)
+    assert [b["copied"] for b in first["poem"]["bayts"]] == [False, False]
+    assert again["poem"]["bayts"][0]["sadr"] == sadr
+    assert again["poem"]["bayts"][0]["copied"] == (len(copies.key(sadr)) >= copies.SHORTEST)
+
+
+def test_a_bank_without_the_copy_checks_halves_is_refused(tmp_path):
+    from arabic_poetry.generation import primes
+    old = tmp_path / "bank.json"
+    old.write_text(json.dumps({"meters": {"kamil": {}}}), encoding="utf-8")
+    with pytest.raises(ValueError, match="P-0060"):
+        primes.load_bank(old)
+    old.write_text(json.dumps({"format": primes.FORMAT, "known_halves": [], "meters": {"kamil": {}}}), encoding="utf-8")
+    assert primes.load_bank(old)["format"] == primes.FORMAT

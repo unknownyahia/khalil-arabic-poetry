@@ -1,7 +1,8 @@
 """Build the studio's bank of real first bayts (D-0044) from the Wikisource bayts (`wikisource_bayts.py`): every poem's
 first bayt that passes الطويل or الكامل as its editors marked it, and the rawī it passes, under the personal profile
 (CAMeL Tools; a first bayt may have taṣrīʿ). The halves are kept bare, as Fanar-2-Diwan writes. The bank holds
-public-domain verse; it stays on the machine that built it, out of Git, and only its counts are printed.
+public-domain verse; it stays on the machine that built it, out of Git, and only its counts are printed. It also
+keeps every half of the pages, folded, so that the studio can tell a copied half from a written one (P-0060).
 
 It reads either the fetched pages (`wikisource/data/poems.jsonl`, parsed here as `wikisource_bayts.py` parses them)
 or that tool's bayts.
@@ -21,7 +22,7 @@ import yaml
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "src"))
 
-from arabic_poetry.generation import primes  # noqa: E402
+from arabic_poetry.generation import copies, primes  # noqa: E402
 from arabic_poetry.generation.fanar import rawi_candidates  # noqa: E402
 from arabic_poetry.studio.app import METERS, RAWI  # noqa: E402
 from arabic_poetry.verification import camel, meter as M, readings as R, verifier as V  # noqa: E402
@@ -38,12 +39,15 @@ def main():
     counts = Counter()
     sys.path.insert(0, str(REPO / "tools" / "corpus"))
     import wikisource_bayts as W
+    known = set()
     for line in src.read_text(encoding="utf-8").splitlines():
         p = json.loads(line)
         if "bayts" not in p:                                  # a fetched page: parse its bayts first
             p["bayts"] = W.page_bayts(p["wikitext"], Counter())
             if not p["bayts"]:
                 continue
+        poem = sorted({k for pair in p["bayts"] for k in map(copies.key, pair) if len(k) >= copies.SHORTEST})
+        known.update(poem)                                   # every half, for the studio's copy check (P-0060)
         s, a = (unicodedata.normalize("NFC", x) for x in p["bayts"][0])
         counts["poems"] += 1
         letters = [r for r in RAWI if r in rawi_candidates(R.strip_marks(a))]
@@ -54,12 +58,14 @@ def main():
                 v = V.verify([(s, a)], meter_id, r, provider, profile, g, starts_poem=True)
                 if v["meter"]["outcome"] == "pass" and v["rawi"]["outcome"] == "pass":
                     bank[meter_id][r].append({"pageid": p["pageid"], "poet": p["poet"],
-                                              "bayt": [R.strip_marks(s), R.strip_marks(a)]})
+                                              "bayt": [R.strip_marks(s), R.strip_marks(a)], "poem": poem})
                     counts[f"{meter_id} {r}"] += 1
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps({"source": src.name, "built": dt.date.today().isoformat(),
+    counts["known halves"] = len(known)
+    out.write_text(json.dumps({"format": primes.FORMAT, "source": src.name, "built": dt.date.today().isoformat(),
                                "rule": "first bayt passes the meter and the rawī as marked, personal profile",
-                               "meters": bank}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+                               "known_halves": sorted(known), "meters": bank}, ensure_ascii=False, indent=1) + "\n",
+                   encoding="utf-8")
     print(out)
     print(json.dumps(dict(sorted(counts.items())), ensure_ascii=False, indent=1))
 

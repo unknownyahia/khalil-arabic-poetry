@@ -1,0 +1,1764 @@
+{
+ "poems": 32,
+ "rule": "D-0036 lenient: existential, E2, paths 256, window 8; every bayt by verifier.verify under configs/verification/personal-two-meter.yaml, provider camel_mle_calima_msa_r13+catt_eo_v2",
+ "shawqi_halves_compared": 1414,
+ "counts": {
+  "bayt meter": {
+   "fail": 1,
+   "pass": 92,
+   "uncertain": 3
+  },
+  "bayt rawi": {
+   "fail": 5,
+   "pass": 86,
+   "uncertain": 5
+  },
+  "first bayt meter": {
+   "fail": 1,
+   "pass": 31
+  },
+  "first bayt rawi": {
+   "pass": 31,
+   "uncertain": 1
+  },
+  "later bayt meter": {
+   "pass": 61,
+   "uncertain": 3
+  },
+  "later bayt rawi": {
+   "fail": 5,
+   "pass": 55,
+   "uncertain": 4
+  },
+  "poem meter": {
+   "fail": 1,
+   "pass": 28,
+   "uncertain": 3
+  },
+  "poem rawi": {
+   "fail": 4,
+   "pass": 25,
+   "uncertain": 3
+  },
+  "bayts": {
+   "a half found in the Shawqi files": 0,
+   "first half ends in a bare article (a word split across the halves)": 0,
+   "halves cut at the token limit": 0,
+   "poems whose first word has a reading": 32,
+   "total": 96
+  },
+  "bayt meter, checked against the other meter": {
+   "fail": 78,
+   "uncertain": 18
+  }
+ },
+ "bayt meter by requested meter": {
+  "kamil": {
+   "fail": 1,
+   "pass": 46,
+   "uncertain": 1
+  },
+  "taweel": {
+   "pass": 46,
+   "uncertain": 2
+  }
+ },
+ "poems_detail": [
+  {
+   "request_id": "dev-readiness-01",
+   "draw": 0,
+   "meter_id": "taweel",
+   "rawi": "ب",
+   "lines": [
+    [
+     "أفي كل يوم في كليب عصابة",
+     "من الناس من يعفو ومن يتجنب"
+    ],
+    [
+     "إذا ما دعا الداعي أجابوا وإن دعا",
+     "له دعوة من قومه فهو صاحب"
+    ]
+   ],
+   "bayts": [
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    }
+   ],
+   "poem": {
+    "meter": "pass",
+    "rawi": "pass"
+   }
+  },
+  {
+   "request_id": "dev-readiness-01",
+   "draw": 1,
+   "meter_id": "taweel",
+   "rawi": "ب",
+   "lines": [
+    [
+     "إذا ما قضا الأمر الذي هو واقع",
+     "فما هو إلا السيف في كف مغضب"
+    ],
+    [
+     "وإن لم يكن في الأرض من هو طالب",
+     "فليس له من نفسه غير مطلب"
+    ]
+   ],
+   "bayts": [
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    }
+   ],
+   "poem": {
+    "meter": "pass",
+    "rawi": "pass"
+   }
+  },
+  {
+   "request_id": "dev-readiness-01",
+   "draw": 2,
+   "meter_id": "taweel",
+   "rawi": "ب",
+   "lines": [
+    [
+     "ومن كان في الحب القديم مسليا",
+     "فإن فؤادي اليوم بالحب متعب"
+    ],
+    [
+     "ومن كان من أهل الوداد محاذرا",
+     "فإني من أهل الوفاء محاذب"
+    ]
+   ],
+   "bayts": [
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "uncertain",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    }
+   ],
+   "poem": {
+    "meter": "uncertain",
+    "rawi": "pass"
+   }
+  },
+  {
+   "request_id": "dev-readiness-01",
+   "draw": 3,
+   "meter_id": "taweel",
+   "rawi": "ب",
+   "lines": [
+    [
+     "وإني وإن طال الفراق لماجد",
+     "وإن طال في قلبي حنين غريب"
+    ],
+    [
+     "أعلل نفسي باللقاء وقد أرى",
+     "بأنك يا ريح الشمال جنوب"
+    ]
+   ],
+   "bayts": [
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    }
+   ],
+   "poem": {
+    "meter": "pass",
+    "rawi": "pass"
+   }
+  },
+  {
+   "request_id": "dev-readiness-02",
+   "draw": 0,
+   "meter_id": "taweel",
+   "rawi": "ر",
+   "lines": [
+    [
+     "فمن هو منا في الورى غير أنه",
+     "أخو كل ثغر منه ثغر مفاخر"
+    ],
+    [
+     "فلا تغبطوني إن لقيت محمدا",
+     "فإن له في كل ثغر مآثر"
+    ]
+   ],
+   "bayts": [
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    }
+   ],
+   "poem": {
+    "meter": "pass",
+    "rawi": "pass"
+   }
+  },
+  {
+   "request_id": "dev-readiness-02",
+   "draw": 1,
+   "meter_id": "taweel",
+   "rawi": "ر",
+   "lines": [
+    [
+     "وما كنت أخشى أن تكون بلادنا",
+     "علينا كما كانت علينا المقابر"
+    ],
+    [
+     "ألا إنها الأيام تشهر بيننا",
+     "كما تشهر الحرب العوان البواتر"
+    ]
+   ],
+   "bayts": [
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    }
+   ],
+   "poem": {
+    "meter": "pass",
+    "rawi": "pass"
+   }
+  },
+  {
+   "request_id": "dev-readiness-02",
+   "draw": 2,
+   "meter_id": "taweel",
+   "rawi": "ر",
+   "lines": [
+    [
+     "إذا ما دعا الداعي دعا الله دعوة",
+     "فما هو إلا دعوة وسرور"
+    ],
+    [
+     "فما هو إلا فارس من كرائم",
+     "وما هو إلا من كرام وخير"
+    ]
+   ],
+   "bayts": [
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    }
+   ],
+   "poem": {
+    "meter": "pass",
+    "rawi": "pass"
+   }
+  },
+  {
+   "request_id": "dev-readiness-02",
+   "draw": 3,
+   "meter_id": "taweel",
+   "rawi": "ر",
+   "lines": [
+    [
+     "وإن روعها هول من الموت راعها",
+     "فلا بد أن يأتي إليها المقدر"
+    ],
+    [
+     "وما كل من يلقى المنايا بغافل",
+     "ولا كل من يلقى المنايا بصابر"
+    ]
+   ],
+   "bayts": [
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    }
+   ],
+   "poem": {
+    "meter": "pass",
+    "rawi": "pass"
+   }
+  },
+  {
+   "request_id": "dev-readiness-03",
+   "draw": 0,
+   "meter_id": "taweel",
+   "rawi": "د",
+   "lines": [
+    [
+     "له كف في المجد تحسب أنها",
+     "تطاول فيها المجد حتى تجددا"
+    ],
+    [
+     "إذا ما جرى في حلبة الخيل صادحا",
+     "رأيت له في كل ناحية حدا"
+    ],
+    [
+     "وإن سار في البيداء يجري كأنما",
+     "أفاض على الآفاق من دمها وردا"
+    ],
+    [
+     "وما كل من أبدى الشجاعة فارسا",
+     "ولا كل من نادى المنايا مهندا"
+    ]
+   ],
+   "bayts": [
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "uncertain",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    }
+   ],
+   "poem": {
+    "meter": "pass",
+    "rawi": "uncertain"
+   }
+  },
+  {
+   "request_id": "dev-readiness-03",
+   "draw": 1,
+   "meter_id": "taweel",
+   "rawi": "د",
+   "lines": [
+    [
+     "تخاف إذا ما خطرت في ملبس",
+     "من الناس أن تلقى العيون بواحد"
+    ],
+    [
+     "فلا تنكروا منها الذي في ثيابها",
+     "فقد لبست أثوابها في الشدائد"
+    ],
+    [
+     "وقد علمت أن الصدود محرم",
+     "وأن لها في كل يوم معاقد"
+    ],
+    [
+     "فما بال عذالي يرومون وصلها",
+     "وإن كان ذا ذنب لديها وعاقد"
+    ]
+   ],
+   "bayts": [
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    }
+   ],
+   "poem": {
+    "meter": "pass",
+    "rawi": "pass"
+   }
+  },
+  {
+   "request_id": "dev-readiness-03",
+   "draw": 2,
+   "meter_id": "taweel",
+   "rawi": "د",
+   "lines": [
+    [
+     "فما زال في طي الكتاب كأنما",
+     "سرى في سواد الليل من كل قاصد"
+    ],
+    [
+     "إلى أن أتى من عند خير خليفة",
+     "فأصبح خير الناس عند الشدائد"
+    ],
+    [
+     "فيا لك من يوم أغر محجل",
+     "له من حسام الله في كل مشهد"
+    ],
+    [
+     "وأكرم من حيا وأكرم من مشى",
+     "وأبهج من ملك وأكرم من يد"
+    ]
+   ],
+   "bayts": [
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    }
+   ],
+   "poem": {
+    "meter": "pass",
+    "rawi": "pass"
+   }
+  },
+  {
+   "request_id": "dev-readiness-03",
+   "draw": 3,
+   "meter_id": "taweel",
+   "rawi": "د",
+   "lines": [
+    [
+     "إذا ما أتى من نحو أرضك زائرا",
+     "أجابك من تلقاء مصر وأيدا"
+    ],
+    [
+     "وإن كان لا يألوك إلا تأملا",
+     "فمن ذا الذي يأتيك إلا تأبدا"
+    ],
+    [
+     "أيا ابن الذي تسمو به كل همة",
+     "وتصبو إليه النفس حتى توحدا"
+    ],
+    [
+     "إذا لم يكن في الدهر من بعد موته",
+     "سوى الموت خيرا من حياة تجددا"
+    ]
+   ],
+   "bayts": [
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    }
+   ],
+   "poem": {
+    "meter": "pass",
+    "rawi": "pass"
+   }
+  },
+  {
+   "request_id": "dev-readiness-04",
+   "draw": 0,
+   "meter_id": "taweel",
+   "rawi": "ل",
+   "lines": [
+    [
+     "وما أنا من قوم إذا ما نأت بهم",
+     "مشوا في ديار أو أقاموا على أمل"
+    ],
+    [
+     "وما أنا من أهل الوفاء ولا الذي",
+     "أكون إذا ما جئت مصرا من المحل"
+    ],
+    [
+     "وما أنا ممن في البلاد يشوقهم",
+     "إليها ولا من في البلاد لها مثل"
+    ],
+    [
+     "وما أنا ممن لا يرى الحق ظاهرا",
+     "ولا يعرف المعروف إلا لدى الفحل"
+    ]
+   ],
+   "bayts": [
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    }
+   ],
+   "poem": {
+    "meter": "pass",
+    "rawi": "pass"
+   }
+  },
+  {
+   "request_id": "dev-readiness-04",
+   "draw": 1,
+   "meter_id": "taweel",
+   "rawi": "ل",
+   "lines": [
+    [
+     "ألا ليت شعري هل أبيتن ليلة",
+     "بحيث يداوى الداء بعد التعلل"
+    ],
+    [
+     "وهل أنشدن الشعر في عرصاتها",
+     "وهل أنظم الدر النظيم في المناخل"
+    ],
+    [
+     "وهل أنظم الشعر الذي هو رائق",
+     "ومن كل معنى في البلاغة أجمل"
+    ],
+    [
+     "وهل أنثر الدر الذي هو ناثر",
+     "وإن كان منثورا على كل جدول"
+    ]
+   ],
+   "bayts": [
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "uncertain",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    }
+   ],
+   "poem": {
+    "meter": "uncertain",
+    "rawi": "pass"
+   }
+  },
+  {
+   "request_id": "dev-readiness-04",
+   "draw": 2,
+   "meter_id": "taweel",
+   "rawi": "ل",
+   "lines": [
+    [
+     "فلا تحسبوا أن الدموع غزيرة",
+     "ولكنها من دمع عين سائل"
+    ],
+    [
+     "فما كنت أخشى أن تكون حياته",
+     "لتلك الليالي البيض من آل وائل"
+    ],
+    [
+     "إذا ما رماني الدهر في لجة الردى",
+     "وإن لم أكن في لجة الموت ساحل"
+    ],
+    [
+     "فلا تحسبوني في الخطوب بمعزل",
+     "ولكنني في الحادثات بمعزل"
+    ]
+   ],
+   "bayts": [
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    }
+   ],
+   "poem": {
+    "meter": "pass",
+    "rawi": "pass"
+   }
+  },
+  {
+   "request_id": "dev-readiness-04",
+   "draw": 3,
+   "meter_id": "taweel",
+   "rawi": "ل",
+   "lines": [
+    [
+     "فما ذاك إلا أنني كلما سرى",
+     "إلى الناس من حولي الخيال وطولها"
+    ],
+    [
+     "تعرض لي طيف من الليل مظلم",
+     "أرى فيه من نور النهار دليلها"
+    ],
+    [
+     "فما زال حتى لاح ضوء جبينه",
+     "ولاحت من الدنيا علي ظليلها"
+    ],
+    [
+     "فقمت إلى عيني أغض جفونها",
+     "وأدعو لها أن لا يلم بخيلها"
+    ]
+   ],
+   "bayts": [
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    }
+   ],
+   "poem": {
+    "meter": "pass",
+    "rawi": "pass"
+   }
+  },
+  {
+   "request_id": "dev-readiness-05",
+   "draw": 0,
+   "meter_id": "kamil",
+   "rawi": "م",
+   "lines": [
+    [
+     "ولقد عهدت بها حمى عربية",
+     "في عزها وترابها في الشام"
+    ],
+    [
+     "وكأنما هي جنة لكنها",
+     "بالحسن قد غنيت عن الأصنام"
+    ]
+   ],
+   "bayts": [
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    }
+   ],
+   "poem": {
+    "meter": "pass",
+    "rawi": "pass"
+   }
+  },
+  {
+   "request_id": "dev-readiness-05",
+   "draw": 1,
+   "meter_id": "kamil",
+   "rawi": "م",
+   "lines": [
+    [
+     "أودى بها صرف الزمان فأصبحت",
+     "بين الخطوب خوامس الأيام"
+    ],
+    [
+     "وتحكمت فيها الخطوب فأصبحت",
+     "كالعهن في أعقابهن دوام"
+    ]
+   ],
+   "bayts": [
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    }
+   ],
+   "poem": {
+    "meter": "pass",
+    "rawi": "pass"
+   }
+  },
+  {
+   "request_id": "dev-readiness-05",
+   "draw": 2,
+   "meter_id": "kamil",
+   "rawi": "م",
+   "lines": [
+    [
+     "ولقد علمت وما علمت بأن لي",
+     "قلبا على جمر الهوى لا يلام"
+    ],
+    [
+     "أعطى الهوى قلبي قيادا مثلما",
+     "أعطى قيادا في الهوى بزمام"
+    ]
+   ],
+   "bayts": [
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    }
+   ],
+   "poem": {
+    "meter": "pass",
+    "rawi": "pass"
+   }
+  },
+  {
+   "request_id": "dev-readiness-05",
+   "draw": 3,
+   "meter_id": "kamil",
+   "rawi": "م",
+   "lines": [
+    [
+     "عفت المنازل بعد عهدك في البلى",
+     "فكأنما هي لم تكن أيام"
+    ],
+    [
+     "إن الذي قد كان بعدك آهلا",
+     "قد كان بعدك آهلا بسام"
+    ]
+   ],
+   "bayts": [
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    }
+   ],
+   "poem": {
+    "meter": "pass",
+    "rawi": "pass"
+   }
+  },
+  {
+   "request_id": "dev-readiness-06",
+   "draw": 0,
+   "meter_id": "kamil",
+   "rawi": "ن",
+   "lines": [
+    [
+     "ما كنت أحسب أن في الدنيا لنا",
+     "قلبا يحرك ساكنا أو ساكنا"
+    ],
+    [
+     "يا ليت شعري هل أرى في الدهر من",
+     "أبدا له في قومه أو ثانيا"
+    ]
+   ],
+   "bayts": [
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "fail",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    }
+   ],
+   "poem": {
+    "meter": "pass",
+    "rawi": "fail"
+   }
+  },
+  {
+   "request_id": "dev-readiness-06",
+   "draw": 1,
+   "meter_id": "kamil",
+   "rawi": "ن",
+   "lines": [
+    [
+     "أنت الذي شرفت مصرا كلها",
+     "وأقمت في أرجائها سلطانه"
+    ],
+    [
+     "أنت الذي ملأت بطلعتك الورى",
+     "أرضا وطابت أرضها وسمانه"
+    ]
+   ],
+   "bayts": [
+    {
+     "meter": "pass",
+     "rawi": "uncertain",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "uncertain",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    }
+   ],
+   "poem": {
+    "meter": "pass",
+    "rawi": "uncertain"
+   }
+  },
+  {
+   "request_id": "dev-readiness-06",
+   "draw": 2,
+   "meter_id": "kamil",
+   "rawi": "ن",
+   "lines": [
+    [
+     "أعطيت في الشعر الذي قد قلته",
+     "فهو الذي يعطي وأنت هوان"
+    ],
+    [
+     "ما الشعر إلا ما حواه بلاغة",
+     "من كل معنى فيه كل بيان"
+    ]
+   ],
+   "bayts": [
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    }
+   ],
+   "poem": {
+    "meter": "pass",
+    "rawi": "pass"
+   }
+  },
+  {
+   "request_id": "dev-readiness-06",
+   "draw": 3,
+   "meter_id": "kamil",
+   "rawi": "ن",
+   "lines": [
+    [
+     "وإذا أراد الله أمرا لم يكن",
+     "في وسع من خلق الزمان وسائنا"
+    ],
+    [
+     "وإذا أردت الله أمرا لم يكن",
+     "فيه امرؤ إلا امرؤ قد زاحما"
+    ]
+   ],
+   "bayts": [
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "fail",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    }
+   ],
+   "poem": {
+    "meter": "pass",
+    "rawi": "fail"
+   }
+  },
+  {
+   "request_id": "dev-readiness-07",
+   "draw": 0,
+   "meter_id": "kamil",
+   "rawi": "ع",
+   "lines": [
+    [
+     "فإذا أراد الله أمرا لم يكن",
+     "في غيره من دونه مترع"
+    ],
+    [
+     "والله ما أكل الأنام ولا ارتعوا",
+     "في كل يوم من الطعام مشرع"
+    ],
+    [
+     "والله ما شربوا وإن شربوا",
+     "كأسا ولا شربوا ولا سمعوا"
+    ],
+    [
+     "والله ما أمروا ولا أمروا به",
+     "إن امرءا أمر به لا يسمع"
+    ]
+   ],
+   "bayts": [
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "uncertain",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    }
+   ],
+   "poem": {
+    "meter": "pass",
+    "rawi": "uncertain"
+   }
+  },
+  {
+   "request_id": "dev-readiness-07",
+   "draw": 1,
+   "meter_id": "kamil",
+   "rawi": "ع",
+   "lines": [
+    [
+     "وإذا دعوت إلى الجهاد فكن كما",
+     "قد كان من قبل الجهاد فأسرع"
+    ],
+    [
+     "وإذا دعا داعي الجهاد إلى الردى",
+     "فبكل نفس لا محالة يسمع"
+    ],
+    [
+     "وإذا دعاك إلى الجهاد فالزم",
+     "أسبابه فهي الجهاد الأرفع"
+    ],
+    [
+     "وإذا حميت حمى البلاد فكن لها",
+     "في كل أرض من جنودك أمنع"
+    ]
+   ],
+   "bayts": [
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    }
+   ],
+   "poem": {
+    "meter": "pass",
+    "rawi": "pass"
+   }
+  },
+  {
+   "request_id": "dev-readiness-07",
+   "draw": 2,
+   "meter_id": "kamil",
+   "rawi": "ع",
+   "lines": [
+    [
+     "أتراه لا يهوى سواك لأنه",
+     "أبدا عليه من الهوى تذيع"
+    ],
+    [
+     "أو أنه يهوى سواك لأنه",
+     "لا بد من حب له وشفيع"
+    ],
+    [
+     "أو أنه يهوى سواه لأنه",
+     "في حبه هذا لغير مطيع"
+    ],
+    [
+     "أو أنه يهوى سواكم لأنه",
+     "لم يدر أن الحب داء دفيع"
+    ]
+   ],
+   "bayts": [
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "uncertain",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    }
+   ],
+   "poem": {
+    "meter": "uncertain",
+    "rawi": "pass"
+   }
+  },
+  {
+   "request_id": "dev-readiness-07",
+   "draw": 3,
+   "meter_id": "kamil",
+   "rawi": "ع",
+   "lines": [
+    [
+     "ما دام في رمضان صومك صام من",
+     "صوم النصارى في النهار الأربع"
+    ],
+    [
+     "وإذا أراد الله أن يمحو الذي",
+     "أبداه من ذنب إليك يرجع"
+    ],
+    [
+     "والله لو أبصرت ما صنعت به",
+     "أدركت ما قد كان منك يرجع"
+    ],
+    [
+     "والله ما راعتك من صوم ولا",
+     "شغل ولا جشمت نفسك أربع"
+    ]
+   ],
+   "bayts": [
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    }
+   ],
+   "poem": {
+    "meter": "pass",
+    "rawi": "pass"
+   }
+  },
+  {
+   "request_id": "dev-readiness-08",
+   "draw": 0,
+   "meter_id": "kamil",
+   "rawi": "س",
+   "lines": [
+    [
+     "لولا المطية ما تطوف بها على",
+     "أرض ولا تمشي على أرجاس"
+    ],
+    [
+     "أصبحت في مصر التي كانت بها",
+     "أمم العروبة كلها في حبس"
+    ],
+    [
+     "أصبحت لا أدري إذا ما قمت في",
+     "أعلامها أم في المقام الأس"
+    ],
+    [
+     "وإذا نزلت بها رأيت منارها",
+     "وإذا خرجت رأيت كل رجاس"
+    ]
+   ],
+   "bayts": [
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    }
+   ],
+   "poem": {
+    "meter": "pass",
+    "rawi": "pass"
+   }
+  },
+  {
+   "request_id": "dev-readiness-08",
+   "draw": 1,
+   "meter_id": "kamil",
+   "rawi": "س",
+   "lines": [
+    [
+     "أفما ترى الطير التي جادت بها",
+     "في وكرها بيمينها لم تقبس"
+    ],
+    [
+     "ألفيت في إمساكها شركا فما",
+     "أجدى على الطير الذي لم يحبس"
+    ],
+    [
+     "ولقد علمت بأن ما ملكت يدي",
+     "لا يملك الإنسان ما لم يوئس"
+    ],
+    [
+     "فإذا أردت إلى الوفاء إجابة",
+     "فاجعل رجائي في الوفاء مؤيس"
+    ]
+   ],
+   "bayts": [
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    }
+   ],
+   "poem": {
+    "meter": "pass",
+    "rawi": "pass"
+   }
+  },
+  {
+   "request_id": "dev-readiness-08",
+   "draw": 2,
+   "meter_id": "kamil",
+   "rawi": "س",
+   "lines": [
+    [
+     "وأنا الذي قد جئت أطلب حقه",
+     "وإذا أردت فخلني لم أجلس"
+    ],
+    [
+     "وأنا الذي ما زلت في طلب العلا",
+     "والمجد منقبضا على أنفاسي"
+    ],
+    [
+     "وأنا الذي إن غبت عنك فإنني",
+     "أصبحت في شغل بغيرك ناسي"
+    ],
+    [
+     "وأنا ابن من قد كان في الدنيا لنا",
+     "متنزها عن وصمة المتفرس"
+    ]
+   ],
+   "bayts": [
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "fail",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "uncertain",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    }
+   ],
+   "poem": {
+    "meter": "pass",
+    "rawi": "fail"
+   }
+  },
+  {
+   "request_id": "dev-readiness-08",
+   "draw": 3,
+   "meter_id": "kamil",
+   "rawi": "س",
+   "lines": [
+    [
+     "يا ابن الأكارم من قريش كلهم",
+     "أنت الكريم وأنت أكرم الأنفس"
+    ],
+    [
+     "أنت الذي إن عد أهل زمانه",
+     "أصبحت من جدواه خير الأنفس"
+    ],
+    [
+     "لا زلت ترفل في ثياب سعادة",
+     "من كفك الصافي من الكدر"
+    ],
+    [
+     "يا خير من لبس العفاف وأهله",
+     "وأقام في الدنيا الدليل الأوضح"
+    ]
+   ],
+   "bayts": [
+    {
+     "meter": "fail",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "pass",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "fail",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    },
+    {
+     "meter": "pass",
+     "rawi": "fail",
+     "split": false,
+     "copied": [
+      false,
+      false
+     ]
+    }
+   ],
+   "poem": {
+    "meter": "fail",
+    "rawi": "fail"
+   }
+  }
+ ]
+}

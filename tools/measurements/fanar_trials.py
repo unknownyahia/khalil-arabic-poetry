@@ -4,9 +4,11 @@ fanar_poems-style JSONL per variant; assess each with assess_fanar.py.
 
 Usage (an environment with torch, and the pinned transformers stack in <deps>, as the notebook installs it):
     HF_HOME=<cache> python tools/measurements/fanar_trials.py <deps> <snapshot> <out dir> <variant> [...] [--poems=N]
-        [--share-cpu] [--primes=<json>]
+        [--share-cpu] [--prime-bank=<bank.json>]
 Refuses to start while the machine is busy (P-0057); --share-cpu runs on one thread instead. A variant with a prime
-takes each request's real bayt from --primes (tools/measurements/choose_primes.py).
+takes each draw's real bayt from the prime bank, and every variant with tries its chooser, from the studio's own
+`Studio.plan` (P-0060: D-0044's trials took one bayt per request from tools/measurements/choose_primes.py instead).
+With a bank, the chooser also passes over attempts that repeat real verse the bank knows, as the studio's does.
 """
 import hashlib
 import json
@@ -25,7 +27,7 @@ import torch  # noqa: E402
 import yaml  # noqa: E402
 from transformers import AutoModelForCausalLM, AutoTokenizer  # noqa: E402
 
-from arabic_poetry.generation import fanar  # noqa: E402
+from arabic_poetry.generation import fanar, primes as P  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cpu_guard import refuse_if_busy  # noqa: E402
@@ -48,22 +50,22 @@ VARIANTS.update({                              # the literature review: Shaer sa
     "final-t0.55": {**FINAL, "temperature": 0.55},
     "final-tries4": {**FINAL, "bayt_tries": 4},       # D-0041: the studio's choice among up to four tries per bayt
     "final-t0.55-tries4": {**FINAL, "temperature": 0.55, "bayt_tries": 4},
-    "final-t0.55-prime": {**FINAL, "temperature": 0.55, "prime": "first bayt"},   # Shaer's prompt (--primes=)
-    "final-t0.55-prime-tries4": {**FINAL, "temperature": 0.55, "prime": "first bayt", "bayt_tries": 4},
+    "final-t0.55-prime": {**FINAL, "temperature": 0.55, "prime": "bank"},   # Shaer's prompt, the studio's bank (D-0044)
+    "final-t0.55-prime-tries4": {**FINAL, "temperature": 0.55, "prime": "bank", "bayt_tries": 4},
 })
-PRIMES = next((Path(a.split("=", 1)[1]) for a in sys.argv[1:] if a.startswith("--primes=")), None)
+BANK = next((Path(a.split("=", 1)[1]) for a in sys.argv[1:] if a.startswith("--prime-bank=")), None)
 
 
-def studio_chooser():
-    """The studio's chooser (D-0041) with its real readings: CAMeL Tools and CATT under the personal profile. Needs
-    CAMELTOOLS_DATA, onnxruntime and catt-tashkeel, as the studio does."""
+def trial_studio(bank):
+    """The studio with its real readings (CAMeL Tools and CATT under the personal profile) and the bank, for its
+    chooser (D-0041) and plan (P-0060). Needs CAMELTOOLS_DATA, onnxruntime and catt-tashkeel, as the studio does."""
     from arabic_poetry.studio.app import Studio
     from arabic_poetry.verification import diacritizer as D
     from arabic_poetry.verification.camel import CamelMLE
     profile_cfg = yaml.safe_load((REPO / "configs" / "verification" / "personal-two-meter.yaml").read_text(encoding="utf-8"))
     dcfg = yaml.safe_load((REPO / profile_cfg["diacritizer"]).read_text(encoding="utf-8"))
     provider = D.WithDiacritizer(CamelMLE(top=profile_cfg["search"]["retrieval_bound"]), D.CattEO(dcfg), dcfg["name"])
-    return Studio(CFG, profile_cfg, lambda: None, provider).chooser
+    return Studio(CFG, profile_cfg, lambda: None, provider, prime_bank=bank)
 
 
 def sha256(path):
@@ -88,11 +90,12 @@ def main():
     st = fanar.Structure.of(tok)
     T, order = CFG["tags"], CFG["tags"]["default_order"]
     OUT.mkdir(parents=True, exist_ok=True)
-    chooser = studio_chooser() if any(VARIANTS[n].get("bayt_tries", 1) > 1 for n in NAMES) else None
-    primes = json.loads(PRIMES.read_text(encoding="utf-8")) if PRIMES else {}
+    bank = P.load_bank(BANK) if BANK else None
+    studio = trial_studio(bank) if any(VARIANTS[n].get("bayt_tries", 1) > 1 or VARIANTS[n].get("prime")
+                                       for n in NAMES) else None
     for name in NAMES:
-        if VARIANTS[name].get("prime") and not primes:
-            raise SystemExit(f"refused: {name} needs --primes=<choose_primes.py output>")
+        if VARIANTS[name].get("prime") and not bank:
+            raise SystemExit(f"refused: {name} needs --prime-bank=<bank.json> (tools/corpus/build_prime_bank.py)")
         settings = fanar.Settings.from_dict({k: v for k, v in VARIANTS[name].items() if k != "prime"})
         tries = VARIANTS[name].get("bayt_tries", 1)
         t0, n = time.time(), 0
@@ -105,12 +108,16 @@ def main():
                     if LIMIT is not None and n >= LIMIT:
                         break
                     seed = CFG["decoding"]["seed"] + 1000 * draw + index
-                    prime = primes[rid]["prime"] if VARIANTS[name].get("prime") and rid in primes else None
-                    choose = chooser(rq["meter_id"], rq["rawi"], prime) if tries > 1 else None
+                    if VARIANTS[name].get("prime"):                        # as Studio.write takes them
+                        entry, prime, choose = studio.plan(rq["meter_id"], rq["rawi"], seed, tries)
+                    else:
+                        entry, prime = None, None
+                        choose = studio.chooser(rq["meter_id"], rq["rawi"]) if tries > 1 else None
                     r = fanar.write_poem(model, tok, st, settings, [st.id(tags[k]) for k in order], st.id(tags["rawi"]),
                                          rq["bayt_count"], seed, choose=choose, bayt_tries=tries, prime=prime)
                     record = {"request_id": rid, "request": rq, "draw": draw, "seed": seed, "order": order, "tags": tags,
                               "variant": name, "settings": VARIANTS[name], **r,
+                              "prime_entry": {k: entry[k] for k in ("pageid", "poet")} if entry else None,
                               "payload": "\n".join(f"{a} || {b}" for a, b in r["lines"])}
                     f.write(json.dumps(record, ensure_ascii=False) + "\n")
                     n += 1

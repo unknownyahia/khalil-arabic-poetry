@@ -6,36 +6,12 @@ half in at most two places. Counts and page ids only; the text stays out of Git.
 Usage: python tools/measurements/copy_check.py <poems.jsonl> <bayts.jsonl> [<out.json>]
 """
 import json
-import re
 import sys
 from collections import Counter
 from pathlib import Path
 
-MARKS = re.compile(r"[\u064B-\u0652\u0670\u0640\s]")
-FOLD = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ى": "ي", "ة": "ه"})
-
-
-def key(half: str) -> str:
-    return MARKS.sub("", half).translate(FOLD)
-
-
-def near(a: str, b: str, limit: int = 2) -> bool:
-    """At most `limit` single-letter edits between a and b (banded edit distance)."""
-    if abs(len(a) - len(b)) > limit:
-        return False
-    prev = list(range(len(b) + 1))
-    for i, ca in enumerate(a, 1):
-        cur = [i] + [0] * len(b)
-        lo, hi = max(1, i - limit), min(len(b), i + limit)
-        for j in range(1, len(b) + 1):
-            if j < lo or j > hi:
-                cur[j] = limit + 1
-                continue
-            cur[j] = min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != b[j - 1]))
-        if min(cur) > limit:
-            return False
-        prev = cur
-    return prev[-1] <= limit
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+from arabic_poetry.generation.copies import key, near  # noqa: E402,F401  (the studio's comparison, P-0060)
 
 
 def main():
