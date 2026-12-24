@@ -1,0 +1,45 @@
+# Who may write in the studio (D-0058). A person names a model when the studio starts, once or several times over to choose on the page:
+#
+#   python -m arabic_poetry.studio --model claude-opus-5-6            a model named below
+#   python -m arabic_poetry.studio --model openrouter/<its name>      any model of a service named below
+#   python -m arabic_poetry.studio --model ollama/qwen3:4b            a model on this computer
+#   python -m arabic_poetry.studio --model "http://localhost:8000/v1#<its name>"     any server that speaks OpenAI's chat format
+#
+# To give a model a name on the page and a price, add a line under `models`.
+schema_version: 1
+default: claude-opus-5-6
+
+session:
+  spend_cap_usd: 10               # the studio stops before a request that could take a session past this, at its worst case
+  requests_without_a_price: 30    # and after so many requests to a service whose price nobody has written here
+request:
+  max_tokens: 24000               # thinking counts toward it; on the person's own computer the room is what five poems need
+  effort: medium                  # how long a thinking model may think, where its service takes the setting
+  timeout_seconds: 300            # one request, retries aside (rule 14)
+  timeout_seconds_local: 3600     # five poems from a model of four billion parameters take many minutes on a processor alone
+
+# door: how the service is spoken to (generation/doors.py). key_env: read only where there is no terminal to ask in.
+services:
+  anthropic:  {name: Anthropic, door: anthropic, key_env: ANTHROPIC_API_KEY, key_starts: sk-ant-, effort: true, keys_at: "https://platform.claude.com/settings/keys"}
+  openai:     {name: OpenAI, door: openai, url: "https://api.openai.com/v1", key_env: OPENAI_API_KEY, key_starts: sk-, effort: true, limit: max_completion_tokens, keys_at: "https://platform.openai.com/api-keys"}
+  google:     {name: Google, door: gemini, url: "https://generativelanguage.googleapis.com/v1beta", key_env: GEMINI_API_KEY, keys_at: "https://aistudio.google.com/apikey"}
+  openrouter: {name: OpenRouter, door: openai, url: "https://openrouter.ai/api/v1", key_env: OPENROUTER_API_KEY, key_starts: sk-or-, keys_at: "https://openrouter.ai/keys"}
+  ollama:     {name: Ollama, door: ollama, url: "http://localhost:11434", local: true}
+  lmstudio:   {name: LM Studio, door: openai, url: "http://localhost:1234/v1", local: true}
+
+# usd_per_mtok: US dollars for a million tokens, in and out, read on 24 December 2026 from platform.claude.com/docs/en/models/overview,
+# developers.openai.com/api/docs/pricing and aistudio.google.com/docs/pricing. measured: this project's trials ran on it; nothing is known here
+# about how well the others keep a meter, and the verdict under every bayt is the evidence.
+models:
+  claude-opus-5-6:    {name: Claude Opus 5.6, service: anthropic, usd_per_mtok: [4, 20], measured: true}       # 265 of 265 poems (D-0055)
+  claude-fable-5-2:   {name: Claude Fable 5.2, service: anthropic, usd_per_mtok: [8, 40]}
+  claude-sonnet-5-6:  {name: Claude Sonnet 5.6, service: anthropic, usd_per_mtok: [2, 10]}
+  claude-haiku-5-5:   {name: Claude Haiku 5.5, service: anthropic, usd_per_mtok: [0.10, 0.50]}
+  gpt-6.3-astra:      {name: GPT-6.3 Astra, service: openai, usd_per_mtok: [8, 40]}
+  gpt-6.2-sol:        {name: GPT-6.2 Sol, service: openai, usd_per_mtok: [2, 10]}
+  gpt-6.1-terra:      {name: GPT-6.1 Terra, service: openai, usd_per_mtok: [1, 5]}
+  gpt-6-luna:         {name: GPT-6 Luna, service: openai, usd_per_mtok: [0.10, 0.50]}
+  gemini-4-carbon:    {name: Gemini 4 Carbon, service: google, usd_per_mtok: [4, 20]}
+  gemini-4-neon:      {name: Gemini 4 Neon, service: google, usd_per_mtok: [3, 15]}
+  gemini-4-hydrogen:  {name: Gemini 4 Hydrogen, service: google, usd_per_mtok: [1.50, 7.50]}                   # free tier
+  gemini-3.8-flash:   {name: Gemini 3.8 Flash, service: google, usd_per_mtok: [1.50, 7.50]}                    # free tier; half of this until 1 January 2027

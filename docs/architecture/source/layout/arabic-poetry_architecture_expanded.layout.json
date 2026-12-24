@@ -1,10 +1,10 @@
 {
  "name": "arabic-poetry-expanded",
  "title": "Khal\u012bl, the Arabic Poetry Research Platform: system architecture",
- "description": "In the studio, Claude writes five unlike poems on a subject the person types, with full tashk\u012bl, and Khal\u012bl's rule-based verifier weighs every bayt's meter and raw\u012b in those marks. Without a key, Fanar-2-Diwan writes on the person's own computer, one bayt at a time after a real first bayt, and the studio keeps the best of its attempts. Trials, real verse and a friend's marks measure the result.",
+ "description": "In the studio, the model a person chooses writes five unlike poems on a subject they type, with full tashk\u012bl, and Khal\u012bl's rule-based verifier weighs every bayt's meter and raw\u012b in those marks. The model may be Claude, GPT, Gemini, one behind OpenRouter or any server that speaks OpenAI's form, or a free one on the person's own computer; each is asked the same through one of four doors. Fanar-2-Diwan writes there too, one bayt at a time after a real first bayt, and the studio keeps the best of its attempts. Trials, real verse and a friend's marks measure the result.",
  "units": "pt (1/72 in)",
  "width": 700.0,
- "height": 536.9,
+ "height": 544.9,
  "elements": [
   {
    "id": "top-bar",
@@ -105,12 +105,12 @@
    "kind": "label",
    "x": 60.516000000000005,
    "y": 22.6,
-   "w": 350.798,
+   "w": 318.84999999999997,
    "h": 8.68,
    "group": "header",
    "lines": [
     {
-     "text": "What runs today: Claude writes five poems on a subject, and a rule-based verifier weighs every bayt, foot by foot",
+     "text": "What runs today: the model you choose writes five poems, and a rule-based verifier weighs every bayt",
      "size": 7.0,
      "weight": 400,
      "color": "#5B6670",
@@ -164,21 +164,54 @@
   {
    "id": "pill-1",
    "kind": "card",
-   "x": 499.5255,
+   "x": 561.8995,
    "y": 14.0,
-   "w": 115.21900000000001,
+   "w": 52.845,
    "h": 12.0,
    "group": "header",
-   "title": "The studio writes poems of 2 to 6 bayts with Claude in every classical meter and seven short forms (D-0055), and of 2 to 8 with Fanar in \u0627\u0644\u0637\u0648\u064a\u0644 or \u0627\u0644\u0643\u0627\u0645\u0644, on the raw\u012b letters \u0628 \u062f \u0631 \u0633 \u0639 \u0644 \u0645 \u0646. Verse a person pastes is weighed in every meter too (D-0054).",
+   "title": "Poems of 2 to 6 bayts in every classical meter and seven short forms (D-0055), and of 2 to 8 with Fanar in \u0627\u0644\u0637\u0648\u064a\u0644 or \u0627\u0644\u0643\u0627\u0645\u0644, on the raw\u012b letters \u0628 \u062f \u0631 \u0633 \u0639 \u0644 \u0645 \u0646. Verse a person pastes is weighed in every meter too (D-0054).",
    "fill": "#F4F1EA",
    "sw": 0.6,
    "rx": 6.0,
    "lines": [
     {
-     "text": "Writes and weighs in all 16 meters",
+     "text": "All 16 meters",
      "size": 6.5,
      "weight": 500,
      "color": "#3C4650",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.8,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "padx": 6.5,
+   "gap": 2.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "pill-2",
+   "kind": "card",
+   "x": 491.179,
+   "y": 14.0,
+   "w": 64.7205,
+   "h": 12.0,
+   "group": "header",
+   "title": "Claude, GPT, Gemini, any model behind OpenRouter or a server that speaks OpenAI's form, or a free one on the person's own computer (D-0058)",
+   "fill": "#0E5E63",
+   "sw": 0.6,
+   "rx": 6.0,
+   "lines": [
+    {
+     "text": "Any model writes",
+     "size": 6.5,
+     "weight": 500,
+     "color": "#FFFFFF",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.8,
@@ -245,7 +278,7 @@
    },
    "lines": [
     {
-     "text": "Yahia",
+     "text": "You",
      "size": 7.0,
      "weight": 600,
      "color": "#16202A",
@@ -341,9 +374,97 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "lab-subject",
+   "id": "lab-poet",
    "kind": "label",
    "x": 83.0,
+   "y": 80.0,
+   "w": 12.4844,
+   "h": 7.08,
+   "group": "interface",
+   "lines": [
+    {
+     "text": "Poet",
+     "size": 5.9,
+     "weight": 600,
+     "color": "#3C4650",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.08,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "none",
+   "halign": "left",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "poet",
+   "kind": "card",
+   "x": 83.0,
+   "y": 88.5,
+   "w": 63.0,
+   "h": 13.0,
+   "group": "interface",
+   "title": "One of the models the studio was started with (D-0058)",
+   "fill": "#FFFFFF",
+   "stroke": "#D6D3CA",
+   "sw": 0.6,
+   "rx": 4,
+   "lines": [
+    {
+     "text": "Claude Opus 5.6",
+     "size": 6.2,
+     "weight": 500,
+     "color": "#16202A",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.4,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "top",
+   "halign": "left",
+   "valign": "center",
+   "padx": 4,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "poet-list",
+   "kind": "icon",
+   "x": 138.0,
+   "y": 92.5,
+   "w": 5.0,
+   "h": 5.0,
+   "group": "interface",
+   "icon": {
+    "name": "chevron-down",
+    "size": 5.0,
+    "color": "#0E5E63",
+    "badge": null,
+    "badge_size": null,
+    "badge_stroke": null,
+    "badge_round": false,
+    "filled": false
+   },
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "lab-subject",
+   "kind": "label",
+   "x": 152.34,
    "y": 80.0,
    "w": 20.768,
    "h": 7.08,
@@ -371,9 +492,9 @@
   {
    "id": "subject",
    "kind": "card",
-   "x": 83.0,
+   "x": 152.34,
    "y": 88.5,
-   "w": 72.0,
+   "w": 70.0,
    "h": 13.0,
    "group": "interface",
    "title": "Typed by the person, in his own words (D-0052)",
@@ -405,7 +526,7 @@
   {
    "id": "lab-meter",
    "kind": "label",
-   "x": 159.775,
+   "x": 228.68,
    "y": 80.0,
    "w": 15.9005,
    "h": 7.08,
@@ -433,9 +554,9 @@
   {
    "id": "meter",
    "kind": "card",
-   "x": 159.775,
+   "x": 228.68,
    "y": 88.5,
-   "w": 64.5,
+   "w": 42.0,
    "h": 13.0,
    "group": "interface",
    "title": "One of the sixteen meters or of seven short forms, from a list (D-0055)",
@@ -467,7 +588,7 @@
   {
    "id": "meter-list",
    "kind": "icon",
-   "x": 163.775,
+   "x": 232.68,
    "y": 92.5,
    "w": 5.0,
    "h": 5.0,
@@ -493,7 +614,7 @@
   {
    "id": "lab-rawi",
    "kind": "label",
-   "x": 229.05,
+   "x": 277.02,
    "y": 80.0,
    "w": 13.5877,
    "h": 7.08,
@@ -521,9 +642,9 @@
   {
    "id": "letter-0",
    "kind": "card",
-   "x": 229.05,
+   "x": 277.02,
    "y": 88.5,
-   "w": 10.6,
+   "w": 9.6,
    "h": 13.0,
    "group": "interface",
    "fill": "#FFFFFF",
@@ -553,9 +674,9 @@
   {
    "id": "letter-1",
    "kind": "card",
-   "x": 241.45000000000002,
+   "x": 288.12,
    "y": 88.5,
-   "w": 10.6,
+   "w": 9.6,
    "h": 13.0,
    "group": "interface",
    "fill": "#FFFFFF",
@@ -585,9 +706,9 @@
   {
    "id": "letter-2",
    "kind": "card",
-   "x": 253.85000000000002,
+   "x": 299.21999999999997,
    "y": 88.5,
-   "w": 10.6,
+   "w": 9.6,
    "h": 13.0,
    "group": "interface",
    "fill": "#FFFFFF",
@@ -617,9 +738,9 @@
   {
    "id": "letter-3",
    "kind": "card",
-   "x": 266.25,
+   "x": 310.32,
    "y": 88.5,
-   "w": 10.6,
+   "w": 9.6,
    "h": 13.0,
    "group": "interface",
    "fill": "#FFFFFF",
@@ -649,9 +770,9 @@
   {
    "id": "letter-4",
    "kind": "card",
-   "x": 278.65000000000003,
+   "x": 321.41999999999996,
    "y": 88.5,
-   "w": 10.6,
+   "w": 9.6,
    "h": 13.0,
    "group": "interface",
    "fill": "#FFFFFF",
@@ -681,9 +802,9 @@
   {
    "id": "letter-5",
    "kind": "card",
-   "x": 291.05,
+   "x": 332.52,
    "y": 88.5,
-   "w": 10.6,
+   "w": 9.6,
    "h": 13.0,
    "group": "interface",
    "fill": "#FFFFFF",
@@ -713,9 +834,9 @@
   {
    "id": "letter-6",
    "kind": "card",
-   "x": 303.45000000000005,
+   "x": 343.62,
    "y": 88.5,
-   "w": 10.6,
+   "w": 9.6,
    "h": 13.0,
    "group": "interface",
    "fill": "#0E5E63",
@@ -744,9 +865,9 @@
   {
    "id": "letter-7",
    "kind": "card",
-   "x": 315.85,
+   "x": 354.71999999999997,
    "y": 88.5,
-   "w": 10.6,
+   "w": 9.6,
    "h": 13.0,
    "group": "interface",
    "fill": "#FFFFFF",
@@ -776,7 +897,7 @@
   {
    "id": "lab-bayts",
    "kind": "label",
-   "x": 331.225,
+   "x": 370.65999999999997,
    "y": 80.0,
    "w": 15.404900000000001,
    "h": 7.08,
@@ -804,9 +925,9 @@
   {
    "id": "stepper",
    "kind": "card",
-   "x": 331.225,
+   "x": 370.65999999999997,
    "y": 88.5,
-   "w": 32.0,
+   "w": 29.0,
    "h": 13.0,
    "group": "interface",
    "fill": "#FFFFFF",
@@ -836,7 +957,7 @@
   {
    "id": "stepper-less",
    "kind": "icon",
-   "x": 334.725,
+   "x": 374.15999999999997,
    "y": 92.5,
    "w": 5.0,
    "h": 5.0,
@@ -862,7 +983,7 @@
   {
    "id": "stepper-more",
    "kind": "icon",
-   "x": 354.725,
+   "x": 391.15999999999997,
    "y": 92.5,
    "w": 5.0,
    "h": 5.0,
@@ -888,9 +1009,9 @@
   {
    "id": "write",
    "kind": "card",
-   "x": 368.0,
+   "x": 405.99999999999994,
    "y": 88.5,
-   "w": 75.0,
+   "w": 37.0,
    "h": 13.0,
    "group": "interface",
    "title": "The studio's primary button",
@@ -909,7 +1030,7 @@
    },
    "lines": [
     {
-     "text": "Write five poems",
+     "text": "Write",
      "size": 6.5,
      "weight": 600,
      "color": "#FFFFFF",
@@ -923,8 +1044,8 @@
    "layout": "left",
    "halign": "center",
    "valign": "center",
-   "padx": 7,
-   "gap": 3.2,
+   "padx": 6,
+   "gap": 3.0,
    "head_end": true,
    "text_color": "#FFFFFF"
   },
@@ -934,7 +1055,7 @@
    "x": 0,
    "y": 0,
    "group": "interface",
-   "title": "Yahia fills in the request",
+   "title": "The person fills in the request",
    "stroke": "#5B6670",
    "sw": 0.75,
    "layout": "top",
@@ -956,181 +1077,12 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "sec-inputs",
-   "kind": "label",
-   "x": 541.0,
-   "y": 50.0,
-   "w": 44.884,
-   "h": 8.4,
-   "group": "inputs",
-   "lines": [
-    {
-     "text": "Pinned inputs",
-     "size": 7.0,
-     "weight": 600,
-     "color": "#3C4650",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 8.4,
-     "italic": false,
-     "family": "sans"
-    }
-   ],
-   "layout": "none",
-   "halign": "left",
-   "valign": "center",
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "inputs",
-   "kind": "card",
-   "x": 541.0,
-   "y": 60.0,
-   "w": 149.0,
-   "h": 48.0,
-   "group": "inputs",
-   "title": "QCRI's Fanar-2-Diwan at a pinned revision, CATT's release by its SHA-256, CAMeL Tools 1.6.0 with calima-msa-r13; downloaded, never shipped (D-0028)",
-   "fill": "#FFFFFF",
-   "stroke": "#E3E1DA",
-   "sw": 0.7,
-   "rx": 9,
-   "icon": {
-    "name": "package",
-    "size": 10,
-    "color": "#0E5E63",
-    "badge": "#EEF5F5",
-    "badge_size": 16,
-    "badge_stroke": null,
-    "badge_round": false,
-    "filled": false
-   },
-   "lines": [
-    {
-     "text": "Models & tools",
-     "size": 7.4,
-     "weight": 600,
-     "color": "#16202A",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 8.88,
-     "italic": false,
-     "family": "sans"
-    },
-    {
-     "text": "Fanar-2-Diwan \u00b7 CATT \u00b7 CAMeL Tools",
-     "size": 6.3,
-     "weight": 400,
-     "color": "#5B6670",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.81,
-     "italic": false,
-     "family": "sans"
-    },
-    {
-     "text": "pinned; not needed with Claude",
-     "size": 6.3,
-     "weight": 400,
-     "color": "#5B6670",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.81,
-     "italic": false,
-     "family": "sans"
-    }
-   ],
-   "layout": "left",
-   "halign": "left",
-   "valign": "center",
-   "pad": 4,
-   "padx": 7,
-   "gap": 6,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "a-inputs",
-   "kind": "arrow",
-   "x": 0,
-   "y": 0,
-   "group": "inputs",
-   "title": "Loaded once, when Fanar is one of the studio's writers",
-   "stroke": "#5B6670",
-   "sw": 0.85,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "pts": [
-    [
-     540.5,
-     84.0
-    ],
-    [
-     497.0,
-     84.0
-    ],
-    [
-     497.0,
-     146.5
-    ],
-    [
-     451.2,
-     146.5
-    ]
-   ],
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "l-inputs",
-   "kind": "label",
-   "x": 501.5,
-   "y": 112.0,
-   "w": 25.893,
-   "h": 15.62,
-   "group": "inputs",
-   "lines": [
-    {
-     "text": "for Fanar",
-     "size": 6.3,
-     "weight": 500,
-     "color": "#3C4650",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.81,
-     "italic": false,
-     "family": "sans"
-    },
-    {
-     "text": "only",
-     "size": 6.3,
-     "weight": 500,
-     "color": "#3C4650",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.81,
-     "italic": false,
-     "family": "sans"
-    }
-   ],
-   "layout": "none",
-   "halign": "left",
-   "valign": "center",
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
    "id": "core",
    "kind": "band",
    "x": 10.0,
    "y": 122.0,
    "w": 449.0,
-   "h": 293.0,
+   "h": 301.0,
    "group": "core",
    "title": "The arabic_poetry Python package: the studio and the verifier",
    "fill": "#F2F1EC",
@@ -1175,14 +1127,14 @@
   {
    "id": "core-sub",
    "kind": "label",
-   "x": 244.6436,
+   "x": 215.02,
    "y": 129.4,
-   "w": 205.3564,
+   "w": 234.98,
    "h": 7.69,
    "group": "core",
    "lines": [
     {
-     "text": "arabic_poetry package \u00b7 Python \u00b7 with Claude it needs two small packages",
+     "text": "arabic_poetry package \u00b7 Python \u00b7 needs PyYAML, and Anthropic's package for Claude",
      "size": 6.2,
      "weight": 400,
      "color": "#5B6670",
@@ -1355,20 +1307,20 @@
    "kind": "card",
    "x": 18.0,
    "y": 141.0,
-   "w": 432.0,
-   "h": 22.0,
+   "w": 321.0,
+   "h": 30.0,
    "group": "core",
-   "title": "python -m arabic_poetry.studio (D-0039, D-0052)",
+   "title": "python -m arabic_poetry.studio (D-0039, D-0052), generation/poet.py",
    "fill": "#FFFFFF",
    "stroke": "#D6D3CA",
    "sw": 0.6,
    "rx": 7,
    "icon": {
     "name": "square-terminal",
-    "size": 9.2,
+    "size": 9.6,
     "color": "#0E5E63",
     "badge": "#EEF5F5",
-    "badge_size": 14,
+    "badge_size": 15,
     "badge_stroke": null,
     "badge_round": false,
     "filled": false
@@ -1386,7 +1338,18 @@
      "family": "sans"
     },
     {
-     "text": "checks each request before any work, prices each answer, and stops a session at $10; the key stays with it",
+     "text": "checks each request before any work and asks every model in the same tested words;",
+     "size": 6.3,
+     "weight": 400,
+     "color": "#5B6670",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
+    },
+    {
+     "text": "counts what each answer cost, stops a session at $10, and keeps the keys to itself",
      "size": 6.3,
      "weight": 400,
      "color": "#5B6670",
@@ -1407,10 +1370,102 @@
    "text_color": "#FFFFFF"
   },
   {
+   "id": "doors",
+   "kind": "card",
+   "x": 351.0,
+   "y": 141.0,
+   "w": 99.0,
+   "h": 30.0,
+   "group": "core",
+   "title": "generation/doors.py (D-0058): one request in the form each service takes; a field it refuses is said another way",
+   "fill": "#0E5E63",
+   "sw": 0.6,
+   "rx": 7,
+   "icon": {
+    "name": "door-open",
+    "size": 9.6,
+    "color": "#FFFFFF",
+    "badge": "#0A4549",
+    "badge_size": 15,
+    "badge_stroke": null,
+    "badge_round": false,
+    "filled": false
+   },
+   "lines": [
+    {
+     "text": "Model doors",
+     "size": 6.9,
+     "weight": 600,
+     "color": "#FFFFFF",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 8.28,
+     "italic": false,
+     "family": "sans"
+    },
+    {
+     "text": "Anthropic \u00b7 OpenAI",
+     "size": 6.3,
+     "weight": 400,
+     "color": "#D2E6E7",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
+    },
+    {
+     "text": "Google \u00b7 Ollama",
+     "size": 6.3,
+     "weight": 400,
+     "color": "#D2E6E7",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "left",
+   "halign": "left",
+   "valign": "center",
+   "pad": 2,
+   "padx": 6,
+   "gap": 5,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "a-doors",
+   "kind": "arrow",
+   "x": 0,
+   "y": 0,
+   "group": "core",
+   "stroke": "#2E7D81",
+   "sw": 0.85,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "pts": [
+    [
+     339.5,
+     156.0
+    ],
+    [
+     349.8,
+     156.0
+    ]
+   ],
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
    "id": "sec-write",
    "kind": "label",
    "x": 18.0,
-   "y": 173.0,
+   "y": 181.0,
    "w": 49.035,
    "h": 8.4,
    "group": "core",
@@ -1438,17 +1493,17 @@
    "id": "write-status",
    "kind": "card",
    "x": 74.0,
-   "y": 171.7,
-   "w": 64.99600000000001,
+   "y": 179.7,
+   "w": 57.946,
    "h": 10.0,
    "group": "core",
-   "title": "--writer fanar, or both (D-0052)",
+   "title": "--model fanar (D-0039, D-0058)",
    "fill": "#EEF0F2",
    "sw": 0.6,
    "rx": 5.0,
    "lines": [
     {
-     "text": "Fanar, without a key",
+     "text": "Fanar writes here",
      "size": 6.0,
      "weight": 500,
      "color": "#4A5560",
@@ -1471,7 +1526,7 @@
    "id": "sec-check",
    "kind": "label",
    "x": 18.0,
-   "y": 245.0,
+   "y": 253.0,
    "w": 61.313,
    "h": 8.4,
    "group": "core",
@@ -1499,7 +1554,7 @@
    "id": "sec-measure",
    "kind": "label",
    "x": 18.0,
-   "y": 317.0,
+   "y": 325.0,
    "w": 52.871,
    "h": 8.4,
    "group": "core",
@@ -1527,7 +1582,7 @@
    "id": "m-bank",
    "kind": "band",
    "x": 18.0,
-   "y": 183.0,
+   "y": 191.0,
    "w": 99.0,
    "h": 56.0,
    "group": "core",
@@ -1548,7 +1603,7 @@
    "id": "m-bank-head",
    "kind": "card",
    "x": 24.0,
-   "y": 189.0,
+   "y": 197.0,
    "w": 87.0,
    "h": 18,
    "group": "core",
@@ -1599,7 +1654,7 @@
    "id": "m-bank-desc",
    "kind": "label",
    "x": 24.0,
-   "y": 212.0,
+   "y": 220.0,
    "w": 87.0,
    "h": 23.43,
    "group": "core",
@@ -1649,7 +1704,7 @@
    "id": "m-write",
    "kind": "band",
    "x": 129.0,
-   "y": 183.0,
+   "y": 191.0,
    "w": 99.0,
    "h": 56.0,
    "group": "core",
@@ -1670,7 +1725,7 @@
    "id": "m-write-head",
    "kind": "card",
    "x": 135.0,
-   "y": 189.0,
+   "y": 197.0,
    "w": 87.0,
    "h": 18,
    "group": "core",
@@ -1721,7 +1776,7 @@
    "id": "m-write-desc",
    "kind": "label",
    "x": 135.0,
-   "y": 212.0,
+   "y": 220.0,
    "w": 87.0,
    "h": 23.43,
    "group": "core",
@@ -1771,7 +1826,7 @@
    "id": "m-copy",
    "kind": "band",
    "x": 240.0,
-   "y": 183.0,
+   "y": 191.0,
    "w": 99.0,
    "h": 56.0,
    "group": "core",
@@ -1792,7 +1847,7 @@
    "id": "m-copy-head",
    "kind": "card",
    "x": 246.0,
-   "y": 189.0,
+   "y": 197.0,
    "w": 87.0,
    "h": 18,
    "group": "core",
@@ -1843,7 +1898,7 @@
    "id": "m-copy-desc",
    "kind": "label",
    "x": 246.0,
-   "y": 212.0,
+   "y": 220.0,
    "w": 87.0,
    "h": 23.43,
    "group": "core",
@@ -1893,11 +1948,11 @@
    "id": "m-choose",
    "kind": "band",
    "x": 351.0,
-   "y": 183.0,
+   "y": 191.0,
    "w": 99.0,
    "h": 56.0,
    "group": "core",
-   "title": "D-0041: a poem of Claude's passes when every bayt does; of Fanar's attempts the best is kept, and copies rank last",
+   "title": "D-0041: a model's poem passes when every bayt does; of Fanar's attempts the best is kept, and copies rank last",
    "fill": "#0E5E63",
    "sw": 0.6,
    "rx": 8,
@@ -1913,7 +1968,7 @@
    "id": "m-choose-head",
    "kind": "card",
    "x": 357.0,
-   "y": 189.0,
+   "y": 197.0,
    "w": 87.0,
    "h": 18,
    "group": "core",
@@ -1964,7 +2019,7 @@
    "id": "m-choose-desc",
    "kind": "label",
    "x": 357.0,
-   "y": 212.0,
+   "y": 220.0,
    "w": 87.0,
    "h": 23.43,
    "group": "core",
@@ -2026,11 +2081,11 @@
    "pts": [
     [
      117.5,
-     211.0
+     219.0
     ],
     [
      127.8,
-     211.0
+     219.0
     ]
    ],
    "head_end": true,
@@ -2052,11 +2107,11 @@
    "pts": [
     [
      228.5,
-     211.0
+     219.0
     ],
     [
      238.8,
-     211.0
+     219.0
     ]
    ],
    "head_end": true,
@@ -2078,11 +2133,11 @@
    "pts": [
     [
      339.5,
-     211.0
+     219.0
     ],
     [
      349.8,
-     211.0
+     219.0
     ]
    ],
    "head_end": true,
@@ -2105,19 +2160,19 @@
    "pts": [
     [
      400.5,
-     182.4
+     190.4
     ],
     [
      400.5,
-     177.0
+     185.0
     ],
     [
      178.5,
-     177.0
+     185.0
     ],
     [
      178.5,
-     181.8
+     189.8
     ]
    ],
    "head_end": true,
@@ -2127,7 +2182,7 @@
    "id": "l-loop",
    "kind": "label",
    "x": 217.7808,
-   "y": 168.4,
+   "y": 176.4,
    "w": 143.4384,
    "h": 7.81,
    "group": "core",
@@ -2155,7 +2210,7 @@
    "id": "m-profile",
    "kind": "band",
    "x": 18.0,
-   "y": 255.0,
+   "y": 263.0,
    "w": 99.0,
    "h": 56.0,
    "group": "core",
@@ -2176,7 +2231,7 @@
    "id": "m-profile-head",
    "kind": "card",
    "x": 24.0,
-   "y": 261.0,
+   "y": 269.0,
    "w": 87.0,
    "h": 18,
    "group": "core",
@@ -2227,7 +2282,7 @@
    "id": "m-profile-desc",
    "kind": "label",
    "x": 24.0,
-   "y": 284.0,
+   "y": 292.0,
    "w": 87.0,
    "h": 23.43,
    "group": "core",
@@ -2277,7 +2332,7 @@
    "id": "m-read",
    "kind": "band",
    "x": 129.0,
-   "y": 255.0,
+   "y": 263.0,
    "w": 99.0,
    "h": 56.0,
    "group": "core",
@@ -2298,7 +2353,7 @@
    "id": "m-read-head",
    "kind": "card",
    "x": 135.0,
-   "y": 261.0,
+   "y": 269.0,
    "w": 87.0,
    "h": 18,
    "group": "core",
@@ -2349,13 +2404,13 @@
    "id": "m-read-desc",
    "kind": "label",
    "x": 135.0,
-   "y": 284.0,
+   "y": 292.0,
    "w": 87.0,
    "h": 23.43,
    "group": "core",
    "lines": [
     {
-     "text": "Claude's marks as written;",
+     "text": "The model's marks as it",
      "size": 6.3,
      "weight": 400,
      "color": "#5B6670",
@@ -2366,7 +2421,7 @@
      "family": "sans"
     },
     {
-     "text": "bare text by CAMeL Tools",
+     "text": "wrote them; bare text by",
      "size": 6.3,
      "weight": 400,
      "color": "#5B6670",
@@ -2377,7 +2432,7 @@
      "family": "sans"
     },
     {
-     "text": "and CATT's tashk\u012bl",
+     "text": "CAMeL Tools and CATT",
      "size": 6.3,
      "weight": 400,
      "color": "#5B6670",
@@ -2399,7 +2454,7 @@
    "id": "m-prosody",
    "kind": "band",
    "x": 240.0,
-   "y": 255.0,
+   "y": 263.0,
    "w": 99.0,
    "h": 56.0,
    "group": "core",
@@ -2419,7 +2474,7 @@
    "id": "m-prosody-head",
    "kind": "card",
    "x": 246.0,
-   "y": 261.0,
+   "y": 269.0,
    "w": 87.0,
    "h": 18,
    "group": "core",
@@ -2470,7 +2525,7 @@
    "id": "m-prosody-desc",
    "kind": "label",
    "x": 246.0,
-   "y": 284.0,
+   "y": 292.0,
    "w": 87.0,
    "h": 23.43,
    "group": "core",
@@ -2520,7 +2575,7 @@
    "id": "m-verdict-0",
    "kind": "card",
    "x": 351.0,
-   "y": 255.0,
+   "y": 263.0,
    "w": 99.0,
    "h": 26.0,
    "group": "core",
@@ -2576,11 +2631,11 @@
    "pts": [
     [
      339.5,
-     268.0
+     276.0
     ],
     [
      349.8,
-     268.0
+     276.0
     ]
    ],
    "head_end": true,
@@ -2590,7 +2645,7 @@
    "id": "m-verdict-1",
    "kind": "card",
    "x": 351.0,
-   "y": 285.0,
+   "y": 293.0,
    "w": 99.0,
    "h": 26.0,
    "group": "core",
@@ -2646,11 +2701,11 @@
    "pts": [
     [
      339.5,
-     298.0
+     306.0
     ],
     [
      349.8,
-     298.0
+     306.0
     ]
    ],
    "head_end": true,
@@ -2672,11 +2727,11 @@
    "pts": [
     [
      117.5,
-     283.0
+     291.0
     ],
     [
      127.8,
-     283.0
+     291.0
     ]
    ],
    "head_end": true,
@@ -2698,11 +2753,11 @@
    "pts": [
     [
      228.5,
-     283.0
+     291.0
     ],
     [
      238.8,
-     283.0
+     291.0
     ]
    ],
    "head_end": true,
@@ -2712,7 +2767,7 @@
    "id": "m-real",
    "kind": "band",
    "x": 18.0,
-   "y": 327.0,
+   "y": 335.0,
    "w": 99.0,
    "h": 56.0,
    "group": "core",
@@ -2733,7 +2788,7 @@
    "id": "m-real-head",
    "kind": "card",
    "x": 24.0,
-   "y": 333.0,
+   "y": 341.0,
    "w": 87.0,
    "h": 18,
    "group": "core",
@@ -2784,7 +2839,7 @@
    "id": "m-real-desc",
    "kind": "label",
    "x": 24.0,
-   "y": 356.0,
+   "y": 364.0,
    "w": 87.0,
    "h": 23.43,
    "group": "core",
@@ -2834,7 +2889,7 @@
    "id": "m-trials",
    "kind": "band",
    "x": 129.0,
-   "y": 327.0,
+   "y": 335.0,
    "w": 99.0,
    "h": 56.0,
    "group": "core",
@@ -2855,7 +2910,7 @@
    "id": "m-trials-head",
    "kind": "card",
    "x": 135.0,
-   "y": 333.0,
+   "y": 341.0,
    "w": 87.0,
    "h": 18,
    "group": "core",
@@ -2906,7 +2961,7 @@
    "id": "m-trials-desc",
    "kind": "label",
    "x": 135.0,
-   "y": 356.0,
+   "y": 364.0,
    "w": 87.0,
    "h": 23.43,
    "group": "core",
@@ -2956,7 +3011,7 @@
    "id": "m-assess",
    "kind": "band",
    "x": 240.0,
-   "y": 327.0,
+   "y": 335.0,
    "w": 99.0,
    "h": 56.0,
    "group": "core",
@@ -2977,7 +3032,7 @@
    "id": "m-assess-head",
    "kind": "card",
    "x": 246.0,
-   "y": 333.0,
+   "y": 341.0,
    "w": 87.0,
    "h": 18,
    "group": "core",
@@ -3028,7 +3083,7 @@
    "id": "m-assess-desc",
    "kind": "label",
    "x": 246.0,
-   "y": 356.0,
+   "y": 364.0,
    "w": 87.0,
    "h": 23.43,
    "group": "core",
@@ -3078,7 +3133,7 @@
    "id": "m-review",
    "kind": "band",
    "x": 351.0,
-   "y": 327.0,
+   "y": 335.0,
    "w": 99.0,
    "h": 56.0,
    "group": "core",
@@ -3099,7 +3154,7 @@
    "id": "m-review-head",
    "kind": "card",
    "x": 357.0,
-   "y": 333.0,
+   "y": 341.0,
    "w": 87.0,
    "h": 18,
    "group": "core",
@@ -3150,7 +3205,7 @@
    "id": "m-review-desc",
    "kind": "label",
    "x": 357.0,
-   "y": 356.0,
+   "y": 364.0,
    "w": 87.0,
    "h": 23.43,
    "group": "core",
@@ -3212,11 +3267,11 @@
    "pts": [
     [
      228.5,
-     355.0
+     363.0
     ],
     [
      238.8,
-     355.0
+     363.0
     ]
    ],
    "head_end": true,
@@ -3238,11 +3293,11 @@
    "pts": [
     [
      339.5,
-     355.0
+     363.0
     ],
     [
      349.8,
-     355.0
+     363.0
     ]
    ],
    "head_end": true,
@@ -3264,11 +3319,11 @@
    "pts": [
     [
      178.5,
-     239.6
+     247.6
     ],
     [
      178.5,
-     253.8
+     261.8
     ]
    ],
    "head_end": true,
@@ -3278,7 +3333,7 @@
    "id": "l-attempt-n",
    "kind": "badge",
    "x": 183.0,
-   "y": 241.57000000000002,
+   "y": 249.57000000000002,
    "w": 8.4,
    "h": 8.4,
    "group": "core",
@@ -3298,13 +3353,13 @@
    "id": "l-attempt",
    "kind": "label",
    "x": 193.8,
-   "y": 241.8,
-   "w": 28.4416,
+   "y": 249.8,
+   "w": 81.024,
    "h": 7.94,
    "group": "core",
    "lines": [
     {
-     "text": "each bayt",
+     "text": "each bayt, whoever wrote it",
      "size": 6.4,
      "weight": 500,
      "color": "#3C4650",
@@ -3338,11 +3393,11 @@
    "pts": [
     [
      400.5,
-     254.4
+     262.4
     ],
     [
      400.5,
-     240.2
+     248.2
     ]
    ],
    "head_end": true,
@@ -3352,7 +3407,7 @@
    "id": "l-verdicts-n",
    "kind": "badge",
    "x": 330.128,
-   "y": 241.57000000000002,
+   "y": 249.57000000000002,
    "w": 8.4,
    "h": 8.4,
    "group": "core",
@@ -3372,7 +3427,7 @@
    "id": "l-verdicts",
    "kind": "label",
    "x": 340.92799999999994,
-   "y": 241.8,
+   "y": 249.8,
    "w": 55.072,
    "h": 7.94,
    "group": "core",
@@ -3400,7 +3455,7 @@
    "id": "records",
    "kind": "card",
    "x": 18.0,
-   "y": 393.0,
+   "y": 401.0,
    "w": 432.0,
    "h": 14.0,
    "group": "core",
@@ -3442,13 +3497,13 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "sec-claude",
+   "id": "sec-models",
    "kind": "label",
    "x": 541.0,
-   "y": 128.5,
+   "y": 50.0,
    "w": 28.399,
    "h": 8.4,
-   "group": "claude",
+   "group": "models",
    "lines": [
     {
      "text": "The poet",
@@ -3470,20 +3525,20 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "claude-status",
+   "id": "models-status",
    "kind": "card",
-   "x": 600.914,
-   "y": 127.2,
-   "w": 89.086,
+   "x": 619.148,
+   "y": 48.7,
+   "w": 70.852,
    "h": 10.0,
-   "group": "claude",
-   "title": "On the fourth page he names Claude's poem the closer to the subject in 8 pairs of 8 (D-0049)",
+   "group": "models",
+   "title": "--model, once, or several times to choose on the page (D-0058)",
    "fill": "#EEF5F5",
    "sw": 0.6,
    "rx": 5.0,
    "lines": [
     {
-     "text": "chosen on the friend's marks",
+     "text": "any model you choose",
      "size": 6.0,
      "weight": 500,
      "color": "#0E5E63",
@@ -3503,17 +3558,17 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "claude",
+   "id": "models",
    "kind": "band",
    "x": 541.0,
-   "y": 141.0,
+   "y": 60.0,
    "w": 149.0,
-   "h": 98.0,
-   "group": "claude",
-   "title": "arabic_poetry.generation.claude: one request, five poems (D-0050 to D-0052)",
+   "h": 187.0,
+   "group": "models",
+   "title": "configs/external/models.yaml: the services, and the models the studio knows by name",
    "fill": "#FFFFFF",
-   "stroke": "#E3E1DA",
-   "sw": 0.7,
+   "stroke": "#0E5E63",
+   "sw": 0.8,
    "rx": 9,
    "layout": "top",
    "halign": "center",
@@ -3524,13 +3579,13 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "claude-head",
+   "id": "models-head",
    "kind": "card",
    "x": 548.0,
-   "y": 148.0,
+   "y": 67.0,
    "w": 135.0,
    "h": 18,
-   "group": "claude",
+   "group": "models",
    "sw": 0.6,
    "rx": 4,
    "icon": {
@@ -3545,7 +3600,7 @@
    },
    "lines": [
     {
-     "text": "Claude Opus 5.6",
+     "text": "One model, or several",
      "size": 7.4,
      "weight": 600,
      "color": "#16202A",
@@ -3556,7 +3611,7 @@
      "family": "sans"
     },
     {
-     "text": "through its API, with the person's key",
+     "text": "side by side; the same request for each",
      "size": 6.3,
      "weight": 400,
      "color": "#5B6670",
@@ -3575,13 +3630,13 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "claude-rule",
+   "id": "models-rule0",
    "kind": "band",
    "x": 548.0,
-   "y": 171.0,
+   "y": 91.0,
    "w": 135.0,
    "h": 0.6,
-   "group": "claude",
+   "group": "models",
    "fill": "#EEECE6",
    "sw": 0.6,
    "layout": "top",
@@ -3593,13 +3648,67 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "claude-b0",
+   "id": "models-i0",
+   "kind": "icon",
+   "x": 550.0,
+   "y": 96.0,
+   "w": 7.4,
+   "h": 7.4,
+   "group": "models",
+   "icon": {
+    "name": "key-round",
+    "size": 7.4,
+    "color": "#0E5E63",
+    "badge": null,
+    "badge_size": null,
+    "badge_stroke": null,
+    "badge_round": false,
+    "filled": false
+   },
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "models-h0",
+   "kind": "label",
+   "x": 561.0,
+   "y": 95.6,
+   "w": 70.14229999999999,
+   "h": 8.04,
+   "group": "models",
+   "lines": [
+    {
+     "text": "With a key of your own",
+     "size": 6.7,
+     "weight": 600,
+     "color": "#3C4650",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 8.04,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "none",
+   "halign": "left",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "models-00",
    "kind": "dot",
-   "x": 549.9,
-   "y": 180.1,
+   "x": 552.6,
+   "y": 109.9,
    "w": 2.2,
    "h": 2.2,
-   "group": "claude",
+   "group": "models",
    "fill": "#0E5E63",
    "rx": 1.1,
    "layout": "top",
@@ -3611,16 +3720,338 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "claude-0",
+   "id": "models-00-who",
    "kind": "label",
-   "x": 555.5,
-   "y": 177.0,
-   "w": 92.8084,
-   "h": 15.73,
-   "group": "claude",
+   "x": 561.0,
+   "y": 107.0,
+   "w": 21.0665,
+   "h": 7.8,
+   "group": "models",
    "lines": [
     {
-     "text": "Five poems, none like another",
+     "text": "Claude",
+     "size": 6.5,
+     "weight": 600,
+     "color": "#16202A",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.8,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "none",
+   "halign": "left",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "models-00-where",
+   "kind": "label",
+   "x": 653.8254,
+   "y": 107.2,
+   "w": 27.1746,
+   "h": 7.69,
+   "group": "models",
+   "lines": [
+    {
+     "text": "Anthropic",
+     "size": 6.2,
+     "weight": 400,
+     "color": "#5B6670",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.69,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "none",
+   "halign": "right",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "models-01",
+   "kind": "dot",
+   "x": 552.6,
+   "y": 122.5,
+   "w": 2.2,
+   "h": 2.2,
+   "group": "models",
+   "fill": "#0E5E63",
+   "rx": 1.1,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "models-01-who",
+   "kind": "label",
+   "x": 561.0,
+   "y": 119.6,
+   "w": 12.5645,
+   "h": 7.8,
+   "group": "models",
+   "lines": [
+    {
+     "text": "GPT",
+     "size": 6.5,
+     "weight": 600,
+     "color": "#16202A",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.8,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "none",
+   "halign": "left",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "models-01-where",
+   "kind": "label",
+   "x": 659.6348,
+   "y": 119.8,
+   "w": 21.3652,
+   "h": 7.69,
+   "group": "models",
+   "lines": [
+    {
+     "text": "OpenAI",
+     "size": 6.2,
+     "weight": 400,
+     "color": "#5B6670",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.69,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "none",
+   "halign": "right",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "models-02",
+   "kind": "dot",
+   "x": 552.6,
+   "y": 135.1,
+   "w": 2.2,
+   "h": 2.2,
+   "group": "models",
+   "fill": "#0E5E63",
+   "rx": 1.1,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "models-02-who",
+   "kind": "label",
+   "x": 561.0,
+   "y": 132.2,
+   "w": 21.437,
+   "h": 7.8,
+   "group": "models",
+   "lines": [
+    {
+     "text": "Gemini",
+     "size": 6.5,
+     "weight": 600,
+     "color": "#16202A",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.8,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "none",
+   "halign": "left",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "models-02-where",
+   "kind": "label",
+   "x": 661.3832,
+   "y": 132.39999999999998,
+   "w": 19.6168,
+   "h": 7.69,
+   "group": "models",
+   "lines": [
+    {
+     "text": "Google",
+     "size": 6.2,
+     "weight": 400,
+     "color": "#5B6670",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.69,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "none",
+   "halign": "right",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "models-03",
+   "kind": "dot",
+   "x": 552.6,
+   "y": 147.7,
+   "w": 2.2,
+   "h": 2.2,
+   "group": "models",
+   "fill": "#0E5E63",
+   "rx": 1.1,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "models-03-who",
+   "kind": "label",
+   "x": 561.0,
+   "y": 144.79999999999998,
+   "w": 29.146,
+   "h": 7.8,
+   "group": "models",
+   "lines": [
+    {
+     "text": "Any other",
+     "size": 6.5,
+     "weight": 600,
+     "color": "#16202A",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.8,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "none",
+   "halign": "left",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "models-03-where",
+   "kind": "label",
+   "x": 615.311,
+   "y": 144.99999999999997,
+   "w": 65.68900000000001,
+   "h": 7.69,
+   "group": "models",
+   "lines": [
+    {
+     "text": "OpenRouter, or a server",
+     "size": 6.2,
+     "weight": 400,
+     "color": "#5B6670",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.69,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "none",
+   "halign": "right",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "models-rule1",
+   "kind": "band",
+   "x": 548.0,
+   "y": 161.79999999999998,
+   "w": 135.0,
+   "h": 0.6,
+   "group": "models",
+   "fill": "#EEECE6",
+   "sw": 0.6,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "models-i1",
+   "kind": "icon",
+   "x": 550.0,
+   "y": 166.79999999999998,
+   "w": 7.4,
+   "h": 7.4,
+   "group": "models",
+   "icon": {
+    "name": "laptop",
+    "size": 7.4,
+    "color": "#0E5E63",
+    "badge": null,
+    "badge_size": null,
+    "badge_stroke": null,
+    "badge_round": false,
+    "filled": false
+   },
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "models-h1",
+   "kind": "label",
+   "x": 561.0,
+   "y": 166.39999999999998,
+   "w": 71.08030000000001,
+   "h": 8.04,
+   "group": "models",
+   "lines": [
+    {
+     "text": "On your computer, free",
      "size": 6.7,
      "weight": 600,
      "color": "#3C4650",
@@ -3629,9 +4060,216 @@
      "lh": 8.04,
      "italic": false,
      "family": "sans"
+    }
+   ],
+   "layout": "none",
+   "halign": "left",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "models-10",
+   "kind": "dot",
+   "x": 552.6,
+   "y": 180.7,
+   "w": 2.2,
+   "h": 2.2,
+   "group": "models",
+   "fill": "#0E5E63",
+   "rx": 1.1,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "models-10-who",
+   "kind": "label",
+   "x": 561.0,
+   "y": 177.79999999999998,
+   "w": 39.624,
+   "h": 7.8,
+   "group": "models",
+   "lines": [
+    {
+     "text": "Open models",
+     "size": 6.5,
+     "weight": 600,
+     "color": "#16202A",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.8,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "none",
+   "halign": "left",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "models-10-where",
+   "kind": "label",
+   "x": 613.1782000000001,
+   "y": 177.99999999999997,
+   "w": 67.8218,
+   "h": 7.69,
+   "group": "models",
+   "lines": [
+    {
+     "text": "Ollama, LM Studio, vLLM",
+     "size": 6.2,
+     "weight": 400,
+     "color": "#5B6670",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.69,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "none",
+   "halign": "right",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "models-11",
+   "kind": "dot",
+   "x": 552.6,
+   "y": 193.29999999999998,
+   "w": 2.2,
+   "h": 2.2,
+   "group": "models",
+   "fill": "#0E5E63",
+   "rx": 1.1,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "models-11-who",
+   "kind": "label",
+   "x": 561.0,
+   "y": 190.39999999999998,
+   "w": 45.188,
+   "h": 7.8,
+   "group": "models",
+   "lines": [
+    {
+     "text": "Fanar-2-Diwan",
+     "size": 6.5,
+     "weight": 600,
+     "color": "#16202A",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.8,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "none",
+   "halign": "left",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "models-11-where",
+   "kind": "label",
+   "x": 633.6382,
+   "y": 190.59999999999997,
+   "w": 47.3618,
+   "h": 7.69,
+   "group": "models",
+   "lines": [
+    {
+     "text": "for Arabic poems",
+     "size": 6.2,
+     "weight": 400,
+     "color": "#5B6670",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.69,
+     "italic": false,
+     "family": "sans"
+    }
+   ],
+   "layout": "none",
+   "halign": "right",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "models-evidence",
+   "kind": "band",
+   "x": 547.0,
+   "y": 211.0,
+   "w": 137.0,
+   "h": 30.0,
+   "group": "models",
+   "title": "docs/measurements/2026-12-24-claude-alone-3.md, 2026-12-24-claude-meters-1.md and 2026-12-24-any-model.md",
+   "fill": "#EEF5F5",
+   "sw": 0.6,
+   "rx": 6,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "models-measured",
+   "kind": "label",
+   "x": 553.0,
+   "y": 215.0,
+   "w": 125.0,
+   "h": 23.18,
+   "group": "models",
+   "lines": [
+    {
+     "text": "Weighed by the same verifier",
+     "size": 6.5,
+     "weight": 600,
+     "color": "#0E5E63",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.8,
+     "italic": false,
+     "family": "sans"
     },
     {
-     "text": "each on an image of its own",
+     "text": "Claude Opus 5.6: 265 of 265 poems pass",
+     "size": 6.2,
+     "weight": 400,
+     "color": "#5B6670",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.69,
+     "italic": false,
+     "family": "sans"
+    },
+    {
+     "text": "Qwen3 4B: 0 of 20. GPT, Gemini: not tried",
      "size": 6.2,
      "weight": 400,
      "color": "#5B6670",
@@ -3650,125 +4288,11 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "claude-b1",
-   "kind": "dot",
-   "x": 549.9,
-   "y": 200.1,
-   "w": 2.2,
-   "h": 2.2,
-   "group": "claude",
-   "fill": "#0E5E63",
-   "rx": 1.1,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "claude-1",
-   "kind": "label",
-   "x": 555.5,
-   "y": 197.0,
-   "w": 104.78,
-   "h": 15.73,
-   "group": "claude",
-   "lines": [
-    {
-     "text": "From the subject alone",
-     "size": 6.7,
-     "weight": 600,
-     "color": "#3C4650",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 8.04,
-     "italic": false,
-     "family": "sans"
-    },
-    {
-     "text": "told which images were shown before",
-     "size": 6.2,
-     "weight": 400,
-     "color": "#5B6670",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.69,
-     "italic": false,
-     "family": "sans"
-    }
-   ],
-   "layout": "none",
-   "halign": "left",
-   "valign": "center",
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "claude-b2",
-   "kind": "dot",
-   "x": 549.9,
-   "y": 220.1,
-   "w": 2.2,
-   "h": 2.2,
-   "group": "claude",
-   "fill": "#0E5E63",
-   "rx": 1.1,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "claude-2",
-   "kind": "label",
-   "x": 555.5,
-   "y": 217.0,
-   "w": 82.5034,
-   "h": 15.73,
-   "group": "claude",
-   "lines": [
-    {
-     "text": "With full tashk\u012bl",
-     "size": 6.7,
-     "weight": 600,
-     "color": "#3C4650",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 8.04,
-     "italic": false,
-     "family": "sans"
-    },
-    {
-     "text": "and its marks bind the verifier",
-     "size": 6.2,
-     "weight": 400,
-     "color": "#5B6670",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.69,
-     "italic": false,
-     "family": "sans"
-    }
-   ],
-   "layout": "none",
-   "halign": "left",
-   "valign": "center",
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "a-claude-out",
+   "id": "a-ask",
    "kind": "arrow",
    "x": 0,
    "y": 0,
-   "group": "claude",
+   "group": "models",
    "title": "The subject, meter, raw\u012b and length, and the images already shown for the subject",
    "stroke": "#16202A",
    "sw": 0.95,
@@ -3780,23 +4304,23 @@
    "pts": [
     [
      450.5,
-     157.5
+     156.0
     ],
     [
      539.8,
-     157.5
+     156.0
     ]
    ],
    "head_end": true,
    "text_color": "#FFFFFF"
   },
   {
-   "id": "a-claude-in",
+   "id": "a-poems",
    "kind": "arrow",
    "x": 0,
    "y": 0,
-   "group": "claude",
-   "title": "Five poems; each bayt goes to the verifier in Claude's marks",
+   "group": "models",
+   "title": "Five poems; each bayt goes to the verifier in the model's own marks",
    "stroke": "#16202A",
    "sw": 0.95,
    "layout": "top",
@@ -3807,24 +4331,24 @@
    "pts": [
     [
      540.5,
-     211.0
+     219.0
     ],
     [
      451.2,
-     211.0
+     219.0
     ]
    ],
    "head_end": true,
    "text_color": "#FFFFFF"
   },
   {
-   "id": "l-claude-out-n",
+   "id": "l-ask-n",
    "kind": "badge",
-   "x": 466.28755,
-   "y": 160.205,
+   "x": 471.7923,
+   "y": 158.705,
    "w": 8.4,
    "h": 8.4,
-   "group": "claude",
+   "group": "models",
    "title": "Flow 2",
    "fill": "#16202A",
    "rx": 4.2,
@@ -3838,16 +4362,27 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "l-claude-out",
+   "id": "l-ask",
    "kind": "label",
-   "x": 477.08754999999996,
-   "y": 160.5,
-   "w": 60.6249,
-   "h": 7.81,
-   "group": "claude",
+   "x": 482.59229999999997,
+   "y": 159.0,
+   "w": 47.6154,
+   "h": 15.62,
+   "group": "models",
    "lines": [
     {
-     "text": "subject, used images",
+     "text": "the same words,",
+     "size": 6.3,
+     "weight": 500,
+     "color": "#3C4650",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
+    },
+    {
+     "text": "used images",
      "size": 6.3,
      "weight": 500,
      "color": "#3C4650",
@@ -3866,13 +4401,13 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "l-claude-in-n",
+   "id": "l-poems-n",
    "kind": "badge",
-   "x": 480.89725,
-   "y": 213.705,
+   "x": 479.00265,
+   "y": 221.705,
    "w": 8.4,
    "h": 8.4,
-   "group": "claude",
+   "group": "models",
    "title": "Flow 3",
    "fill": "#16202A",
    "rx": 4.2,
@@ -3886,16 +4421,27 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "l-claude-in",
+   "id": "l-poems",
    "kind": "label",
-   "x": 491.69724999999994,
-   "y": 214.0,
-   "w": 31.4055,
-   "h": 7.81,
-   "group": "claude",
+   "x": 489.80264999999997,
+   "y": 222.0,
+   "w": 33.1947,
+   "h": 15.62,
+   "group": "models",
    "lines": [
     {
-     "text": "five poems",
+     "text": "five poems,",
+     "size": 6.3,
+     "weight": 500,
+     "color": "#3C4650",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.81,
+     "italic": false,
+     "family": "sans"
+    },
+    {
+     "text": "full tashk\u012bl",
      "size": 6.3,
      "weight": 500,
      "color": "#3C4650",
@@ -3917,7 +4463,7 @@
    "id": "sec-study",
    "kind": "label",
    "x": 541.0,
-   "y": 245.0,
+   "y": 253.0,
    "w": 74.228,
    "h": 8.4,
    "group": "study",
@@ -3945,7 +4491,7 @@
    "id": "study-status",
    "kind": "card",
    "x": 653.282,
-   "y": 243.7,
+   "y": 251.7,
    "w": 36.718,
    "h": 10.0,
    "group": "study",
@@ -3978,7 +4524,7 @@
    "id": "study",
    "kind": "band",
    "x": 541.0,
-   "y": 255.0,
+   "y": 263.0,
    "w": 149.0,
    "h": 56.0,
    "group": "study",
@@ -3999,7 +4545,7 @@
    "id": "study-head",
    "kind": "card",
    "x": 548.0,
-   "y": 260.0,
+   "y": 268.0,
    "w": 135.0,
    "h": 17,
    "group": "study",
@@ -4050,7 +4596,7 @@
    "id": "study-parts",
    "kind": "label",
    "x": 550.0,
-   "y": 281.5,
+   "y": 289.5,
    "w": 131.0,
    "h": 23.07,
    "group": "study",
@@ -4100,7 +4646,7 @@
    "id": "sec-people",
    "kind": "label",
    "x": 541.0,
-   "y": 317.0,
+   "y": 325.0,
    "w": 58.141999999999996,
    "h": 8.4,
    "group": "people",
@@ -4128,7 +4674,7 @@
    "id": "people",
    "kind": "band",
    "x": 541.0,
-   "y": 327.0,
+   "y": 335.0,
    "w": 149.0,
    "h": 80.0,
    "group": "people",
@@ -4149,7 +4695,7 @@
    "id": "person-0",
    "kind": "card",
    "x": 548.0,
-   "y": 334.0,
+   "y": 342.0,
    "w": 135.0,
    "h": 25,
    "group": "people",
@@ -4211,7 +4757,7 @@
    "id": "people-rule",
    "kind": "band",
    "x": 548.0,
-   "y": 361.5,
+   "y": 369.5,
    "w": 135.0,
    "h": 0.6,
    "group": "people",
@@ -4229,7 +4775,7 @@
    "id": "person-1",
    "kind": "card",
    "x": 548.0,
-   "y": 364.0,
+   "y": 372.0,
    "w": 135.0,
    "h": 25,
    "group": "people",
@@ -4291,7 +4837,7 @@
    "id": "people-note",
    "kind": "label",
    "x": 550.0,
-   "y": 394.0,
+   "y": 402.0,
    "w": 131.0,
    "h": 7.44,
    "group": "people",
@@ -4319,7 +4865,7 @@
    "id": "pages",
    "kind": "card",
    "x": 471.0,
-   "y": 336.0,
+   "y": 344.0,
    "w": 58.0,
    "h": 38.0,
    "group": "people",
@@ -4390,11 +4936,11 @@
    "pts": [
     [
      450.5,
-     349.0
+     357.0
     ],
     [
      469.8,
-     349.0
+     357.0
     ]
    ],
    "head_end": true,
@@ -4420,11 +4966,11 @@
    "pts": [
     [
      529.5,
-     349.0
+     357.0
     ],
     [
      539.8,
-     349.0
+     357.0
     ]
    ],
    "head_end": true,
@@ -4450,11 +4996,11 @@
    "pts": [
     [
      540.5,
-     361.0
+     369.0
     ],
     [
      530.2,
-     361.0
+     369.0
     ]
    ],
    "head_end": true,
@@ -4480,11 +5026,11 @@
    "pts": [
     [
      470.5,
-     361.0
+     369.0
     ],
     [
      451.2,
-     361.0
+     369.0
     ]
    ],
    "head_end": true,
@@ -4494,7 +5040,7 @@
    "id": "l-pages-n",
    "kind": "badge",
    "x": 478.45625,
-   "y": 325.205,
+   "y": 333.205,
    "w": 8.4,
    "h": 8.4,
    "group": "people",
@@ -4514,7 +5060,7 @@
    "id": "l-pages",
    "kind": "label",
    "x": 489.25624999999997,
-   "y": 325.5,
+   "y": 333.5,
    "w": 32.2875,
    "h": 7.81,
    "group": "people",
@@ -4542,7 +5088,7 @@
    "id": "l-marks-n",
    "kind": "badge",
    "x": 480.677,
-   "y": 376.10499999999996,
+   "y": 384.10499999999996,
    "w": 8.4,
    "h": 8.4,
    "group": "people",
@@ -4562,7 +5108,7 @@
    "id": "l-marks",
    "kind": "label",
    "x": 491.477,
-   "y": 376.4,
+   "y": 384.4,
    "w": 27.846,
    "h": 7.81,
    "group": "people",
@@ -4603,11 +5149,11 @@
    "pts": [
     [
      67.5,
-     430.4
+     438.4
     ],
     [
      67.5,
-     416.2
+     424.2
     ]
    ],
    "head_end": true,
@@ -4617,7 +5163,7 @@
    "id": "l-real-n",
    "kind": "badge",
    "x": 72.5,
-   "y": 417.17,
+   "y": 425.17,
    "w": 8.4,
    "h": 8.4,
    "group": "store",
@@ -4637,7 +5183,7 @@
    "id": "l-real",
    "kind": "label",
    "x": 83.30000000000001,
-   "y": 417.4,
+   "y": 425.4,
    "w": 85.70240000000001,
    "h": 7.94,
    "group": "store",
@@ -4665,7 +5211,7 @@
    "id": "store",
    "kind": "band",
    "x": 10.0,
-   "y": 431.0,
+   "y": 439.0,
    "w": 281.0,
    "h": 84.0,
    "group": "store",
@@ -4685,7 +5231,7 @@
    "id": "store-head",
    "kind": "card",
    "x": 18.0,
-   "y": 443.0,
+   "y": 451.0,
    "w": 84,
    "h": 16,
    "group": "store",
@@ -4725,7 +5271,7 @@
    "id": "store-desc",
    "kind": "label",
    "x": 18.0,
-   "y": 466.0,
+   "y": 474.0,
    "w": 61.859700000000004,
    "h": 23.43,
    "group": "store",
@@ -4775,7 +5321,7 @@
    "id": "rec-key-0",
    "kind": "band",
    "x": 109.0,
-   "y": 447.3,
+   "y": 455.3,
    "w": 3.2,
    "h": 3.2,
    "group": "store",
@@ -4794,7 +5340,7 @@
    "id": "rec-0",
    "kind": "label",
    "x": 115.0,
-   "y": 445.0,
+   "y": 453.0,
    "w": 81.0,
    "h": 7.81,
    "group": "store",
@@ -4822,7 +5368,7 @@
    "id": "rec-key-1",
    "kind": "band",
    "x": 201.0,
-   "y": 447.3,
+   "y": 455.3,
    "w": 3.2,
    "h": 3.2,
    "group": "store",
@@ -4841,7 +5387,7 @@
    "id": "rec-1",
    "kind": "label",
    "x": 207.0,
-   "y": 445.0,
+   "y": 453.0,
    "w": 76.0,
    "h": 7.81,
    "group": "store",
@@ -4869,7 +5415,7 @@
    "id": "rec-key-2",
    "kind": "band",
    "x": 109.0,
-   "y": 462.8,
+   "y": 470.8,
    "w": 3.2,
    "h": 3.2,
    "group": "store",
@@ -4888,7 +5434,7 @@
    "id": "rec-2",
    "kind": "label",
    "x": 115.0,
-   "y": 460.5,
+   "y": 468.5,
    "w": 81.0,
    "h": 7.81,
    "group": "store",
@@ -4916,7 +5462,7 @@
    "id": "rec-key-3",
    "kind": "band",
    "x": 201.0,
-   "y": 462.8,
+   "y": 470.8,
    "w": 3.2,
    "h": 3.2,
    "group": "store",
@@ -4935,7 +5481,7 @@
    "id": "rec-3",
    "kind": "label",
    "x": 207.0,
-   "y": 460.5,
+   "y": 468.5,
    "w": 76.0,
    "h": 7.81,
    "group": "store",
@@ -4963,7 +5509,7 @@
    "id": "rec-key-4",
    "kind": "band",
    "x": 109.0,
-   "y": 478.3,
+   "y": 486.3,
    "w": 3.2,
    "h": 3.2,
    "group": "store",
@@ -4982,7 +5528,7 @@
    "id": "rec-4",
    "kind": "label",
    "x": 115.0,
-   "y": 476.0,
+   "y": 484.0,
    "w": 81.0,
    "h": 7.81,
    "group": "store",
@@ -5010,7 +5556,7 @@
    "id": "rec-key-5",
    "kind": "band",
    "x": 201.0,
-   "y": 478.3,
+   "y": 486.3,
    "w": 3.2,
    "h": 3.2,
    "group": "store",
@@ -5029,7 +5575,7 @@
    "id": "rec-5",
    "kind": "label",
    "x": 207.0,
-   "y": 476.0,
+   "y": 484.0,
    "w": 76.0,
    "h": 7.81,
    "group": "store",
@@ -5057,7 +5603,7 @@
    "id": "rec-key-6",
    "kind": "band",
    "x": 109.0,
-   "y": 493.8,
+   "y": 501.8,
    "w": 3.2,
    "h": 3.2,
    "group": "store",
@@ -5076,7 +5622,7 @@
    "id": "rec-6",
    "kind": "label",
    "x": 115.0,
-   "y": 491.5,
+   "y": 499.5,
    "w": 81.0,
    "h": 7.81,
    "group": "store",
@@ -5104,7 +5650,7 @@
    "id": "rec-key-7",
    "kind": "band",
    "x": 201.0,
-   "y": 493.8,
+   "y": 501.8,
    "w": 3.2,
    "h": 3.2,
    "group": "store",
@@ -5123,7 +5669,7 @@
    "id": "rec-7",
    "kind": "label",
    "x": 207.0,
-   "y": 491.5,
+   "y": 499.5,
    "w": 76.0,
    "h": 7.81,
    "group": "store",
@@ -5151,7 +5697,7 @@
    "id": "rec-divider",
    "kind": "band",
    "x": 101.5,
-   "y": 440.0,
+   "y": 448.0,
    "w": 0.6,
    "h": 66.0,
    "group": "store",
@@ -5169,7 +5715,7 @@
    "id": "five-card",
    "kind": "band",
    "x": 303.0,
-   "y": 425.0,
+   "y": 433.0,
    "w": 226.0,
    "h": 90.0,
    "group": "five-poems",
@@ -5190,7 +5736,7 @@
    "id": "five-title",
    "kind": "label",
    "x": 312.0,
-   "y": 431.5,
+   "y": 439.5,
    "w": 88.624,
    "h": 9.6,
    "group": "five-poems",
@@ -5218,7 +5764,7 @@
    "id": "five-meta",
    "kind": "label",
    "x": 437.824,
-   "y": 433.2,
+   "y": 441.2,
    "w": 82.176,
    "h": 7.44,
    "group": "five-poems",
@@ -5246,7 +5792,7 @@
    "id": "five-rule",
    "kind": "band",
    "x": 312.0,
-   "y": 444.5,
+   "y": 452.5,
    "w": 208.0,
    "h": 0.6,
    "group": "five-poems",
@@ -5264,7 +5810,7 @@
    "id": "five-0",
    "kind": "label",
    "x": 430.1392,
-   "y": 448.0,
+   "y": 456.0,
    "w": 77.8608,
    "h": 9.0,
    "group": "five-poems",
@@ -5292,7 +5838,7 @@
    "id": "five-n0",
    "kind": "badge",
    "x": 512.3,
-   "y": 449.20000000000005,
+   "y": 457.20000000000005,
    "w": 7.4,
    "h": 7.4,
    "group": "five-poems",
@@ -5312,7 +5858,7 @@
    "id": "five-0-v0",
    "kind": "card",
    "x": 312.0,
-   "y": 448.6,
+   "y": 456.6,
    "w": 40.886900000000004,
    "h": 8.6,
    "group": "five-poems",
@@ -5354,7 +5900,7 @@
    "id": "five-0-v1",
    "kind": "card",
    "x": 355.3869,
-   "y": 448.6,
+   "y": 456.6,
    "w": 36.4383,
    "h": 8.6,
    "group": "five-poems",
@@ -5396,7 +5942,7 @@
    "id": "five-1",
    "kind": "label",
    "x": 452.8048,
-   "y": 458.6,
+   "y": 466.6,
    "w": 55.19520000000001,
    "h": 9.0,
    "group": "five-poems",
@@ -5424,7 +5970,7 @@
    "id": "five-n1",
    "kind": "badge",
    "x": 512.3,
-   "y": 459.80000000000007,
+   "y": 467.80000000000007,
    "w": 7.4,
    "h": 7.4,
    "group": "five-poems",
@@ -5444,7 +5990,7 @@
    "id": "five-1-v0",
    "kind": "card",
    "x": 312.0,
-   "y": 459.20000000000005,
+   "y": 467.20000000000005,
    "w": 40.886900000000004,
    "h": 8.6,
    "group": "five-poems",
@@ -5486,7 +6032,7 @@
    "id": "five-1-v1",
    "kind": "card",
    "x": 355.3869,
-   "y": 459.20000000000005,
+   "y": 467.20000000000005,
    "w": 36.4383,
    "h": 8.6,
    "group": "five-poems",
@@ -5528,7 +6074,7 @@
    "id": "five-2",
    "kind": "label",
    "x": 420.1384,
-   "y": 469.2,
+   "y": 477.2,
    "w": 87.8616,
    "h": 9.0,
    "group": "five-poems",
@@ -5556,7 +6102,7 @@
    "id": "five-n2",
    "kind": "badge",
    "x": 512.3,
-   "y": 470.40000000000003,
+   "y": 478.40000000000003,
    "w": 7.4,
    "h": 7.4,
    "group": "five-poems",
@@ -5576,7 +6122,7 @@
    "id": "five-2-v0",
    "kind": "card",
    "x": 312.0,
-   "y": 469.8,
+   "y": 477.8,
    "w": 40.886900000000004,
    "h": 8.6,
    "group": "five-poems",
@@ -5618,7 +6164,7 @@
    "id": "five-2-v1",
    "kind": "card",
    "x": 355.3869,
-   "y": 469.8,
+   "y": 477.8,
    "w": 36.4383,
    "h": 8.6,
    "group": "five-poems",
@@ -5660,7 +6206,7 @@
    "id": "open-row",
    "kind": "band",
    "x": 308.0,
-   "y": 479.40000000000003,
+   "y": 487.40000000000003,
    "w": 216.0,
    "h": 10.6,
    "group": "five-poems",
@@ -5680,7 +6226,7 @@
    "id": "five-3",
    "kind": "label",
    "x": 419.8576,
-   "y": 479.8,
+   "y": 487.8,
    "w": 88.14240000000001,
    "h": 9.0,
    "group": "five-poems",
@@ -5708,7 +6254,7 @@
    "id": "five-n3",
    "kind": "badge",
    "x": 512.3,
-   "y": 481.00000000000006,
+   "y": 489.00000000000006,
    "w": 7.4,
    "h": 7.4,
    "group": "five-poems",
@@ -5728,7 +6274,7 @@
    "id": "five-3-v0",
    "kind": "card",
    "x": 312.0,
-   "y": 480.40000000000003,
+   "y": 488.40000000000003,
    "w": 40.886900000000004,
    "h": 8.6,
    "group": "five-poems",
@@ -5770,7 +6316,7 @@
    "id": "five-3-v1",
    "kind": "card",
    "x": 355.3869,
-   "y": 480.40000000000003,
+   "y": 488.40000000000003,
    "w": 36.4383,
    "h": 8.6,
    "group": "five-poems",
@@ -5812,7 +6358,7 @@
    "id": "five-4",
    "kind": "label",
    "x": 431.7664,
-   "y": 490.4,
+   "y": 498.4,
    "w": 76.2336,
    "h": 9.0,
    "group": "five-poems",
@@ -5840,7 +6386,7 @@
    "id": "five-n4",
    "kind": "badge",
    "x": 512.3,
-   "y": 491.6,
+   "y": 499.6,
    "w": 7.4,
    "h": 7.4,
    "group": "five-poems",
@@ -5860,7 +6406,7 @@
    "id": "five-4-v0",
    "kind": "card",
    "x": 312.0,
-   "y": 491.0,
+   "y": 499.0,
    "w": 40.886900000000004,
    "h": 8.6,
    "group": "five-poems",
@@ -5902,7 +6448,7 @@
    "id": "five-4-v1",
    "kind": "card",
    "x": 355.3869,
-   "y": 491.0,
+   "y": 499.0,
    "w": 36.4383,
    "h": 8.6,
    "group": "five-poems",
@@ -5944,13 +6490,13 @@
    "id": "five-foot",
    "kind": "label",
    "x": 312.0,
-   "y": 503.20000000000005,
+   "y": 511.20000000000005,
    "w": 208.0,
    "h": 7.32,
    "group": "five-poems",
    "lines": [
     {
-     "text": "Ask again, and Claude is told to stay away from these five images.",
+     "text": "By Claude Opus 5.6. Asked again, a model is told to avoid these images.",
      "size": 5.9,
      "weight": 400,
      "color": "#5B6670",
@@ -5972,7 +6518,7 @@
    "id": "legend",
    "kind": "band",
    "x": 541.0,
-   "y": 425.0,
+   "y": 433.0,
    "w": 149.0,
    "h": 90.0,
    "group": "legend",
@@ -5992,7 +6538,7 @@
    "id": "legend-title",
    "kind": "label",
    "x": 550.0,
-   "y": 432.0,
+   "y": 440.0,
    "w": 23.478,
    "h": 8.4,
    "group": "legend",
@@ -6032,11 +6578,11 @@
    "pts": [
     [
      550.0,
-     450.9
+     458.9
     ],
     [
      566.0,
-     450.9
+     458.9
     ]
    ],
    "head_end": true,
@@ -6046,7 +6592,7 @@
    "id": "lg-t0",
    "kind": "label",
    "x": 571.0,
-   "y": 447.0,
+   "y": 455.0,
    "w": 56.513000000000005,
    "h": 7.69,
    "group": "legend",
@@ -6086,11 +6632,11 @@
    "pts": [
     [
      550.0,
-     461.9
+     469.9
     ],
     [
      566.0,
-     461.9
+     469.9
     ]
    ],
    "head_end": true,
@@ -6100,7 +6646,7 @@
    "id": "lg-t1",
    "kind": "label",
    "x": 571.0,
-   "y": 458.0,
+   "y": 466.0,
    "w": 68.0946,
    "h": 7.69,
    "group": "legend",
@@ -6140,11 +6686,11 @@
    "pts": [
     [
      550.0,
-     472.9
+     480.9
     ],
     [
      566.0,
-     472.9
+     480.9
     ]
    ],
    "head_end": true,
@@ -6154,7 +6700,7 @@
    "id": "lg-t2",
    "kind": "label",
    "x": 571.0,
-   "y": 469.0,
+   "y": 477.0,
    "w": 87.3394,
    "h": 7.69,
    "group": "legend",
@@ -6198,11 +6744,11 @@
    "pts": [
     [
      550.0,
-     483.9
+     491.9
     ],
     [
      566.0,
-     483.9
+     491.9
     ]
    ],
    "head_end": true,
@@ -6212,7 +6758,7 @@
    "id": "lg-t3",
    "kind": "label",
    "x": 571.0,
-   "y": 480.0,
+   "y": 488.0,
    "w": 90.04260000000001,
    "h": 7.69,
    "group": "legend",
@@ -6240,7 +6786,7 @@
    "id": "lg-badge",
    "kind": "badge",
    "x": 554.2,
-   "y": 491.09999999999997,
+   "y": 499.09999999999997,
    "w": 7.6,
    "h": 7.6,
    "group": "legend",
@@ -6260,7 +6806,7 @@
    "id": "lg-t4",
    "kind": "label",
    "x": 571.0,
-   "y": 491.0,
+   "y": 499.0,
    "w": 57.0214,
    "h": 7.69,
    "group": "legend",
@@ -6288,7 +6834,7 @@
    "id": "footnote",
    "kind": "label",
    "x": 10,
-   "y": 521.5,
+   "y": 529.5,
    "w": 504.34800000000007,
    "h": 7.44,
    "group": "footnote",

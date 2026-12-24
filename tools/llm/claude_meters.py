@@ -4,7 +4,7 @@
     python ask_claude.py <requests.jsonl> <responses.jsonl>               # on the computer that holds the key
     python tools/llm/claude_meters.py assess <requests.jsonl> <responses.jsonl> <out.json> [<out.md>]
 
-The system text and the schema are the studio's own (arabic_poetry.generation.claude, D-0052). The request names the meter as
+The system text and the schema are the studio's own (arabic_poetry.generation.poet, D-0052). The request names the meter as
 the studio does, and adds the feet and the endings the verifier's rules allow, taken from those rules. `assess` puts every
 poem to the studio's chooser bayt by bayt, in Claude's marks, with the rules of all the classical meters (D-0054), and asks
 the verifier, without telling it the meter, which one the poem is in. What the counts will decide is in OFFERED, and was
@@ -22,7 +22,7 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(REPO / "src"), str(Path(__file__).resolve().parent)]
 
 import claude_trial as T  # noqa: E402
-from arabic_poetry.generation import claude as C  # noqa: E402
+from arabic_poetry.generation import poet as C  # noqa: E402
 
 PROMPT_VERSION = 1
 BAYTS = 3

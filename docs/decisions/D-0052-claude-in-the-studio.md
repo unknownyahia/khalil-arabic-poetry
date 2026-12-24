@@ -63,3 +63,9 @@ Option 2. `python -m arabic_poetry.studio` now starts with Claude as the poet.
   24 December at 19:18: they do not, and the request stays. D-0051 has the counts.)
 - A request for 6 bayts is cut off or takes more than five minutes.
 - Someone wants it on the web for others to use: then the key, the cost and abuse become a server's problem (D-0039).
+
+## Amended 24 December 2026
+
+D-0058 lets any model write. What is said here holds for each of them: the request, the weighing, the waiting, the key and the cap. Claude Opus 5.6 stays
+the one the studio starts with, asked word for word as before. The code that asks is now `arabic_poetry.generation.poet`, the settings are in
+`configs/external/models.yaml`, and `--writer` has become `--model`: `--model fanar`, or `--model` twice for two side by side.

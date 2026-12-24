@@ -112,19 +112,21 @@ def build_expanded(header: bool = True) -> Diagram:
     W = 700.0
     d = Diagram("arabic-poetry-expanded" if header else "arabic-poetry-expanded-slide", W, 100,
                 "Khalīl, the Arabic Poetry Research Platform: system architecture",
-                "In the studio, Claude writes five unlike poems on a subject the person types, with full tashkīl, and "
-                "Khalīl's rule-based verifier weighs every bayt's meter and rawī in those marks. Without a key, "
-                "Fanar-2-Diwan writes on the person's own computer, one bayt at a time after a real first bayt, and the "
-                "studio keeps the best of its attempts. Trials, real verse and a friend's marks measure the result.")
+                "In the studio, the model a person chooses writes five unlike poems on a subject they type, with full tashkīl, and "
+                "Khalīl's rule-based verifier weighs every bayt's meter and rawī in those marks. The model may be Claude, GPT, "
+                "Gemini, one behind OpenRouter or any server that speaks OpenAI's form, or a free one on the person's own computer; "
+                "each is asked the same through one of four doors. Fanar-2-Diwan writes there too, one bayt at a time after a real "
+                "first bayt, and the studio keeps the best of its attempts. Trials, real verse and a friend's marks measure the result.")
     d.background = S["ground"]
     k = Kit(d)
     y0 = draw_header(d, "Khalīl · Arabic Poetry Research Platform",
-                     "What runs today: Claude writes five poems on a subject, and a rule-based verifier weighs every "
-                     "bayt, foot by foot",
-                     [("Writes and weighs in all 16 meters", S["ink2"], S["score"],
-                       "The studio writes poems of 2 to 6 bayts with Claude in every classical meter and seven short forms "
-                       "(D-0055), and of 2 to 8 with Fanar in الطويل or الكامل, on the rawī letters ب د ر س ع ل م ن. Verse a "
-                       "person pastes is weighed in every meter too (D-0054)."),
+                     "What runs today: the model you choose writes five poems, and a rule-based verifier weighs every bayt",
+                     [("Any model writes", "#FFFFFF", S["teal"],
+                       "Claude, GPT, Gemini, any model behind OpenRouter or a server that speaks OpenAI's form, or a free one on the "
+                       "person's own computer (D-0058)"),
+                      ("All 16 meters", S["ink2"], S["score"],
+                       "Poems of 2 to 6 bayts in every classical meter and seven short forms (D-0055), and of 2 to 8 with Fanar in "
+                       "الطويل or الكامل, on the rawī letters ب د ر س ع ل م ن. Verse a person pastes is weighed in every meter too (D-0054)."),
                       ("As of 24 Dec 2026", S["teal"], S["teal_tint"], "The system as committed on 24 December 2026")],
                      W) if header else 10.0
 
@@ -142,8 +144,8 @@ def build_expanded(header: bool = True) -> Diagram:
     yS = y0
     y1a, y1b = y0 + 10, y0 + 58
     yB0 = y1b + 14
-    ySec0, ySec1 = yB0 + 19, yB0 + 41
-    yL1lab = yB0 + 51
+    ySec0, ySec1 = yB0 + 19, yB0 + 49
+    yL1lab = yB0 + 59
     yL1a, yL1b = yL1lab + 10, yL1lab + 66
     yL2lab = yL1b + 6
     yL2a, yL2b = yL2lab + 10, yL2lab + 66
@@ -159,7 +161,7 @@ def build_expanded(header: bool = True) -> Diagram:
     # ------------------------------------------------------------------ Yahia & the studio page
     g = "interface"
     k.heading("sec-users", 10, yS, "You & the studio page", group=g)
-    d.card("researcher", 10, y1a, 50, y1b - y1a, [name("Yahia", size=7.0)],
+    d.card("researcher", 10, y1a, 50, y1b - y1a, [name("You", size=7.0)],
            icon=tile("user-round", size=19, glyph=11, round_=True), fill=None, stroke=None, pad=0.5, gap=3.5,
            group=g, title="Asks for a poem on the studio page")
     FX0, FX1 = 74.0, 452.0
@@ -170,62 +172,51 @@ def build_expanded(header: bool = True) -> Diagram:
             group=g)
     yl, yc, hc = y1a + 20, y1a + 28.5, 13.0
     letters = list("نملعسردب")
-    mw, lw, lg = 31.0, 10.6, 1.8
-    widths = [72.0, 2 * mw + 2.5, len(letters) * lw + (len(letters) - 1) * lg, 32.0, 75.0]
+    lw, lg = 9.6, 1.5
+    widths = [63.0, 70.0, 42.0, len(letters) * lw + (len(letters) - 1) * lg, 29.0, 37.0]
     gapc = (FX1 - FX0 - 18 - sum(widths)) / (len(widths) - 1)
     x = FX0 + 9
-    k.heading("lab-subject", x, yl, "Subject", size=5.9, group=g)
-    d.card("subject", x, yc, widths[0], hc, [verse("ذكرى الطفولة في القرية", size=7.0, color=S["ink"])], fill=S["surface"],
-           stroke=S["field"], sw=0.6, rx=4, pad=0, padx=4, group=g, title="Typed by the person, in his own words (D-0052)")
+    k.heading("lab-poet", x, yl, "Poet", size=5.9, group=g)
+    d.card("poet", x, yc, widths[0], hc, [Line("Claude Opus 5.6", Style(6.2, 500, S["ink"], lh=7.4))], fill=S["surface"], stroke=S["field"], sw=0.6,
+           rx=4, pad=0, padx=4, halign="left", group=g, title="One of the models the studio was started with (D-0058)")
+    d.glyph("poet-list", x + widths[0] - 8.0, yc + (hc - 5.0) / 2, Icon("chevron-down", 5.0, S["teal"]), group=g)
     x += widths[0] + gapc
+    k.heading("lab-subject", x, yl, "Subject", size=5.9, group=g)
+    d.card("subject", x, yc, widths[1], hc, [verse("ذكرى الطفولة في القرية", size=7.0, color=S["ink"])], fill=S["surface"],
+           stroke=S["field"], sw=0.6, rx=4, pad=0, padx=4, group=g, title="Typed by the person, in his own words (D-0052)")
+    x += widths[1] + gapc
     k.heading("lab-meter", x, yl, "Meter", size=5.9, group=g)
-    d.card("meter", x, yc, widths[1], hc, [verse("الطويل", size=7.4, color=S["ink"])], fill=S["surface"], stroke=S["field"], sw=0.6,
+    d.card("meter", x, yc, widths[2], hc, [verse("الطويل", size=7.4, color=S["ink"])], fill=S["surface"], stroke=S["field"], sw=0.6,
            rx=4, pad=0, padx=4, group=g, title="One of the sixteen meters or of seven short forms, from a list (D-0055)")
     d.glyph("meter-list", x + 4.0, yc + (hc - 5.0) / 2, Icon("chevron-down", 5.0, S["teal"]), group=g)
-    x += widths[1] + gapc
+    x += widths[2] + gapc
     k.heading("lab-rawi", x, yl, "Rawī", size=5.9, group=g)
     for i, t in enumerate(letters):
         on = t == "د"
         d.card(f"letter-{i}", x + i * (lw + lg), yc, lw, hc, [verse(t, size=7.6, color="#FFFFFF" if on else S["ink"])],
                fill=S["teal"] if on else S["surface"], stroke=None if on else S["field"], sw=0.6, rx=3, pad=0,
                group=g)
-    x += widths[2] + gapc
+    x += widths[3] + gapc
     k.heading("lab-bayts", x, yl, "Bayts", size=5.9, group=g)
-    d.card("stepper", x, yc, widths[3], hc, [name("4", size=6.8)], fill=S["surface"], stroke=S["field"], sw=0.6,
+    d.card("stepper", x, yc, widths[4], hc, [name("4", size=6.8)], fill=S["surface"], stroke=S["field"], sw=0.6,
            rx=4, pad=0, group=g)
     d.glyph("stepper-less", x + 3.5, yc + (hc - 5.0) / 2, Icon("minus", 5.0, S["teal"]), group=g)
-    d.glyph("stepper-more", x + widths[3] - 8.5, yc + (hc - 5.0) / 2, Icon("plus", 5.0, S["teal"]), group=g)
-    x += widths[3] + gapc
-    d.card("write", x, yc, widths[4], hc, [name("Write five poems", size=6.5, color="#FFFFFF")],
-           icon=Icon("pen-line", 5.6, "#FFFFFF"), layout="left", fill=S["teal"], rx=4.5, pad=0, padx=7, gap=3.2,
+    d.glyph("stepper-more", x + widths[4] - 8.5, yc + (hc - 5.0) / 2, Icon("plus", 5.0, S["teal"]), group=g)
+    x += widths[4] + gapc
+    d.card("write", x, yc, widths[5], hc, [name("Write", size=6.5, color="#FFFFFF")],
+           icon=Icon("pen-line", 5.6, "#FFFFFF"), layout="left", fill=S["teal"], rx=4.5, pad=0, padx=6, gap=3.0,
            group=g, title="The studio's primary button")
     d.arrow("a-researcher", [(60 + 1.5, (y1a + y1b) / 2 - 2), (FX0 - 1.2, (y1a + y1b) / 2 - 2)], S["muted"],
-            sw=0.75, group=g, title="Yahia fills in the request")
+            sw=0.75, group=g, title="The person fills in the request")
 
-    # ------------------------------------------------------------------ pinned inputs
-    g = "inputs"
-    k.heading("sec-inputs", RX0, yS, "Pinned inputs", group=g)
-    d.card("inputs", RX0, y1a, RX1 - RX0, y1b - y1a,
-           [name("Models & tools"), desc("Fanar-2-Diwan · CATT · CAMeL Tools", size=6.3),
-            desc("pinned; not needed with Claude", size=6.3)],
-           icon=tile("package", size=16, glyph=10), layout="left", halign="left",
-           fill=S["surface"], stroke=S["line"], sw=0.7, rx=9, pad=4, padx=7, gap=6, group=g,
-           title="QCRI's Fanar-2-Diwan at a pinned revision, CATT's release by its SHA-256, CAMeL Tools 1.6.0 "
-                 "with calima-msa-r13; downloaded, never shipped (D-0028)")
-    XG = 497.0
-    yI = (y1a + y1b) / 2
     ysm = (ySec0 + ySec1) / 2
-    d.arrow("a-inputs", [(RX0 - 0.5, yI), (XG, yI), (XG, ysm - 5.5), (IX1 + 1.2, ysm - 5.5)], S["muted"], sw=0.85,
-            group=g, title="Loaded once, when Fanar is one of the studio's writers")
-    d.label("l-inputs", XG + 4.5, y1b + 4.0, [flowtxt("for Fanar", size=6.3), flowtxt("only", size=6.3)], group=g)
-
     # ------------------------------------------------------------------ the package: studio and verifier
     g = "core"
     d.band("core", BX0, yB0, BX1 - BX0, yB1 - yB0, fill=S["stone"], rx=11, group=g,
            title="The arabic_poetry Python package: the studio and the verifier")
     d.label("sec-core", IX0, yB0 + 6.5, [name("Studio & verifier", size=8.0)], group=g)
     d.label("core-sub", IX1, yB0 + 7.4,
-            [desc("arabic_poetry package · Python · with Claude it needs two small packages", size=6.2)], halign="right",
+            [desc("arabic_poetry package · Python · needs PyYAML, and Anthropic's package for Claude", size=6.2)], halign="right",
             group=g)
     xq, xa = 132.0, 206.0                # between the panel's two header labels
     d.arrow("a-request", [(xq, y1b + 0.6), (xq, ySec0 - 1.2)], S["ink"], sw=0.95, group=g,
@@ -236,17 +227,24 @@ def build_expanded(header: bool = True) -> Diagram:
             title="The poem and its verdicts come back to the page")
     k.flow_label("l-answer", 6, S["ink"], xa + 4.5, y1b + 3.6,
                  [flowtxt("five poems with tashkīl, verdicts and feet")], group=g)
-    d.card("server", IX0, ySec0, IX1 - IX0, ySec1 - ySec0,
+    d.card("server", IX0, ySec0, cols[3] - TG - IX0, ySec1 - ySec0,
            [name("Studio server  ›  standard-library HTTP on 127.0.0.1, one request at a time", size=6.8),
-            desc("checks each request before any work, prices each answer, and stops a session at $10; "
-                 "the key stays with it", size=6.3)],
-           icon=tile("square-terminal", size=14, glyph=9.2), layout="left", halign="left", fill=S["surface"],
+            desc("checks each request before any work and asks every model in the same tested words;", size=6.3),
+            desc("counts what each answer cost, stops a session at $10, and keeps the keys to itself", size=6.3)],
+           icon=tile("square-terminal", size=15, glyph=9.6), layout="left", halign="left", fill=S["surface"],
            stroke=S["field"], sw=0.6, rx=7, pad=2, padx=6, gap=5.5, group=g,
-           title="python -m arabic_poetry.studio (D-0039, D-0052)")
+           title="python -m arabic_poetry.studio (D-0039, D-0052), generation/poet.py")
+    d.card("doors", cols[3], ySec0, TW, ySec1 - ySec0,
+           [name("Model doors", size=6.9, color="#FFFFFF"), desc("Anthropic · OpenAI", size=6.3, color=ON_TEAL),
+            desc("Google · Ollama", size=6.3, color=ON_TEAL)],
+           icon=tile("door-open", color="#FFFFFF", fill=S["teal_dark"], size=15, glyph=9.6), layout="left", halign="left", fill=S["teal"],
+           stroke=None, rx=7, pad=2, padx=6, gap=5, group=g,
+           title="generation/doors.py (D-0058): one request in the form each service takes; a field it refuses is said another way")
+    d.arrow("a-doors", [(cols[3] - TG + 0.5, ysm), (cols[3] - 1.2, ysm)], FLOW, sw=0.85, group=g)
 
     k.heading("sec-write", IX0, yL1lab, "Write & choose", group=g)
-    k.pill("write-status", IX0 + 56.0, yL1lab - 1.3, "Fanar, without a key", S["unc"], S["unc_tint"], h=10.0, padx=5, size=6.0,
-           group=g, title="--writer fanar, or both (D-0052)")
+    k.pill("write-status", IX0 + 56.0, yL1lab - 1.3, "Fanar writes here", S["unc"], S["unc_tint"], h=10.0, padx=5, size=6.0,
+           group=g, title="--model fanar (D-0039, D-0058)")
     k.heading("sec-check", IX0, yL2lab, "Check · the verifier", group=g)
     k.heading("sec-measure", IX0, yL3lab, "Measure & mark", group=g)
 
@@ -279,7 +277,7 @@ def build_expanded(header: bool = True) -> Diagram:
            title="P-0060: a copy is never kept while another attempt is left")
     module("m-choose", 3, yL1a, yL1b, ["Bayt", "Chooser"],
            ["Meter in the poem's family,", "rawī, a new rhyme word,", "no half of known verse"], "list-ordered",
-           key=True, title="D-0041: a poem of Claude's passes when every bayt does; of Fanar's attempts the best is kept, "
+           key=True, title="D-0041: a model's poem passes when every bayt does; of Fanar's attempts the best is kept, "
                            "and copies rank last")
     for i, (a, b) in enumerate([(0, 1), (1, 2), (2, 3)]):
         d.arrow(f"a-write-{i}", [(cols[a] + TW + 0.5, ym1), (cols[b] - 1.2, ym1)], FLOW, sw=0.85, group=g)
@@ -295,7 +293,7 @@ def build_expanded(header: bool = True) -> Diagram:
            ["A bayt passes when one", "reading true to its marks", "scans (D-0036)"], "file-text",
            title="configs/verification/personal-two-meter.yaml")
     module("m-read", 1, yL2a, yL2b, ["Word", "Readings"],
-           ["Claude's marks as written;", "bare text by CAMeL Tools", "and CATT's tashkīl"], "scan-text",
+           ["The model's marks as it", "wrote them; bare text by", "CAMeL Tools and CATT"], "scan-text",
            title="D-0027, D-0040, D-0043")
     module("m-prosody", 2, yL2a, yL2b, ["Prosodic", "Writing"],
            ["Each reading as it is", "scanned: ṣila, tanwīn,", "waṣl, the article's lām"], "scroll-text")
@@ -334,7 +332,7 @@ def build_expanded(header: bool = True) -> Diagram:
 
     # between the rows
     d.arrow("a-attempt", [(ccx[1], yL1b + 0.6), (ccx[1], yL2a - 1.2)], FLOW, sw=0.85, group=g)
-    k.flow_label("l-attempt", 4, FLOW, ccx[1] + 4.5, yL1b + 2.8, [flowtxt("each bayt")], group=g)
+    k.flow_label("l-attempt", 4, FLOW, ccx[1] + 4.5, yL1b + 2.8, [flowtxt("each bayt, whoever wrote it")], group=g)
     d.arrow("a-verdicts", [(ccx[3], yL2a - 0.6), (ccx[3], yL1b + 1.2)], FLOW, sw=0.85, group=g)
     k.flow_label("l-verdicts", 5, FLOW, ccx[3] - 4.5, yL1b + 2.8, [flowtxt("pass · fail · abstain")],
                  align="right", group=g)
@@ -346,35 +344,47 @@ def build_expanded(header: bool = True) -> Diagram:
            stroke=S["field"], sw=0.6, rx=6, pad=1.5, padx=6, gap=5, group=g,
            title="Problems, decisions, history and hand-offs are checked Markdown files")
 
-    # ------------------------------------------------------------------ Claude, the studio's poet (D-0052)
-    g = "claude"
-    k.heading("sec-claude", RX0, yB0 + 6.5, "The poet", group=g)
-    k.pill("claude-status", RX1, yB0 + 5.2, "chosen on the friend's marks", S["teal"], S["teal_tint"], h=10.0, padx=5, size=6.0,
-           align="right", group=g,
-           title="On the fourth page he names Claude's poem the closer to the subject in 8 pairs of 8 (D-0049)")
-    CY0, CY1 = ySec0, yL1b
-    d.band("claude", RX0, CY0, RX1 - RX0, CY1 - CY0, fill=S["surface"], stroke=S["line"], sw=0.7, rx=9, group=g,
-           title="arabic_poetry.generation.claude: one request, five poems (D-0050 to D-0052)")
-    d.card("claude-head", RX0 + 7, CY0 + 7, RX1 - RX0 - 14, 18,
-           [name("Claude Opus 5.6"), desc("through its API, with the person's key", size=6.3)],
+    # ------------------------------------------------------------------ the poet: any model (D-0052, D-0058)
+    g = "models"
+    k.heading("sec-models", RX0, yS, "The poet", group=g)
+    k.pill("models-status", RX1, yS - 1.3, "any model you choose", S["teal"], S["teal_tint"], h=10.0, padx=5, size=6.0,
+           align="right", group=g, title="--model, once, or several times to choose on the page (D-0058)")
+    CY0, CY1 = y1a, yL1b
+    d.band("models", RX0, CY0, RX1 - RX0, CY1 - CY0, fill=S["surface"], stroke=S["teal"], sw=0.8, rx=9, group=g,
+           title="configs/external/models.yaml: the services, and the models the studio knows by name")
+    d.card("models-head", RX0 + 7, CY0 + 7, RX1 - RX0 - 14, 18,
+           [name("One model, or several"), desc("side by side; the same request for each", size=6.3)],
            icon=tile("pen-line", size=16, glyph=10.4), layout="left", halign="left", fill=None, stroke=None, pad=0,
            gap=5, group=g)
-    d.band("claude-rule", RX0 + 7, CY0 + 30, RX1 - RX0 - 14, 0.6, fill=S["rule"], rx=0, group=g)
-    roles = [("Five poems, none like another", "each on an image of its own"),
-             ("From the subject alone", "told which images were shown before"),
-             ("With full tashkīl", "and its marks bind the verifier")]
-    for i, (t, dd) in enumerate(roles):
-        yy = CY0 + 36.0 + i * 20.0
-        d.dot(f"claude-b{i}", RX0 + 10.0, yy + 4.2, 1.1, S["teal"], group=g)
-        d.label(f"claude-{i}", RX0 + 14.5, yy, [name(t, size=6.7, color=S["ink2"]), desc(dd, size=6.2)], group=g)
+    rows = [("With a key of your own", "key-round",
+             [("Claude", "Anthropic"), ("GPT", "OpenAI"), ("Gemini", "Google"), ("Any other", "OpenRouter, or a server")]),
+            ("On your computer, free", "laptop",
+             [("Open models", "Ollama, LM Studio, vLLM"), ("Fanar-2-Diwan", "for Arabic poems")])]
+    yy = CY0 + 31.0
+    for i, (head, icon, items) in enumerate(rows):
+        d.band(f"models-rule{i}", RX0 + 7, yy, RX1 - RX0 - 14, 0.6, fill=S["rule"], rx=0, group=g)
+        d.glyph(f"models-i{i}", RX0 + 9, yy + 5.0, Icon(icon, 7.4, S["teal"]), group=g)
+        d.label(f"models-h{i}", RX0 + 20, yy + 4.6, [name(head, size=6.7, color=S["ink2"])], group=g)
+        yy += 16.0
+        for j, (who, where) in enumerate(items):
+            d.dot(f"models-{i}{j}", RX0 + 12.7, yy + 4.0, 1.1, S["teal"], group=g)
+            d.label(f"models-{i}{j}-who", RX0 + 20, yy, [name(who, size=6.5, color=S["ink"])], group=g)
+            d.label(f"models-{i}{j}-where", RX1 - 9, yy + 0.2, [desc(where, size=6.2)], halign="right", group=g)
+            yy += 12.6
+        yy += 4.4
+    EY = CY1 - 36.0
+    d.band("models-evidence", RX0 + 6, EY, RX1 - RX0 - 12, CY1 - EY - 6, fill=S["teal_tint"], rx=6, group=g,
+           title="docs/measurements/2026-12-24-claude-alone-3.md, 2026-12-24-claude-meters-1.md and 2026-12-24-any-model.md")
+    d.label("models-measured", RX0 + 12, EY + 4.0,
+            [name("Weighed by the same verifier", size=6.5, color=S["teal"]), desc("Claude Opus 5.6: 265 of 265 poems pass", size=6.2),
+             desc("Qwen3 4B: 0 of 20. GPT, Gemini: not tried", size=6.2)], w=RX1 - RX0 - 24, group=g)
     gxc = (BX1 + RX0) / 2
-    yo = ysm + 5.5
-    d.arrow("a-claude-out", [(IX1 + 0.5, yo), (RX0 - 1.2, yo)], S["ink"], sw=0.95, group=g,
+    d.arrow("a-ask", [(IX1 + 0.5, ysm), (RX0 - 1.2, ysm)], S["ink"], sw=0.95, group=g,
             title="The subject, meter, rawī and length, and the images already shown for the subject")
-    d.arrow("a-claude-in", [(RX0 - 0.5, ym1), (IX1 + 1.2, ym1)], S["ink"], sw=0.95, group=g,
-            title="Five poems; each bayt goes to the verifier in Claude's marks")
-    k.flow_label("l-claude-out", 2, S["ink"], gxc + 2, yo + 3.0, [flowtxt("subject, used images", size=6.3)], align="center", group=g)
-    k.flow_label("l-claude-in", 3, S["ink"], gxc + 2, ym1 + 3.0, [flowtxt("five poems", size=6.3)], align="center", group=g)
+    d.arrow("a-poems", [(RX0 - 0.5, ym1), (IX1 + 1.2, ym1)], S["ink"], sw=0.95, group=g,
+            title="Five poems; each bayt goes to the verifier in the model's own marks")
+    k.flow_label("l-ask", 2, S["ink"], gxc + 1, ysm + 3.0, [flowtxt("the same words,", size=6.3), flowtxt("used images", size=6.3)], align="center", group=g)
+    k.flow_label("l-poems", 3, S["ink"], gxc + 1, ym1 + 3.0, [flowtxt("five poems,", size=6.3), flowtxt("full tashkīl", size=6.3)], align="center", group=g)
 
     # ------------------------------------------------------------------ kept for a formal study
     g = "study"
@@ -479,7 +489,7 @@ def build_expanded(header: bool = True) -> Diagram:
             x += k.pill(f"five-{i}-v{j}", x, yy + 1.0, v, "#FFFFFF", S["teal"], h=8.6, padx=3.6, size=5.9,
                         icon=Icon("check", 4.6, "#FFFFFF"), group=g) + 2.5
     d.label("five-foot", SX0 + 9, top + 5 * rh + 2.6,
-            [desc("Ask again, and Claude is told to stay away from these five images.", size=5.9)], w=SX1 - SX0 - 18, group=g)
+            [desc("By Claude Opus 5.6. Asked again, a model is told to avoid these images.", size=5.9)], w=SX1 - SX0 - 18, group=g)
 
     # ------------------------------------------------------------------ legend
     g = "legend"

@@ -113,6 +113,7 @@ Status:
 | P-0091 | A rhyme on a doubled letter, or on «الْحَيَاةِ», was said in a way that no rhyme is | guarded | Claude, reading where labelled bayts break |
 | P-0092 | A bayt divided one word off fit no meter, and nothing said why | guarded | Claude, reading where labelled bayts break |
 | P-0093 | «قاريء», «وَالَمَنزِلُ» and «تُحدِثُه» had no reading that a reader would give them | guarded | Claude, reading where labelled bayts break |
+| P-0094 | The studio asked Ollama for a model by its own name for it, and every test passed | guarded | Claude, on the first real request to another model |
 
 ## P-0001: A digest in the design package was typed by hand, not computed
 
@@ -1628,3 +1629,19 @@ With the four fixed, all 56 first-round and all 15 second-round versions pass th
 **Push through.** On the fifth sample, where they were found, three more bayts are named rightly for this alone. Among 2,100 that nobody had looked at not one turned on it (`docs/measurements/2026-12-24-all-meters-2.md`): these habits are rare.
 
 **Never again.** `tests/verification/test_p0089_to_p0093_real_verse.py` replays P-0093's words beside the ones that must stay as they are typed. Each part was seen failing with its fix removed.
+
+## P-0094: The studio asked Ollama for a model by its own name for it, and every test passed
+
+- Status: guarded
+- Found: 24 December 2026, 22:13, by Claude, on the first real request to a model that is not Claude (the time is the server's log)
+- Area: `generation/poet.py`, `tests/studio/test_any_model.py`
+
+**Identify.** `ollama/qwen3:4b` is what a person types to name a service and its model. The studio sent all of it to Ollama, which knows only `qwen3:4b`, and got a 404. 53 tests of the new doors had just passed.
+
+**Diagnose.** A model has two names, the person's and the service's. `Writer.write` handed the door the first. They are the same for every model that `configs/external/models.yaml` knows, and the server that stands in for the services in the tests answers whatever it is asked for, so no test could see it.
+
+**Design.** A test for each way of naming a model that looks at the name in the request itself. A stand-in shows what is sent, never whether a service would take it, so whatever can be tried for real is tried before it is called done (rule 4): here that is Ollama, and `docs/decisions/D-0058-any-model-writes.md` says which services have not been met.
+
+**Push through.** The door gets the service's name. The same request was then answered by Qwen3 4B.
+
+**Never again.** `tests/studio/test_any_model.py` names a model in seven ways and reads the request (P-0094). It was seen failing with the old line.

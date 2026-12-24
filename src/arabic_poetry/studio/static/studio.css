@@ -45,6 +45,7 @@ a:hover { color: var(--teal-dark); }
 .seg button[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: #FFFFFF; }
 .seg .name { display: block; font-size: 17px; font-weight: 600; }
 .seg .feet-line { display: block; font-family: var(--verse); font-size: 13px; opacity: .85; }
+#writers .name { font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }                 /* a model's name, as its service gives it */
 .letters { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
 .letters button { height: 44px; border-radius: 10px; font-family: var(--verse); font-size: 22px; background: var(--surface); border: 1px solid var(--field); }
 .letters button[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: #FFFFFF; }

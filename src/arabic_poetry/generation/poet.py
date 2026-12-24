@@ -1,22 +1,25 @@
-"""Claude as the poet (D-0050 to D-0055): five unlike poems on a subject, in any classical meter, in one answer, each with full tashkīl.
+"""The poet, whatever model it is (D-0050 to D-0058): five unlike poems on a subject, in any classical meter, in one answer, each
+with full tashkīl.
 
-The system text, the schema and the request here are the tested ones: tools/llm/claude_variety.py writes its trials' requests
-from them, and the studio sends the same. `Writer` asks through the anthropic package, prices each answer and stops
-before a request that could take the session past the cap. `Saved` gives the answers of an earlier run, for a studio
-without a key.
+The system text, the schema and the request here are the ones tested with Claude Opus 5.6: tools/llm/claude_variety.py writes its
+trials' requests from them, and the studio sends the same to every model. `Writer` asks one model through its door
+(`doors.py`), prices each answer and stops before a request that could take the session past the cap. `Saved` gives the
+answers of an earlier run, for a studio without a key.
 
-Nothing here judges a poem: Claude's marks go to the verifier, which reads them as written (D-0027). The API key is held
-by the client alone; it is in no message, answer or exception this module makes.
+Nothing here judges a poem: the model's marks go to the verifier, which reads them as written (D-0027).
 """
 from __future__ import annotations
 
+import copy
 import json
 import re
 import time
 from collections import OrderedDict
 
+from .doors import WriterError
+
 METERS = {"taweel": "الطويل", "kamil": "الكامل"}         # asked for by name alone, as their trials were (D-0050, D-0051)
-# the other meters and short forms, all of whose trials held (D-0055): the meters in the order handbooks give them, then the forms
+# the other meters and short forms, all of whose trials with Claude Opus 5.6 held (D-0055): the meters in the handbooks' order, then the forms
 JOINED = ("madid", "basit", "wafir", "hazaj", "rajaz", "ramal", "sari", "munsarih", "khafif", "mudari", "muqtadab", "mujtathth",
           "mutaqarib", "mutadarik", "kamil_majzu", "basit_mukhalla", "wafir_majzu", "rajaz_majzu", "ramal_majzu", "khafif_majzu",
           "mutaqarib_majzu")
@@ -60,6 +63,16 @@ SCHEMA = {
     "additionalProperties": False}
 
 
+def form(bayt_count: int) -> tuple:
+    """(schema, example) for a model on the person's own computer. Such a model writes under a grammar made from the schema, so the schema
+    can hold it to the number of poems and bayts, which small models lose count of; and it is shown what an answer looks like."""
+    schema = copy.deepcopy(SCHEMA)
+    poems = schema["properties"]["poems"]
+    poems.update(minItems=POEMS, maxItems=POEMS)
+    poems["items"]["properties"]["bayts"].update(minItems=bayt_count, maxItems=bayt_count)
+    return schema, {"poems": [{"image": "…", "likelihood": 0.05, "bayts": [{"sadr": "…", "ajuz": "…", "feet": "…"}] * bayt_count}]}
+
+
 def _foot(rules: dict, foot: str) -> str:
     """The name readers know: فعَلْ of «فعو (فعَلْ)». The study's file writes one foot the other way round."""
     arabic = rules["feet"][foot]["arabic"]
@@ -67,7 +80,7 @@ def _foot(rules: dict, foot: str) -> str:
 
 
 def offered() -> dict:
-    """{id: name} of the meters Claude is asked for in the studio."""
+    """{id: name} of the meters a model is asked for in the studio."""
     return {**METERS, **{m: meter(m)[0] for m in JOINED}}
 
 
@@ -115,100 +128,112 @@ def request_text(meter_id: str, rawi: str, subject: str, bayt_count: int, seen: 
     return "\n\n".join([*parts, f"Write {POEMS} poems of {bayt_count} bayts each."])
 
 
-def parse(text: str) -> list[dict]:
-    """[{"image", "likelihood", "lines": [[sadr, ajuz], ...]}] from an answer's text; ValueError when it is not one."""
+def _object(text: str) -> dict:
+    """The JSON object of an answer. A service that was not held to the schema may put a thought before it, or a code fence round it."""
     try:
-        poems = json.loads(text)["poems"]
-        return [{"image": str(p["image"]), "likelihood": p["likelihood"], "lines": [[str(b["sadr"]), str(b["ajuz"])] for b in p["bayts"]]}
-                for p in poems[:POEMS]]
-    except (json.JSONDecodeError, KeyError, TypeError) as e:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        text = re.sub(r"<think>.*?</think>", "", text, flags=re.S)
+        return json.loads(text[text.index("{"):text.rindex("}") + 1])
+
+
+def parse(text: str) -> list[dict]:
+    """[{"image", "likelihood", "lines": [[sadr, ajuz], ...]}] from an answer's text, without a poem that is not whole; ValueError when there
+    is none."""
+    poems = []
+    try:
+        found = _object(text)["poems"][:POEMS]
+    except (ValueError, KeyError, TypeError) as e:
         raise ValueError(f"not an answer with poems ({type(e).__name__})") from None
-
-
-def cost(usage: dict, model: dict) -> float:
-    return (usage["input_tokens"] * model["input_usd_per_mtok"] + usage["output_tokens"] * model["output_usd_per_mtok"]) / 1e6
-
-
-class WriterError(Exception):
-    """Why there are no poems. kind: key | credit | limit | network | refused | cut | answer | cap | service."""
-
-    def __init__(self, kind: str, detail: str = ""):
-        super().__init__(detail or kind)
-        self.kind = kind
-
-
-def error_kind(e: Exception) -> str:
-    """The kind of an exception from the anthropic package, told by its status and its name: the package itself is not
-    imported here."""
-    status, name, text = getattr(e, "status_code", None), type(e).__name__, str(e).lower()
-    if status in (401, 403):
-        return "key"
-    if status == 402 or "credit balance" in text or "billing" in text:
-        return "credit"
-    if status == 429:
-        return "limit"
-    if status is None and ("Connection" in name or "Timeout" in name):
-        return "network"
-    return "service"
+    for p in found:
+        try:
+            lines = [[str(b["sadr"]), str(b["ajuz"])] for b in p["bayts"]]
+        except (KeyError, TypeError):
+            continue
+        if lines:
+            poems.append({"image": str(p.get("image", "")), "likelihood": p.get("likelihood"), "lines": lines})
+    if not poems:
+        raise ValueError("no poem in the answer")
+    return poems
 
 
 class Writer:
-    """client: anthropic.Anthropic, or anything with messages.create(). cfg: configs/external/claude.yaml."""
+    """One model behind its door. model: `models.Model`, its names, price and room; door: anything with ask(), `doors.py`; session: how
+    much may be spent before the studio is started again, and how many requests where the price is not known."""
 
-    name = "claude"
+    kind = "model"
 
-    def __init__(self, cfg: dict, client, model_key: str = "primary"):
-        self.model, self.request = cfg["models"][model_key], cfg["request"]
-        limits = cfg["variety_request"]
-        self.max_tokens, self.retries, self.cap = limits["max_tokens"], cfg["request"]["schema_retries"], cfg["spend_cap_usd"]
-        self.client, self.spent = client, 0.0
+    def __init__(self, model, door, session: dict):
+        self.model, self.door, self.cap, self.unpriced = model, door, session["spend_cap_usd"], session["requests_without_a_price"]
+        self.id, self.spent, self.asked = model.id, 0.0, 0
+
+    def about(self) -> dict:
+        m = self.model
+        return {"id": m.id, "kind": self.kind, "name": m.name, "service": m.service_name, "local": m.local, "measured": m.measured,
+                "priced": m.price is not None or m.local}
+
+    def room(self, bayt_count: int) -> int:
+        """The most tokens an answer may take: what the service was given in the trials, or, on the person's own computer, what five
+        poems of this length need, since a longer answer there is minutes and memory."""
+        return self.model.max_tokens if not self.model.local else POEMS * (100 + 400 * bayt_count)
 
     def worst_case(self, user: str) -> float:
         """The most one request can cost: its text at about two characters a token, and every output token used."""
         chars = len(SYSTEM) + len(user) + len(json.dumps(SCHEMA))
-        return cost({"input_tokens": chars // 2 + 1, "output_tokens": self.max_tokens}, self.model)
+        return self.model.cost(chars // 2 + 1, self.model.max_tokens)
+
+    def before(self, user: str) -> None:
+        """Stops a session that has spent, or asked, as much as it may."""
+        if self.model.local:
+            return
+        if self.model.price is None:
+            if self.asked >= self.unpriced or self.spent >= self.cap:
+                raise WriterError("cap", f"{self.asked} requests to a model whose price is not known, ${self.spent:.2f} by its service's count")
+        elif self.spent + self.worst_case(user) > self.cap:
+            raise WriterError("cap", f"${self.spent:.2f} of ${self.cap}")
 
     def write(self, meter_id: str, rawi: str, subject: str, bayt_count: int, seen: list | tuple = ()) -> dict:
-        """{"poems", "model", "usd", "seconds"}; WriterError when there are none."""
-        user, t0, usd = request_text(meter_id, rawi, subject, bayt_count, seen), time.time(), 0.0
-        for attempt in range(self.retries + 1):
-            if self.spent + self.worst_case(user) > self.cap:
-                raise WriterError("cap", f"${self.spent:.2f} of ${self.cap}")
-            try:
-                msg = self.client.messages.create(
-                    model=self.model["id"], max_tokens=self.max_tokens, system=SYSTEM, messages=[{"role": "user", "content": user}],
-                    output_config={"effort": self.request["effort"], "format": {"type": "json_schema", "schema": SCHEMA}})
-            except Exception as e:  # noqa: BLE001 - the package has retried what can be retried
-                # never the exception's own text: it can quote the request's headers
-                raise WriterError(error_kind(e), f"{type(e).__name__} {getattr(e, 'status_code', None) or ''}".strip()) from None
-            usage = {"input_tokens": msg.usage.input_tokens, "output_tokens": msg.usage.output_tokens}
-            usd += cost(usage, self.model)
-            self.spent += cost(usage, self.model)
-            if msg.stop_reason == "schema_enforcement_failed" and attempt < self.retries:
-                continue                                                              # asked once more, as in the trials
-            if msg.stop_reason in ("refusal", "max_tokens"):
-                raise WriterError("refused" if msg.stop_reason == "refusal" else "cut", msg.stop_reason)
-            text = "".join(getattr(b, "text", "") for b in msg.content if getattr(b, "type", "") == "text")
-            try:
-                poems = parse(text) if msg.stop_reason == "end_turn" else []
-            except ValueError as e:
-                raise WriterError("answer", str(e)) from None
-            if not poems:
-                raise WriterError("answer", f"no poems ({msg.stop_reason})")
-            return {"poems": poems, "model": msg.model, "usd": round(usd, 4), "seconds": round(time.time() - t0, 1)}
-        raise WriterError("answer", "the answer missed its form twice")
+        """{"poems", "model", "usd", "tokens", "seconds"}; WriterError when there are none. usd is None where nobody has said the price."""
+        user, t0, usd, tokens = request_text(meter_id, rawi, subject, bayt_count, seen), time.time(), 0.0, [0, 0]
+        schema, example = form(bayt_count)
+        if not self.model.local:
+            schema = SCHEMA                                                           # the tested one
+        for again in (True, False):
+            self.before(user)
+            self.asked += 1
+            r = self.door.ask(self.model.model, SYSTEM, user, schema, example, self.room(bayt_count))
+            price = r.usd if r.usd is not None else self.model.cost(r.tokens_in, r.tokens_out)
+            usd = None if price is None or usd is None else usd + price
+            self.spent += price or 0.0
+            tokens = [tokens[0] + r.tokens_in, tokens[1] + r.tokens_out]
+            if r.stop in ("refused", "cut"):
+                raise WriterError(r.stop, r.said)
+            poems, why = [], r.said
+            if r.stop == "end":
+                try:
+                    poems = parse(r.text)
+                except ValueError as e:
+                    why = str(e)
+            if poems:
+                return {"poems": poems, "model": r.model or self.model.model, "usd": None if usd is None else round(usd, 4),
+                        "tokens": tokens, "seconds": round(time.time() - t0, 1)}
+            if not again:                                                             # asked once more, as in the trials
+                raise WriterError("answer", f"no poems twice ({why})")
 
 
 class Saved:
-    """The poems of earlier runs in place of Claude (the studio's --demo): each request gets the next saved answer on its
-    subject, and after the last one the first again. rows: [{"request": {...}, "poems": [{"image", "likelihood", "lines"}]}]"""
+    """The poems of earlier runs in place of a model (the studio's --demo): each request gets the next saved answer on its
+    subject, and after the last one the first again. rows: [{"request": {...}, "poems": [{"image", "likelihood", "lines"}]}]; model: the
+    `models.Model` that wrote them."""
 
-    name = "saved"
+    kind = "saved"
 
-    def __init__(self, rows: list, model: str):
-        self.by_subject, self.model, self.spent, self.cap, self._next = OrderedDict(), model, 0.0, 0.0, {}
+    def __init__(self, rows: list, model):
+        self.by_subject, self.model, self.id, self.spent, self._next = OrderedDict(), model, model.id, 0.0, {}
         for r in rows:
             self.by_subject.setdefault(r["request"]["subject"], (r["request"], []))[1].append(r["poems"])
+
+    about = Writer.about
 
     def requests(self) -> list:
         return [{k: q[k] for k in ("subject", "meter_id", "rawi", "bayt_count")} for q, _ in self.by_subject.values()]
@@ -219,4 +244,4 @@ class Saved:
             raise WriterError("answer", "no saved poems for this request")
         n = self._next.get(subject, 0)
         self._next[subject] = n + 1
-        return {"poems": answers[n % len(answers)], "model": self.model, "usd": 0.0, "seconds": 0.0}
+        return {"poems": answers[n % len(answers)], "model": self.model.id, "usd": 0.0, "tokens": [0, 0], "seconds": 0.0}

@@ -1,14 +1,15 @@
-"""The studio's work and its HTTP API (D-0039, D-0052).
+"""The studio's work and its HTTP API (D-0039, D-0052, D-0058).
 
 `Studio` writes poems for a request and checks them. `serve()` puts it behind a standard-library HTTP server:
 
 - `GET /` and its static files: the poem-studio page, ported from the approved design;
-- `GET /api/options`: who writes here (Claude, Fanar or both), and the meters, rawī letters, topics and lengths a request
-  may use;
+- `GET /api/options`: who writes here (the models the studio was started with, Fanar among them or not), and the meters, rawī
+  letters, topics and lengths a request may use;
 - `GET /api/health`: whether the studio is ready to write;
-- `POST /api/poems`: `{"meter_id", "rawi", "subject", "bayt_count", "seen"?}` to five poems by Claude on the subject
-  (D-0052), those that pass every check first. Each has its image, its verdicts and its bayts in Claude's own marks,
-  which bind the check (D-0027). `seen` lists the images already shown for the subject, which the five avoid (D-0051);
+- `POST /api/poems`: `{"meter_id", "rawi", "subject", "bayt_count", "seen"?, "writer"?}` to five poems on the subject by one of the
+  studio's models, the first unless `writer` names another (D-0052, D-0058), those that pass every check first. Each has its image,
+  its verdicts and its bayts in the model's own marks, which bind the check (D-0027). `seen` lists the images already shown for the
+  subject, which the five avoid (D-0051);
 - `POST /api/weigh`: `{"text"}`, verse a person pasted, to the meter it is in and each bayt cut into its feet (D-0054). Every
   classical meter is tried; a bayt that fits none, or not the others' meter, names the word that keeps it from the nearest;
 - `POST /api/poem`: `{"meter_id", "rawi", "topic", "bayt_count", "seed"?, "tries"?}` to a poem and its verdicts.
@@ -39,8 +40,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib import resources
 
 from ..generation import copies
-from ..generation import claude as C
-from ..generation.claude import WriterError
+from ..generation import poet as C
+from ..generation.doors import WriterError
 from ..verification import meter as M
 from ..verification import readings as R
 from ..verification import scansion
@@ -49,10 +50,10 @@ from ..verification import weighing
 from ..verification.scansion import marks
 from ..verification.weighing import STRAINED
 
-METERS = {"taweel": "الطويل", "kamil": "الكامل"}      # Fanar's; Claude's are generation.claude.offered() (D-0055)
+METERS = {"taweel": "الطويل", "kamil": "الكامل"}      # Fanar's; every other model's are generation.poet.offered() (D-0055)
 RAWI = ["ب", "د", "ر", "س", "ع", "ل", "م", "ن"]       # the rawī letters of the study's scope (rawi.PILOT_INVENTORY)
 BAYTS = (2, 8)
-CLAUDE_BAYTS = (2, 6)                                # the trials asked for 2 and 4 (D-0052)
+POEM_BAYTS = (2, 6)                                  # of a model's poems: the trials asked for 2 to 4 (D-0052)
 SUBJECT, SEEN, IMAGE = (2, 120), 60, 200             # a subject's length, and the images a request may name
 TRIES, DEFAULT_TRIES = (1, 8), 4                     # attempts per bayt (D-0041)
 OUTCOME_SCORE = {"pass": 2, "uncertain": 1, "fail": 0}
@@ -77,13 +78,15 @@ def ending(half: str) -> str:
 class Studio:
     """writer: a callable that loads Fanar on first use and returns (model, tokenizer, report), with cfg its settings;
     both None for a studio without it. provider: the reading provider (CAMeL Tools for Fanar's bare text; the written
-    marks alone are enough for Claude's; a fixed table in tests). claude: generation.claude's Writer or Saved, or None.
+    marks alone are enough for a model that marks its own; a fixed table in tests). poets: the models that write here, each a
+    generation.poet Writer or Saved, the first the one that is asked unless a request names another.
     any_cfg: the profile verse that people wrote is weighed under (D-0054), or None for a studio that does not. reader: what
     reads that verse, where it is not the provider."""
 
-    def __init__(self, cfg: dict | None, profile_cfg: dict, writer, provider, device="cpu", prime_bank: dict | None = None, claude=None,
+    def __init__(self, cfg: dict | None, profile_cfg: dict, writer, provider, device="cpu", prime_bank: dict | None = None, poets=(),
                  any_cfg: dict | None = None, reader=None):
-        self.cfg, self.device, self.bank, self.claude, self.fanar = cfg, device, prime_bank, claude, None
+        self.cfg, self.device, self.bank, self.fanar = cfg, device, prime_bank, None
+        self.poets = {p.id: p for p in poets}
         if cfg is not None:
             from ..generation import fanar
             self.fanar = fanar
@@ -120,23 +123,25 @@ class Studio:
 
     def health(self) -> dict:
         fanar = {"ready": self._loaded is not None, "error": self._error, "model": self._loaded[3] if self._loaded else None}
-        return {"ready": self.claude is not None or fanar["ready"], "error": None if self.claude is not None else self._error,
+        return {"ready": bool(self.poets) or fanar["ready"], "error": None if self.poets else self._error,
                 "busy": self._busy.locked(), "fanar": fanar if self.fanar else None, "model": fanar["model"],
                 "decision_rule": self.profile.decision_rule}
 
     def options(self) -> dict:
-        offered = {"claude": C.offered() if self.claude is not None else {}, "fanar": METERS if self.fanar else {}}
+        offered = {"model": C.offered() if self.poets else {}, "fanar": METERS if self.fanar else {}}
         rules = self.grammar.rules["meters"]
         out = {"meters": [{"id": k, "name": v, "line": C.line(k), "short": "of" in rules[k], "writers": [w for w in offered if k in offered[w]]}
-                          for k, v in {**offered["claude"], **offered["fanar"]}.items()], "rawi": RAWI, "writers": [],
+                          for k, v in {**offered["model"], **offered["fanar"]}.items()], "rawi": RAWI,
+               "writers": [p.about() for p in self.poets.values()],
                "weighs": {"bayts": weighing.BAYTS, "marks_only": isinstance(self.reader, R.MarksOnly)} if self.any else None}
-        if self.claude is not None:
-            out["writers"].append("claude")
-            out["claude"] = {"bayts": list(CLAUDE_BAYTS), "subject": list(SUBJECT), "seen": SEEN,
-                             "saved": self.claude.requests() if self.claude.name == "saved" else None}
+        if self.poets:
+            first = next(iter(self.poets.values()))
+            out["asks"] = {"bayts": list(POEM_BAYTS), "subject": list(SUBJECT), "seen": SEEN,
+                           "saved": first.requests() if first.kind == "saved" else None}
         if self.fanar:
             t = self.cfg["tags"]
-            out["writers"].append("fanar")
+            out["writers"].append({"id": "fanar", "kind": "fanar", "name": "فنار ديوان", "service": "Fanar-2-Diwan", "local": True, "measured": True,
+                                   "priced": True})
             out.update(topics=self.cfg["vocabulary"]["topics"], bayts=list(BAYTS), era=t["era"], poet=t["poet"],
                        model={"repo": self.cfg["model"]["hf_repo"], "revision": self.cfg["model"]["revision"],
                               "license": self.cfg["model"]["license"]})
@@ -168,8 +173,8 @@ class Studio:
         return text
 
     def validate_subject(self, req: dict) -> dict:
-        """A request to Claude."""
-        out = {**self.form(req, CLAUDE_BAYTS, C.offered()), "subject": self.one_line(req.get("subject"), SUBJECT, "subject")}
+        """A request for five poems, by whichever model."""
+        out = {**self.form(req, POEM_BAYTS, C.offered()), "subject": self.one_line(req.get("subject"), SUBJECT, "subject")}
         seen = req.get("seen") or []
         if not isinstance(seen, list) or len(seen) > SEEN:
             raise Invalid(f"seen is a list of at most {SEEN} images")
@@ -258,30 +263,34 @@ class Studio:
         return choose
 
     def write_five(self, req: dict) -> dict:
-        """Claude's five poems on the subject, each weighed by the chooser's rule, as the trials counted them (D-0050):
+        """A model's five poems on the subject, each weighed by the chooser's rule, as the trials counted them (D-0050):
         every bayt passes in the poem's family, on the rawī and a new rhyme word, and repeats no real verse the studio
-        knows. Those that pass come first, in Claude's order."""
-        if self.claude is None:
-            raise Unavailable("this studio was started without Claude")
+        knows. Those that pass come first, in the model's order."""
+        if not self.poets:
+            raise Unavailable("this studio was started without a model that writes on a subject")
+        named = req.get("writer") if isinstance(req, dict) else None
+        poet = next(iter(self.poets.values())) if named is None else self.poets.get(named) if isinstance(named, str) else None
+        if poet is None:
+            raise Invalid("writer is one of the studio's models (GET /api/options)")
         req = self.validate_subject(req)
         if not self._busy.acquire(blocking=False):
             raise BusyError()
         try:
-            answer, t0, poems = self.claude.write(**req), time.time(), []
+            answer, t0, poems = poet.write(**req), time.time(), []
             for p in answer["poems"]:
                 lines, choose = p["lines"], self.chooser(req["meter_id"], req["rawi"])
                 said = [choose(i, pair, 0.0, lines[:i]) for i, pair in enumerate(lines)]
                 checked = self.check(lines, req["meter_id"], req["rawi"])
                 for b, pair, c in zip(checked["bayts"], lines, said):
-                    b["shown"] = list(pair)                               # Claude's marks, whatever the verdict
+                    b["shown"] = list(pair)                               # the model's own marks, whatever the verdict
                     b["copied"] = c.get("copy", False)
                     b["other_family"] = c["meter"] == "pass" and not c["in_family"]
                     b["repeated_rhyme"] = c.get("new_rhyme_word") is False
                 poems.append({"image": p["image"], "poem": checked,
                               "passes": len(lines) == req["bayt_count"] and all(c["done"] for c in said)})
             poems.sort(key=lambda p: not p["passes"])
-            return {"writer": self.claude.name, "request": {k: v for k, v in req.items() if k != "seen"}, "poems": poems,
-                    "model": answer["model"], "usd": answer["usd"], "session_usd": round(self.claude.spent, 4),
+            return {"writer": poet.about(), "request": {k: v for k, v in req.items() if k != "seen"}, "poems": poems,
+                    "model": answer["model"], "usd": answer["usd"], "tokens": answer["tokens"], "session_usd": round(sum(p.spent for p in self.poets.values()), 4),
                     "seconds": {"write": answer["seconds"], "check": round(time.time() - t0, 2)}}
         finally:
             self._busy.release()
@@ -507,7 +516,7 @@ def serve(studio: Studio, host="127.0.0.1", port=8765, preload=True):
     """The server, already listening; the caller runs serve_forever(). preload starts loading the model at once."""
     server = ThreadingHTTPServer((host, port), handler(studio))
     server.daemon_threads = True
-    if preload and studio.fanar and studio.claude is None:    # beside Claude, Fanar loads on its first request
+    if preload and studio.fanar and not studio.poets:          # beside another model, Fanar loads on its first request
         threading.Thread(target=lambda: _quiet(studio.load), daemon=True).start()
     return server
 

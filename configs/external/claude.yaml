@@ -1,4 +1,4 @@
-# Claude as reader and judge beside Fanar-2-Diwan (D-0048). Read from the Claude Platform docs on 24 December 2026:
+# Claude in the project's trials (tools/llm/, D-0048 to D-0055). The studio reads models.yaml instead (D-0058). Read from the Claude Platform docs on 24 December 2026:
 # platform.claude.com/docs/en/models/overview (IDs, prices), .../build-with-claude/effort (output_config.effort),
 # .../models/opus-5-6/migration-guide (omit temperature, top_p and top_k; no prefilled reply; JSON through
 # output_config.format, a reply that misses the schema stops with schema_enforcement_failed).

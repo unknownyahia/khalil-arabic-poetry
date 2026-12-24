@@ -49,9 +49,10 @@
       <fieldset class="field" id="writer-field" hidden>
         <legend class="label">الشاعر</legend>
         <div id="writers" class="seg"></div>
+        <span id="untried" class="hint" hidden>لم يُجرَّب هذا النموذج في خليل من قبل، فالدليل حكمُ الميزان تحت كلِّ بيت.</span>
       </fieldset>
 
-      <div class="field" data-for="claude" hidden>
+      <div class="field" data-for="model" hidden>
         <label class="label" for="subject">الموضوع</label>
         <input id="subject" class="input" maxlength="120" placeholder="اكتبه بكلماتك">
         <div id="examples" class="picks inline" role="group" aria-label="أمثلة على المواضيع"></div>
@@ -60,7 +61,7 @@
       <fieldset class="field" data-for="saved" hidden>
         <legend class="label">الموضوع</legend>
         <div id="saved" class="picks"></div>
-        <span class="hint">هذا عرضٌ بلا مفتاح: قصائد محفوظة كتبها Claude لهذه المواضيع، ويزنها خليلٌ الآن أمامك.</span>
+        <span class="hint">هذا عرضٌ بلا مفتاح: قصائد محفوظة كتبها Claude Opus 5.6 لهذه المواضيع، ويزنها خليلٌ الآن أمامك.</span>
       </fieldset>
 
       <fieldset class="field" id="meter-field">

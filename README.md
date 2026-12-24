@@ -1,33 +1,33 @@
 # Khalīl · خليل
 
-Khalīl writes classical Arabic verse on a subject you type, and weighs every bayt. A poet, Claude or a model that runs on your own computer, proposes the poems. A rule-based verifier written for this project scans each bayt against the grammar of ʿarūḍ, foot by foot, and says when it cannot decide. It weighs verse of your own as well, in any of the sixteen classical meters.
+Khalīl writes classical Arabic verse on a subject you type, and weighs every bayt. The poet is any model you choose: Claude, GPT, Gemini, any that OpenRouter carries, or a free one on your own computer. A rule-based verifier written for this project scans each bayt against the grammar of ʿarūḍ, foot by foot, whoever wrote it, and says when it cannot decide. It weighs verse of your own as well, in any of the sixteen classical meters.
 
-![The Khalīl studio: five poems on «رحلة القافلة عبر الصحراء» in al-ṭawīl on the rawī ب, the fifth one open, a caravan that threads the desert like a needle, and the scansion of its first bayt, foot by foot](docs/images/studio-2026-12-24-five.png)
+![A tour of the studio: a model is chosen, a subject typed, and five poems come back, each bayt weighed. One is opened and cut into its feet; a word is changed and the verifier names it; a famous line is pasted and its meter named; and what has been measured](docs/images/studio-tour.gif)
 
 **Look first.** [`docs/index.html`](docs/index.html) is the project's public page (D-0053): forty of these poems with their English, each cut into its feet, a line whose meter breaks when you change one word, two lines in each of the sixteen meters, one that readers know and one by Claude, and what has been measured. A visitor can weigh verse of their own there too: the same verifier runs in their browser (D-0056). It is one page and three data files, so any static host serves it; on your own computer, `python -m http.server --directory docs`.
 
-**See it in a minute.** No key, no model and nothing to download but PyYAML: the demo weighs poems that Claude wrote for this project's trials.
+**See it in a minute.** No key, no model and nothing to download but PyYAML: the demo weighs poems that Claude Opus 5.6 wrote for this project's trials.
 
 ```
 pip install PyYAML
 PYTHONPATH=src python -m arabic_poetry.studio --demo --open
 ```
 
-The page opens at http://127.0.0.1:8765/. In PowerShell, set the path first: `$env:PYTHONPATH = "src"`. To write on your own subjects, see [Run the studio](#run-the-studio).
+The page opens at http://127.0.0.1:8765/. In PowerShell, set the path first: `$env:PYTHONPATH = "src"`. To write on your own subjects, with the model you like, see [Run the studio](#run-the-studio).
 
 ## What it does
 
-1. **Write.** You give a subject in your own words, a meter, any of the sixteen or one of their short forms, a rhyme letter and a length. Claude Opus 5.6 answers with five poems that are unlike one another, each on an image of its own and with full tashkīl (D-0050 to D-0055). Ask again and it is told which images you have already seen.
-2. **Weigh.** The verifier reads each bayt exactly as it is marked and accepts it only when both halves fit the meter's feet, the bayts share one ending, and each ends on the rhyme letter with a new rhyme word. Nothing Claude says about its own scansion is used or shown.
+1. **Write.** You give a subject in your own words, a meter, any of the sixteen or one of their short forms, a rhyme letter and a length. The model you chose is asked for five poems that are unlike one another, each on an image of its own and with full tashkīl (D-0050 to D-0055). Ask again and it is told which images you have already seen. Start the studio with several models, and you choose between them on the page (D-0058).
+2. **Weigh.** The verifier reads each bayt exactly as it is marked and accepts it only when both halves fit the meter's feet, the bayts share one ending, and each ends on the rhyme letter with a new rhyme word. Nothing a model says about its own scansion is used or shown, and one that leaves its marks out does not pass.
 3. **Read.** The studio shows the five by their images, each bayt's verdicts, and any bayt you pick cut into its feet, with the letters heard in each (taqṭīʿ). A bayt that does not scan names the word where it breaks.
 4. **Weigh your own.** «زِن شعرًا»: paste up to twenty bayts, marked or bare, in any classical meter. The studio names the meter, cuts each bayt into its feet, and where one does not scan it points at the word where it breaks (D-0054). «عدّلها وزِنها», under a poem that the studio wrote, brings it there, to change a word and weigh it again.
 5. **Be judged.** A friend of Yahia's who knows ʿarūḍ marks poems on pages that do not say who wrote what. The rules that turn his marks into decisions are written down, and in code, before he answers.
 
 ![«زِن شعرًا»: two bayts of al-Mutanabbī, one of them with a word changed. The studio names al-wāfir, underlines the word that breaks the second bayt, and cuts the first into its feet](docs/images/studio-2026-12-24-weigh.png)
 
-Without a key, [Fanar-2-Diwan](https://huggingface.co/QCRI/Fanar-2-Diwan), a small Arabic poetry model by QCRI, writes on your own computer instead ([how](docs/runbooks/fanar.md)).
-
 ## What has been measured
+
+The poems in these counts are by Claude Opus 5.6 unless a row says otherwise.
 
 | Question | Result on 24 December 2026 | Where |
 | --- | --- | --- |
@@ -39,6 +39,7 @@ Without a key, [Fanar-2-Diwan](https://huggingface.co/QCRI/Fanar-2-Diwan), a sma
 | Is the tashkīl right? | Where the page chose between two readings that both scan, Claude's was right in 13 bayts of 16, the verifier's own in 1 of 18 | the same page |
 | Do poems on one subject repeat each other? | 2% of pairs open on the same word (62.5% before D-0050), and none of 40 new images repeats one Claude was told of | D-0051 |
 | Is the wording fresh? | As hard for a language model to predict as real verse: 4.30 bits per letter, against 4.23 for neoclassical poets (Qwen3-0.6B) | `docs/measurements/2026-12-24-predictability-variety.json` |
+| Does a small free model keep the meter? | No: Qwen3 4B was asked for 20 poems on two processor cores, and 0 of its 40 bayts keep the meter. The studio says so under each one | `docs/measurements/2026-12-24-any-model.md` |
 | Does the verifier know real verse? | Of real ṭawīl bayts as their editors marked them it passes 1,060 of 1,195, and of real kāmil 350 of 401. One passes in the other meter as well | `docs/measurements/2026-12-24-all-meters-2.md` |
 | Does it know the other meters? | Of 2,100 bayts it had never seen, 150 in each of the fourteen meters of a published set, it names the meter their page gives for 1,840 (88%) and another for 91, where 48 times it is the page that is wrong. 169 fit no meter, and 120 of them come nearest to the right one | the same page |
 
@@ -52,8 +53,6 @@ The architecture as it runs today (`docs/architecture/`, D-0046).
 
 From the repository root, with Python 3.12 or newer. The page is at http://127.0.0.1:8765/ and reaches this computer only.
 
-**With Claude, on any subject** (D-0052). You need an [Anthropic API key](https://platform.claude.com/settings/keys). Five poems take one to two minutes and cost $0.11 to $0.26, as measured on the trials' 32 requests.
-
 ```
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\Activate.ps1
@@ -62,7 +61,21 @@ pip install -e . --no-deps
 python -m arabic_poetry.studio --open
 ```
 
-It asks for the key and shows nothing while you paste it, then offers to keep it in the computer's own keychain (`--forget-key` removes it). The key is never printed, logged or sent to the page. You can reload or close the page while it writes: the answer waits for it (P-0079). A session stops before it can spend more than $10 (`configs/external/claude.yaml`).
+This starts with Claude Opus 5.6. Any other model needs PyYAML alone (`pip install PyYAML` for the third line), and is named with `--model`:
+
+| You have | Add |
+| --- | --- |
+| an [Anthropic key](https://platform.claude.com/settings/keys) | nothing, or `--model claude-sonnet-5-6` |
+| an [OpenAI key](https://platform.openai.com/api-keys) | `--model gpt-6.2-sol` |
+| a [Gemini key](https://aistudio.google.com/apikey) | `--model gemini-4-hydrogen` |
+| an [OpenRouter key](https://openrouter.ai/keys) | `--model openrouter/<the name on its page>` |
+| no key | `--model ollama/qwen3:4b`, or any model you have in [Ollama](https://ollama.com/download) or LM Studio |
+| a server of your own | `--model "http://localhost:8000/v1#<name>"`, if it speaks OpenAI's form, as vLLM and llama.cpp do |
+| more than one of these | `--model` once for each, and choose on the page |
+
+`--models` lists the names it knows and what is on your computer, and [`docs/runbooks/models.md`](docs/runbooks/models.md) has the rest (D-0058). Of the models asked this way, only Claude Opus 5.6 has trials. With any other, the verdict under each bayt is the evidence, and `tools/llm/try_model.py` counts it for you.
+
+The studio asks for a key once and shows nothing while you paste it, then offers to keep it in the computer's own keychain (`--forget-key` removes it). A key is never printed, logged or sent to the page. Five poems by Claude Opus 5.6 take one to two minutes and cost $0.11 to $0.26, as measured on the trials' 32 requests. You can reload or close the page while a model writes: the answer waits for it (P-0079). A session stops before it can spend more than $10 (`configs/external/models.yaml`).
 
 **With saved poems, no key:** `python -m arabic_poetry.studio --demo`.
 
@@ -74,23 +87,24 @@ pip install --no-deps catt-tashkeel==1.0.2
 python -m arabic_poetry.studio --read-bare --open        # or --demo --read-bare, without a key
 ```
 
-**With a small open model, no key:** Fanar-2-Diwan writes on two CPU cores, on a topic from a list. See [`docs/runbooks/fanar.md`](docs/runbooks/fanar.md).
+**With a small model made for Arabic poems, no key:** [Fanar-2-Diwan](https://huggingface.co/QCRI/Fanar-2-Diwan), by QCRI, writes on two CPU cores, one bayt at a time and on a topic from a list. See [`docs/runbooks/fanar.md`](docs/runbooks/fanar.md).
 
 ## Where things are
 
 | Path | Contents |
 | --- | --- |
 | `src/arabic_poetry/verification/`, `rules/` | The verifier: how a word is written as it is heard, the feet of the sixteen meters and their short forms, the rhyme letter, which meter a bayt is in |
-| `src/arabic_poetry/generation/` | What a poet is asked, Claude or Fanar-2-Diwan, and what is taken from the answer |
-| `src/arabic_poetry/studio/` | The studio: a local web app with no framework (D-0039, D-0052) |
+| `src/arabic_poetry/generation/` | What a model is asked (`poet.py`), the ways to reach one (`doors.py`), and Fanar-2-Diwan's own writer |
+| `configs/external/models.yaml` | The services and models the studio knows by name, with their prices |
+| `src/arabic_poetry/studio/` | The studio: a local web app with no framework (D-0039, D-0052, D-0058) |
 | `docs/index.html`, `docs/showcase/` | The public page and its data, built by `tools/studio/build_showcase.py` |
 | `docs/measurements/`, `tools/measurements/` | Every number above, and the tool that counted it |
-| `tools/llm/` | The trials with Claude: the requests, the script that sends them with your own key, the assessments (D-0048 to D-0055) |
+| `tools/llm/` | The trials with Claude: the requests, the script that sends them with your own key, the assessments (D-0048 to D-0055). `try_model.py` puts any other model to the same verifier |
 | `docs/decisions/`, `docs/problems/PROBLEMS.md` | Why it is built as it is, and every mistake so far with the test that stops it coming back |
 | `docs/PRIOR_ART.md`, `docs/reviews/` | Papers, code and data by others, and what was taken up or passed over |
 | `docs/architecture/` | The figure above and its source (D-0046) |
 | `docs/design/`, `docs/ARABIC_POETRY_IMPROVED_DESIGN.md`, `ARABIC_POETRY_RESEARCH_IMPROVEMENT_PLAN.md` | The research platform the project began as: its plan, design, schemas and fixtures. The package still holds its first slices, and `notebooks/` its runs on Kaggle |
-| `docs/runbooks/` | Step by step: Fanar, the Kaggle notebooks, a new machine, Modal |
+| `docs/runbooks/` | Step by step: choosing a model, Fanar, the Kaggle notebooks, a new machine, Modal |
 
 To run every test: `pip install -r tools/requirements-checks.txt`, then `python tools/check.py`, with Python 3.12 or newer. What a machine lacks is skipped, with the reason.
 

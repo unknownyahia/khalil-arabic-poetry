@@ -1,8 +1,8 @@
-# Khalīl studio with Claude as the poet (D-0052): python -m arabic_poetry.studio. Python 3.12 or newer.
+# Khalīl studio with one of Claude's models as the poet (D-0052, D-0058): python -m arabic_poetry.studio. Python 3.12 or newer.
 # Install from the repository root:
 #   pip install -r tools/studio/requirements-claude.txt
 #   pip install -e . --no-deps
-# The demo (python -m arabic_poetry.studio --demo) needs PyYAML alone.
+# Every other model, and the demo (python -m arabic_poetry.studio --demo), need PyYAML alone (docs/runbooks/models.md).
 PyYAML==6.0.3
 anthropic==2.25.0           # the version the trials ran on (configs/external/claude.yaml)
-keyring==25.7.0             # optional: keeps the API key in the computer's own keychain, so it is pasted once
+keyring==25.7.0             # optional: keeps an API key in the computer's own keychain, so it is pasted once

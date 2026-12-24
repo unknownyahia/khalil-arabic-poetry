@@ -1,0 +1,538 @@
+{
+ "model": {
+  "id": "ollama/qwen3:4b",
+  "kind": "model",
+  "name": "qwen3:4b",
+  "service": "Ollama",
+  "local": true,
+  "measured": false,
+  "priced": true
+ },
+ "date": "2026-12-24",
+ "bayts_asked": 2,
+ "totals": {
+  "requests": 4,
+  "answered": 4,
+  "poems": 20,
+  "whole": 0,
+  "bayts": 40,
+  "meter": {
+   "pass": 0,
+   "fail": 40,
+   "uncertain": 0
+  },
+  "rawi": {
+   "pass": 1,
+   "fail": 39,
+   "uncertain": 0
+  },
+  "usd": 0,
+  "seconds": 1937.8
+ },
+ "rows": [
+  {
+   "request": {
+    "meter_id": "taweel",
+    "rawi": "ب",
+    "subject": "رحلة القافلة عبر الصحراء",
+    "bayt_count": 2
+   },
+   "usd": 0.0,
+   "tokens": [
+    537,
+    944
+   ],
+   "seconds": 421.4,
+   "poems": [
+    {
+     "image": "The desert wind scours the dunes",
+     "passes": false,
+     "lines": [
+      [
+       "رِيحُ الصَّحْرَاءِ تُسَحِّرُ الْجَلَدَ",
+       "تُسَحِّرُ الْجَلَدَ"
+      ],
+      [
+       "قَافِلَةٌ تَحْمِلُ سَمَاءَهَا",
+       "تَحْمِلُ سَمَاءَهَا"
+      ]
+     ],
+     "meter": [
+      "fail",
+      "fail"
+     ],
+     "rawi": [
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "image": "The camels' hooves on the sand",
+     "passes": false,
+     "lines": [
+      [
+       "قَدَّمَتْ كَلْبَاتُ الصَّحْرَاءِ",
+       "قَدَّمَتْ كَلْبَاتُ الصَّحْرَاءِ"
+      ],
+      [
+       "حِمَارٌ يَدْعُو لِلْمَاءِ",
+       "يَدْعُو لِلْمَاءِ"
+      ]
+     ],
+     "meter": [
+      "fail",
+      "fail"
+     ],
+     "rawi": [
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "image": "The sun's heat on the dunes",
+     "passes": false,
+     "lines": [
+      [
+       "الْحَرُّ يُغْلِقُ الْقَلْبَ",
+       "يُغْلِقُ الْقَلْبَ"
+      ],
+      [
+       "قَافِلَةٌ تَحْمِلُ سَمَاءَهَا",
+       "تَحْمِلُ سَمَاءَهَا"
+      ]
+     ],
+     "meter": [
+      "fail",
+      "fail"
+     ],
+     "rawi": [
+      "pass",
+      "fail"
+     ]
+    },
+    {
+     "image": "The night sky above the dunes",
+     "passes": false,
+     "lines": [
+      [
+       "الْلَّيْلُ يُرْسِلُ نَجْمَاتٍ",
+       "يُرْسِلُ نَجْمَاتٍ"
+      ],
+      [
+       "قَافِلَةٌ تَحْمِلُ سَمَاءَهَا",
+       "تَحْمِلُ سَمَاءَهَا"
+      ]
+     ],
+     "meter": [
+      "fail",
+      "fail"
+     ],
+     "rawi": [
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "image": "The camels' shadows in the sand",
+     "passes": false,
+     "lines": [
+      [
+       "ظُلَّاتُ الْحِمَارِ تَحْمِلُ",
+       "تَحْمِلُ"
+      ],
+      [
+       "سَمَاءَهَا فِي الصَّحْرَاءِ",
+       "سَمَاءَهَا فِي الصَّحْرَاءِ"
+      ]
+     ],
+     "meter": [
+      "fail",
+      "fail"
+     ],
+     "rawi": [
+      "fail",
+      "fail"
+     ]
+    }
+   ]
+  },
+  {
+   "request": {
+    "meter_id": "kamil",
+    "rawi": "س",
+    "subject": "فرحة العيد في الحي",
+    "bayt_count": 2
+   },
+   "usd": 0.0,
+   "tokens": [
+    533,
+    1435
+   ],
+   "seconds": 675.1,
+   "poems": [
+    {
+     "image": "The city's joy at Eid",
+     "passes": false,
+     "lines": [
+      [
+       "كَتَبْتُ فِي الْحَيْ مَعَ الْعِيدِيَّةِ",
+       "وَرَجَعْتُ لِلْحَيِّ لِيُرَنِّيَ"
+      ],
+      [
+       "كَتَبْتُ فِي الْحَيْ مَعَ الْعِيدِيَّةِ",
+       "وَرَجَعْتُ لِلْحَيِّ لِيُرَنِّيَ"
+      ]
+     ],
+     "meter": [
+      "fail",
+      "fail"
+     ],
+     "rawi": [
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "image": "The child's laughter in the market",
+     "passes": false,
+     "lines": [
+      [
+       "يَرْقُبُ الْبَنَّا فِي الْمَجَالِ",
+       "وَيَرْجُو الْعِيدَ فِي الْحَيِّ"
+      ],
+      [
+       "يَرْقُبُ الْبَنَّا فِي الْمَجَالِ",
+       "وَيَرْجُو الْعِيدَ فِي الْحَيِّ"
+      ]
+     ],
+     "meter": [
+      "fail",
+      "fail"
+     ],
+     "rawi": [
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "image": "The scent of Eid in the alley",
+     "passes": false,
+     "lines": [
+      [
+       "رَائِحَةُ الْعِيدِ فِي الْحَيِّ",
+       "تَحْمِلُ لِلْحَيِّ لِيُرَنِّيَ"
+      ],
+      [
+       "رَائِحَةُ الْعِيدِ فِي الْحَيِّ",
+       "تَحْمِلُ لِلْحَيِّ لِيُرَنِّيَ"
+      ]
+     ],
+     "meter": [
+      "fail",
+      "fail"
+     ],
+     "rawi": [
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "image": "The crowd's joy at Eid",
+     "passes": false,
+     "lines": [
+      [
+       "الْحَيُّ يَرْقُبُ الْعِيدَ",
+       "وَيَرْجُو الْحَيِّ لِيُرَنِّيَ"
+      ],
+      [
+       "الْحَيُّ يَرْقُبُ الْعِيدَ",
+       "وَيَرْجُو الْحَيِّ لِيُرَنِّيَ"
+      ]
+     ],
+     "meter": [
+      "fail",
+      "fail"
+     ],
+     "rawi": [
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "image": "The sound of Eid in the alley",
+     "passes": false,
+     "lines": [
+      [
+       "رَجَاءُ الْعِيدِ فِي الْحَيِّ",
+       "يَرْقُبُ لِيُرَنِّيَ"
+      ],
+      [
+       "رَجَاءُ الْعِيدِ فِي الْحَيِّ",
+       "يَرْقُبُ لِيُرَنِّيَ"
+      ]
+     ],
+     "meter": [
+      "fail",
+      "fail"
+     ],
+     "rawi": [
+      "fail",
+      "fail"
+     ]
+    }
+   ]
+  },
+  {
+   "request": {
+    "meter_id": "basit",
+    "rawi": "ل",
+    "subject": "وصية الجد لحفيده",
+    "bayt_count": 2
+   },
+   "usd": 0.0,
+   "tokens": [
+    674,
+    908
+   ],
+   "seconds": 413.2,
+   "poems": [
+    {
+     "image": "The grandfather's last words to his grandson, seen through the lens of a silent river",
+     "passes": false,
+     "lines": [
+      [
+       "مَسْتَفْعَلَنْ",
+       "فَعِلنْ"
+      ],
+      [
+       "مَسْتَفْعَلَنْ",
+       "فَعِلنْ"
+      ]
+     ],
+     "meter": [
+      "fail",
+      "fail"
+     ],
+     "rawi": [
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "image": "The grandfather's last words to his grandson, seen as a single leaf falling from a tree",
+     "passes": false,
+     "lines": [
+      [
+       "مَسْتَفْعَلَنْ",
+       "فَعْلنْ"
+      ],
+      [
+       "مَسْتَفْعَلَنْ",
+       "فَعِلنْ"
+      ]
+     ],
+     "meter": [
+      "fail",
+      "fail"
+     ],
+     "rawi": [
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "image": "The grandfather's last words to his grandson, heard as a whisper in the wind",
+     "passes": false,
+     "lines": [
+      [
+       "مَسْتَفَعَلَنْ",
+       "فَعِلنْ"
+      ],
+      [
+       "مَسْتَفَعَلَنْ",
+       "فَعِلنْ"
+      ]
+     ],
+     "meter": [
+      "fail",
+      "fail"
+     ],
+     "rawi": [
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "image": "The grandfather's last words to his grandson, written in the sand that erodes over time",
+     "passes": false,
+     "lines": [
+      [
+       "مَسْتَفْعَلَنْ",
+       "فَعِلنْ"
+      ],
+      [
+       "مَسْتَفْعَلَنْ",
+       "فَعْلنْ"
+      ]
+     ],
+     "meter": [
+      "fail",
+      "fail"
+     ],
+     "rawi": [
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "image": "The grandfather's last words to his grandson, carried by the waves of a distant sea",
+     "passes": false,
+     "lines": [
+      [
+       "مَسْتَفَعَلَنْ",
+       "فَعْلنْ"
+      ],
+      [
+       "مَسْتَفَعَلَنْ",
+       "فَعِلنْ"
+      ]
+     ],
+     "meter": [
+      "fail",
+      "fail"
+     ],
+     "rawi": [
+      "fail",
+      "fail"
+     ]
+    }
+   ]
+  },
+  {
+   "request": {
+    "meter_id": "basit_mukhalla",
+    "rawi": "ر",
+    "subject": "نافذة تطل على الشتاء",
+    "bayt_count": 2
+   },
+   "usd": 0.0,
+   "tokens": [
+    670,
+    993
+   ],
+   "seconds": 428.1,
+   "poems": [
+    {
+     "image": "A window framing winter's frost on a city's edge",
+     "passes": false,
+     "lines": [
+      [
+       "مَخْلَّعُ البَسِيطِ فَعَوْلَنْ",
+       "فَعَوْلَنْ"
+      ],
+      [
+       "نَافِذَةُ الشَّتَاءِ فَعَوْلَنْ",
+       "فَعَوْلَنْ"
+      ]
+     ],
+     "meter": [
+      "fail",
+      "fail"
+     ],
+     "rawi": [
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "image": "A window revealing winter's silence in a desert landscape",
+     "passes": false,
+     "lines": [
+      [
+       "مَخْلَّعُ البَسِيطِ فَعَوْلَنْ",
+       "فَعَوْلَنْ"
+      ],
+      [
+       "نَافِذَةُ الشَّتَاءِ فَعَوْلَنْ",
+       "فَعَوْلَنْ"
+      ]
+     ],
+     "meter": [
+      "fail",
+      "fail"
+     ],
+     "rawi": [
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "image": "A window showing winter's snow on a mountain peak",
+     "passes": false,
+     "lines": [
+      [
+       "مَخْلَّعُ البَسِيطِ فَعَوْلَنْ",
+       "فَعَوْلَنْ"
+      ],
+      [
+       "نَافِذَةُ الشَّتَاءِ فَعَوْلَنْ",
+       "فَعَوْلَنْ"
+      ]
+     ],
+     "meter": [
+      "fail",
+      "fail"
+     ],
+     "rawi": [
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "image": "A window reflecting winter's cold on a river's surface",
+     "passes": false,
+     "lines": [
+      [
+       "مَخْلَّعُ البَسِيطِ فَعَوْلَنْ",
+       "فَعَوْلَنْ"
+      ],
+      [
+       "نَافِذَةُ الشَّتَاءِ فَعَوْلَنْ",
+       "فَعَوْلَنْ"
+      ]
+     ],
+     "meter": [
+      "fail",
+      "fail"
+     ],
+     "rawi": [
+      "fail",
+      "fail"
+     ]
+    },
+    {
+     "image": "A window capturing winter's breath in a frozen field",
+     "passes": false,
+     "lines": [
+      [
+       "مَخْلَّعُ البَسِيطِ فَعَوْلَنْ",
+       "فَعَوْلَنْ"
+      ],
+      [
+       "نَافِذَةُ الشَّتَاءِ فَعَوْلَنْ",
+       "فَعَوْلَنْ"
+      ]
+     ],
+     "meter": [
+      "fail",
+      "fail"
+     ],
+     "rawi": [
+      "fail",
+      "fail"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -31,7 +31,7 @@ sys.path[:0] = [str(REPO / "src"), str(REPO / "tools" / "measurements"), str(Pat
 
 import claude_edit as E  # noqa: E402
 import claude_trial as T  # noqa: E402
-from arabic_poetry.generation import claude as C  # noqa: E402
+from arabic_poetry.generation import poet as C  # noqa: E402
 
 PROMPT_VERSION = 1
 SALT = "khalil-variety-1"

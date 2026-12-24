@@ -10,10 +10,10 @@ pip install -e . --no-deps
 pip install --no-deps catt-tashkeel==1.0.2
 camel_data -i morphology-db-msa-r13
 camel_data -i disambig-mle-calima-msa-r13
-python -m arabic_poetry.studio --writer fanar        # or --writer both, with Claude's requirements installed too
+python -m arabic_poetry.studio --model fanar         # add --model <another> to have it beside Fanar (models.md)
 ```
 
-Run on Linux only so far; a try on Yahia's Mac is H-021, and on Windows H-008.
+Run on Linux only so far. Yahia's Mac has run the studio without Fanar (H-021), and Windows is H-008.
 
 ## On Kaggle, or from the command line
 

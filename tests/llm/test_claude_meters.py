@@ -9,7 +9,7 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(REPO / "tools" / "llm")]
 
 import claude_meters as T  # noqa: E402
-from arabic_poetry.generation import claude as C  # noqa: E402
+from arabic_poetry.generation import poet as C  # noqa: E402
 from arabic_poetry.studio.app import RAWI  # noqa: E402
 from arabic_poetry.verification import meter as M  # noqa: E402
 

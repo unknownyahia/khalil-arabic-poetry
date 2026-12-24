@@ -63,3 +63,7 @@ the fourth page do not support the rewrite under D-0049's rules, the panel goes.
 Later the same day the marks came in and Claude became the studio's poet (D-0052). The figure now shows it inside the
 main flow, from the subject the person types to five weighed poems. Fanar's loop stays as the way to write without a
 key, and the inset shows one subject's five poems instead of one bayt's four attempts.
+
+In the evening the poet became any model a person chooses (D-0058), at Yahia's word. The panel that was Claude's now names who can write, with a
+key or free on the person's own computer, and what is known of them; the four doors stand between it and the server. The request panel has a poet to
+pick. The pinned inputs, which only Fanar needs, gave up their place: the text beside the figure names them.

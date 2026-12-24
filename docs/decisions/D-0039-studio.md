@@ -75,4 +75,4 @@ Option 2: `arabic_poetry.studio`, started with `python -m arabic_poetry.studio` 
 ## Amended 24 December 2026
 
 D-0052 makes Claude the studio's poet, so the design's subject box is back for it, and the default start needs neither the
-model nor CAMeL Tools. Fanar's studio, as decided here, is `--writer fanar`.
+model nor CAMeL Tools. Fanar's studio, as decided here, is `--model fanar` (D-0058).

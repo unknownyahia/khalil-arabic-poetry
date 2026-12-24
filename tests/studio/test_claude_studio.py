@@ -17,13 +17,17 @@ from types import SimpleNamespace as NS
 import pytest
 import yaml
 
-from arabic_poetry.generation import claude as C
+from arabic_poetry.generation import doors as D
+from arabic_poetry.generation import models
+from arabic_poetry.generation import poet as C
 from arabic_poetry.studio import app as A
 from arabic_poetry.verification import readings as R
 
 REPO = Path(__file__).resolve().parents[2]
 PROFILE = yaml.safe_load((REPO / "configs" / "verification" / "personal-two-meter.yaml").read_text(encoding="utf-8"))
-CFG = yaml.safe_load((REPO / "configs" / "external" / "claude.yaml").read_text(encoding="utf-8"))
+CFG = models.load(REPO / models.CONFIG)
+OPUS = models.find("claude-opus-5-6", CFG)
+CAP = CFG["session"]["spend_cap_usd"]
 MEASURED = REPO / "docs" / "measurements"
 KEY = "sk-ant-made-up-for-this-test-0000"
 
@@ -57,7 +61,7 @@ def message(text, stop="end_turn", tokens=(1300, 7000)):
 
 def studio(*replies):
     client = Client(*replies)
-    return A.Studio(None, PROFILE, None, R.MarksOnly(), claude=C.Writer(CFG, client)), client
+    return A.Studio(None, PROFILE, None, R.MarksOnly(), poets=[C.Writer(OPUS, D.Anthropic(client, OPUS.effort), CFG["session"])]), client
 
 
 ASK = {"meter_id": "taweel", "rawi": "ر", "subject": "حنين الغريب إلى بيته", "bayt_count": 2}
@@ -69,7 +73,7 @@ def test_the_light_studio_passes_every_poem_the_trials_passed():
     for name in ("variety", "alone"):
         for row in saved(name)["rows"]:
             q = row["request"]
-            light.claude.write = lambda **kw: {"poems": C.parse(answers(name)[row["id"]]["text"]), "model": "m", "usd": 0.0, "seconds": 1.0}
+            light.poets[OPUS.id].write = lambda **kw: {"poems": C.parse(answers(name)[row["id"]]["text"]), "model": "m", "usd": 0.0, "tokens": [0, 0], "seconds": 1.0}
             out = light.write_five({k: q[k] for k in ("meter_id", "rawi", "subject", "bayt_count")})
             assert [p["passes"] for p in out["poems"]] == [True] * 5, row["id"]
             for p, trial in zip(out["poems"], row["poems"]):
@@ -125,16 +129,23 @@ class APIConnectionError(Exception):
     pass
 
 
-@pytest.mark.parametrize("reply,kind", [
-    (APIStatusError(401), "key"), (APIStatusError(400, "Your credit balance is too low " + KEY), "credit"), (APIStatusError(429), "limit"),
-    (APIStatusError(529), "service"), (APIConnectionError(KEY), "network"), (message("", "refusal"), "refused"),
-    (message('{"poems": [', "max_tokens"), "cut"), (message("not json"), "answer"), (message('{"poems": []}'), "answer")])
-def test_each_failure_has_its_kind_and_never_shows_the_key(reply, kind):
-    s, _ = studio(reply)
-    with pytest.raises(C.WriterError) as e:
+@pytest.mark.parametrize("reply,kind,times", [
+    (APIStatusError(401), "key", 1), (APIStatusError(400, "Your credit balance is too low " + KEY), "credit", 1), (APIStatusError(429), "limit", 1),
+    (APIStatusError(404), "model", 1), (APIStatusError(529), "service", 1), (APIConnectionError(KEY), "network", 1), (message("", "refusal"), "refused", 1),
+    (message('{"poems": [', "max_tokens"), "cut", 1), (message("not json"), "answer", 2), (message('{"poems": []}'), "answer", 2),
+    (message('{"poems": [{"image": "صورة", "likelihood": 0.1, "bayts": []}]}'), "answer", 2)])
+def test_each_failure_has_its_kind_and_never_shows_the_key(reply, kind, times):
+    s, client = studio(reply, reply, reply)
+    with pytest.raises(D.WriterError) as e:
         s.write_five(ASK)
     assert e.value.kind == kind and KEY not in "".join(traceback.format_exception(e.value))      # nor what it came from
+    assert len(client.asked) == times                                                        # only an answer without its form is asked for again
     assert not s._busy.locked()                                                              # the next request can go
+
+
+def test_an_older_model_that_has_no_effort_setting_is_asked_without_it():
+    s, client = studio(APIStatusError(400, "This model does not support the effort parameter. " + KEY), message(answers("alone")["02.0"]["text"]))
+    assert len(s.write_five(ASK)["poems"]) == 5 and "effort" in client.asked[0]["output_config"] and "effort" not in client.asked[1]["output_config"]
 
 
 def test_an_answer_that_misses_its_form_is_asked_for_once_more_and_the_cap_stops_a_session():
@@ -142,8 +153,8 @@ def test_an_answer_that_misses_its_form_is_asked_for_once_more_and_the_cap_stops
     s, client = studio(message("", "schema_enforcement_failed"), message(good))
     out = s.write_five(ASK)
     assert len(client.asked) == 2 and out["usd"] == round(2 * (1300 * 4 + 7000 * 20) / 1e6, 4)
-    s.claude.spent = CFG["spend_cap_usd"] - 0.3                                              # the next could take it past $10
-    with pytest.raises(C.WriterError) as e:
+    s.poets[OPUS.id].spent = CAP - 0.3                                                       # the next could take it past $10
+    with pytest.raises(D.WriterError) as e:
         s.write_five(ASK)
     assert e.value.kind == "cap" and len(client.asked) == 2
 
@@ -154,10 +165,10 @@ def test_an_answer_that_misses_its_form_is_asked_for_once_more_and_the_cap_stops
 def server():
     made = []
 
-    def start(*replies, claude=None):
+    def start(*replies, poet=None):
         s, client = studio(*replies)
-        if claude is not None:
-            s.claude = claude
+        if poet is not None:
+            s.poets = {poet.id: poet}
         srv = A.serve(s, port=0)
         threading.Thread(target=srv.serve_forever, daemon=True).start()
         made.append(srv)
@@ -181,10 +192,12 @@ def call(url, body=None, **headers):
 def test_the_server_with_claude_alone(server):
     url, _ = server(message(answers("alone")["02.0"]["text"]), APIStatusError(401))
     status, options = call(url + "/api/options")
-    assert options["writers"] == ["claude"] and options["claude"]["bayts"] == [2, 6] and options["claude"]["saved"] is None
+    assert options["writers"] == [{"id": "claude-opus-5-6", "kind": "model", "name": "Claude Opus 5.6", "service": "Anthropic", "local": False,
+                                   "measured": True, "priced": True}]
+    assert options["asks"]["bayts"] == [2, 6] and options["asks"]["saved"] is None
     assert "topics" not in options and call(url + "/api/health")[1]["ready"] is True
     status, out = call(url + "/api/poems", ASK)
-    assert status == 200 and len(out["poems"]) == 5 and out["writer"] == "claude"
+    assert status == 200 and len(out["poems"]) == 5 and out["writer"] == options["writers"][0]
     assert call(url + "/api/poems", ASK) == (502, {"error": "writer", "kind": "key", "detail": "APIStatusError 401"})
     assert call(url + "/api/poem", {"meter_id": "taweel"}) == (404, {"error": "no_writer", "detail": "this studio was started without Fanar"})
     assert call(url + "/api/poems", {**ASK, "bayt_count": 9})[0] == 422
@@ -195,8 +208,10 @@ def test_the_server_with_claude_alone(server):
 def test_the_demo_answers_its_own_subjects_and_moves_on_to_new_poems(server, monkeypatch):
     from arabic_poetry.studio.__main__ import saved_poems
     monkeypatch.chdir(REPO)
-    url, _ = server(claude=saved_poems())
-    offered = call(url + "/api/options")[1]["claude"]["saved"]
+    url, _ = server(poet=saved_poems(CFG))
+    options = call(url + "/api/options")[1]
+    offered = options["asks"]["saved"]
+    assert [(w["kind"], w["name"]) for w in options["writers"]] == [("saved", "Claude Opus 5.6")]
     assert len(offered) == 29 and offered[1] == ASK and len({q["meter_id"] for q in offered}) == 23        # every meter among them
     short = next(q for q in offered if q["meter_id"] == "muqtadab")
     five = call(url + "/api/poems", short)[1]["poems"]
@@ -208,8 +223,8 @@ def test_the_demo_answers_its_own_subjects_and_moves_on_to_new_poems(server, mon
 
 
 class Slow:
-    """Claude's place, writing until `gate` opens."""
-    name, spent = "claude", 0.1
+    """A model's place, writing until `gate` opens."""
+    id, spent = OPUS.id, 0.1
 
     def __init__(self, reply):
         self.gate, self.reply = threading.Event(), reply
@@ -218,7 +233,10 @@ class Slow:
         assert self.gate.wait(20)
         if isinstance(self.reply, Exception):
             raise self.reply
-        return {"poems": C.parse(self.reply), "model": "claude-opus-5-6", "usd": 0.1, "seconds": 90.0}
+        return {"poems": C.parse(self.reply), "model": "claude-opus-5-6", "usd": 0.1, "tokens": [1300, 7000], "seconds": 90.0}
+
+    def about(self):
+        return {"id": self.id}
 
 
 def test_no_request_of_the_page_waits_in_silence_for_the_poems(server, monkeypatch):
@@ -227,7 +245,7 @@ def test_no_request_of_the_page_waits_in_silence_for_the_poems(server, monkeypat
     monkeypatch.setattr(A, "FIRST_HOLD", 0.2)
     monkeypatch.setattr(A, "HOLD", 0.4)
     slow = Slow(answers("alone")["02.0"]["text"])
-    url, _ = server(claude=slow)
+    url, _ = server(poet=slow)
     t0 = time.monotonic()
     status, job = call(url + "/api/poems", ASK, Prefer="respond-async")
     assert status == 202 and call(url + "/api/jobs/" + job["job"]) == (202, job) and time.monotonic() - t0 < 10
@@ -240,18 +258,18 @@ def test_no_request_of_the_page_waits_in_silence_for_the_poems(server, monkeypat
     assert call(url + "/api/jobs/another") == (404, {"error": "no_job"})
 
 
-@pytest.mark.parametrize("reply,status,said", [(APIStatusError(401), 500, "internal"), (C.WriterError("key"), 502, "writer")])
+@pytest.mark.parametrize("reply,status,said", [(APIStatusError(401), 500, "internal"), (D.WriterError("key"), 502, "writer")])
 def test_a_job_that_goes_wrong_still_ends(server, reply, status, said):
     slow = Slow(reply)
     slow.gate.set()
-    url, _ = server(claude=slow)
+    url, _ = server(poet=slow)
     got, out = call(url + "/api/poems", ASK, Prefer="respond-async")
     assert (got, out["error"]) == (status, said) and KEY not in json.dumps(out)
 
 
 def test_a_page_that_is_closed_while_it_waits_leaves_no_error_and_loses_nothing(server, capsys):
     slow = Slow(answers("alone")["02.0"]["text"])
-    url, _ = server(claude=slow)
+    url, _ = server(poet=slow)
     job = call(url + "/api/poems", ASK, Prefer="respond-async")[1]["job"]
     with socket.create_connection(("127.0.0.1", int(url.rsplit(":", 1)[1]))) as page:
         page.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER, struct.pack("hh" if sys.platform == "win32" else "ii", 1, 0))  # reset at once
@@ -292,7 +310,7 @@ def test_a_meter_that_joined_is_asked_for_and_weighed_in_its_own_rules(monkeypat
              ["أَنَا الَّذِي نَظَرَ الْأَعْمَى إِلَى أَدَبِي", "وَأَسْمَعَتْ كَلِمَاتِي مَنْ بِهِ صَمَمُ"]]
     text = json.dumps({"poems": [{"image": "صورة", "likelihood": 0.05, "bayts": [{"sadr": s, "ajuz": a, "feet": "…"} for s, a in bayts]}]})
     s, client = studio(message(text))
-    assert [(m["id"], m["name"], m["line"], m["writers"]) for m in s.options()["meters"]][2:] == [("basit", "البسيط", "مستفعلن فاعلن مستفعلن فعِلن", ["claude"])]
+    assert [(m["id"], m["name"], m["line"], m["writers"]) for m in s.options()["meters"]][2:] == [("basit", "البسيط", "مستفعلن فاعلن مستفعلن فعِلن", ["model"])]
     out = s.write_five({"meter_id": "basit", "rawi": "م", "subject": "الفخر", "bayt_count": 2})
     asked = client.asked[0]["messages"][0]["content"]
     assert asked.startswith("Request: meter البسيط, rawī م, ") and "The line of البسيط, as the checker has it: مستفعلن فاعلن مستفعلن and then" in asked
@@ -315,7 +333,7 @@ def test_only_the_meters_whose_trial_held_are_offered():
 def test_a_meter_that_has_not_joined_is_refused(monkeypatch):
     monkeypatch.setattr(C, "JOINED", ("basit",))
     s, client = studio()
-    assert all(m["writers"] == ["claude"] for m in s.options()["meters"])
+    assert all(m["writers"] == ["model"] for m in s.options()["meters"])
     with pytest.raises(A.Invalid):
         s.write_five({"meter_id": "madid", "rawi": "م", "subject": "الفخر", "bayt_count": 2})
     assert client.asked == []
