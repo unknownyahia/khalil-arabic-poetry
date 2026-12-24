@@ -85,6 +85,7 @@ Status:
 | P-0063 | A question Yahia had answered was opened again as a new hand-off | fixed | Claude, listing open hand-offs |
 | P-0064 | A long ī or ū written at the end of the ʿajuz was taken for the rawī | guarded | Claude, reading the studio's rawī failures |
 | P-0065 | P-0063 was committed without its row in the problem index, and the check passed | guarded | Claude, adding the next row |
+| P-0066 | On the second page, the checker passed 13 bayts that Yahia's friend calls broken, against 7 he scans | open | Claude, comparing page 2's marks |
 
 ## P-0001: A digest in the design package was typed by hand, not computed
 
@@ -1141,3 +1142,19 @@ Correction, 23 December 2026, 07:20: the first fix had a Windows fallback that k
 **Push through.** `index_errors` in `tools/check.py`, called by `check:problem-log`. The log of db685f0 fails it ("P-0063 is not in the index"); the current log passes.
 
 **Never again.** `check:problem-log` and `tests/test_problem_index.py` (run by `check:unit-tests`), which removes P-0063's row from the current log and changes its status, and expects both to be refused.
+
+## P-0066: On the second page, the checker passed 13 bayts that Yahia's friend calls broken, against 7 he scans
+
+- Status: open
+- Found: 24 December 2026, by Claude, at 07:46, comparing the friend's marks on the second page (H-010) with the checker
+- Area: the lenient rule on generated text (D-0036) and the studio's chooser (D-0041): every meter number for the studio's poems
+
+**Identify.** The second page held the first two draws of each request in the four-attempt run of 23 December (the chooser before the night's fixes), with CATT's tashkīl. The friend marked the meter of 47 bayts: 8 scan and 39 are broken. Today's checker passes 20 of them: 7 that he scans and 13 that he calls broken; the page's own verdicts passed 6 and 11 (`docs/measurements/2026-12-24-friend2-vs-verifier.md`, `-page.md`). On the rawī they agree on 46 of 48. Read by hand by Claude, the 13 fall into three groups. Six pass only through readings that no reader would choose («فَضْلً … لِمَ يُوجَدْ» where the verse needs «فَضَّلَ … لَمْ», «يَتَقَدَّ» for «يَتَّقِدْ», «جَرْيٌ» for «جَرَى», «أَنَّ يُخَلِّقُ», «يُحَمِّدْ», and a tanwīn put on «كُلٍّ»). Six scan with ordinary readings by Claude's reading, «فِي كُلِّ مَكْرُمَةٍ» in 05.0.2 for one. There the friend may have judged the page's tashkīl, which his notes say breaks the meter and the meaning, or rejected a ḍarb that the checker allows (a maḥdhūf ṭawīl, a ḥadhdhāʾ kāmil). One (06.1.2) may pair a full kāmil ʿarūḍ with a ḥadhdhāʾ ḍarb. His notes also say that most poems do not keep to the requested meaning and lack poetic imagery, which nothing in the project measures.
+
+**Diagnose.** D-0036's rule passes a bayt when any reading of its letters scans, however unlikely the reading. The chooser keeps a passing attempt of the four, so it selects the bayts that scan only under strained readings, and the studio's meter numbers count them. The first page, without a chooser, had 2 such passes among 36 broken bayts; the second, with one, 13 among 39. The two pages differ in more than the chooser (the temperature, the checker), so the chooser's share is not measured. The page's tashkīl is a second cause of disagreement: the friend judged CATT's marks, not the checker's reading.
+
+**Design.** Not chosen yet; measure first. The third page (H-014) now shows, with the hidden verdicts of every bayt the checker passes, the reading it scanned the bayt with, chosen as the closest to CATT's reading, and asks whether that reading is right (`tools/handoffs/fanar_review_page.py --checker-reading`, the assessment's `reading`). Once his answers are in: rank a pass by how plausible its reading is (how far it departs from CATT's reading, or from the analyzer's first reading) and let the chooser prefer plain passes; and check the ḍarb against the rest of the poem.
+
+**Push through.** Not yet: the third page is ready to send.
+
+**Never again.** Not yet.

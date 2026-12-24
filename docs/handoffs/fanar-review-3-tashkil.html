@@ -38,6 +38,7 @@
   button.on[data-value="broken"], button.on[data-value="wrong"] { background: var(--no); border-color: var(--no); color: #fff; }
   button.on[data-value="unsure"] { background: var(--muted); border-color: var(--muted); color: #fff; }
   .machine { width: 100%; color: var(--muted); font-size: .9em; }
+  .reading { margin-top: 6px; color: var(--ink); font-size: 1.05em; }
   textarea { width: 100%; min-height: 3em; margin-top: 10px; font: inherit; font-size: .95em; padding: 6px 8px;
              border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
   footer { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 1px solid var(--line);
@@ -54,6 +55,7 @@
   <div class="intro">
     <h1>خليل</h1>
     <p>التشكيل آليّ وقد يخطئ، فاحكم على أحسن قراءةٍ تراها للبيت.</p>
+    <p>بعد أن تحكم على الأبيات كلها، اضغط «أظهر حكم المدقّق»: تحت كل بيتٍ قبِل المدقّقُ وزنَه تجد القراءة التي وزنه بها. قل لنا هل تصحّ هذه القراءة لغةً ومعنى.</p>
   </div>
   
     <section class="poem" data-poem="01.0">
@@ -68,7 +70,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">أَفِي كُلِّ يَوْمٌ فِي كَلِيبٌ عِصَابَةٍ</span> ⁂ <span class="half">مِنْ النَّاسِ مِنْ يَعْفُو وَمِنْ يَتَجَنَّبُ</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <div class="bayt" data-key="01.0.2">
@@ -78,7 +80,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">إِذَا مَا دَعَا الدَّاعِي أَجَابُوا وَإِنْ دَعَا</span> ⁂ <span class="half">لَهُ دَعْوَةً مِنْ قَوْمَهُ فَهْوَ صَاحِبِ</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <textarea placeholder="ملاحظة على القصيدة (اختياري)" data-note="01.0"></textarea>
@@ -95,7 +97,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">إِذَا مَا قَضَا الْأَمْرُ الَّذِي هُوَ وَاقِعٍ</span> ⁂ <span class="half">فَمَا هُوَ إِلَّا السَّيْفِ فِي كَفَّ مُغْضِبُ</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <div class="bayt" data-key="01.1.2">
@@ -105,7 +107,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">وَإِنْ لَمْ يَكُنْ فِي الْأَرْضِ مِنْ هُوَ طَالَبَ</span> ⁂ <span class="half">فَلَيْسَ لَهُ مِنْ نَفْسِهِ غَيْرِ مَطْلَبٌ</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <textarea placeholder="ملاحظة على القصيدة (اختياري)" data-note="01.1"></textarea>
@@ -122,7 +124,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">فَمِنْ هُوَ مِنَّا فِي الْوَرَى غَيْرِ أَنَّهُ</span> ⁂ <span class="half">أَخُو كُلِّ ثَغْرٌ مِنْهُ ثَغْرٌ مَفَاخِرٌ</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <div class="bayt" data-key="02.0.2">
@@ -132,7 +134,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">فَلَا تَغْبِطُونِي إِنْ لَقِيْتِ مُحَمَّدًا</span> ⁂ <span class="half">فَإِنَّ لَهُ فِي كُلِّ ثَغْرَ مَآثِرَ</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <textarea placeholder="ملاحظة على القصيدة (اختياري)" data-note="02.0"></textarea>
@@ -149,7 +151,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">وَمَا كُنْتُ أَخْشَى أَنْ تُكَوِّنْ بِلَادِنَا</span> ⁂ <span class="half">عَلَينَا كَمَا كَانَتْ عَلَينَا الْمَقَابِرِ</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <div class="bayt" data-key="02.1.2">
@@ -159,7 +161,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">أَلَا إِنَّهَا الْأَيَّامِ تَشْهَرَ بَيْنَنَا</span> ⁂ <span class="half">كَمَا تَشْهَرُ الْحَرْبِ الْعَوَانُ الْبَوَاتِرُ</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <textarea placeholder="ملاحظة على القصيدة (اختياري)" data-note="02.1"></textarea>
@@ -176,7 +178,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">وَأَيُّ حَبِيبٌ لَا يُكَوِّنْ لَهُ هَوَّى</span> ⁂ <span class="half">وَأَيُّ حَبِيبٌ لَا يُكَوِّنْ بِهِ صَدِّ</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <div class="bayt" data-key="03.0.2">
@@ -186,7 +188,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">وَأَيُّ حَبِيبٌ لَيْسَ يَعْرِفْ مِنْ الْهَوَى</span> ⁂ <span class="half">وَمِنْ هُوَ فِي الدُّنْيَا لَهُ الْقَلْبِ وَالْيَدُ</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <div class="bayt" data-key="03.0.3">
@@ -196,7 +198,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">وَأَيٌّ حَبِيبً إِنْ بَدَا لَيَّ لَامَنِي</span> ⁂ <span class="half">عَلَى حُبَّهُ يَوْمَا يَقُولَ لَهُ عِنْدِي</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <div class="bayt" data-key="03.0.4">
@@ -206,7 +208,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">وَأَيُّ حَبِيبٌ فِي الْهَوَى لَمْ يَكُنْ لَهُ</span> ⁂ <span class="half">سِوَى قَلْبِهِ قَلْبٍ عَلَى الْحُبِّ لَا يَعْدُو</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <textarea placeholder="ملاحظة على القصيدة (اختياري)" data-note="03.0"></textarea>
@@ -223,7 +225,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">وَمَا كُلِّ مِنْ أَمَّلْتَ فِي الْحُبِّ وُصْلَةُ</span> ⁂ <span class="half">وَلَا كُلِّ مِنْ أَمَّلْتَ فِي الْهَجْرَ صَدِّ</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <div class="bayt" data-key="03.1.2">
@@ -233,7 +235,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">وَلَٰكِنَّنِي أَهْوِي هُوَاكَ وَلَمْ يَكُنْ</span> ⁂ <span class="half">لَهُ فِي قُلُوبِ الْعَاشِقِينَ وَلَا عَهْدَ</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <div class="bayt" data-key="03.1.3">
@@ -243,7 +245,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">فَلَا تَعْذُلِينِي فِي هُوَاكَ فَإِنَّنِي</span> ⁂ <span class="half">أَرِي لَكُّ فِي قَلْبِي مَكَانَكَ عِنْدِي</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <div class="bayt" data-key="03.1.4">
@@ -253,7 +255,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">إِذَا مَا نَأَى عَنِّي الْحَبِيبُ فَإِنَّنِي</span> ⁂ <span class="half">عَلَى الْعَهْدِ بَاقٍ لَا يُغَيِّرُهُ بُعْدَ</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <textarea placeholder="ملاحظة على القصيدة (اختياري)" data-note="03.1"></textarea>
@@ -270,7 +272,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">وَمَا أَنْأَ مِنْ قَوْمٍ إِذَا مَا نَأَتْ بِهِم</span> ⁂ <span class="half">مَشَوْا فِي دِيَارٌ أَوْ أَقَامُوا عَلَى أَمْلٍ</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <div class="bayt" data-key="04.0.2">
@@ -280,7 +282,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">وَمَا أَنْأَ مِنْ أَهْلِ الْوَفَاءُ وَلَا الَّذِي</span> ⁂ <span class="half">أَكُونُ إِذَا مَا جِئْتُ مِصْرًا مِنْ الْمَحْلِ</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <div class="bayt" data-key="04.0.3">
@@ -290,7 +292,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">وَمَا أَنْأَ مِمَّنْ فِي الْبِلَادِ يَشُوقُهُمْ</span> ⁂ <span class="half">إِلَيهَا وَلَا مِنْ فِي الْبِلَادِ لَهَا مِثْلَ</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <div class="bayt" data-key="04.0.4">
@@ -300,7 +302,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">وَمَا أَنْأَ مِمَّنْ لَا يَرِي الْحَقَّ ظَاهِراً</span> ⁂ <span class="half">وَلَا يَعْرِفُ الْمَعْرُوفُ إِلَّا لَدَى الْفَحْلُ</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <textarea placeholder="ملاحظة على القصيدة (اختياري)" data-note="04.0"></textarea>
@@ -317,7 +319,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">أَلَا لَيْتَ شِعْرِي هَلْ أَبَيْتُنَّ لَيْلَةٍ</span> ⁂ <span class="half">بِحَيْثُ يُدَاوَى الدَّاءِ بُعْدَ التَّعَلُّلِ</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <div class="bayt" data-key="04.1.2">
@@ -337,7 +339,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">وَهَلْ أَنْظِمُ الشِّعْرِ الَّذِي هُوَ رَائِقً</span> ⁂ <span class="half">وَمِنْ كُلِّ مَعْنَى فِي الْبَلَاغَةُ أُجْمَلْ</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <div class="bayt" data-key="04.1.4">
@@ -347,7 +349,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">وَهَلْ أَنْثُرُ الدَّرُّ الَّذِي هُوَ نَاثِرُ</span> ⁂ <span class="half">وَإِنْ كَانَ مَنْثُورَا عَلَى كُلِّ جَدْوَلِ</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <textarea placeholder="ملاحظة على القصيدة (اختياري)" data-note="04.1"></textarea>
@@ -364,7 +366,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">وَلَقَدْ عَهِدْتَ بِهَا حِمَى عَرَبِيَّةٍ</span> ⁂ <span class="half">فِي عِزُّهَا وَتُرَابُهَا فِي الشَّأْمُ</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <div class="bayt" data-key="05.0.2">
@@ -374,7 +376,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">وَكَأَنَّمَا هِيَ جَنَّةٍ لَٰكِنَّهَا</span> ⁂ <span class="half">بِالْحُسْنُ قَدْ غَنِيَتْ عَنْ الْأَصْنَامَ</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <textarea placeholder="ملاحظة على القصيدة (اختياري)" data-note="05.0"></textarea>
@@ -391,7 +393,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">أَوْدَى بِهَا صَرْفِ الزَّمَانِ فَأَصْبَحَتْ</span> ⁂ <span class="half">بَيْنَ الْخُطُوبِ خَوَامِسُ الْأَيَّامِ</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <div class="bayt" data-key="05.1.2">
@@ -401,7 +403,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">وَتَحَكَّمَتْ فِيهَا الْخُطُوبُ فَأَصْبَحَتْ</span> ⁂ <span class="half">كَالْعِهْنُ فِي أَعْقَابَهُنَّ دَوَامُ</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <textarea placeholder="ملاحظة على القصيدة (اختياري)" data-note="05.1"></textarea>
@@ -418,7 +420,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">مَا كُنْتُ أَحْسِبْ أَنَّ فِي الدُّنْيَا لَنَا</span> ⁂ <span class="half">قَلْباً يُحَرِّكُ سَاكِناً أَوْ سَاكِناً</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <div class="bayt" data-key="06.0.2">
@@ -428,7 +430,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✗ لا يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✗ لا يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">يَا لَيْتَ شِعْرِي هَلْ أَرِي فِي الدَّهْرُ مِنْ</span> ⁂ <span class="half">أَبْدَأْ لَهُ فِي قَوْمَهُ أَوْ ثَانِياً</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <textarea placeholder="ملاحظة على القصيدة (اختياري)" data-note="06.0"></textarea>
@@ -445,7 +447,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ؟ لم يقطع</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ؟ لم يقطع<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">أَنْتَ الَّذِي شَرَّفْتَ مِصْرًا كُلُّهَا</span> ⁂ <span class="half">وَأَقَمْتَ فِي أَرْجَائِهَا سُلْطَانَهَ</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <div class="bayt" data-key="06.1.2">
@@ -455,7 +457,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ؟ لم يقطع</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ؟ لم يقطع<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">أَنْتَ الَّذِي مَلَأَتْ بِطَلْعَتُكَ الْوَرَى</span> ⁂ <span class="half">أَرْضاً وَطَابَتْ أَرْضِهَا وَسَمَانُهُ</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <textarea placeholder="ملاحظة على القصيدة (اختياري)" data-note="06.1"></textarea>
@@ -472,7 +474,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">فَإِذَا أَرَادَ اللَّٰهُ أَمْراً لَمْ يَكُنْ</span> ⁂ <span class="half">فِي غَيْرِهِ مِنْ دُونِهِ مُتَرَعِّ</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <div class="bayt" data-key="07.0.2">
@@ -482,7 +484,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">وَاللَّٰهُ مَا أَكْلِ الْأَنَامُ وَلَا اِرْتَعَوْا</span> ⁂ <span class="half">فِي كُلِّ يَوْمَ مِنْ الطَّعَامِ مُشَرِّعُ</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <div class="bayt" data-key="07.0.3">
@@ -492,7 +494,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ؟ لم يقطع</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ؟ لم يقطع<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">وَاللَّٰهُ مَا شَرِبُوا وَإِنْ شَرِبُوا</span> ⁂ <span class="half">كَأْسَا وَلَا شَرِبُوا وَلَا سَمِعُوا</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <div class="bayt" data-key="07.0.4">
@@ -502,7 +504,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">وَاللَّٰهُ مَا أُمِرُوا وَلَا أُمَرُوا بِهِ</span> ⁂ <span class="half">إِنَّ امْرُءًا أَمْرٌ بِهِ لَا يَسْمَعْ</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <textarea placeholder="ملاحظة على القصيدة (اختياري)" data-note="07.0"></textarea>
@@ -519,7 +521,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">وَإِذَا دَعَوْتُ إِلَى الْجِهَادِ فَكُنْ كَمَا</span> ⁂ <span class="half">قَدْ كَانَ مِنْ قَبْلُ الْجِهَادِ فَأَسْرُعْ</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <div class="bayt" data-key="07.1.2">
@@ -529,7 +531,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">وَإِذَا دَعَا دَاعِي الْجِهَادِ إِلَى الرَّدَى</span> ⁂ <span class="half">فَبِكُلُّ نَفْسٍ لَا مُحَالَةَ يَسْمَعْ</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <div class="bayt" data-key="07.1.3">
@@ -539,7 +541,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">وَإِذَا دَعَاكَ إِلَى الْجِهَادِ فَأَلْزَمُ</span> ⁂ <span class="half">أَسْبَابَهُ فَهِيَ الْجِهَادِ الْأَرْفَعُ</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <div class="bayt" data-key="07.1.4">
@@ -549,7 +551,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">وَإِذَا حَمَيْتَ حِمَى الْبِلَادِ فَكُنْ لَهَا</span> ⁂ <span class="half">فِي كُلِّ أَرْضٍ مِنْ جُنُودَكَ أَمْنَعْ</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <textarea placeholder="ملاحظة على القصيدة (اختياري)" data-note="07.1"></textarea>
@@ -566,7 +568,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">لَوْلَا الْمَطِيَّةُ مَا تَطُوفُ بِهَا عَلَى</span> ⁂ <span class="half">أَرْضٍ وَلَا تَمْشِي عَلَى أَرْجَاسَ</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <div class="bayt" data-key="08.0.2">
@@ -576,7 +578,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">أَصْبَحْتِ فِي مِصْرَ الَّتِي كَانَتْ بِهَا</span> ⁂ <span class="half">أُمَمُ الْعُرُوبَةِ كُلُّهَا فِي حَبْسَ</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <div class="bayt" data-key="08.0.3">
@@ -586,7 +588,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">أَصْبَحْتِ لَا أَدْرِي إِذَا مَا قُمْتَ فِي</span> ⁂ <span class="half">أَعْلَامُهَا أَمْ فِي الْمَقَامَ الْأَسْ</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <div class="bayt" data-key="08.0.4">
@@ -596,7 +598,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">وَإِذَا نَزَلْتُ بِهَا رَأَيْتُ مَنَارُهَا</span> ⁂ <span class="half">وَإِذَا خَرَجْتِ رَأَيْتُ كُلِّ رِجَاسٍ</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <textarea placeholder="ملاحظة على القصيدة (اختياري)" data-note="08.0"></textarea>
@@ -613,7 +615,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">أَفَمَا تَرِي الطَّيْرَ الَّتِي جَادَتْ بِهَا</span> ⁂ <span class="half">فِي وَكْرِهَا بِيَمِينَهَا لَمْ تَقْبِسْ</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <div class="bayt" data-key="08.1.2">
@@ -623,7 +625,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">أَلْفَيْتَ فِي إِمْسَاكُهَا شِرْكاً فَمَا</span> ⁂ <span class="half">أَجْدَى عَلَى الطَّيْرُ الَّذِي لَمْ يَحْبِسْ</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <div class="bayt" data-key="08.1.3">
@@ -633,7 +635,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">وَلَقَدْ عَلِمْتِ بِأَنَّ مَا مَلَكَتْ يَدَيْ</span> ⁂ <span class="half">لَا يَمْلِكُ الْإِنْسَانِ مَا لَمْ يُوئِسْ</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <div class="bayt" data-key="08.1.4">
@@ -643,7 +645,7 @@
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق</div>
+          <div class="machine" hidden>المدقّق: الوزن ✓ يوافق · الرويّ ✓ يوافق<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">فَإِذَا أَرَدْتَ إِلَى الْوَفَاءُ إِجَابَةُ</span> ⁂ <span class="half">فَاجْعَلْ رَجَائِي فِي الْوَفَاءُ مُؤَيِّسِ</span></div><div class="group" data-field="reading"><span class="label">هذه القراءة</span><button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div></div>
         </div>
       </div>
       <textarea placeholder="ملاحظة على القصيدة (اختياري)" data-note="08.1"></textarea>

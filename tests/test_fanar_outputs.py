@@ -81,7 +81,8 @@ def test_the_second_page_with_tashkil_rebuilds_where_catt_is_installed(tmp_path)
 
 
 def test_the_third_page_rebuilds_where_catt_is_installed(tmp_path):
-    """H-014 as it will be sent: the primed poems of D-0044, with CATT's marks, from the committed poems."""
+    """H-014 as it will be sent: the studio's poems with CATT's marks, and under each bayt the checker passes the reading
+    it scanned the bayt with (P-0066), from the committed poems and assessment."""
     pytest = __import__("pytest")
     pytest.importorskip("catt_tashkeel")
     import yaml
@@ -95,5 +96,5 @@ def test_the_third_page_rebuilds_where_catt_is_installed(tmp_path):
     m, out = REPO / "docs" / "measurements", tmp_path / "p3.html"
     subprocess.run([sys.executable, str(REPO / "tools" / "handoffs" / "fanar_review_page.py"),
                     str(m / "2026-12-24-fanar-review-3-poems.jsonl"), str(m / "2026-12-24-fanar-review-3-assessment.json"),
-                    str(out), "2", "--tashkil"], check=True, capture_output=True, cwd=REPO)
+                    str(out), "2", "--tashkil", "--checker-reading"], check=True, capture_output=True, cwd=REPO)
     assert out.read_bytes() == (REPO / "docs" / "handoffs" / "fanar-review-3-tashkil.html").read_bytes()

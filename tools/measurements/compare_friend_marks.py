@@ -3,8 +3,13 @@ marking page held, from the final run's assessment (D-0036's rule). Writes a cou
 friend's notes are kept as he wrote them, without his name (D-0030).
 
 Usage: python tools/measurements/compare_friend_marks.py <marks.json> <assessment.json> <out.json> <out.md> [--verdicts=...]
+        [--title=...] [--about=...]
 
---verdicts says in words which verdicts are compared (default: the ones the marking page held).
+--verdicts says in words which verdicts are compared (default: the ones the marking page held). The report's text
+about the first page and its notes is written for 2026-12-23-friend-marks.json only, and kept so that the committed
+reports can be made again; for any other marks file the report holds only the counts, with --title for its heading
+and --about for the poems the page held (on 24 December the first page's facts went into the second page's report
+before this option existed; caught before commit).
 """
 import difflib
 import json
@@ -17,7 +22,10 @@ from pathlib import Path
 MARKS, ASSESSMENT, OUT_JSON, OUT_MD = map(Path, [a for a in sys.argv[1:] if not a.startswith("--")][:4])
 VERDICTS = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--verdicts=")),
                 "the ones the page held, from the final run's assessment under D-0036's rule")
+TITLE = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--title=")), "Yahia's friend's marks against the verifier")
+ABOUT = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--about=")), "the poems on the marking page")
 HUMAN = {"meter": {"ok": "scans", "broken": "broken", "unsure": "unsure"}, "rawi": {"ok": "right", "wrong": "wrong"}}
+FIRST_PAGE = "2026-12-23-friend-marks.json"
 
 
 def bare(text: str) -> str:
@@ -74,7 +82,8 @@ def main():
     m, r = table["meter"], table["rawi"]
     halves = note_halves(given["notes"], poems)
     said = lambda kind: " and ".join(f"«{t}» ({k})" for k, t in halves[kind]) or "none"
-    OUT_MD.write_text(TEMPLATE.format(rewritten=said("rewritten"), quoted=said("quoted"),
+    OUT_MD.write_text((TEMPLATE if MARKS.name == FIRST_PAGE else GENERIC).format(
+        rewritten=said("rewritten"), quoted=said("quoted"), title=TITLE, about=ABOUT, marks_file=MARKS.name,
         marked=len(rows), shown=shown, verdicts=VERDICTS, out_json=OUT_JSON.name, scans_uncertain=m[("scans", "uncertain")],
         meter=grid("meter", ("scans", "broken", "not marked")), rawi=grid("rawi", ("right", "wrong", "not marked")),
         false_pass=m[("broken", "pass")], passes=sum(m[(h, "pass")] for h in ("scans", "broken", "not marked")),
@@ -120,6 +129,34 @@ They are kept word for word in the JSON. Among them:
 - Halves he quoted as the model wrote them, as the part that scans: {quoted}.
 - The second bayt of 01.0 is "close to المتقارب but broken, very far from الطويل".
 - The rhymes in 01.1 depend on reading «الحمامهْ / البسامهْ».
+"""
+
+GENERIC = """# {title}
+
+Yahia's friend, who knows ʿarūḍ, marked {marked} of the {shown} bayts on the marking page: {about}. The checks are
+informal (D-0034). He saw the verifier's verdicts only if he chose to reveal them. The verdicts compared are {verdicts}.
+The counts come from `{out_json}`, written by `tools/measurements/compare_friend_marks.py` from `{marks_file}`, which is
+his text as Yahia pasted it.
+
+## Meter
+
+{meter}
+
+- **Verifier passes:** {passes}, of which {false_pass} he marked broken and {true_pass} he marked as scanning.
+- **Bayts he marked as scanning:** {scans}. The verifier passed {true_pass}, failed {scans_failed} and abstained on {scans_uncertain}.
+- **Bayts he marked broken:** {broken}. The verifier failed {broken_failed} of them.
+
+## Rawī
+
+{rawi}
+
+- **Rawī passes:** he agreed with {rawi_right_pass} and disagreed with {rawi_wrong_pass}.
+- **Rawī fails:** he agreed with {rawi_wrong_fail} and disagreed with {rawi_right_fail}.
+
+## His notes
+
+They are kept word for word in the JSON. Halves he rewrote so that they scan: {rewritten}. Halves he quoted as the
+model wrote them: {quoted}.
 """
 
 if __name__ == "__main__":

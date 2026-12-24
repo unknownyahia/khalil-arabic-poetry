@@ -52,6 +52,24 @@ def worst(outcomes):
     return "pass" if all(o == "pass" for o in outcomes) else "fail" if "fail" in outcomes else "uncertain"
 
 
+def passing_reading(v, provider, pair):
+    """The reading with which the verifier scanned a passing bayt, for a reader to judge (P-0066): of the pairs of
+    readings that match, the one whose words agree most with CATT's own reading of each half, when the provider has
+    CATT, as the reading a reader is likeliest to choose; ties to the first."""
+    b = v["bayts"][0]
+    found = {h: {x["pattern"]: x.get("reading") for x in b[h]["patterns"]} for h in ("sadr", "ajuz")}
+    pairs = [(found["sadr"].get(m["sadr_pattern"]), found["ajuz"].get(m["ajuz_pattern"])) for m in b["matches"]]
+    pairs = [x for x in pairs if x[0] and x[1]]
+    if not pairs:
+        return None
+    catt = getattr(provider, "diacritize", None)
+    if catt is None:
+        return list(pairs[0])
+    best = [unicodedata.normalize("NFC", w).split() for w in catt([R.strip_marks(h) for h in pair])]
+    agree = lambda x: sum(a == b for half, ref in zip(x, best) for a, b in zip(unicodedata.normalize("NFC", half).split(), ref))
+    return list(max(pairs, key=agree))
+
+
 def main():
     poems = [json.loads(x) for x in open(ARGS[0], encoding="utf-8")]
     known = corpus_halves(ARGS[1] if len(ARGS) > 1 else None)
@@ -82,6 +100,8 @@ def main():
                 # only the first bayt may have taṣrīʿ (P-0056)
                 v = V.verify([(s, a)], rq["meter_id"], rq["rawi"], provider, studio_profile, g, starts_poem=i == 0)
                 r = {"meter": v["meter"]["outcome"], "rawi": v["rawi"]["outcome"]}
+                if r["meter"] == "pass":
+                    r["reading"] = passing_reading(v, provider, (s, a))
                 other = {"taweel": "kamil", "kamil": "taweel"}[rq["meter_id"]]      # a pass here is a false pass
                 counts["bayt meter, checked against the other meter"][
                     V.verify([(s, a)], other, rq["rawi"], provider, studio_profile, g, starts_poem=i == 0)["meter"]["outcome"]] += 1

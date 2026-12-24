@@ -4,7 +4,11 @@ page but hidden until he chooses to see them, so they do not lead his marks. His
 copied out as one block of text to send back. One self-contained file; it works offline on a phone.
 
 Usage: python tools/handoffs/fanar_review_page.py <poems.jsonl> <assessment.json> <out.html> [draws per request]
+        [--tashkil] [--checker-reading]
 (assessment.json: the output of tools/measurements/assess_fanar.py --poems for the same poems.)
+--checker-reading puts, with the hidden verdicts of each bayt the checker passes, the reading it scanned the bayt with
+(the assessment's `reading`), and asks whether that reading is right (P-0066): the second page showed that a pass can
+rest on a reading no reader would choose.
 """
 import hashlib
 import html
@@ -16,6 +20,7 @@ REPO = Path(__file__).resolve().parents[2]
 POEMS, ASSESSMENT, OUT = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
 DRAWS = int(sys.argv[4]) if len(sys.argv) > 4 and not sys.argv[4].startswith("--") else 2
 TASHKIL = "--tashkil" in sys.argv[1:]          # each half shown with CATT's marks (D-0040): the friend asked for them
+READING = "--checker-reading" in sys.argv[1:]  # P-0066
 METER = {"taweel": "الطويل", "kamil": "الكامل"}
 SIGN = {"pass": ("✓", "يوافق"), "fail": ("✗", "لا يوافق"), "uncertain": ("؟", "لم يقطع")}
 AR_DIGITS = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
@@ -42,6 +47,17 @@ def marked(text: str) -> str:
     return _CATT[0]([text])[0]
 
 
+def reading(b: dict) -> str:
+    """The checker's scanning reading of a bayt it passed, and the question whether that reading is right."""
+    if not READING or not b.get("reading"):
+        return ""
+    s, a = (html.escape(x) for x in b["reading"])
+    return (f'<div class="reading">قرأه المدقّق هكذا فاستقام له الوزن: <span class="half">{s}</span> ⁂ '
+            f'<span class="half">{a}</span></div>'
+            '<div class="group" data-field="reading"><span class="label">هذه القراءة</span>'
+            '<button data-value="ok">تصحّ</button><button data-value="wrong">لا تصحّ</button></div>')
+
+
 def main():
     raw = POEMS.read_bytes()
     poems = [json.loads(x) for x in raw.decode("utf-8").splitlines()]
@@ -66,7 +82,7 @@ def main():
             <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
           <div class="group" data-field="rawi"><span class="label">الرويّ</span>
             <button data-value="ok">صحيح</button><button data-value="wrong">خطأ</button></div>
-          <div class="machine" hidden>المدقّق: الوزن {ms[0]} {ms[1]} · الرويّ {rs[0]} {rs[1]}</div>
+          <div class="machine" hidden>المدقّق: الوزن {ms[0]} {ms[1]} · الرويّ {rs[0]} {rs[1]}{reading(b)}</div>
         </div>
       </div>""")
         cards.append(f"""
@@ -80,7 +96,10 @@ def main():
     digest = hashlib.sha256(raw).hexdigest()
     page = TEMPLATE.replace("{{CARDS}}", "".join(cards)).replace("{{TOTAL}}", str(total)).replace("{{TOTAL_AR}}", ar(total)) \
         .replace("{{DIGEST}}", digest[:12]) \
-        .replace("{{NOTE}}", "\n    <p>التشكيل آليّ وقد يخطئ، فاحكم على أحسن قراءةٍ تراها للبيت.</p>" if TASHKIL else "")
+        .replace("{{READING_CSS}}", "\n  .reading { margin-top: 6px; color: var(--ink); font-size: 1.05em; }" if READING else "") \
+        .replace("{{NOTE}}", ("\n    <p>التشكيل آليّ وقد يخطئ، فاحكم على أحسن قراءةٍ تراها للبيت.</p>" if TASHKIL else "")
+                 + ("\n    <p>بعد أن تحكم على الأبيات كلها، اضغط «أظهر حكم المدقّق»: تحت كل بيتٍ قبِل المدقّقُ وزنَه تجد القراءة "
+                    "التي وزنه بها. قل لنا هل تصحّ هذه القراءة لغةً ومعنى.</p>" if READING else ""))
     OUT.write_text(page, encoding="utf-8", newline="\n")
     print(OUT, len(chosen), "poems,", total, "bayts; poems file", digest[:12])
 
@@ -124,7 +143,7 @@ TEMPLATE = """<!DOCTYPE html>
   button.on[data-value="ok"] { background: var(--ok); border-color: var(--ok); color: #fff; }
   button.on[data-value="broken"], button.on[data-value="wrong"] { background: var(--no); border-color: var(--no); color: #fff; }
   button.on[data-value="unsure"] { background: var(--muted); border-color: var(--muted); color: #fff; }
-  .machine { width: 100%; color: var(--muted); font-size: .9em; }
+  .machine { width: 100%; color: var(--muted); font-size: .9em; }{{READING_CSS}}
   textarea { width: 100%; min-height: 3em; margin-top: 10px; font: inherit; font-size: .95em; padding: 6px 8px;
              border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
   footer { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 1px solid var(--line);
