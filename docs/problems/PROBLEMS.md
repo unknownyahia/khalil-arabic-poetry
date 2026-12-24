@@ -81,6 +81,7 @@ Status:
 | P-0059 | CI stopped running on 23 December, and eight hours of pushes went unchecked by it | guarded | Claude, listing CI runs |
 | P-0060 | D-0044's trials measured primes the studio does not use, and the studio kept a real ʿajuz as its own | guarded | Claude, comparing the bank with the trials' primes |
 | P-0061 | Bare «لئن» was read only as «لَئِنَّ», and bare «أما» never as «أَمَا» | guarded | Claude, reading a failed attempt that scans |
+| P-0062 | A ḍamma written on mīm al-jamʿ was read short, never with its ṣila | guarded | Claude, reading the coverage measurement's blamed words |
 
 ## P-0001: A digest in the design package was typed by hand, not computed
 
@@ -1073,3 +1074,19 @@ Correction, 23 December 2026, 07:20: the first fix had a Windows fallback that k
 **Push through.** `readings.FUNCTION_WORDS` has «لئن» → «لَئِنْ» and «أما» → «أَمَا», «أَمَّا», «أُمًّا». Measured as D-0043 was (`docs/measurements/2026-12-24-function-words-p0061.json`): the Wikisource ṭawīl bayts, bare with CATT, 848 → 849 passing of 1,357, kāmil 284 of 413 and the two wrong-meter passes unchanged; Shawqi's ṭawīl poem (194 of 260) and his wrong-meter passes (1 of 1,154) unchanged; the friend's bayts unchanged (6 of 11 scanning and 2 of 36 broken pass). For the class: of the 598 Wikisource halves whose every word the editors marked in full, the bare half can give the editors' pattern in 447; in 137 the editors' reading of one word would be enough, and in 14 more than one (`docs/measurements/2026-12-24-analyzer-coverage.json`). The words to blame are mostly single names and rare words; the one repeated kind is mīm al-jamʿ read with its ṣila («فِيهِمُ», «وَهُمُ», «سَقَاهُمُ» and six more), which became P-0062.
 
 **Never again.** `tests/verification/test_lenient_rule.py` (`test_laain_and_ama_are_read_as_verse_reads_them`, run by `check:unit-tests`) replays attempt 04.0's bayt and a «لئن» bayt with CAMeL Tools' readings as listed: both fail without the table's two entries and pass with them. It was seen failing with the entries removed.
+
+## P-0062: A ḍamma written on mīm al-jamʿ was read short, never with its ṣila
+
+- Status: guarded
+- Found: 24 December 2026, by Claude, reading the words that the coverage measurement of P-0061 blamed
+- Area: prosodic writing (PW08), text with written marks: the measurements on marked verse and the prime bank, which keeps first bayts that pass as their editors marked them
+
+**Identify.** The coverage measurement blamed nine words ending in mīm al-jamʿ that the editors wrote with a ḍamma («فِيهِمُ», «وَهُمُ», «سَقَاهُمُ» and six more). Read by hand, the editors' readings were right and the verifier's writing of them was wrong: a written «هُمُ» before a consonant was read as a short «mu», where verse reads its ṣila, «هُمُو». «كَأَنَّهُمُ مِمَّا تَنَازَعْنَ أَكْلُبٌ / طُرِقْنَ عَلَى حِينِ الْمَسَاءِ بِرِئْبَالِ» (Imruʾ al-Qays, ṭawīl) failed as marked and scans with the ṣila.
+
+**Diagnose.** PW08 says that mīm al-jamʿ may be read with or without its ṣila. The code applied that only to a mīm that is sākin or unmarked, and read a written ḍamma, the editors' usual sign of the ṣila, as the vowel alone. Bare text was not affected: the provider's «هُمْ» already gets both readings.
+
+**Design.** When the text itself writes the ḍamma on a final mīm after هُ, هِ, كُ or تُ, give the reading with its ṣila beside the short one. The short one stays, because a verb ends the same way («يَحْكُمُ»). A ḍamma that only a provider's reading gives a bare word adds nothing, so the studio's readings of generated text are unchanged. Before hamzat al-waṣl, PW05 shortens the ṣila again («هُمُ الْقَوْمُ»).
+
+**Push through.** `prosody._sila`. On the odd bayts of the Wikisource poems as their editors marked them, with CAMeL Tools alone (`docs/measurements/2026-12-24-mim-al-jam-sila-p0062.json`): ṭawīl passes 770 → 782 of 1,357 and fails 350 → 339; kāmil 250 → 256 of 413 and fails 91 → 85; the 40 passes in the wrong meter or in poems labelled neither are the same ones. Bare text: every count the same.
+
+**Never again.** `tests/verification/test_prosody.py` (`test_mim_al_jam_written_with_its_damma_has_its_sila`, run by `check:unit-tests`) replays Imruʾ al-Qays's bayt as marked: it fails without the fix and passes with it. The test also checks that a bare word's reading from a provider is unchanged.

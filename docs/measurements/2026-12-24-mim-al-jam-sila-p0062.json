@@ -1,0 +1,53 @@
+{
+ "what": "P-0062: a written ḍamma on mīm al-jamʿ read with its ṣila beside the short reading. The odd bayts of the Wikisource poems as labelled in 2026-12-23-wikisource-verifier-own-labels.json, with CAMeL Tools alone (no CATT), as the editors marked them and bare, at commit 8ae69b5 and with the fix; the wrong-meter passes, listed by page and bayt, are the same 40 in both.",
+ "before (8ae69b5)": {
+  "marked": {
+   "taweel pass": 770,
+   "taweel uncertain": 237,
+   "taweel fail": 350,
+   "kamil pass": 250,
+   "kamil uncertain": 72,
+   "kamil fail": 91,
+   "taweel bayts passing kamil": 0,
+   "kamil bayts passing taweel": 0,
+   "passes in poems labelled neither": 23
+  },
+  "bare": {
+   "taweel pass": 387,
+   "taweel uncertain": 667,
+   "taweel fail": 303,
+   "kamil pass": 125,
+   "kamil uncertain": 190,
+   "kamil fail": 98,
+   "taweel bayts passing kamil": 1,
+   "kamil bayts passing taweel": 0,
+   "passes in poems labelled neither": 16
+  },
+  "seconds": 138.9
+ },
+ "after": {
+  "marked": {
+   "taweel pass": 782,
+   "taweel uncertain": 236,
+   "taweel fail": 339,
+   "kamil pass": 256,
+   "kamil uncertain": 72,
+   "kamil fail": 85,
+   "taweel bayts passing kamil": 0,
+   "kamil bayts passing taweel": 0,
+   "passes in poems labelled neither": 23
+  },
+  "bare": {
+   "taweel pass": 387,
+   "taweel uncertain": 667,
+   "taweel fail": 303,
+   "kamil pass": 125,
+   "kamil uncertain": 190,
+   "kamil fail": 98,
+   "taweel bayts passing kamil": 1,
+   "kamil bayts passing taweel": 0,
+   "passes in poems labelled neither": 16
+  },
+  "seconds": 163.9
+ }
+}

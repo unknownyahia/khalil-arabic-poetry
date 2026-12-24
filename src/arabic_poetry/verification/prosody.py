@@ -354,6 +354,14 @@ def _sila(w: Written, us: list[Unit], written: str | None) -> list[Written]:
             w.letters.append((LONG_FOR[m2], None))
             w.add("PW08")
             return [w]
+        if c2 == "م" and m2 == DAMMA and c1 in "هكت" and m1 in (DAMMA, KASRA if c1 == "ه" else DAMMA):
+            bound = units(written)[-1] if written and units(written) else None
+            if bound is not None and bound.vowel == DAMMA:
+                # the poet's or editor's ḍamma on mīm al-jamʿ: read with its ṣila, or short as a verb's ending
+                # («يَحْكُمُ») is (P-0062). Before hamzat al-waṣl PW05 shortens the ṣila again («هُمُ الْقَوْمُ»).
+                sila = Written(list(w.letters) + [("و", None)], w.shorten_prev, list(w.rules), w.vocalize_prev)
+                sila.add("PW08")
+                return [w, sila]
         if c2 == "م" and m2 in (SUKUN,) and c1 in "هكت" and m1 in (DAMMA, KASRA if c1 == "ه" else DAMMA):
             bound = units(written)[-1] if written and units(written) else None
             if bound is not None and bound.sukun:

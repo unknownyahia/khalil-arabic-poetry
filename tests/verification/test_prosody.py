@@ -170,3 +170,23 @@ def test_unwritten_long_a_in_words_the_list_missed(word, text, pattern):
 
 def test_words_that_only_start_like_the_list_keep_their_letters():
     assert P.write_word("إِلْهَامٌ", MID)[0].pattern == "101010" and P.write_word("لُكْنَةٌ", MID)[0].pattern == "10110"
+
+
+def test_mim_al_jam_written_with_its_damma_has_its_sila():
+    """P-0062: «كَأَنَّهُمُ مِمَّا تَنَازَعْنَ أَكْلُبٌ» (Imruʾ al-Qays, ṭawīl) failed as its editors marked it, because the
+    written ḍamma on mīm al-jamʿ was read short; verse reads it with its ṣila, «كَأَنَّهُمُو». The short reading stays
+    beside it for a verb's ending («يَحْكُمُ»). A ḍamma that only a provider's reading gives a bare word adds nothing:
+    bare text is read as before."""
+    from arabic_poetry.verification import readings as R
+    from arabic_poetry.verification import verifier as V
+
+    class Nothing:
+        def analyses(self, words, top):
+            return [[] for _ in words]
+
+    bayt = ("كَأَنَّهُمُ مِمَّا تَنَازَعْنَ أَكْلُبٌ", "طُرِقْنَ عَلَى حِينِ الْمَسَاءِ بِرِئْبَالِ")
+    lenient = R.Profile(8, 32, 256, decision_rule=R.EXISTENTIAL, expand_unmarked=2)
+    assert V.verify([bayt], "taweel", "ل", Nothing(), lenient, starts_poem=False)["meter"]["outcome"] == "pass"
+    assert [a.pattern for a in P.write_word("كَأَنَّهُمُ", MID, None, "كَأَنَّهُمُ")] == ["110111", "1101110"]
+    assert [a.pattern for a in P.write_word("يَحْكُمُ", MID, None, "يحكم")] == ["1011"]
+    assert [a.text for a in P.write_word("وَهُمُ", MID, None, "وَهُمُ")] == ["وَهُمُ", "وَهُمُو"]
