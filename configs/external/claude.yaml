@@ -1,0 +1,17 @@
+# Claude as reader and judge beside Fanar-2-Diwan (D-0048). Read from the Claude Platform docs on 24 December 2026:
+# platform.claude.com/docs/en/models/overview (IDs, prices), .../build-with-claude/effort (output_config.effort),
+# .../models/opus-5-6/migration-guide (omit temperature, top_p and top_k; no prefilled reply; JSON through
+# output_config.format, a reply that misses the schema stops with schema_enforcement_failed).
+schema_version: 1
+sdk: {package: anthropic, version: 2.25.0, install: "pip install anthropic==2.25.0"}
+models:
+  primary: {id: claude-opus-5-6, input_usd_per_mtok: 4, output_usd_per_mtok: 20}      # the docs' place to start
+  stronger: {id: claude-fable-5-2, input_usd_per_mtok: 8, output_usd_per_mtok: 40}    # where Opus falls short
+request:
+  effort: medium            # adaptive thinking is always on; effort sets its depth: low, medium, high, xhigh, max
+  max_tokens: 16000         # thinking counts toward it
+  timeout_seconds: 180      # one request, retries aside (rule 14); the SDK's default is ten minutes
+  retries: 2                # the SDK retries timeouts, connection errors, 429 and 5xx; a 400 stops the run
+  schema_retries: 1         # a reply that misses the JSON schema is asked again once, then recorded as failed
+key_env: ANTHROPIC_API_KEY  # set on the computer that runs the calls; never in the repo, a file it holds, or chat
+spend_cap_usd: 10           # the run stops before a request that could take it past this, at its worst case
