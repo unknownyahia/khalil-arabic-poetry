@@ -4,6 +4,7 @@ it passes in Claude's marks (D-0049).
     python tools/llm/claude_edit.py prepare <poems.jsonl> <requests.jsonl> [--draws=2]
     python ask_claude.py <requests.jsonl> <responses.jsonl>               # on the computer that holds the key
     python tools/llm/claude_edit.py assess <requests.jsonl> <responses.jsonl> <poems.jsonl> <bank.json> <out.json>
+    python tools/llm/claude_edit.py report <out.json> <responses.jsonl> <out.md>
 
 Fanar is never told a request's subject, only one of its model card's topics (configs/external/fanar-2-diwan.yaml),
 and choosing among its attempts cannot bring the subject in (docs/measurements/2026-12-24-claude-trial-3.md). So
@@ -247,10 +248,55 @@ def provider_and_studio(bank_path: Path):
     return Studio(cfg, profile_cfg, None, provider, "cpu", bank)
 
 
+def report(out: dict, responses: list, name: str) -> str:
+    """The assessment as a page, every number counted from `out` and the responses (CLAUDE.md, rule 15)."""
+    import statistics
+    c = out["counts"]
+    bayts = [b for r in out["rows"] for b in r.get("bayts", [])]
+    first = [b for b in bayts if b["source"] == "claude round 1 version 1"]
+    secs = [x["seconds"] for x in responses]
+    tokens = [sum(x["usage"][k] for x in responses) for k in ("input_tokens", "output_tokens")]
+    rounds = "\n".join(f"| {n} | {c.get(f'round {n} versions', 0)} | {c.get(f'round {n} versions passing', 0)} | "
+                       f"{c.get(f'bayts from claude round {n}', 0)} |" for n in (1, 2))
+    checker = ", ".join(f"{k.rsplit(' ', 1)[-1]} {v}" for k, v in c.items() if k.startswith("bayts, the checker"))
+    whole = ", ".join(f"{k.split(': ', 1)[1]}: {v}" for k, v in c.items() if k.startswith("poems whole"))
+    kept = ", ".join(f"{k.rsplit(' ', 1)[-1]} {v}" for k, v in c.items() if k.startswith("kept Claude bayts"))
+    return f"""# Claude's rewrite of the third page's poems on their subjects (D-0049)
+
+{out['model']}, prompt version {out['prompt_version']}, on the poems of `{out['source']['poems']}` (sha256
+{out['source']['sha256'][:12]}, draws below {out['source']['draws']}). Every version was put to the studio's chooser in
+Claude's marks (meter in the poem's family, rawī, a new rhyme word, no half of the bank's real verse; bank
+`{out['bank']['file']}`, sha256 {out['bank']['sha256'][:12]}). Counted from `{name}` by `tools/llm/claude_edit.py report`.
+
+- Poems: {out['poems']}; bayts: {len(bayts)}; answers: {len(responses)} in all rounds.
+- Cost: ${out['usd']:.2f} ({tokens[0]} input and {tokens[1]} output tokens); seconds per answer, median
+  {statistics.median(secs)}, longest {max(secs)}.
+
+| Round | Versions | Passing the chooser | Bayts kept from it |
+| --- | ---: | ---: | ---: |
+{rounds}
+
+- Bayts kept from Fanar, every version having failed: {c.get('bayts from fanar', 0)}.
+- Bayts kept from Claude's first version in the first round: {len(first)}.
+- Claude's own account of the kept bayts against the draft: {kept}.
+- Whole poems, checked as the studio checks a poem, in Claude's marks: {whole}.
+- The checker on the same bayts' bare letters, finding its own reading (P-0067): meter {checker}.
+
+Why a version failed is in each row's `tried`, as the second round's requests told Claude. The failures of the first
+round's last versions led to P-0071.
+"""
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     pos = [a for a in argv if not a.startswith("--")]
     opt = dict(a[2:].split("=", 1) for a in argv if a.startswith("--") and "=" in a)
+    if pos[0] == "report":
+        out = json.loads(Path(pos[1]).read_text(encoding="utf-8"))
+        responses = [json.loads(x) for x in Path(pos[2]).read_text(encoding="utf-8").splitlines() if x.strip()]
+        Path(pos[3]).write_text(report(out, [r for r in responses if r.get("final", True)], Path(pos[1]).name),
+                                encoding="utf-8")
+        return
     if pos[0] == "prepare":
         print(json.dumps(prepare(Path(pos[1]), Path(pos[2]), int(opt.get("draws", 2)), opt.get("model", "primary"))))
         return

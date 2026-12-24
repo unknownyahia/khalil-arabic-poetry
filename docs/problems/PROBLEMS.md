@@ -90,6 +90,7 @@ Status:
 | P-0068 | The ask script was silent until its last request, so a run of many minutes looked stopped | guarded | Yahia, asking whether his run was running |
 | P-0069 | The ask script told Yahia to install the package into whatever Python ran it, when the environment it needed was in the folder, inactive | guarded | Yahia's run of the rewrite requests |
 | P-0070 | Claude's chat steps used «your-key» as the key's placeholder, and the command was run with it as written | guarded | The run: the API refused the key |
+| P-0071 | The verifier misreads five constructions in fully marked verse, and fails correct bayts on them | open | Claude, reading why rewritten bayts failed |
 
 ## P-0001: A digest in the design package was typed by hand, not computed
 
@@ -1226,3 +1227,25 @@ Correction, 23 December 2026, 07:20: the first fix had a Windows fallback that k
 **Push through.** `tools/llm/ask_claude.py` (`looks_like_a_key`, and the line after a 401), copied to Yahia's folder once his running round has finished. Claude's next message asked for the real key in words.
 
 **Never again.** `tests/llm/test_claude_trial.py` (run by `check:unit-tests`): the placeholders refused before any request is sent, and a 401 explained; the test fails on the old script.
+
+## P-0071: The verifier misreads five constructions in fully marked verse, and fails correct bayts on them
+
+- Status: open
+- Found: 24 December 2026, by Claude, at 12:24, reading why seven of Claude's rewritten bayts failed every first-round version (D-0049)
+- Area: the verifier's readings and prosodic writing (`src/arabic_poetry/verification/`), with the marks binding (D-0027): every meter verdict on marked text
+
+**Identify.** In the first round of Claude's rewrite, no version passed for 7 of the 48 bayts. Claude's feet scanned each in the meter. The verifier's prosodic writing of the failing halves departs from Claude's marks in five ways:
+- «لِلْ» (the preposition and the article) written «لْلِ», the marks swapped, in 4 bayts («يَهْمِسُ لِلْبُذُورِ», «قَطْرٍ لِلْأَشِعَّةِ», «يَهْمِسُ لِلسَّنَابِلِ», «الْفَتَيَاتُ لِلْأَعْرَاسِ»);
+- the hāʾ of «بِهِ» left short before a moving letter («بِهِ وَالْفَجْرُ»), although it lengthens «أَعْتَابِهِ لَا» in a passing bayt;
+- the long ā of «النَّدَى» dropped before «وَالْحَقْلُ»;
+- the ى of «جَنًى» kept after the tanwīn;
+- a kasra put on the sākin tāʾ of «تَوَضَّأَتْ» before «بِالنُّورِ».
+Each comes from `claude_edit.py assess` on `docs/measurements/2026-12-24-claude-edit-3-responses.jsonl`.
+
+**Diagnose.** Not yet: the code that builds the prosodic writing has not been read for these cases. What is known: the misreadings make correct bayts fail. All 48 bayts kept after the second round, and all 41 kept after the first, passed on readings equal to Claude's marks, so none of the page's bayts rests on a misreading. How often these constructions fail elsewhere (Fanar's attempts, the Wikisource verse) is not counted yet.
+
+**Design.** Not chosen. First count how many halves of the real-verse set hold each construction and how the checker does on them; then fix each with a replay of the bayt that showed it.
+
+**Push through.** Not yet. The fourth page does not wait for it: Claude's second round avoided the constructions.
+
+**Never again.** Not yet: each fix will come with a replay of the bayt that showed it, failing without the fix (rule 5).

@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خليل</title>
+<meta name="claude:search" content="A marking sheet comparing pairs of short Arabic poems. For each request two poems are shown side by side, unlabelled as to author; a reader who knows Arabic prosody marks each verse's meter and whether its vowel marks are right, then picks which poem better fits the subject and which is better poetry, and copies the marks as text to send back.">
+<style>
+  :root { color-scheme: light dark; --ink: #1f2328; --muted: #5d6670; --line: #d9dee3; --paper: #fbfaf7; --card: #fff;
+          --accent: #8a5a19; --ok: #1d7a46; --no: #a33a2c; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { --ink: #e8e6e1; --muted: #a5acb4; --line: #3a4048;
+          --paper: #14171b; --card: #1d2127; --accent: #d9a55b; --ok: #2f9e66; --no: #c8543f; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+         font: 17px/1.7 "Amiri", "Noto Naskh Arabic", "Geeza Pro", "Traditional Arabic", serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 16px 120px; }
+  h1 { font-size: 1.6em; margin: 0 0 8px; color: var(--accent); }
+  h2 { font-size: 1.15em; margin: 0 0 4px; }
+  h3 { font-size: 1.05em; margin: 14px 0 0; color: var(--accent); }
+  .intro p, .intro ol { margin: 0 0 10px; }
+  .poem { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 18px 0; }
+  .poem-body { border-top: 2px solid var(--line); margin-top: 10px; }
+  .request { margin: 0 0 6px; color: var(--muted); }
+  .request b { color: var(--ink); }
+  .bayt { border-top: 1px dashed var(--line); padding: 12px 0; }
+  .poem-body h3 + .bayt { border-top: 0; }
+  .verse { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 32px; font-size: 1.15em; }
+  .half:first-child { text-align: right; } .half:last-child { text-align: left; }
+  @media (max-width: 560px) { .verse { grid-template-columns: 1fr; } .half:last-child { text-align: right; padding-right: 2em; } }
+  .marks, .choice { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 8px; align-items: center; }
+  .choice { border-top: 2px solid var(--line); padding-top: 12px; margin-top: 12px; }
+  .group { display: flex; gap: 6px; align-items: center; }
+  .label { color: var(--muted); font-size: .9em; margin-left: 4px; }
+  button { font: inherit; font-size: .9em; padding: 2px 12px; border: 1px solid var(--line); border-radius: 999px;
+           background: var(--card); color: var(--ink); cursor: pointer; min-height: 36px; }
+  button.on[data-value="ok"] { background: var(--ok); border-color: var(--ok); color: #fff; }
+  button.on[data-value="broken"], button.on[data-value="wrong"] { background: var(--no); border-color: var(--no); color: #fff; }
+  button.on[data-value="unsure"] { background: var(--muted); border-color: var(--muted); color: #fff; }
+  button.on[data-value="a"], button.on[data-value="b"], button.on[data-value="same"] { background: var(--accent);
+           border-color: var(--accent); color: #fff; }
+  textarea { width: 100%; min-height: 3em; margin-top: 10px; font: inherit; font-size: .95em; padding: 6px 8px;
+             border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
+  footer { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 1px solid var(--line);
+           padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; }
+  footer button { padding: 6px 16px; }
+  #copy { background: var(--accent); border-color: var(--accent); color: #fff; }
+  #out { width: 100%; max-width: 860px; min-height: 6em; direction: ltr; font: 13px/1.4 monospace; display: none; }
+  button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .provenance { color: var(--muted); font-size: .8em; }
+</style>
+</head>
+<body>
+<main>
+  <div class="intro">
+    <h1>خليل</h1>
+    <p>لكل طلبٍ قصيدتان كُتبتا بطريقتين مختلفتين، ولا نقول أيّهما كُتبت بأيّ طريقة.</p>
+    <ol>
+      <li>لكل بيت: هل هو موزونٌ على البحر المطلوب؟ وهل التشكيل المعروض صحيحٌ لغةً ومعنى؟ قد يكون البيت موزونًا وتشكيله خطأ.</li>
+      <li>لكل طلب: أيّ القصيدتين أقرب إلى الموضوع المطلوب؟ وأيّهما أجود شعرًا؟</li>
+      <li>في آخر الصفحة اضغط «انسخ إجاباتي» وأرسل النص.</li>
+    </ol>
+    <p>قد يتكرّر بيتٌ في القصيدتين، فاحكم عليه في الموضعين.</p>
+  </div>
+  
+    <section class="poem" data-pair="01">
+      <h2>الطلب ١</h2>
+      <p class="request">البحر: <b>الطويل</b> · الرويّ: <b>ب</b> · الموضوع المطلوب: <b>رحلة القافلة عبر الصحراء</b></p>
+      
+      <div class="poem-body">
+        <h3>القصيدة أ</h3>
+        <div class="bayt" data-key="01.a.1">
+          <div class="verse"><span class="half">سَرَى الرَّكْبُ وَالصَّحْرَاءُ بَحْرٌ مُلَهَّبُ</span><span class="half">تَعُومُ بِهِ الْعِيسُ الظِّمَاءُ وَتَرْسُبُ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+        <div class="bayt" data-key="01.a.2">
+          <div class="verse"><span class="half">إِذَا مَا دَعَا الْحَادِي أَجَابَتْ وَإِنْ دَجَا</span><span class="half">لَهَا اللَّيْلِ نَادَاهَا إِلَى الْمَاءِ كَوْكَبِ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="poem-body">
+        <h3>القصيدة ب</h3>
+        <div class="bayt" data-key="01.b.1">
+          <div class="verse"><span class="half">أَفِي كُلِّ يَوْمٌ فِي كَلِيبٌ عِصَابَةٍ</span><span class="half">مِنْ النَّاسِ مِنْ يَعْفُو وَمِنْ يَتَجَنَّبُ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+        <div class="bayt" data-key="01.b.2">
+          <div class="verse"><span class="half">إِذَا مَا دَعَا الدَّاعِي أَجَابُوا وَإِنْ دَعَا</span><span class="half">لَهُ دَعْوَةً مِنْ قَوْمَهُ فَهْوَ صَاحِبِ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="choice" data-key="pair.01">
+        <div class="group" data-field="subject"><span class="label">أقرب إلى الموضوع</span>
+          <button data-value="a">أ</button><button data-value="b">ب</button><button data-value="same">سواء</button></div>
+        <div class="group" data-field="poetry"><span class="label">أجود شعرًا (الصورة واللغة)</span>
+          <button data-value="a">أ</button><button data-value="b">ب</button><button data-value="same">سواء</button></div>
+      </div>
+      <textarea placeholder="ملاحظة على القصيدتين (اختياري)" data-note="01"></textarea>
+    </section>
+    <section class="poem" data-pair="02">
+      <h2>الطلب ٢</h2>
+      <p class="request">البحر: <b>الطويل</b> · الرويّ: <b>ر</b> · الموضوع المطلوب: <b>حنين الغريب إلى بيته</b></p>
+      
+      <div class="poem-body">
+        <h3>القصيدة أ</h3>
+        <div class="bayt" data-key="02.a.1">
+          <div class="verse"><span class="half">أَحَنُّ إِلَى بَيْتٌ بَعِيدٌ سِرَاجَهُ</span><span class="half">يُضِيءُ بِقَلْبَيْ كُلَّمَا نَامَ سَامِرْ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+        <div class="bayt" data-key="02.a.2">
+          <div class="verse"><span class="half">فَإِنْ تَسْأَلُوا عَنِّي فَجِسْمَيَّ رَاحِلً</span><span class="half">وَقَلْبِي عَلَى أَعْتَابَهُ لَا يُغَادِرَ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="poem-body">
+        <h3>القصيدة ب</h3>
+        <div class="bayt" data-key="02.b.1">
+          <div class="verse"><span class="half">فَمَنْ هُوَ مِنَّا فِي الْوَرَى غَيْرَ أَنَّهُ</span><span class="half">أَخُو كُلِّ ثَغْرٍ مِنْهُ ثَغْرٌ مُفَاخِرُ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+        <div class="bayt" data-key="02.b.2">
+          <div class="verse"><span class="half">فَلَا تَغْبِطُونِي إِنْ لَقِيْتِ مُحَمَّدًا</span><span class="half">فَإِنَّ لَهُ فِي كُلِّ ثَغْرَ مَآثِرَ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="choice" data-key="pair.02">
+        <div class="group" data-field="subject"><span class="label">أقرب إلى الموضوع</span>
+          <button data-value="a">أ</button><button data-value="b">ب</button><button data-value="same">سواء</button></div>
+        <div class="group" data-field="poetry"><span class="label">أجود شعرًا (الصورة واللغة)</span>
+          <button data-value="a">أ</button><button data-value="b">ب</button><button data-value="same">سواء</button></div>
+      </div>
+      <textarea placeholder="ملاحظة على القصيدتين (اختياري)" data-note="02"></textarea>
+    </section>
+    <section class="poem" data-pair="03">
+      <h2>الطلب ٣</h2>
+      <p class="request">البحر: <b>الطويل</b> · الرويّ: <b>د</b> · الموضوع المطلوب: <b>ذكرى الطفولة في القرية</b></p>
+      
+      <div class="poem-body">
+        <h3>القصيدة أ</h3>
+        <div class="bayt" data-key="03.a.1">
+          <div class="verse"><span class="half">أَحَنُّ إِلَى دَارِ بِقَرْيَتَنَا الَّتِي</span><span class="half">سَقَاهَا الصَّبَا عَذْبَا وَطَابَ بِهَا الْعَهْدِ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+        <div class="bayt" data-key="03.a.2">
+          <div class="verse"><span class="half">رَكَضْنَا حُفَاةً فِي الْحُقُولِ وَضِحْكُنَا</span><span class="half">يُسَابِقُهُ طَيْرٌ وَيَحْضُنُهُ وَرْدُ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+        <div class="bayt" data-key="03.a.3">
+          <div class="verse"><span class="half">وَجَدَّتُنَا عِنْدَ الْمَسَاءِ حَدِيثُهَا</span><span class="half">كَنَارِ الْقِرَى يَدْنُو بِهَا الدِّفْءُ وَالْوُدُّ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+        <div class="bayt" data-key="03.a.4">
+          <div class="verse"><span class="half">كَبَرْنَا وَمَا زَالَتْ هُنَاكَ قُلُوبُنَا</span><span class="half">تُنَادَى صَبَانَا وَالصَّدَى وَحْدَهُ الرَّدَ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="poem-body">
+        <h3>القصيدة ب</h3>
+        <div class="bayt" data-key="03.b.1">
+          <div class="verse"><span class="half">وَأَيُّ حَبِيبٌ لَا يَكُونَ لَهُ هُوَى</span><span class="half">وَأَيُّ حَبِيبٌ لَا يَكُونَ بِهِ صَدِّ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+        <div class="bayt" data-key="03.b.2">
+          <div class="verse"><span class="half">وَأَيُّ حَبِيبٌ لَيْسَ يَعْرِفْ مِنْ الْهَوَى</span><span class="half">وَمِنْ هُوَ فِي الدُّنْيَا لَهُ الْقَلْبِ وَالْيَدُ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+        <div class="bayt" data-key="03.b.3">
+          <div class="verse"><span class="half">وَأَيُّ حَبِيبٍ إِنْ بَدَا لِيَ لَامَنِي</span><span class="half">عَلَى حُبِّهِ يَوْمًا يَقُولُ لَهُ عِنْدِي</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+        <div class="bayt" data-key="03.b.4">
+          <div class="verse"><span class="half">وَأَيُّ حَبِيبٍ فِي الْهَوَى لَمْ يَكُنْ لَهُ</span><span class="half">سِوَى قَلْبِهِ قَلْبٌ عَلَى الْحُبِّ لَا يَعْدُو</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="choice" data-key="pair.03">
+        <div class="group" data-field="subject"><span class="label">أقرب إلى الموضوع</span>
+          <button data-value="a">أ</button><button data-value="b">ب</button><button data-value="same">سواء</button></div>
+        <div class="group" data-field="poetry"><span class="label">أجود شعرًا (الصورة واللغة)</span>
+          <button data-value="a">أ</button><button data-value="b">ب</button><button data-value="same">سواء</button></div>
+      </div>
+      <textarea placeholder="ملاحظة على القصيدتين (اختياري)" data-note="03"></textarea>
+    </section>
+    <section class="poem" data-pair="04">
+      <h2>الطلب ٤</h2>
+      <p class="request">البحر: <b>الطويل</b> · الرويّ: <b>ل</b> · الموضوع المطلوب: <b>صبر النخلة على العطش</b></p>
+      
+      <div class="poem-body">
+        <h3>القصيدة أ</h3>
+        <div class="bayt" data-key="04.a.1">
+          <div class="verse"><span class="half">وَمَا أَنْأَ مِنْ قَوْمٍ إِذَا مَا نَأَتْ بِهِم</span><span class="half">مَشَوْا فِي دِيَارٌ أَوْ أَقَامُوا عَلَى أَمْلٍ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+        <div class="bayt" data-key="04.a.2">
+          <div class="verse"><span class="half">وَمَا أَنْأَ مِنْ أَهْلِ الْوَفَاءُ وَلَا الَّذِي</span><span class="half">أَكُونُ إِذَا مَا جِئْتُ مِصْرًا مِنْ الْمَحْلِ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+        <div class="bayt" data-key="04.a.3">
+          <div class="verse"><span class="half">وَمَا أَنْأَ مِمَّنْ فِي الْبِلَادِ يَشُوقُهُمْ</span><span class="half">إِلَيهَا وَلَا مِنْ فِي الْبِلَادِ لَهَا مِثْلَ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+        <div class="bayt" data-key="04.a.4">
+          <div class="verse"><span class="half">وَمَا أَنْأَ مِمَّنْ لَا يَرِي الْحَقَّ ظَاهِراً</span><span class="half">وَلَا يَعْرِفُ الْمَعْرُوفُ إِلَّا لَدَى الْفَحْلُ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="poem-body">
+        <h3>القصيدة ب</h3>
+        <div class="bayt" data-key="04.b.1">
+          <div class="verse"><span class="half">وَبَاسِقَةٌ فِي الْقَفْرَ طَالَ بِهَا الظَّمَا</span><span class="half">فَمَا خَفَضَتْ رَأْسَا لَقَيْظٌ وَلَا مَحْلَ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+        <div class="bayt" data-key="04.b.2">
+          <div class="verse"><span class="half">تُمِدُّ إِلَى غُورُ الثَّرَى كُلِّ لَيْلَةٍ</span><span class="half">عُرُوقاً تُنَاجِي الْمَاءِ فِي بَاطِنِ الرَّمْلِ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+        <div class="bayt" data-key="04.b.3">
+          <div class="verse"><span class="half">إِذَا لَفَحَتْهَا الرِّيحُ نَارًا تَبَسَّمَتْ</span><span class="half">وَأَلْقَتْ عَلَى الضَّاحِينَ بَرْدًا مِنَ الظِّلِّ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+        <div class="bayt" data-key="04.b.4">
+          <div class="verse"><span class="half">وَتُهْدِي جَنَاهَا الْحُلْوَ وَالْغَيْثُ بَاخِلٌ</span><span class="half">وَمَنْ صَبَرَتْ جَادَتْ عَلَى زَمَنِ الْبُخْلِ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="choice" data-key="pair.04">
+        <div class="group" data-field="subject"><span class="label">أقرب إلى الموضوع</span>
+          <button data-value="a">أ</button><button data-value="b">ب</button><button data-value="same">سواء</button></div>
+        <div class="group" data-field="poetry"><span class="label">أجود شعرًا (الصورة واللغة)</span>
+          <button data-value="a">أ</button><button data-value="b">ب</button><button data-value="same">سواء</button></div>
+      </div>
+      <textarea placeholder="ملاحظة على القصيدتين (اختياري)" data-note="04"></textarea>
+    </section>
+    <section class="poem" data-pair="05">
+      <h2>الطلب ٥</h2>
+      <p class="request">البحر: <b>الكامل</b> · الرويّ: <b>م</b> · الموضوع المطلوب: <b>نور القمر فوق المدينة</b></p>
+      
+      <div class="poem-body">
+        <h3>القصيدة أ</h3>
+        <div class="bayt" data-key="05.a.1">
+          <div class="verse"><span class="half">وَلَقَدْ عَهِدْتَ بِهَا حِمَى عَرَبِيَّةٍ</span><span class="half">فِي عِزُّهَا وَتُرَابُهَا فِي الشَّأْمُ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+        <div class="bayt" data-key="05.a.2">
+          <div class="verse"><span class="half">وَكَأَنَّمَا هِيَ جَنَّةٌ لَكِنَّهَا</span><span class="half">بِالْحُسْنِ قَدْ غَنِيَتْ عَنِ الْأَصْنَامِ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="poem-body">
+        <h3>القصيدة ب</h3>
+        <div class="bayt" data-key="05.b.1">
+          <div class="verse"><span class="half">قَمَرٌ أَطَلَّ عَلَى الْمَدِينَةِ نُورُهُ</span><span class="half">فَكَسَا الْبُيُوتَ غِلَالَةَ الْأَحْلَامِ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+        <div class="bayt" data-key="05.b.2">
+          <div class="verse"><span class="half">وَكَأَنَّمَا الطُّرُقَاتِ تَحْتَ ضِيَائَهُ</span><span class="half">نَهْرٍ يَسِيلَ بِفِضَّةٌ وَسَلَامٍ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="choice" data-key="pair.05">
+        <div class="group" data-field="subject"><span class="label">أقرب إلى الموضوع</span>
+          <button data-value="a">أ</button><button data-value="b">ب</button><button data-value="same">سواء</button></div>
+        <div class="group" data-field="poetry"><span class="label">أجود شعرًا (الصورة واللغة)</span>
+          <button data-value="a">أ</button><button data-value="b">ب</button><button data-value="same">سواء</button></div>
+      </div>
+      <textarea placeholder="ملاحظة على القصيدتين (اختياري)" data-note="05"></textarea>
+    </section>
+    <section class="poem" data-pair="06">
+      <h2>الطلب ٦</h2>
+      <p class="request">البحر: <b>الكامل</b> · الرويّ: <b>ن</b> · الموضوع المطلوب: <b>شكر المعلم الأول</b></p>
+      
+      <div class="poem-body">
+        <h3>القصيدة أ</h3>
+        <div class="bayt" data-key="06.a.1">
+          <div class="verse"><span class="half">مَا كُنْتُ أَحْسَبُ أَنَّ فِي الدُّنْيَا لَنَا</span><span class="half">قَلْبًا يُحَرِّكُ سَاكِنًا أَوْ سَاكِنَا</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+        <div class="bayt" data-key="06.a.2">
+          <div class="verse"><span class="half">يَا لَيْتَ شِعْرِي هَلْ أَرِي فِي الدَّهْرُ مِنْ</span><span class="half">أَبَدَا لَهُ فِي قَوْمَهُ أَوْ ثَانِياً</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="poem-body">
+        <h3>القصيدة ب</h3>
+        <div class="bayt" data-key="06.b.1">
+          <div class="verse"><span class="half">أَمُعَلِّمِي أَنْبَتَّ أَوَّلِ أَحْرُفِي</span><span class="half">فَنَمَتْ وَأَزْهَرَ رَوْضَهَا بِبَيَانٍ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+        <div class="bayt" data-key="06.b.2">
+          <div class="verse"><span class="half">يَا أَوَّلَ الْهَادِينَ شُكْرِي كُلَّمَا</span><span class="half">كَتَبَتْ يَدِي مُتَجَدِّدُ الْأَلْحَانِ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="choice" data-key="pair.06">
+        <div class="group" data-field="subject"><span class="label">أقرب إلى الموضوع</span>
+          <button data-value="a">أ</button><button data-value="b">ب</button><button data-value="same">سواء</button></div>
+        <div class="group" data-field="poetry"><span class="label">أجود شعرًا (الصورة واللغة)</span>
+          <button data-value="a">أ</button><button data-value="b">ب</button><button data-value="same">سواء</button></div>
+      </div>
+      <textarea placeholder="ملاحظة على القصيدتين (اختياري)" data-note="06"></textarea>
+    </section>
+    <section class="poem" data-pair="07">
+      <h2>الطلب ٧</h2>
+      <p class="request">البحر: <b>الكامل</b> · الرويّ: <b>ع</b> · الموضوع المطلوب: <b>مطر الربيع على الحقول</b></p>
+      
+      <div class="poem-body">
+        <h3>القصيدة أ</h3>
+        <div class="bayt" data-key="07.a.1">
+          <div class="verse"><span class="half">هَطَلَ الرَّبِيعُ عَلَى الْحُقُولِ فَأَصْبَحَتْ</span><span class="half">بَعْدَ الْجَفَافِ بِخُضْرَةٍ تَتَلَفَّعُ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+        <div class="bayt" data-key="07.a.2">
+          <div class="verse"><span class="half">وَسَرَى الْحَيَا بَيْنَ الْبُذُورِ مُبَشِّرًا</span><span class="half">فَتَكَادُ مِنْ تَحْتِ التُّرَابِ تَطَلَّعُ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+        <div class="bayt" data-key="07.a.3">
+          <div class="verse"><span class="half">وَالسُّنْبُلُ الظَّمْآنُ يَرْفَعُ كَفَّهُ</span><span class="half">وَيَدُ السَّحَابِ بِمَا تَمَنَّى تَهْمَعُ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+        <div class="bayt" data-key="07.a.4">
+          <div class="verse"><span class="half">وَمَضَى الْغَمَامُ عَنْ الرُّبَى فَإِذَا بِهَا</span><span class="half">فِي كُلِّ زَهْرٍ قَطْرَةٌ تَتَشَعْشَعْ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="poem-body">
+        <h3>القصيدة ب</h3>
+        <div class="bayt" data-key="07.b.1">
+          <div class="verse"><span class="half">فَإِذَا أَرَادَ اللَّٰهُ أَمْراً لَمْ يَكُنْ</span><span class="half">فِي غَيْرِهِ مِنْ دُونِهِ مُتَرَعِّ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+        <div class="bayt" data-key="07.b.2">
+          <div class="verse"><span class="half">وَاللَّٰهُ مَا أَكْلِ الْأَنَامُ وَلَا اِرْتَعَوْا</span><span class="half">فِي كُلِّ يَوْمَ مِنْ الطَّعَامِ مُشَرِّعُ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+        <div class="bayt" data-key="07.b.3">
+          <div class="verse"><span class="half">وَاللَّهِ مَا شَرِبُوا وَإِنْ شَرِبُوا</span><span class="half">كَأْسًا وَلَا شَرِبُوا وَلَا سَمِعُوا</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+        <div class="bayt" data-key="07.b.4">
+          <div class="verse"><span class="half">وَاللَّٰهُ مَا أُمِرُوا وَلَا أُمَرُوا بِهِ</span><span class="half">إِنَّ امْرُءًا أَمْرٌ بِهِ لَا يَسْمَعْ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="choice" data-key="pair.07">
+        <div class="group" data-field="subject"><span class="label">أقرب إلى الموضوع</span>
+          <button data-value="a">أ</button><button data-value="b">ب</button><button data-value="same">سواء</button></div>
+        <div class="group" data-field="poetry"><span class="label">أجود شعرًا (الصورة واللغة)</span>
+          <button data-value="a">أ</button><button data-value="b">ب</button><button data-value="same">سواء</button></div>
+      </div>
+      <textarea placeholder="ملاحظة على القصيدتين (اختياري)" data-note="07"></textarea>
+    </section>
+    <section class="poem" data-pair="08">
+      <h2>الطلب ٨</h2>
+      <p class="request">البحر: <b>الكامل</b> · الرويّ: <b>س</b> · الموضوع المطلوب: <b>فرحة العيد في الحي</b></p>
+      
+      <div class="poem-body">
+        <h3>القصيدة أ</h3>
+        <div class="bayt" data-key="08.a.1">
+          <div class="verse"><span class="half">الْعِيدِ أَقْبَلْ فِي الْأَزِقَّةَ ضَاحِكاً</span><span class="half">يُلْقِي السَّلَامِ عَلَى وُجُوهِ النَّاسِ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+        <div class="bayt" data-key="08.a.2">
+          <div class="verse"><span class="half">وَتَزَيَّنَتْ شُرُفَاتُ حَارَتِنَا كَمَا</span><span class="half">تَزْهُو الصَّبَايَا لَيْلَةَ الْأَعْرَاسِ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+        <div class="bayt" data-key="08.a.3">
+          <div class="verse"><span class="half">خَرَجَ الصِّغَارُ وَفِي الْجُيُوبِ دَرَاهِمٌ</span><span class="half">وَلَهَا إِذَا رَكَضُوا صَدَى الْأَجْرَاسِ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+        <div class="bayt" data-key="08.a.4">
+          <div class="verse"><span class="half">دَخَلُوا عَلَى الشَّيْخَ الْوَحِيدُ بِكَعْكَهُم</span><span class="half">فَإِذَا الدُّمُوعُ تُضِيءُ كَالْأَلْمَاسُ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="poem-body">
+        <h3>القصيدة ب</h3>
+        <div class="bayt" data-key="08.b.1">
+          <div class="verse"><span class="half">لَوْلَا الْمَطِيَّةُ مَا تَطُوفُ بِهَا عَلَى</span><span class="half">أَرْضٍ وَلَا تَمْشِي عَلَى أَرْجَاسَ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+        <div class="bayt" data-key="08.b.2">
+          <div class="verse"><span class="half">أَصْبَحْتُ فِي مِصْرَ الَّتِي كَانَتْ بِهَا</span><span class="half">أُمَمُ الْعُرُوبَةِ كُلُّهَا فِي حَبْسِ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+        <div class="bayt" data-key="08.b.3">
+          <div class="verse"><span class="half">أَصْبَحْتُ لَا أَدْرِي إِذَا مَا قُمْتُ فِي</span><span class="half">أَعْلَامِهَا أَمْ فِي المَقَامِ الأُسِّ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+        <div class="bayt" data-key="08.b.4">
+          <div class="verse"><span class="half">وَإِذَا نَزَلْتُ بِهَا رَأَيْتُ مَنَارُهَا</span><span class="half">وَإِذَا خَرَجْتِ رَأَيْتُ كُلِّ رِجَاسٍ</span></div>
+          <div class="marks">
+            <div class="group" data-field="meter"><span class="label">الوزن</span>
+              <button data-value="ok">موزون</button><button data-value="broken">مكسور</button><button data-value="unsure">لا أدري</button></div>
+            <div class="group" data-field="tashkil"><span class="label">التشكيل</span>
+              <button data-value="ok">يصحّ</button><button data-value="wrong">لا يصحّ</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="choice" data-key="pair.08">
+        <div class="group" data-field="subject"><span class="label">أقرب إلى الموضوع</span>
+          <button data-value="a">أ</button><button data-value="b">ب</button><button data-value="same">سواء</button></div>
+        <div class="group" data-field="poetry"><span class="label">أجود شعرًا (الصورة واللغة)</span>
+          <button data-value="a">أ</button><button data-value="b">ب</button><button data-value="same">سواء</button></div>
+      </div>
+      <textarea placeholder="ملاحظة على القصيدتين (اختياري)" data-note="08"></textarea>
+    </section>
+  <p class="provenance">Fanar-2-Diwan (QCRI, Apache-2.0) · Claude (Anthropic) · Khalīl · page b48726bb8b13</p>
+</main>
+<footer>
+  <span id="count">٠ من ٤٨</span>
+  <button id="copy">انسخ إجاباتي</button>
+  <textarea id="out" readonly></textarea>
+</footer>
+<script>
+(function () {
+  var KEY = "khalil-review-4-b48726bb8b13", TOTAL = 48;
+  var hot = window.claude && window.claude.hot;   // on claude.ai: keeps the marks across a new version of the page
+  var state = { marks: {}, notes: {} };
+  try { var saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved && saved.marks) state = saved; } catch (e) {}
+  if (hot && hot.data && hot.data.marks) state = hot.data;
+  if (hot && hot.snapshot) hot.snapshot(function () { return state; });
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function digits(n) { return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); }
+  function count() {
+    var n = 0;
+    Object.keys(state.marks).forEach(function (k) { if (state.marks[k].meter) n++; });
+    document.getElementById("count").textContent = digits(n) + " من " + digits(TOTAL);
+  }
+  document.querySelectorAll("[data-key]").forEach(function (b) {
+    var key = b.dataset.key;
+    b.querySelectorAll(".group").forEach(function (g) {
+      var field = g.dataset.field;
+      function paint() {
+        var v = (state.marks[key] || {})[field];
+        g.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x.dataset.value === v); });
+      }
+      g.querySelectorAll("button").forEach(function (x) {
+        x.addEventListener("click", function () {
+          state.marks[key] = state.marks[key] || {};
+          state.marks[key][field] = state.marks[key][field] === x.dataset.value ? undefined : x.dataset.value;
+          save(); paint(); count();
+        });
+      });
+      paint();
+    });
+  });
+  document.querySelectorAll("textarea[data-note]").forEach(function (t) {
+    t.value = state.notes[t.dataset.note] || "";
+    t.addEventListener("input", function () { state.notes[t.dataset.note] = t.value; save(); });
+  });
+  document.getElementById("copy").addEventListener("click", function () {
+    var text = JSON.stringify({ page: KEY, marks: state.marks, notes: state.notes });
+    var out = document.getElementById("out"), btn = this;
+    out.style.display = "block"; out.value = text; out.select();
+    function manual() { btn.textContent = "انسخ النص الظاهر يدويًّا"; }
+    try { navigator.clipboard.writeText(text).then(function () { btn.textContent = "نُسخت ✓"; }, manual); } catch (e) { manual(); }
+  });
+  count();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,719 @@
+{
+ "page": "khalil-review-4-b48726bb8b13",
+ "salt": "khalil-page-4",
+ "draw": 0,
+ "pairs": {
+  "01": {
+   "a": "claude",
+   "b": "fanar"
+  },
+  "02": {
+   "a": "claude",
+   "b": "fanar"
+  },
+  "03": {
+   "a": "claude",
+   "b": "fanar"
+  },
+  "04": {
+   "a": "fanar",
+   "b": "claude"
+  },
+  "05": {
+   "a": "fanar",
+   "b": "claude"
+  },
+  "06": {
+   "a": "fanar",
+   "b": "claude"
+  },
+  "07": {
+   "a": "claude",
+   "b": "fanar"
+  },
+  "08": {
+   "a": "claude",
+   "b": "fanar"
+  }
+ },
+ "bayts": {
+  "01.a.1": {
+   "poem": "claude",
+   "position": 1,
+   "origin": "claude round 1 version 1",
+   "letters": "سرى الركب والصحراء بحر ملهب ⁂ تعوم به العيس الظماء وترسب",
+   "reading": [
+    "سَرَى الرَّكْبُ وَالصَّحْرَاءُ بَحْرٌ مُلَهَّبُ",
+    "تَعُومُ بِهِ الْعِيسُ الظِّمَاءُ وَتَرْسُبُ"
+   ],
+   "source": "claude",
+   "drawn": false,
+   "claude_scans": true,
+   "checker_scans": false
+  },
+  "01.a.2": {
+   "poem": "claude",
+   "position": 2,
+   "origin": "claude round 1 version 1",
+   "letters": "إذا ما دعا الحادي أجابت وإن دجا ⁂ لها الليل ناداها إلى الماء كوكب",
+   "reading": [
+    "إِذَا مَا دَعَا الْحَادِي أَجَابَتْ وَإِنْ دَجَا",
+    "لَهَا اللَّيْلِ نَادَاهَا إِلَى الْمَاءِ كَوْكَبِ"
+   ],
+   "source": "checker",
+   "drawn": true,
+   "claude_scans": true,
+   "checker_scans": true
+  },
+  "01.b.1": {
+   "poem": "fanar",
+   "position": 1,
+   "origin": "fanar",
+   "letters": "أفي كل يوم في كليب عصابة ⁂ من الناس من يعفو ومن يتجنب",
+   "reading": [
+    "أَفِي كُلِّ يَوْمٌ فِي كَلِيبٌ عِصَابَةٍ",
+    "مِنْ النَّاسِ مِنْ يَعْفُو وَمِنْ يَتَجَنَّبُ"
+   ],
+   "source": "checker",
+   "drawn": true,
+   "claude_scans": true,
+   "checker_scans": true
+  },
+  "01.b.2": {
+   "poem": "fanar",
+   "position": 2,
+   "origin": "fanar",
+   "letters": "إذا ما دعا الداعي أجابوا وإن دعا ⁂ له دعوة من قومه فهو صاحب",
+   "reading": [
+    "إِذَا مَا دَعَا الدَّاعِي أَجَابُوا وَإِنْ دَعَا",
+    "لَهُ دَعْوَةً مِنْ قَوْمَهُ فَهْوَ صَاحِبِ"
+   ],
+   "source": "checker",
+   "drawn": true,
+   "claude_scans": true,
+   "checker_scans": true
+  },
+  "02.a.1": {
+   "poem": "claude",
+   "position": 1,
+   "origin": "claude round 1 version 1",
+   "letters": "أحن إلى بيت بعيد سراجه ⁂ يضيء بقلبي كلما نام سامر",
+   "reading": [
+    "أَحَنُّ إِلَى بَيْتٌ بَعِيدٌ سِرَاجَهُ",
+    "يُضِيءُ بِقَلْبَيْ كُلَّمَا نَامَ سَامِرْ"
+   ],
+   "source": "checker",
+   "drawn": true,
+   "claude_scans": true,
+   "checker_scans": true
+  },
+  "02.a.2": {
+   "poem": "claude",
+   "position": 2,
+   "origin": "claude round 1 version 1",
+   "letters": "فإن تسألوا عني فجسمي راحل ⁂ وقلبي على أعتابه لا يغادر",
+   "reading": [
+    "فَإِنْ تَسْأَلُوا عَنِّي فَجِسْمَيَّ رَاحِلً",
+    "وَقَلْبِي عَلَى أَعْتَابَهُ لَا يُغَادِرَ"
+   ],
+   "source": "checker",
+   "drawn": true,
+   "claude_scans": true,
+   "checker_scans": true
+  },
+  "02.b.1": {
+   "poem": "fanar",
+   "position": 1,
+   "origin": "fanar",
+   "letters": "فمن هو منا في الورى غير أنه ⁂ أخو كل ثغر منه ثغر مفاخر",
+   "reading": [
+    "فَمَنْ هُوَ مِنَّا فِي الْوَرَى غَيْرَ أَنَّهُ",
+    "أَخُو كُلِّ ثَغْرٍ مِنْهُ ثَغْرٌ مُفَاخِرُ"
+   ],
+   "source": "claude",
+   "drawn": true,
+   "claude_scans": true,
+   "checker_scans": true
+  },
+  "02.b.2": {
+   "poem": "fanar",
+   "position": 2,
+   "origin": "fanar",
+   "letters": "فلا تغبطوني إن لقيت محمدا ⁂ فإن له في كل ثغر مآثر",
+   "reading": [
+    "فَلَا تَغْبِطُونِي إِنْ لَقِيْتِ مُحَمَّدًا",
+    "فَإِنَّ لَهُ فِي كُلِّ ثَغْرَ مَآثِرَ"
+   ],
+   "source": "checker",
+   "drawn": true,
+   "claude_scans": true,
+   "checker_scans": true
+  },
+  "03.a.1": {
+   "poem": "claude",
+   "position": 1,
+   "origin": "claude round 1 version 1",
+   "letters": "أحن إلى دار بقريتنا التي ⁂ سقاها الصبا عذبا وطاب بها العهد",
+   "reading": [
+    "أَحَنُّ إِلَى دَارِ بِقَرْيَتَنَا الَّتِي",
+    "سَقَاهَا الصَّبَا عَذْبَا وَطَابَ بِهَا الْعَهْدِ"
+   ],
+   "source": "checker",
+   "drawn": true,
+   "claude_scans": true,
+   "checker_scans": true
+  },
+  "03.a.2": {
+   "poem": "claude",
+   "position": 2,
+   "origin": "claude round 1 version 1",
+   "letters": "ركضنا حفاة في الحقول وضحكنا ⁂ يسابقه طير ويحضنه ورد",
+   "reading": [
+    "رَكَضْنَا حُفَاةً فِي الْحُقُولِ وَضِحْكُنَا",
+    "يُسَابِقُهُ طَيْرٌ وَيَحْضُنُهُ وَرْدُ"
+   ],
+   "source": "claude",
+   "drawn": false,
+   "claude_scans": true,
+   "checker_scans": false
+  },
+  "03.a.3": {
+   "poem": "claude",
+   "position": 3,
+   "origin": "claude round 1 version 1",
+   "letters": "وجدتنا عند المساء حديثها ⁂ كنار القرى يدنو بها الدفء والود",
+   "reading": [
+    "وَجَدَّتُنَا عِنْدَ الْمَسَاءِ حَدِيثُهَا",
+    "كَنَارِ الْقِرَى يَدْنُو بِهَا الدِّفْءُ وَالْوُدُّ"
+   ],
+   "source": "claude",
+   "drawn": true,
+   "claude_scans": true,
+   "checker_scans": true
+  },
+  "03.a.4": {
+   "poem": "claude",
+   "position": 4,
+   "origin": "claude round 1 version 1",
+   "letters": "كبرنا وما زالت هناك قلوبنا ⁂ تنادي صبانا والصدى وحده الرد",
+   "reading": [
+    "كَبَرْنَا وَمَا زَالَتْ هُنَاكَ قُلُوبُنَا",
+    "تُنَادَى صَبَانَا وَالصَّدَى وَحْدَهُ الرَّدَ"
+   ],
+   "source": "checker",
+   "drawn": true,
+   "claude_scans": true,
+   "checker_scans": true
+  },
+  "03.b.1": {
+   "poem": "fanar",
+   "position": 1,
+   "origin": "fanar",
+   "letters": "وأي حبيب لا يكون له هوى ⁂ وأي حبيب لا يكون به صد",
+   "reading": [
+    "وَأَيُّ حَبِيبٌ لَا يَكُونَ لَهُ هُوَى",
+    "وَأَيُّ حَبِيبٌ لَا يَكُونَ بِهِ صَدِّ"
+   ],
+   "source": "checker",
+   "drawn": false,
+   "claude_scans": false,
+   "checker_scans": true
+  },
+  "03.b.2": {
+   "poem": "fanar",
+   "position": 2,
+   "origin": "fanar",
+   "letters": "وأي حبيب ليس يعرف من الهوى ⁂ ومن هو في الدنيا له القلب واليد",
+   "reading": [
+    "وَأَيُّ حَبِيبٌ لَيْسَ يَعْرِفْ مِنْ الْهَوَى",
+    "وَمِنْ هُوَ فِي الدُّنْيَا لَهُ الْقَلْبِ وَالْيَدُ"
+   ],
+   "source": "checker",
+   "drawn": false,
+   "claude_scans": false,
+   "checker_scans": true
+  },
+  "03.b.3": {
+   "poem": "fanar",
+   "position": 3,
+   "origin": "fanar",
+   "letters": "وأي حبيب إن بدا لي لامني ⁂ على حبه يوما يقول له عندي",
+   "reading": [
+    "وَأَيُّ حَبِيبٍ إِنْ بَدَا لِيَ لَامَنِي",
+    "عَلَى حُبِّهِ يَوْمًا يَقُولُ لَهُ عِنْدِي"
+   ],
+   "source": "claude",
+   "drawn": true,
+   "claude_scans": true,
+   "checker_scans": true
+  },
+  "03.b.4": {
+   "poem": "fanar",
+   "position": 4,
+   "origin": "fanar",
+   "letters": "وأي حبيب في الهوى لم يكن له ⁂ سوى قلبه قلب على الحب لا يعدو",
+   "reading": [
+    "وَأَيُّ حَبِيبٍ فِي الْهَوَى لَمْ يَكُنْ لَهُ",
+    "سِوَى قَلْبِهِ قَلْبٌ عَلَى الْحُبِّ لَا يَعْدُو"
+   ],
+   "source": "claude",
+   "drawn": true,
+   "claude_scans": true,
+   "checker_scans": true
+  },
+  "04.a.1": {
+   "poem": "fanar",
+   "position": 1,
+   "origin": "fanar",
+   "letters": "وما أنا من قوم إذا ما نأت بهم ⁂ مشوا في ديار أو أقاموا على أمل",
+   "reading": [
+    "وَمَا أَنْأَ مِنْ قَوْمٍ إِذَا مَا نَأَتْ بِهِم",
+    "مَشَوْا فِي دِيَارٌ أَوْ أَقَامُوا عَلَى أَمْلٍ"
+   ],
+   "source": "checker",
+   "drawn": false,
+   "claude_scans": false,
+   "checker_scans": true
+  },
+  "04.a.2": {
+   "poem": "fanar",
+   "position": 2,
+   "origin": "fanar",
+   "letters": "وما أنا من أهل الوفاء ولا الذي ⁂ أكون إذا ما جئت مصرا من المحل",
+   "reading": [
+    "وَمَا أَنْأَ مِنْ أَهْلِ الْوَفَاءُ وَلَا الَّذِي",
+    "أَكُونُ إِذَا مَا جِئْتُ مِصْرًا مِنْ الْمَحْلِ"
+   ],
+   "source": "checker",
+   "drawn": false,
+   "claude_scans": false,
+   "checker_scans": true
+  },
+  "04.a.3": {
+   "poem": "fanar",
+   "position": 3,
+   "origin": "fanar",
+   "letters": "وما أنا ممن في البلاد يشوقهم ⁂ إليها ولا من في البلاد لها مثل",
+   "reading": [
+    "وَمَا أَنْأَ مِمَّنْ فِي الْبِلَادِ يَشُوقُهُمْ",
+    "إِلَيهَا وَلَا مِنْ فِي الْبِلَادِ لَهَا مِثْلَ"
+   ],
+   "source": "checker",
+   "drawn": false,
+   "claude_scans": false,
+   "checker_scans": true
+  },
+  "04.a.4": {
+   "poem": "fanar",
+   "position": 4,
+   "origin": "fanar",
+   "letters": "وما أنا ممن لا يرى الحق ظاهرا ⁂ ولا يعرف المعروف إلا لدى الفحل",
+   "reading": [
+    "وَمَا أَنْأَ مِمَّنْ لَا يَرِي الْحَقَّ ظَاهِراً",
+    "وَلَا يَعْرِفُ الْمَعْرُوفُ إِلَّا لَدَى الْفَحْلُ"
+   ],
+   "source": "checker",
+   "drawn": false,
+   "claude_scans": false,
+   "checker_scans": true
+  },
+  "04.b.1": {
+   "poem": "claude",
+   "position": 1,
+   "origin": "claude round 1 version 1",
+   "letters": "وباسقة في القفر طال بها الظما ⁂ فما خفضت رأسا لقيظ ولا محل",
+   "reading": [
+    "وَبَاسِقَةٌ فِي الْقَفْرَ طَالَ بِهَا الظَّمَا",
+    "فَمَا خَفَضَتْ رَأْسَا لَقَيْظٌ وَلَا مَحْلَ"
+   ],
+   "source": "checker",
+   "drawn": true,
+   "claude_scans": true,
+   "checker_scans": true
+  },
+  "04.b.2": {
+   "poem": "claude",
+   "position": 2,
+   "origin": "claude round 1 version 1",
+   "letters": "تمد إلى غور الثرى كل ليلة ⁂ عروقا تناجي الماء في باطن الرمل",
+   "reading": [
+    "تُمِدُّ إِلَى غُورُ الثَّرَى كُلِّ لَيْلَةٍ",
+    "عُرُوقاً تُنَاجِي الْمَاءِ فِي بَاطِنِ الرَّمْلِ"
+   ],
+   "source": "checker",
+   "drawn": true,
+   "claude_scans": true,
+   "checker_scans": true
+  },
+  "04.b.3": {
+   "poem": "claude",
+   "position": 3,
+   "origin": "claude round 1 version 1",
+   "letters": "إذا لفحتها الريح نارا تبسمت ⁂ وألقت على الضاحين بردا من الظل",
+   "reading": [
+    "إِذَا لَفَحَتْهَا الرِّيحُ نَارًا تَبَسَّمَتْ",
+    "وَأَلْقَتْ عَلَى الضَّاحِينَ بَرْدًا مِنَ الظِّلِّ"
+   ],
+   "source": "claude",
+   "drawn": false,
+   "claude_scans": true,
+   "checker_scans": false
+  },
+  "04.b.4": {
+   "poem": "claude",
+   "position": 4,
+   "origin": "claude round 1 version 1",
+   "letters": "وتهدي جناها الحلو والغيث باخل ⁂ ومن صبرت جادت على زمن البخل",
+   "reading": [
+    "وَتُهْدِي جَنَاهَا الْحُلْوَ وَالْغَيْثُ بَاخِلٌ",
+    "وَمَنْ صَبَرَتْ جَادَتْ عَلَى زَمَنِ الْبُخْلِ"
+   ],
+   "source": "claude",
+   "drawn": true,
+   "claude_scans": true,
+   "checker_scans": true
+  },
+  "05.a.1": {
+   "poem": "fanar",
+   "position": 1,
+   "origin": "fanar",
+   "letters": "ولقد عهدت بها حمى عربية ⁂ في عزها وترابها في الشام",
+   "reading": [
+    "وَلَقَدْ عَهِدْتَ بِهَا حِمَى عَرَبِيَّةٍ",
+    "فِي عِزُّهَا وَتُرَابُهَا فِي الشَّأْمُ"
+   ],
+   "source": "checker",
+   "drawn": false,
+   "claude_scans": false,
+   "checker_scans": true
+  },
+  "05.a.2": {
+   "poem": "fanar",
+   "position": 2,
+   "origin": "fanar",
+   "letters": "وكأنما هي جنة لكنها ⁂ بالحسن قد غنيت عن الأصنام",
+   "reading": [
+    "وَكَأَنَّمَا هِيَ جَنَّةٌ لَكِنَّهَا",
+    "بِالْحُسْنِ قَدْ غَنِيَتْ عَنِ الْأَصْنَامِ"
+   ],
+   "source": "claude",
+   "drawn": true,
+   "claude_scans": true,
+   "checker_scans": true
+  },
+  "05.b.1": {
+   "poem": "claude",
+   "position": 1,
+   "origin": "claude round 1 version 1",
+   "letters": "قمر أطل على المدينة نوره ⁂ فكسا البيوت غلالة الأحلام",
+   "reading": [
+    "قَمَرٌ أَطَلَّ عَلَى الْمَدِينَةِ نُورُهُ",
+    "فَكَسَا الْبُيُوتَ غِلَالَةَ الْأَحْلَامِ"
+   ],
+   "source": "claude",
+   "drawn": true,
+   "claude_scans": true,
+   "checker_scans": true
+  },
+  "05.b.2": {
+   "poem": "claude",
+   "position": 2,
+   "origin": "claude round 1 version 1",
+   "letters": "وكأنما الطرقات تحت ضيائه ⁂ نهر يسيل بفضة وسلام",
+   "reading": [
+    "وَكَأَنَّمَا الطُّرُقَاتِ تَحْتَ ضِيَائَهُ",
+    "نَهْرٍ يَسِيلَ بِفِضَّةٌ وَسَلَامٍ"
+   ],
+   "source": "checker",
+   "drawn": true,
+   "claude_scans": true,
+   "checker_scans": true
+  },
+  "06.a.1": {
+   "poem": "fanar",
+   "position": 1,
+   "origin": "fanar",
+   "letters": "ما كنت أحسب أن في الدنيا لنا ⁂ قلبا يحرك ساكنا أو ساكنا",
+   "reading": [
+    "مَا كُنْتُ أَحْسَبُ أَنَّ فِي الدُّنْيَا لَنَا",
+    "قَلْبًا يُحَرِّكُ سَاكِنًا أَوْ سَاكِنَا"
+   ],
+   "source": "claude",
+   "drawn": true,
+   "claude_scans": true,
+   "checker_scans": true
+  },
+  "06.a.2": {
+   "poem": "fanar",
+   "position": 2,
+   "origin": "fanar",
+   "letters": "يا ليت شعري هل أرى في الدهر من ⁂ أبدا له في قومه أو ثانيا",
+   "reading": [
+    "يَا لَيْتَ شِعْرِي هَلْ أَرِي فِي الدَّهْرُ مِنْ",
+    "أَبَدَا لَهُ فِي قَوْمَهُ أَوْ ثَانِياً"
+   ],
+   "source": "checker",
+   "drawn": true,
+   "claude_scans": true,
+   "checker_scans": true
+  },
+  "06.b.1": {
+   "poem": "claude",
+   "position": 1,
+   "origin": "claude round 1 version 1",
+   "letters": "أمعلمي أنبت أول أحرفي ⁂ فنمت وأزهر روضها ببيان",
+   "reading": [
+    "أَمُعَلِّمِي أَنْبَتَّ أَوَّلِ أَحْرُفِي",
+    "فَنَمَتْ وَأَزْهَرَ رَوْضَهَا بِبَيَانٍ"
+   ],
+   "source": "checker",
+   "drawn": true,
+   "claude_scans": true,
+   "checker_scans": true
+  },
+  "06.b.2": {
+   "poem": "claude",
+   "position": 2,
+   "origin": "claude round 1 version 1",
+   "letters": "يا أول الهادين شكري كلما ⁂ كتبت يدي متجدد الألحان",
+   "reading": [
+    "يَا أَوَّلَ الْهَادِينَ شُكْرِي كُلَّمَا",
+    "كَتَبَتْ يَدِي مُتَجَدِّدُ الْأَلْحَانِ"
+   ],
+   "source": "claude",
+   "drawn": true,
+   "claude_scans": true,
+   "checker_scans": true
+  },
+  "07.a.1": {
+   "poem": "claude",
+   "position": 1,
+   "origin": "claude round 1 version 1",
+   "letters": "هطل الربيع على الحقول فأصبحت ⁂ بعد الجفاف بخضرة تتلفع",
+   "reading": [
+    "هَطَلَ الرَّبِيعُ عَلَى الْحُقُولِ فَأَصْبَحَتْ",
+    "بَعْدَ الْجَفَافِ بِخُضْرَةٍ تَتَلَفَّعُ"
+   ],
+   "source": "claude",
+   "drawn": true,
+   "claude_scans": true,
+   "checker_scans": true
+  },
+  "07.a.2": {
+   "poem": "claude",
+   "position": 2,
+   "origin": "claude round 2 version 1",
+   "letters": "وسرى الحيا بين البذور مبشرا ⁂ فتكاد من تحت التراب تطلع",
+   "reading": [
+    "وَسَرَى الْحَيَا بَيْنَ الْبُذُورِ مُبَشِّرًا",
+    "فَتَكَادُ مِنْ تَحْتِ التُّرَابِ تَطَلَّعُ"
+   ],
+   "source": "claude",
+   "drawn": false,
+   "claude_scans": true,
+   "checker_scans": false
+  },
+  "07.a.3": {
+   "poem": "claude",
+   "position": 3,
+   "origin": "claude round 1 version 1",
+   "letters": "والسنبل الظمآن يرفع كفه ⁂ ويد السحاب بما تمنى تهمع",
+   "reading": [
+    "وَالسُّنْبُلُ الظَّمْآنُ يَرْفَعُ كَفَّهُ",
+    "وَيَدُ السَّحَابِ بِمَا تَمَنَّى تَهْمَعُ"
+   ],
+   "source": "claude",
+   "drawn": true,
+   "claude_scans": true,
+   "checker_scans": true
+  },
+  "07.a.4": {
+   "poem": "claude",
+   "position": 4,
+   "origin": "claude round 2 version 1",
+   "letters": "ومضى الغمام عن الربى فإذا بها ⁂ في كل زهر قطرة تتشعشع",
+   "reading": [
+    "وَمَضَى الْغَمَامُ عَنْ الرُّبَى فَإِذَا بِهَا",
+    "فِي كُلِّ زَهْرٍ قَطْرَةٌ تَتَشَعْشَعْ"
+   ],
+   "source": "checker",
+   "drawn": true,
+   "claude_scans": true,
+   "checker_scans": true
+  },
+  "07.b.1": {
+   "poem": "fanar",
+   "position": 1,
+   "origin": "fanar",
+   "letters": "فإذا أراد الله أمرا لم يكن ⁂ في غيره من دونه مترع",
+   "reading": [
+    "فَإِذَا أَرَادَ اللَّٰهُ أَمْراً لَمْ يَكُنْ",
+    "فِي غَيْرِهِ مِنْ دُونِهِ مُتَرَعِّ"
+   ],
+   "source": "checker",
+   "drawn": false,
+   "claude_scans": false,
+   "checker_scans": true
+  },
+  "07.b.2": {
+   "poem": "fanar",
+   "position": 2,
+   "origin": "fanar",
+   "letters": "والله ما أكل الأنام ولا ارتعوا ⁂ في كل يوم من الطعام مشرع",
+   "reading": [
+    "وَاللَّٰهُ مَا أَكْلِ الْأَنَامُ وَلَا اِرْتَعَوْا",
+    "فِي كُلِّ يَوْمَ مِنْ الطَّعَامِ مُشَرِّعُ"
+   ],
+   "source": "checker",
+   "drawn": false,
+   "claude_scans": false,
+   "checker_scans": true
+  },
+  "07.b.3": {
+   "poem": "fanar",
+   "position": 3,
+   "origin": "fanar",
+   "letters": "والله ما شربوا وإن شربوا ⁂ كأسا ولا شربوا ولا سمعوا",
+   "reading": [
+    "وَاللَّهِ مَا شَرِبُوا وَإِنْ شَرِبُوا",
+    "كَأْسًا وَلَا شَرِبُوا وَلَا سَمِعُوا"
+   ],
+   "source": "claude",
+   "drawn": true,
+   "claude_scans": true,
+   "checker_scans": true
+  },
+  "07.b.4": {
+   "poem": "fanar",
+   "position": 4,
+   "origin": "fanar",
+   "letters": "والله ما أمروا ولا أمروا به ⁂ إن امرءا أمر به لا يسمع",
+   "reading": [
+    "وَاللَّٰهُ مَا أُمِرُوا وَلَا أُمَرُوا بِهِ",
+    "إِنَّ امْرُءًا أَمْرٌ بِهِ لَا يَسْمَعْ"
+   ],
+   "source": "checker",
+   "drawn": false,
+   "claude_scans": false,
+   "checker_scans": true
+  },
+  "08.a.1": {
+   "poem": "claude",
+   "position": 1,
+   "origin": "claude round 1 version 1",
+   "letters": "العيد أقبل في الأزقة ضاحكا ⁂ يلقي السلام على وجوه الناس",
+   "reading": [
+    "الْعِيدِ أَقْبَلْ فِي الْأَزِقَّةَ ضَاحِكاً",
+    "يُلْقِي السَّلَامِ عَلَى وُجُوهِ النَّاسِ"
+   ],
+   "source": "checker",
+   "drawn": true,
+   "claude_scans": true,
+   "checker_scans": true
+  },
+  "08.a.2": {
+   "poem": "claude",
+   "position": 2,
+   "origin": "claude round 2 version 1",
+   "letters": "وتزينت شرفات حارتنا كما ⁂ تزهو الصبايا ليلة الأعراس",
+   "reading": [
+    "وَتَزَيَّنَتْ شُرُفَاتُ حَارَتِنَا كَمَا",
+    "تَزْهُو الصَّبَايَا لَيْلَةَ الْأَعْرَاسِ"
+   ],
+   "source": "claude",
+   "drawn": true,
+   "claude_scans": true,
+   "checker_scans": true
+  },
+  "08.a.3": {
+   "poem": "claude",
+   "position": 3,
+   "origin": "claude round 1 version 1",
+   "letters": "خرج الصغار وفي الجيوب دراهم ⁂ ولها إذا ركضوا صدى الأجراس",
+   "reading": [
+    "خَرَجَ الصِّغَارُ وَفِي الْجُيُوبِ دَرَاهِمٌ",
+    "وَلَهَا إِذَا رَكَضُوا صَدَى الْأَجْرَاسِ"
+   ],
+   "source": "claude",
+   "drawn": true,
+   "claude_scans": true,
+   "checker_scans": true
+  },
+  "08.a.4": {
+   "poem": "claude",
+   "position": 4,
+   "origin": "claude round 1 version 1",
+   "letters": "دخلوا على الشيخ الوحيد بكعكهم ⁂ فإذا الدموع تضيء كالألماس",
+   "reading": [
+    "دَخَلُوا عَلَى الشَّيْخَ الْوَحِيدُ بِكَعْكَهُم",
+    "فَإِذَا الدُّمُوعُ تُضِيءُ كَالْأَلْمَاسُ"
+   ],
+   "source": "checker",
+   "drawn": true,
+   "claude_scans": true,
+   "checker_scans": true
+  },
+  "08.b.1": {
+   "poem": "fanar",
+   "position": 1,
+   "origin": "fanar",
+   "letters": "لولا المطية ما تطوف بها على ⁂ أرض ولا تمشي على أرجاس",
+   "reading": [
+    "لَوْلَا الْمَطِيَّةُ مَا تَطُوفُ بِهَا عَلَى",
+    "أَرْضٍ وَلَا تَمْشِي عَلَى أَرْجَاسَ"
+   ],
+   "source": "checker",
+   "drawn": true,
+   "claude_scans": true,
+   "checker_scans": true
+  },
+  "08.b.2": {
+   "poem": "fanar",
+   "position": 2,
+   "origin": "fanar",
+   "letters": "أصبحت في مصر التي كانت بها ⁂ أمم العروبة كلها في حبس",
+   "reading": [
+    "أَصْبَحْتُ فِي مِصْرَ الَّتِي كَانَتْ بِهَا",
+    "أُمَمُ الْعُرُوبَةِ كُلُّهَا فِي حَبْسِ"
+   ],
+   "source": "claude",
+   "drawn": true,
+   "claude_scans": true,
+   "checker_scans": true
+  },
+  "08.b.3": {
+   "poem": "fanar",
+   "position": 3,
+   "origin": "fanar",
+   "letters": "أصبحت لا أدري إذا ما قمت في ⁂ أعلامها أم في المقام الأس",
+   "reading": [
+    "أَصْبَحْتُ لَا أَدْرِي إِذَا مَا قُمْتُ فِي",
+    "أَعْلَامِهَا أَمْ فِي المَقَامِ الأُسِّ"
+   ],
+   "source": "claude",
+   "drawn": true,
+   "claude_scans": true,
+   "checker_scans": true
+  },
+  "08.b.4": {
+   "poem": "fanar",
+   "position": 4,
+   "origin": "fanar",
+   "letters": "وإذا نزلت بها رأيت منارها ⁂ وإذا خرجت رأيت كل رجاس",
+   "reading": [
+    "وَإِذَا نَزَلْتُ بِهَا رَأَيْتُ مَنَارُهَا",
+    "وَإِذَا خَرَجْتِ رَأَيْتُ كُلِّ رِجَاسٍ"
+   ],
+   "source": "checker",
+   "drawn": true,
+   "claude_scans": true,
+   "checker_scans": true
+  }
+ },
+ "inputs": {
+  "2026-12-24-fanar-review-3-poems.jsonl": "1f8a4e23653efc7b8076f8705cde4360d965844881e7d029f25c4de50ac52432",
+  "2026-12-24-claude-trial-3.json": "c7deeb377450e9a53e9ff156798b0b71a1e50f5037382daab80da9a60d19bb7b",
+  "2026-12-24-studio-shown-reading.json": "398738d1fb9a82212e809c361eb2ca37de34c671d981ca8b96a6ecfc279e0a9d",
+  "2026-12-24-claude-edit-3.json": "45f124975167f028ed5559dd96f0f6fc73a4dc57bc276c9f34394b937d034c54"
+ }
+}
