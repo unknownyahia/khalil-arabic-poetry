@@ -120,6 +120,41 @@ def test_without_the_sdk_or_the_key_nothing_is_sent(tmp_path, capsys, monkeypatc
     assert "set ANTHROPIC_API_KEY in this terminal first" in capsys.readouterr().out
 
 
+def test_without_the_sdk_beside_an_inactive_venv_it_says_to_turn_the_venv_on(tmp_path, capsys, monkeypatch):
+    """P-0069, replayed as it happened: the requests in a folder holding the .venv made for H-015, a new terminal
+    where it is not active, and the script telling Yahia to pip install into his base Python."""
+    prepared(tmp_path)
+    (tmp_path / ".venv").mkdir()
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setitem(sys.modules, "anthropic", None)
+    assert ask_claude.main(["requests.jsonl", "responses.jsonl"]) == 2
+    out = capsys.readouterr().out
+    assert "source .venv/bin/activate" in out and "set the key again" in out and "pip install" not in out
+    assert not (tmp_path / "responses.jsonl").exists()
+
+
+def test_a_placeholder_key_is_refused_before_any_request_and_a_refused_key_says_what_to_do(tmp_path, capsys, monkeypatch):
+    """P-0070, replayed as it happened: the export line run with the chat's placeholder «your-key»; the API answered
+    401. Now the script names the placeholder before sending anything, and a 401 says what to put where."""
+    prepared(tmp_path)
+    monkeypatch.setitem(sys.modules, "anthropic", SimpleNamespace(Anthropic=lambda **kw: Fake([])))
+    for placeholder in ("your-key", "paste your real key here"):
+        monkeypatch.setenv("ANTHROPIC_API_KEY", placeholder)
+        assert ask_claude.main([str(tmp_path / "requests.jsonl"), str(tmp_path / "r.jsonl")]) == 2
+        assert "holds a placeholder, not a key" in capsys.readouterr().out
+    assert not (tmp_path / "r.jsonl").exists()
+
+    class Refused(Exception):
+        status_code = 401
+
+    class Client:
+        messages = SimpleNamespace(create=lambda **kw: (_ for _ in ()).throw(Refused("401 Invalid bearer token")))
+
+    assert ask_claude.main([str(tmp_path / "requests.jsonl"), str(tmp_path / "r.jsonl")], client=Client()) == 1
+    out = capsys.readouterr().out
+    assert "Refused (401)" in out and "the API refused the key: put your real key between the quotes" in out
+
+
 class Fixed:
     profile = "fixture"
 

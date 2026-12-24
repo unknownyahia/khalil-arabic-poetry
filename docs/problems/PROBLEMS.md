@@ -88,6 +88,8 @@ Status:
 | P-0066 | On the second page, the checker passed 13 bayts that Yahia's friend calls broken, against 7 he scans | open | Claude, comparing page 2's marks |
 | P-0067 | The studio showed the first reading that scans, often a strained one, where a plain reading also scans | guarded | Claude, after the friend said the tashkīl is the problem |
 | P-0068 | The ask script was silent until its last request, so a run of many minutes looked stopped | guarded | Yahia, asking whether his run was running |
+| P-0069 | The ask script told Yahia to install the package into whatever Python ran it, when the environment it needed was in the folder, inactive | guarded | Yahia's run of the rewrite requests |
+| P-0070 | Claude's chat steps used «your-key» as the key's placeholder, and the command was run with it as written | guarded | The run: the API refused the key |
 
 ## P-0001: A digest in the design package was typed by hand, not computed
 
@@ -1192,3 +1194,35 @@ Correction, 23 December 2026, 07:20: the first fix had a Windows fallback that k
 **Push through.** `tools/llm/ask_claude.py`. The run already started with the silent version still writes its responses file, so its progress shows as the file's line count.
 
 **Never again.** `tests/llm/test_claude_trial.py` (run by `check:unit-tests`), which checks the start line and a line per answer, and fails on the silent version.
+
+## P-0069: The ask script told Yahia to install the package into whatever Python ran it, when the environment it needed was in the folder, inactive
+
+- Status: guarded
+- Found: 24 December 2026, by Yahia, at 12:09, running the rewrite requests (H-016) in a terminal where the folder's `.venv` was off
+- Area: `tools/llm/ask_claude.py`, the script Yahia runs with his key
+
+**Identify.** In a terminal without the environment made for H-015, the script refused with "the anthropic package is not installed: pip install anthropic==2.25.0". Following it would have put the package into his conda base Python rather than turning on the folder's environment, and the key would still have been unset.
+
+**Diagnose.** The message named the general cure, not his case. The script took the package to be either installed or not, but a new terminal starts with the environment off, and nothing looked for the environment beside the script.
+
+**Design.** When the package is missing and a `.venv` sits in the folder the command runs in, or beside the script, and this Python does not run from it, the refusal says to turn that environment on and to set the key again if the terminal is new; otherwise, as before, how to install the package.
+
+**Push through.** `tools/llm/ask_claude.py` (`missing_sdk`), copied to Yahia's folder once his running round has finished. He was told the same in chat at 12:10.
+
+**Never again.** `tests/llm/test_claude_trial.py` (run by `check:unit-tests`): the requests in a folder holding a `.venv`, the package missing; the test fails on the old message.
+
+## P-0070: Claude's chat steps used «your-key» as the key's placeholder, and the command was run with it as written
+
+- Status: guarded
+- Found: 24 December 2026, by Yahia's run at 12:10: the API answered 401 (invalid bearer token) to the first request; nothing was spent
+- Area: hand-offs that need Yahia's key: the steps Claude writes in chat, and `tools/llm/ask_claude.py`
+
+**Identify.** To set the key again in a new terminal, Claude's message gave `export ANTHROPIC_API_KEY="your-key"` in a block of commands. The block was run as written, and the API refused "your-key" as a key: 401 on the first request, $0.00 spent.
+
+**Diagnose.** A placeholder inside a copyable block reads as part of the command. H-015's steps used a placeholder that says what to do ("paste-the-key-here-in-your-terminal-only"); the chat message did not, and nothing in the script recognised a placeholder. The API's message ("Invalid bearer token") does not say where the key goes.
+
+**Design.** The script refuses, before any request, a key that is one of the placeholders the steps and messages have used, or too short or spaced to be a key, and says to put the real key between the quotes of the export line. On a 401 it says the same after the API's message. In chat, a value only Yahia has is asked for in words beside the block, and the block's placeholder says what to paste.
+
+**Push through.** `tools/llm/ask_claude.py` (`looks_like_a_key`, and the line after a 401), copied to Yahia's folder once his running round has finished. Claude's next message asked for the real key in words.
+
+**Never again.** `tests/llm/test_claude_trial.py` (run by `check:unit-tests`): the placeholders refused before any request is sent, and a 401 explained; the test fails on the old script.

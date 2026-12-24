@@ -52,6 +52,29 @@ def ask(client, settings: dict, item: dict) -> dict:
             "usage": usage, "usd": round(cost(usage, settings["prices"]), 6), "seconds": round(time.time() - t0, 1)}
 
 
+PLACEHOLDERS = {"your-key", "paste your real key here", "paste-the-key-here-in-your-terminal-only", "...", "key"}
+
+
+def looks_like_a_key(key: str) -> bool:
+    """False for the placeholders the steps and messages use, and for text too short or with spaces to be a key. A
+    placeholder was once run as written and refused by the API (P-0070); this says why before any request."""
+    return key.strip().lower() not in PLACEHOLDERS and len(key.strip()) >= 20 and not any(c.isspace() for c in key.strip())
+
+
+def missing_sdk(settings: dict) -> str:
+    """What to do when this Python has no anthropic package. When the folder the command runs in, or the script's
+    own, holds a .venv that this Python is not running from, that environment is the fix: a new terminal starts
+    without it. The first message only said to install the package, which would put it into whatever Python was
+    running (P-0069)."""
+    for folder in dict.fromkeys([Path.cwd(), Path(__file__).resolve().parent]):
+        venv = folder / ".venv"
+        if venv.is_dir() and Path(sys.prefix).resolve() != venv.resolve():
+            return (f"refused: this Python ({sys.executable}) has no anthropic package, and the environment in {venv} "
+                    "is not active. Turn it on: source .venv/bin/activate (on Windows: .venv\\Scripts\\Activate.ps1), "
+                    "set the key again if this terminal is new, then run the same command")
+    return f"refused: the anthropic package is not installed: {settings['sdk_install']}"
+
+
 def main(argv=None, client=None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     requests_path, responses_path = Path(argv[0]), Path(argv[1])
@@ -72,11 +95,15 @@ def main(argv=None, client=None) -> int:
         try:
             import anthropic
         except ImportError:
-            print(f"refused: the anthropic package is not installed: {settings['sdk_install']}")
+            print(missing_sdk(settings))
             return 2
         key = os.environ.get(settings["key_env"])
         if not key:
             print(f"refused: set {settings['key_env']} in this terminal first (the key is never written anywhere)")
+            return 2
+        if not looks_like_a_key(key):
+            print(f"refused: {settings['key_env']} holds a placeholder, not a key. Put your real key between the quotes "
+                  "of the export line, in this terminal only, and run the same command")
             return 2
         client = anthropic.Anthropic(api_key=key, timeout=settings["timeout_seconds"], max_retries=settings["retries"])
     answered, todo = 0, sum(1 for item in items if item["id"] not in done)
@@ -97,6 +124,9 @@ def main(argv=None, client=None) -> int:
                     status = getattr(e, "status_code", None)
                     print(f"stopped at {item['id']}: {type(e).__name__}" + (f" ({status})" if status else "") +
                           f": {str(e)[:300]}")
+                    if status == 401:
+                        print(f"the API refused the key: put your real key between the quotes of the export line "
+                              f"(export {settings['key_env']}=\"...\"), in this terminal only, and run the same command")
                     print(f"{answered} answered in this run, ${spent:.2f} spent in all")
                     return 1
                 r["final"] = r["stop_reason"] != "schema_enforcement_failed" or attempt == settings["schema_retries"]
