@@ -16,8 +16,11 @@ from .prosody import (DAMMA, FATHA, KASRA, MARKS, START, SUKUN, TATWEEL, Junctio
 
 # Words whose classical reading the analyzer lacks, read instead of its analyses. «بن» between two names is «ابن»
 # without its alif, its bāʾ sākin (يَزِيدُ بْنُ الْمُهَلَّبِ); CAMeL Tools reads it «بِن», as in Modern Standard Arabic
-# (P-0054)
-CLASSICAL = {"بن": ("بْنُ", "بْنَ", "بْنِ")}
+# (P-0054). The name عمرو has tanwīn, which its wāw hides: the analyzer gives only an unmarked end (P-0076)
+AMR = ("عَمْرٌو", "عَمْرٍو", "عَمْرُو", "عَمْرَو", "عَمْرِو")
+CLASSICAL = {"بن": ("بْنُ", "بْنَ", "بْنِ"),
+             **{c + "عمرو": tuple(v + r for v in vs for r in AMR)
+                for c, vs in (("", ("",)), ("و", ("وَ",)), ("ف", ("فَ",)), ("ب", ("بِ",)), ("ك", ("كَ",)), ("ل", ("لِ", "لَ")))}}
 
 # Function words read as verse reads them, in place of the analyzer's homographs («قَدُّ» stature, «فِلْمُ» film, «آنَ»,
 # «تَكَّ»), which let wrong readings scan. Used when the profile sets function_words; also after وَ or فَ.
@@ -28,6 +31,8 @@ FUNCTION_WORDS = {
     "إذا": ("إِذَا", "إِذًا"), "إذ": ("إِذْ",), "كم": ("كَمْ",), "كي": ("كَيْ",), "حتى": ("حَتَّى",), "أو": ("أَوْ",),
     "إن": ("إِنْ", "إِنَّ"), "أن": ("أَنْ", "أَنَّ"), "هو": ("هُوَ", "هْوَ"), "هي": ("هِيَ", "هْيَ"),
     "لئن": ("لَئِنْ",), "أما": ("أَمَا", "أَمَّا", "أُمًّا"),         # P-0061: the analyzer gives «لَئِنَّ», and no «أَمَا»
+    # P-0076: «وَكَائِنْ تَرَى», how many, beside the noun; «وَيْكَ», which reads as a wāw and «يَكُ»
+    "كائن": ("كَائِنْ", "كَائِنٌ", "كَائِنٍ", "كَائِنُ", "كَائِنَ", "كَائِنِ"), "ويك": ("وَيْكَ", "وَيْكِ", "وَيَكُ"),
 }
 
 
@@ -42,8 +47,9 @@ def function_word(word: str) -> tuple | None:
 
 
 # Words that read as a proclitic and a function word but are often a word of their own: «فَقَدَ» lost and «فَقْدُ»
-# loss beside «فَقَدْ», «وَبْلُ» heavy rain beside «وَبَلْ». They keep the analyzer's readings.
-AMBIGUOUS_WITH_PROCLITIC = {"فقد", "وبل"}
+# loss beside «فَقَدْ», «وَبْلُ» heavy rain beside «وَبَلْ», «فِيكَ» in you and «فَتْكُ» killing beside fāʾ with «يَكُ» and
+# «تَكُ» (P-0076). They keep the analyzer's readings.
+AMBIGUOUS_WITH_PROCLITIC = {"فقد", "وبل", "فيك", "فتك"}
 
 SPELLING_MAP_V1 = {"ا": set("اأإآٱ"), "ى": set("ىي")}
 END_ONLY_V1 = {"ي": set("يى"), "ه": set("هة")}          # accepted only at the end of a word
@@ -134,13 +140,24 @@ def same_letters(diac: str, written: str) -> bool:
 
 def agrees_with_marks(diac: str, written: str) -> bool:
     """The binding-mark rule: every short vowel, tanwīn, sukūn and shadda written in the candidate appears on the
-    same letter in the analysis."""
+    same letter in the analysis. A letter the analysis leaves unmarked is read sākin, so it agrees with a written
+    sukūn («مِنْهُم» with «منهمْ», P-0077)."""
     for a, w in zip(units(diac), units(written)):
         for attr in BINDING:
             mark = getattr(w, attr)
-            if mark and getattr(a, attr) != mark:
+            if mark and getattr(a, attr) != mark and not (attr == "sukun" and a.bare):
                 return False
     return True
+
+
+def with_jam_vowel(diac: str, written: str) -> str:
+    """The analysis with the ḍamma a poet writes on a plural pronoun's mīm («مِنْهُمُ»), which no analysis has: its ṣila
+    follows from it (P-0062, P-0077)."""
+    a, w = units(diac), units(written)
+    if (len(a) == len(w) > 2 and a[-1].ch == w[-1].ch == "م" and w[-1].vowel == DAMMA and a[-2].ch in "هكت"
+            and a[-2].vowel in (DAMMA, KASRA) and (a[-1].bare or a[-1].sukun)):
+        return diac.rstrip(SUKUN) + DAMMA
+    return diac
 
 
 def take_window(forms: list[Form], n: int) -> tuple[list[Form], bool]:
@@ -166,7 +183,8 @@ def _needs_mark(us: list, k: int) -> bool:
         return False
     if k == 0 and u.ch in ("ا", "ٱ"):
         return False
-    if u.ch == "ل" and prev is not None and prev.ch in ("ا", "ٱ") and (k == 1 or (k == 2 and us[0].vowel)):
+    # a doubled lām there is not the article's sākin one: «الّذي» lacks its vowel, الَّذي (P-0075)
+    if u.ch == "ل" and not u.shadda and prev is not None and prev.ch in ("ا", "ٱ") and (k == 1 or (k == 2 and us[0].vowel)):
         return False
     # the article's lām after لِ, its alif unwritten (لِلسَّنَابِلِ، وَلِلْحَقِّ), as prosody._article_lam finds it: silent
     # before a sun letter, so no mark is its reading; the expansion gave it a vowel or a sukūn (P-0071)
@@ -229,6 +247,16 @@ def expansions(word: str, limit: int) -> list[str]:
     return sorted(set(out))
 
 
+def hamza_seat(word: str) -> str | None:
+    """The word with its final «ىء» written «ئ», or None for other words. Older printing writes «امرىء» for امرئ, which
+    the analyzer does not know, and «يضىء» for يضيء, which it does: the word is looked up in both spellings (P-0075)."""
+    at = word.rfind("ى")
+    rest = word[at + 1:].lstrip("".join(MARKS)) if at > 0 else ""
+    if not rest.startswith("ء") or any(is_arabic_letter(c) for c in rest[1:]):
+        return None
+    return word[:at] + "ئ" + rest[1:]
+
+
 def propose_readings(half: str, provider: Provider, profile: Profile) -> list[WordCandidates]:
     """Readings per word. A fully marked word is read as written: its marks are binding and fix every position,
     so the provider is not needed for it (D-0027). Other words take the provider's agreeing analyses. A provider
@@ -246,28 +274,34 @@ def propose_readings(half: str, provider: Provider, profile: Profile) -> list[Wo
         fixed = function_word(strip_marks(w)) if profile.function_words else None
         if fixed:
             analyses, beside = [(d, 0.0) for d in fixed], None
-        if fully_marked(w):
+        seat = hamza_seat(w)
+        respelled = provider.analyses([strip_marks(seat)], profile.retrieval_bound)[0] if seat else []
+        if fully_marked(w) and not respelled:
             out.append(WordCandidates(w, start, [Form(unicodedata.normalize("NFC", w), 0, 1.0)], True))
             continue
         forms, seen = [], set()
         # a provider may return (reading, score) or (reading, score, analysis index) when one analysis gives
         # several readings; the bound is about analyses
+        for spelled, found in ((w, analyses), (seat, respelled)):
+            for rank, (diac, score, *_) in enumerate(found):
+                d = with_jam_vowel(unicodedata.normalize("NFC", diac), spelled)
+                if not same_letters(d, spelled) or not agrees_with_marks(d, spelled) or d in seen:
+                    continue
+                seen.add(d)
+                forms.append(Form(d, rank, score))
+        analyses = max(analyses, respelled, key=len)
         n_analyses = len({a[2] for a in analyses}) if analyses and len(analyses[0]) == 3 else len(analyses)
-        for rank, (diac, score, *_) in enumerate(analyses):
-            d = unicodedata.normalize("NFC", diac)
-            if not same_letters(d, w) or not agrees_with_marks(d, w) or d in seen:
-                continue
-            seen.add(d)
-            forms.append(Form(d, rank, score))
         window, cut = take_window(forms, profile.window_per_token)
         hit_bound = n_analyses >= profile.retrieval_bound
         complete = not cut and not (hit_bound and (len(window) < profile.window_per_token
                                                    or (window and analyses[-1][1] == window[-1].score)))
         reason = None if window else ("vocalization.no_analysis" if not analyses else "vocalization.conflicting_marks")
+        if not window and fully_marked(w):                       # with a final «ىء» no analysis agrees with
+            window, reason = [Form(unicodedata.normalize("NFC", w), 0, 1.0)], None
         if not window and profile.expand_unmarked:
-            nfc = unicodedata.normalize("NFC", w)
-            window = [Form(d, 0, 0.0) for d in expansions(nfc, profile.expand_unmarked)
-                      if same_letters(d, w) and agrees_with_marks(d, w)]
+            window = [Form(d, 0, 0.0) for spelled in (w, seat) if spelled
+                      for d in expansions(unicodedata.normalize("NFC", spelled), profile.expand_unmarked)
+                      if same_letters(d, spelled) and agrees_with_marks(d, spelled)]
             if window:
                 complete, reason = True, None
         if beside:

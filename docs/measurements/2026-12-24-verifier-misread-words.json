@@ -1,0 +1,2462 @@
+{
+ "same poems and labels in every version": true,
+ "labels by poem (page id: label), first version": {
+  "1437": "taweel",
+  "1746": "neither",
+  "1774": "neither",
+  "20362": "taweel",
+  "20364": "neither",
+  "20365": "neither",
+  "20366": "taweel",
+  "20367": "unclear",
+  "20368": "taweel",
+  "20369": "neither",
+  "20370": "taweel",
+  "20371": "taweel",
+  "22726": "kamil",
+  "2516": "neither",
+  "2568": "neither",
+  "3788": "taweel",
+  "41989": "neither",
+  "4396": "neither",
+  "4803": "neither",
+  "5746": "unclear",
+  "5747": "neither",
+  "5917": "unclear",
+  "61082": "neither",
+  "61083": "neither",
+  "61084": "neither",
+  "6342": "taweel",
+  "63948": "neither",
+  "63954": "neither",
+  "63957": "unclear",
+  "63968": "unclear",
+  "63976": "neither",
+  "63978": "taweel",
+  "63979": "unclear",
+  "63980": "taweel",
+  "63984": "unclear",
+  "63991": "neither",
+  "63993": "neither",
+  "63995": "unclear",
+  "64003": "taweel",
+  "64004": "kamil",
+  "64005": "kamil",
+  "64006": "neither",
+  "64009": "kamil",
+  "64010": "unclear",
+  "64014": "neither",
+  "64015": "unclear",
+  "64016": "unclear",
+  "64017": "neither",
+  "64018": "neither",
+  "64019": "unclear",
+  "64020": "unclear",
+  "64021": "neither",
+  "64023": "unclear",
+  "64025": "unclear",
+  "64027": "unclear",
+  "64028": "unclear",
+  "64029": "unclear",
+  "64030": "neither",
+  "64031": "taweel",
+  "64032": "neither",
+  "64034": "unclear",
+  "64036": "unclear",
+  "64037": "neither",
+  "64038": "neither",
+  "64039": "taweel",
+  "64040": "unclear",
+  "64041": "neither",
+  "64048": "taweel",
+  "64050": "neither",
+  "64054": "neither",
+  "64057": "kamil",
+  "64058": "neither",
+  "64201": "unclear",
+  "64202": "unclear",
+  "64203": "neither",
+  "64204": "neither",
+  "64205": "neither",
+  "64206": "neither",
+  "64207": "unclear",
+  "64208": "unclear",
+  "64210": "neither",
+  "64212": "neither",
+  "64213": "unclear",
+  "64214": "taweel",
+  "64215": "unclear",
+  "64216": "unclear",
+  "64217": "unclear",
+  "64218": "neither",
+  "64219": "neither",
+  "64221": "unclear",
+  "64222": "neither",
+  "64223": "neither",
+  "64226": "neither",
+  "64228": "neither",
+  "64229": "neither",
+  "64230": "neither",
+  "64231": "neither",
+  "64233": "neither",
+  "64234": "neither",
+  "64235": "neither",
+  "64236": "neither",
+  "64237": "neither",
+  "64238": "unclear",
+  "64239": "unclear",
+  "64240": "neither",
+  "64241": "neither",
+  "64242": "unclear",
+  "64243": "neither",
+  "64244": "unclear",
+  "64245": "unclear",
+  "64247": "taweel",
+  "64248": "unclear",
+  "64249": "taweel",
+  "64250": "neither",
+  "64251": "unclear",
+  "64252": "neither",
+  "64253": "neither",
+  "64254": "neither",
+  "64255": "neither",
+  "64256": "unclear",
+  "64257": "neither",
+  "64258": "unclear",
+  "64260": "unclear",
+  "64261": "neither",
+  "64262": "neither",
+  "64263": "neither",
+  "64264": "neither",
+  "64265": "neither",
+  "64266": "neither",
+  "64267": "unclear",
+  "64362": "neither",
+  "64373": "unclear",
+  "64379": "neither",
+  "64380": "unclear",
+  "64408": "neither",
+  "64437": "taweel",
+  "64438": "unclear",
+  "64440": "unclear",
+  "64441": "unclear",
+  "64442": "neither",
+  "64443": "unclear",
+  "64446": "unclear",
+  "64447": "neither",
+  "64448": "neither",
+  "64456": "unclear",
+  "64457": "unclear",
+  "64458": "kamil",
+  "64459": "unclear",
+  "64571": "taweel",
+  "64572": "neither",
+  "64573": "unclear",
+  "64574": "unclear",
+  "64575": "unclear",
+  "64576": "neither",
+  "64577": "neither",
+  "64578": "neither",
+  "64579": "neither",
+  "64581": "unclear",
+  "64582": "kamil",
+  "64585": "neither",
+  "64586": "neither",
+  "64587": "neither",
+  "64590": "neither",
+  "64591": "unclear",
+  "64592": "neither",
+  "64621": "unclear",
+  "64622": "unclear",
+  "64626": "neither",
+  "64629": "neither",
+  "64630": "unclear",
+  "64634": "neither",
+  "64635": "neither",
+  "64636": "unclear",
+  "64638": "neither",
+  "64640": "unclear",
+  "64644": "unclear",
+  "64646": "unclear",
+  "64647": "taweel",
+  "64648": "kamil",
+  "64649": "neither",
+  "64650": "kamil",
+  "64652": "neither",
+  "64856": "taweel",
+  "64875": "kamil",
+  "64876": "kamil",
+  "64878": "neither",
+  "64879": "neither",
+  "64882": "neither",
+  "64883": "taweel",
+  "64884": "kamil",
+  "64887": "unclear",
+  "64889": "neither",
+  "64890": "neither",
+  "64891": "unclear",
+  "64896": "neither",
+  "64898": "neither",
+  "64902": "neither",
+  "64914": "unclear",
+  "64959": "neither",
+  "64973": "unclear",
+  "64974": "kamil",
+  "65530": "unclear",
+  "65531": "taweel",
+  "65533": "neither",
+  "65534": "unclear",
+  "65535": "kamil",
+  "65536": "taweel",
+  "65537": "unclear",
+  "65539": "taweel",
+  "65540": "taweel",
+  "65541": "taweel",
+  "65542": "taweel",
+  "65543": "taweel",
+  "65545": "kamil",
+  "65547": "taweel",
+  "65550": "unclear",
+  "65551": "unclear",
+  "65553": "taweel",
+  "65554": "kamil",
+  "65558": "taweel",
+  "65559": "taweel",
+  "65561": "unclear",
+  "65562": "kamil",
+  "65565": "unclear",
+  "65566": "taweel",
+  "65567": "unclear",
+  "65569": "neither",
+  "65573": "taweel",
+  "65576": "neither",
+  "65578": "taweel",
+  "65581": "unclear",
+  "65582": "neither",
+  "65583": "neither",
+  "65585": "taweel",
+  "65589": "neither",
+  "65590": "neither",
+  "65591": "kamil",
+  "65592": "neither",
+  "65593": "kamil",
+  "65594": "unclear",
+  "65596": "neither",
+  "65597": "taweel",
+  "65598": "unclear",
+  "65599": "kamil",
+  "65600": "neither",
+  "65602": "neither",
+  "65604": "unclear",
+  "65605": "kamil",
+  "65606": "neither",
+  "65608": "taweel",
+  "65610": "taweel",
+  "65612": "unclear",
+  "65613": "taweel",
+  "65614": "unclear",
+  "65615": "taweel",
+  "65618": "unclear",
+  "65622": "unclear",
+  "65625": "unclear",
+  "65627": "taweel",
+  "65628": "taweel",
+  "65630": "neither",
+  "65631": "neither",
+  "65632": "unclear",
+  "65635": "taweel",
+  "65636": "neither",
+  "65637": "kamil",
+  "65638": "neither",
+  "65639": "unclear",
+  "65640": "taweel",
+  "65642": "unclear",
+  "65646": "unclear",
+  "65648": "unclear",
+  "65649": "taweel",
+  "65651": "taweel",
+  "65653": "unclear",
+  "65656": "taweel",
+  "65658": "neither",
+  "65665": "unclear",
+  "65666": "neither",
+  "65667": "neither",
+  "65668": "neither",
+  "65669": "neither",
+  "65674": "neither",
+  "65676": "unclear",
+  "65677": "unclear",
+  "65678": "unclear",
+  "65679": "taweel",
+  "65680": "neither",
+  "65681": "neither",
+  "65682": "unclear",
+  "65683": "taweel",
+  "65684": "kamil",
+  "65685": "taweel",
+  "65686": "neither",
+  "65687": "taweel",
+  "65688": "unclear",
+  "65690": "neither",
+  "65691": "neither",
+  "65692": "unclear",
+  "65694": "unclear",
+  "65695": "taweel",
+  "65697": "neither",
+  "65698": "neither",
+  "65699": "taweel",
+  "65700": "unclear",
+  "65701": "taweel",
+  "65703": "kamil",
+  "65704": "unclear",
+  "65705": "unclear",
+  "65707": "neither",
+  "65708": "neither",
+  "65709": "taweel",
+  "65712": "neither",
+  "65714": "unclear",
+  "65715": "neither",
+  "65716": "unclear",
+  "65718": "kamil",
+  "65720": "taweel",
+  "65721": "taweel",
+  "65722": "taweel",
+  "65723": "taweel",
+  "65725": "unclear",
+  "65731": "taweel",
+  "65734": "unclear",
+  "65736": "taweel",
+  "65739": "neither",
+  "65740": "unclear",
+  "65741": "unclear",
+  "65744": "neither",
+  "65746": "taweel",
+  "65747": "taweel",
+  "65748": "unclear",
+  "65750": "unclear",
+  "65751": "kamil",
+  "65752": "unclear",
+  "65753": "kamil",
+  "65754": "neither",
+  "65755": "neither",
+  "65757": "neither",
+  "65759": "neither",
+  "65760": "unclear",
+  "65768": "neither",
+  "65769": "neither",
+  "65772": "taweel",
+  "65773": "neither",
+  "65776": "unclear",
+  "65777": "neither",
+  "65778": "taweel",
+  "65779": "taweel",
+  "65780": "taweel",
+  "65781": "neither",
+  "65782": "neither",
+  "65783": "taweel",
+  "65784": "taweel",
+  "65786": "unclear",
+  "65791": "neither",
+  "65794": "taweel",
+  "65797": "taweel",
+  "65800": "neither",
+  "65801": "neither",
+  "65802": "taweel",
+  "65804": "taweel",
+  "65805": "unclear",
+  "65806": "neither",
+  "65807": "taweel",
+  "65814": "taweel",
+  "65815": "taweel",
+  "65818": "unclear",
+  "65819": "unclear",
+  "65820": "taweel",
+  "65821": "unclear",
+  "65823": "neither",
+  "65824": "taweel",
+  "65826": "neither",
+  "65827": "kamil",
+  "65831": "taweel",
+  "65833": "taweel",
+  "65834": "taweel",
+  "65838": "kamil",
+  "65839": "unclear",
+  "65840": "unclear",
+  "65842": "neither",
+  "65844": "taweel",
+  "65846": "taweel",
+  "65847": "taweel",
+  "65848": "neither",
+  "65850": "taweel",
+  "65851": "unclear",
+  "65852": "neither",
+  "65857": "unclear",
+  "65859": "taweel",
+  "65860": "taweel",
+  "65861": "neither",
+  "65862": "taweel",
+  "65864": "neither",
+  "65865": "unclear",
+  "65866": "unclear",
+  "65867": "unclear",
+  "65868": "unclear",
+  "65869": "neither",
+  "65870": "neither",
+  "65871": "unclear",
+  "65872": "neither",
+  "65873": "taweel",
+  "65874": "taweel",
+  "65875": "taweel",
+  "65876": "neither",
+  "65877": "neither",
+  "65878": "taweel",
+  "65879": "neither",
+  "65880": "unclear",
+  "65881": "neither",
+  "65882": "neither",
+  "65883": "neither",
+  "65884": "neither",
+  "65885": "taweel",
+  "65886": "unclear",
+  "65887": "taweel",
+  "65888": "taweel",
+  "65889": "kamil",
+  "65890": "taweel",
+  "65891": "taweel",
+  "65892": "unclear",
+  "65894": "neither",
+  "65896": "taweel",
+  "65897": "neither",
+  "65898": "neither",
+  "65901": "neither",
+  "65903": "taweel",
+  "65904": "unclear",
+  "65905": "neither",
+  "65906": "taweel",
+  "65907": "neither",
+  "65912": "neither",
+  "65918": "unclear",
+  "65919": "taweel",
+  "65922": "unclear",
+  "65924": "unclear",
+  "65925": "taweel",
+  "65926": "taweel",
+  "65929": "neither",
+  "65931": "neither",
+  "65932": "taweel",
+  "65933": "taweel",
+  "65935": "taweel",
+  "65936": "taweel",
+  "65937": "neither",
+  "65938": "neither",
+  "65939": "taweel",
+  "7119": "taweel",
+  "7165": "kamil"
+ },
+ "versions": {
+  "before P-0074 (10f588f)": {
+   "labels": {
+    "kamil": 31,
+    "kamil bayts measured": 401,
+    "neither": 176,
+    "neither bayts measured": 2158,
+    "taweel": 111,
+    "taweel bayts measured": 1195,
+    "unclear": 133,
+    "unclear bayts measured": 1879
+   },
+   "labels from": [
+    "labels-1223.json"
+   ],
+   "odd bayts": {
+    "marked, camel": {
+     "taweel on taweel": {
+      "pass": 795,
+      "uncertain": 181,
+      "fail": 219
+     },
+     "kamil on kamil": {
+      "pass": 257,
+      "uncertain": 71,
+      "fail": 73
+     },
+     "taweel poems passing kamil": 0,
+     "kamil poems passing taweel": 0,
+     "neither poems passing taweel": 33,
+     "neither poems passing kamil": 1
+    },
+    "marked, camel+catt": {
+     "taweel on taweel": {
+      "pass": 915,
+      "uncertain": 118,
+      "fail": 162
+     },
+     "kamil on kamil": {
+      "pass": 297,
+      "uncertain": 42,
+      "fail": 62
+     },
+     "taweel poems passing kamil": 0,
+     "kamil poems passing taweel": 0,
+     "neither poems passing taweel": 42,
+     "neither poems passing kamil": 1
+    },
+    "bare, camel": {
+     "taweel on taweel": {
+      "pass": 382,
+      "uncertain": 577,
+      "fail": 236
+     },
+     "kamil on kamil": {
+      "pass": 124,
+      "uncertain": 184,
+      "fail": 93
+     },
+     "taweel poems passing kamil": 1,
+     "kamil poems passing taweel": 0,
+     "neither poems passing taweel": 17,
+     "neither poems passing kamil": 2
+    },
+    "bare, camel+catt": {
+     "taweel on taweel": {
+      "pass": 855,
+      "uncertain": 238,
+      "fail": 102
+     },
+     "kamil on kamil": {
+      "pass": 284,
+      "uncertain": 74,
+      "fail": 43
+     },
+     "taweel poems passing kamil": 2,
+     "kamil poems passing taweel": 0,
+     "neither poems passing taweel": 41,
+     "neither poems passing kamil": 3
+    }
+   },
+   "seconds (slowest shard)": 620.1,
+   "wrong-meter passes (page id, bayt number, readings, meter)": [
+    [
+     64226,
+     2,
+     "camel",
+     "kamil"
+    ],
+    [
+     64226,
+     2,
+     "camel+catt",
+     "kamil"
+    ],
+    [
+     64226,
+     4,
+     "marked camel",
+     "kamil"
+    ],
+    [
+     64226,
+     4,
+     "marked camel+catt",
+     "kamil"
+    ],
+    [
+     64226,
+     4,
+     "camel+catt",
+     "kamil"
+    ],
+    [
+     64896,
+     2,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     64896,
+     2,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     64896,
+     2,
+     "camel",
+     "taweel"
+    ],
+    [
+     64896,
+     2,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     64896,
+     4,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65576,
+     2,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65576,
+     2,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65576,
+     2,
+     "camel",
+     "taweel"
+    ],
+    [
+     65576,
+     2,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65576,
+     4,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65576,
+     4,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65630,
+     2,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65630,
+     4,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65630,
+     4,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65630,
+     4,
+     "camel",
+     "taweel"
+    ],
+    [
+     65630,
+     4,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65658,
+     4,
+     "camel",
+     "taweel"
+    ],
+    [
+     65658,
+     4,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65681,
+     2,
+     "camel",
+     "taweel"
+    ],
+    [
+     65681,
+     2,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65681,
+     4,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65681,
+     4,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65681,
+     4,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65681,
+     6,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65681,
+     6,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65757,
+     2,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65757,
+     4,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65757,
+     4,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65757,
+     4,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65757,
+     6,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65757,
+     6,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65757,
+     6,
+     "camel",
+     "taweel"
+    ],
+    [
+     65757,
+     6,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65852,
+     2,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65852,
+     2,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65852,
+     2,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65852,
+     4,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65852,
+     4,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65874,
+     4,
+     "camel",
+     "kamil"
+    ],
+    [
+     65874,
+     4,
+     "camel+catt",
+     "kamil"
+    ],
+    [
+     65905,
+     2,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65905,
+     4,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65905,
+     4,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65905,
+     6,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65905,
+     6,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65905,
+     6,
+     "camel",
+     "taweel"
+    ],
+    [
+     65905,
+     6,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65937,
+     2,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65937,
+     4,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65937,
+     4,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65937,
+     4,
+     "camel",
+     "taweel"
+    ],
+    [
+     65937,
+     4,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     64058,
+     4,
+     "camel",
+     "kamil"
+    ],
+    [
+     64058,
+     4,
+     "camel+catt",
+     "kamil"
+    ],
+    [
+     64233,
+     2,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     64233,
+     2,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     64233,
+     2,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     64233,
+     4,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     64233,
+     4,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     64233,
+     4,
+     "camel",
+     "taweel"
+    ],
+    [
+     64233,
+     4,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     64233,
+     6,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     64233,
+     8,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     64233,
+     8,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     64233,
+     8,
+     "camel",
+     "taweel"
+    ],
+    [
+     64233,
+     8,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     64233,
+     10,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     64233,
+     10,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     64233,
+     12,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     64233,
+     12,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     64233,
+     12,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     64233,
+     14,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     64233,
+     14,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     64233,
+     14,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     64233,
+     18,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     64233,
+     18,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     64233,
+     18,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     64233,
+     20,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     64233,
+     22,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     64233,
+     22,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     64233,
+     24,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     64233,
+     24,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     64243,
+     2,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     64243,
+     2,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     64243,
+     2,
+     "camel",
+     "taweel"
+    ],
+    [
+     64243,
+     2,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     64243,
+     4,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     64243,
+     4,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     64243,
+     4,
+     "camel",
+     "taweel"
+    ],
+    [
+     64243,
+     4,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     64442,
+     2,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     64442,
+     2,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     64442,
+     4,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     64442,
+     4,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     64635,
+     6,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     64635,
+     6,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65533,
+     2,
+     "camel",
+     "taweel"
+    ],
+    [
+     65533,
+     2,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65533,
+     4,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65533,
+     4,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65759,
+     2,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65759,
+     4,
+     "camel",
+     "taweel"
+    ],
+    [
+     65759,
+     4,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65806,
+     4,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65806,
+     4,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65806,
+     4,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65842,
+     2,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65842,
+     2,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65842,
+     4,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65842,
+     4,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65842,
+     4,
+     "camel",
+     "taweel"
+    ],
+    [
+     65842,
+     4,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65848,
+     2,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65848,
+     2,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65848,
+     4,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65848,
+     4,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65848,
+     4,
+     "camel",
+     "taweel"
+    ],
+    [
+     65848,
+     4,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65860,
+     4,
+     "camel+catt",
+     "kamil"
+    ],
+    [
+     65912,
+     2,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65912,
+     2,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65912,
+     2,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65912,
+     4,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65912,
+     4,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65912,
+     4,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65912,
+     6,
+     "camel",
+     "taweel"
+    ],
+    [
+     65912,
+     6,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65912,
+     8,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65912,
+     8,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65912,
+     8,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65938,
+     2,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65938,
+     2,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65938,
+     2,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65938,
+     4,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65938,
+     4,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65938,
+     6,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65938,
+     6,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65938,
+     6,
+     "camel+catt",
+     "taweel"
+    ]
+   ]
+  },
+  "after P-0074 to P-0077": {
+   "labels": {
+    "kamil": 31,
+    "kamil bayts measured": 401,
+    "neither": 176,
+    "neither bayts measured": 2158,
+    "taweel": 111,
+    "taweel bayts measured": 1195,
+    "unclear": 133,
+    "unclear bayts measured": 1879
+   },
+   "labels from": [
+    "labels-1223.json"
+   ],
+   "odd bayts": {
+    "marked, camel": {
+     "taweel on taweel": {
+      "pass": 854,
+      "uncertain": 165,
+      "fail": 176
+     },
+     "kamil on kamil": {
+      "pass": 274,
+      "uncertain": 67,
+      "fail": 60
+     },
+     "taweel poems passing kamil": 0,
+     "kamil poems passing taweel": 0,
+     "neither poems passing taweel": 39,
+     "neither poems passing kamil": 2
+    },
+    "marked, camel+catt": {
+     "taweel on taweel": {
+      "pass": 978,
+      "uncertain": 102,
+      "fail": 115
+     },
+     "kamil on kamil": {
+      "pass": 314,
+      "uncertain": 39,
+      "fail": 48
+     },
+     "taweel poems passing kamil": 0,
+     "kamil poems passing taweel": 0,
+     "neither poems passing taweel": 48,
+     "neither poems passing kamil": 2
+    },
+    "bare, camel": {
+     "taweel on taweel": {
+      "pass": 398,
+      "uncertain": 567,
+      "fail": 230
+     },
+     "kamil on kamil": {
+      "pass": 129,
+      "uncertain": 182,
+      "fail": 90
+     },
+     "taweel poems passing kamil": 1,
+     "kamil poems passing taweel": 0,
+     "neither poems passing taweel": 17,
+     "neither poems passing kamil": 2
+    },
+    "bare, camel+catt": {
+     "taweel on taweel": {
+      "pass": 889,
+      "uncertain": 214,
+      "fail": 92
+     },
+     "kamil on kamil": {
+      "pass": 292,
+      "uncertain": 72,
+      "fail": 37
+     },
+     "taweel poems passing kamil": 3,
+     "kamil poems passing taweel": 0,
+     "neither poems passing taweel": 46,
+     "neither poems passing kamil": 3
+    }
+   },
+   "seconds (slowest shard)": 489.2,
+   "wrong-meter passes (page id, bayt number, readings, meter)": [
+    [
+     64226,
+     2,
+     "marked camel",
+     "kamil"
+    ],
+    [
+     64226,
+     2,
+     "marked camel+catt",
+     "kamil"
+    ],
+    [
+     64226,
+     2,
+     "camel",
+     "kamil"
+    ],
+    [
+     64226,
+     2,
+     "camel+catt",
+     "kamil"
+    ],
+    [
+     64226,
+     4,
+     "marked camel",
+     "kamil"
+    ],
+    [
+     64226,
+     4,
+     "marked camel+catt",
+     "kamil"
+    ],
+    [
+     64226,
+     4,
+     "camel+catt",
+     "kamil"
+    ],
+    [
+     64896,
+     2,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     64896,
+     2,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     64896,
+     2,
+     "camel",
+     "taweel"
+    ],
+    [
+     64896,
+     2,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     64896,
+     4,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65559,
+     36,
+     "camel+catt",
+     "kamil"
+    ],
+    [
+     65576,
+     2,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65576,
+     2,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65576,
+     2,
+     "camel",
+     "taweel"
+    ],
+    [
+     65576,
+     2,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65576,
+     4,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65576,
+     4,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65630,
+     2,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65630,
+     4,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65630,
+     4,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65630,
+     4,
+     "camel",
+     "taweel"
+    ],
+    [
+     65630,
+     4,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65658,
+     4,
+     "camel",
+     "taweel"
+    ],
+    [
+     65658,
+     4,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65681,
+     2,
+     "camel",
+     "taweel"
+    ],
+    [
+     65681,
+     2,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65681,
+     4,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65681,
+     4,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65681,
+     4,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65681,
+     6,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65681,
+     6,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65757,
+     2,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65757,
+     4,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65757,
+     4,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65757,
+     4,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65757,
+     6,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65757,
+     6,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65757,
+     6,
+     "camel",
+     "taweel"
+    ],
+    [
+     65757,
+     6,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65852,
+     2,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65852,
+     2,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65852,
+     2,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65852,
+     4,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65852,
+     4,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65874,
+     4,
+     "camel",
+     "kamil"
+    ],
+    [
+     65874,
+     4,
+     "camel+catt",
+     "kamil"
+    ],
+    [
+     65905,
+     2,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65905,
+     4,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65905,
+     4,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65905,
+     6,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65905,
+     6,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65905,
+     6,
+     "camel",
+     "taweel"
+    ],
+    [
+     65905,
+     6,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65905,
+     8,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65905,
+     8,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65905,
+     8,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65937,
+     2,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65937,
+     4,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65937,
+     4,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65937,
+     4,
+     "camel",
+     "taweel"
+    ],
+    [
+     65937,
+     4,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     64058,
+     4,
+     "camel",
+     "kamil"
+    ],
+    [
+     64058,
+     4,
+     "camel+catt",
+     "kamil"
+    ],
+    [
+     64233,
+     2,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     64233,
+     2,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     64233,
+     2,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     64233,
+     4,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     64233,
+     4,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     64233,
+     4,
+     "camel",
+     "taweel"
+    ],
+    [
+     64233,
+     4,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     64233,
+     6,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     64233,
+     8,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     64233,
+     8,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     64233,
+     8,
+     "camel",
+     "taweel"
+    ],
+    [
+     64233,
+     8,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     64233,
+     10,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     64233,
+     10,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     64233,
+     12,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     64233,
+     12,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     64233,
+     12,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     64233,
+     14,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     64233,
+     14,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     64233,
+     14,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     64233,
+     18,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     64233,
+     18,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     64233,
+     18,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     64233,
+     20,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     64233,
+     22,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     64233,
+     22,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     64233,
+     24,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     64233,
+     24,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     64243,
+     2,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     64243,
+     2,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     64243,
+     2,
+     "camel",
+     "taweel"
+    ],
+    [
+     64243,
+     2,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     64243,
+     4,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     64243,
+     4,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     64243,
+     4,
+     "camel",
+     "taweel"
+    ],
+    [
+     64243,
+     4,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     64442,
+     2,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     64442,
+     2,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     64442,
+     4,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     64442,
+     4,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     64635,
+     4,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     64635,
+     6,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     64635,
+     6,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65533,
+     2,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65533,
+     2,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65533,
+     2,
+     "camel",
+     "taweel"
+    ],
+    [
+     65533,
+     2,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65533,
+     4,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65533,
+     4,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65759,
+     2,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65759,
+     2,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65759,
+     2,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65759,
+     4,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65759,
+     4,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65759,
+     4,
+     "camel",
+     "taweel"
+    ],
+    [
+     65759,
+     4,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65806,
+     4,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65806,
+     4,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65806,
+     4,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65842,
+     2,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65842,
+     2,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65842,
+     2,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65842,
+     4,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65842,
+     4,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65842,
+     4,
+     "camel",
+     "taweel"
+    ],
+    [
+     65842,
+     4,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65848,
+     2,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65848,
+     2,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65848,
+     2,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65848,
+     4,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65848,
+     4,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65848,
+     4,
+     "camel",
+     "taweel"
+    ],
+    [
+     65848,
+     4,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65848,
+     6,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65848,
+     6,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65848,
+     6,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65860,
+     4,
+     "camel+catt",
+     "kamil"
+    ],
+    [
+     65912,
+     2,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65912,
+     2,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65912,
+     2,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65912,
+     4,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65912,
+     4,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65912,
+     4,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65912,
+     6,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65912,
+     6,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65912,
+     6,
+     "camel",
+     "taweel"
+    ],
+    [
+     65912,
+     6,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65912,
+     8,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65912,
+     8,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65912,
+     8,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65938,
+     2,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65938,
+     2,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65938,
+     2,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65938,
+     4,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65938,
+     4,
+     "camel+catt",
+     "taweel"
+    ],
+    [
+     65938,
+     6,
+     "marked camel",
+     "taweel"
+    ],
+    [
+     65938,
+     6,
+     "marked camel+catt",
+     "taweel"
+    ],
+    [
+     65938,
+     6,
+     "camel+catt",
+     "taweel"
+    ]
+   ]
+  }
+ }
+}

@@ -93,6 +93,10 @@ Status:
 | P-0071 | The verifier misreads five constructions in fully marked verse, and fails correct bayts on them | guarded | Claude, reading why rewritten bayts failed |
 | P-0072 | A guard broken on purpose, then restored, went on running broken from Python's cache | guarded | The pre-commit hook, refusing a commit |
 | P-0073 | An API key reached the chat inside copied terminal output | guarded | Claude, in the pasted output |
+| P-0074 | The verifier read «أَنَا» with its final ā everywhere, and failed correct bayts on it | guarded | Claude, on Claude's first unlike poems |
+| P-0075 | Three habits of typed verse were misread: «إلاّ», «الّذي» and «امرىء» | guarded | Claude, asking after P-0074 which other words are misread |
+| P-0076 | «فيك» was read as fāʾ and «يَكُ», «عمرو» without its tanwīn, and «وكائن» only as a noun | guarded | Claude, searching bare verse for misread words |
+| P-0077 | A plural pronoun at the end of a half was always read sākin, and one typed with its mark agreed with no analysis | guarded | Claude, reading the halves no single change frees |
 
 ## P-0001: A digest in the design package was typed by hand, not computed
 
@@ -1162,7 +1166,7 @@ Correction, 23 December 2026, 07:20: the first fix had a Windows fallback that k
 
 **Design.** Not chosen yet; measure first. The third page (H-014) now shows, with the hidden verdicts of every bayt the checker passes, the reading it scanned the bayt with, chosen as the closest to CATT's reading, and asks whether that reading is right (`tools/handoffs/fanar_review_page.py --checker-reading`, the assessment's `reading`). Once his answers are in: rank a pass by how plausible its reading is (how far it departs from CATT's reading, or from the analyzer's first reading) and let the chooser prefer plain passes; and check the ḍarb against the rest of the poem. Written at 09:58 on 24 December, before his answers on the third page: the measure to test is CATT's surprise at the checker's reading, the log-probability of CATT's own best reading of the bare halves less that of the checker's reading, letter by letter, in nats (`tools/measurements/reading_plausibility.py`). On the second page, every bayt the friend scans is at 35.3 or below and four of the five strained readings found by hand that this assessment still shows are above 40 (the sixth, the tanwīn on «كُلٍّ», is not among its readings), so the rule to test is: a pass whose reading scores above 36 is one a reader may reject. It flags 6 of the second page's 20 passes, all six on bayts he calls broken (`2026-12-24-reading-surprise-page2.json`), and 24 of the third page's 47 (`2026-12-24-reading-surprise-page3.json`, scored before his answers). The prediction: of the readings he calls wrong, a larger share scores above 36 than of those he calls right.
 
-**Push through.** Not yet. Yahia withdrew the third page at 11:48 on 24 December (H-014 dropped), so the rule written down before its marks is scored on the fourth page instead, on Fanar's bayts that the checker passes (D-0049).
+**Push through.** Not yet. Yahia withdrew the third page at 11:48 on 24 December (H-014 dropped), so the rule written down before its marks is scored on the fourth page instead, on Fanar's bayts that the checker passes (D-0049). Scored there on 24 December: the prediction holds. Of the checker's readings that the page showed him, 11 of the 14 he marks wrong are above 36 nats and neither of the 2 he marks right is. As a rule for the meter it is too strict: above 36 stand all 3 bayts he calls broken and 10 that he scans, below it 11 that he scans and none that he does not. So a surprise above 36 says that the reading is not the poem's, and not that the bayt is broken.
 
 **Never again.** Not yet.
 
@@ -1288,3 +1292,67 @@ With the four fixed, all 56 first-round and all 15 second-round versions pass th
 **Push through.** `tools/llm/ask_claude.py` (`get_key`), run in a terminal session here with a made-up key: nothing echoed. Not run on a Mac by Claude. H-018's steps rewritten; the script copied to his folder.
 
 **Never again.** `tests/llm/test_claude_trial.py` and `tests/test_handoffs.py` (run by `check:unit-tests`) replay the leak: one hidden prompt, the key in no output and no answers file, a cut key refused, and steps with an `export` line refused. `check:no-keys` refuses a commit that holds anything shaped like a key.
+
+## P-0074: The verifier read «أَنَا» with its final ā everywhere, and failed correct bayts on it
+
+- Status: guarded
+- Found: 24 December 2026, by Claude, at 13:55, reading why two of Claude's first 35 unlike poems failed (D-0050)
+- Area: the prosodic writing (`src/arabic_poetry/verification/prosody.py`, PW06): every bayt with «أنا» before another word
+
+**Identify.** Two poems failed, each on one half: «صَدِئْتُ وَلَمْ يَصْدَأْ وَمَا أَنَا صَابِرُ» and «فَمَا أَنَا مِمَّنْ يَنْحَنِي وَيَمِيلُ». Both hold «أَنَا» before another word, and the verifier wrote it «أَنَا», short and long. Read «أَنَ», two shorts, both halves are ṭawīl. The word stands in 246 of the 24,210 Wikisource bayts, 251 times inside a half and 4 times at its end (counted on 24 December).
+
+**Diagnose.** The rule for letters written and not pronounced (PW06) lists the wāw of عمرو and the alif of مائة, and not the alif of أنا, which verse drops when the word is joined to the next and keeps only by licence. P-0071, found the same day in the same way, fixed five constructions and did not ask which other everyday words are written with a letter that verse does not read.
+
+**Design.** Before another word, both readings: the short one first, the long one as the licence. At the end of a half, the long one alone. أَنَّا and إِنَّا are other words and stay as they were.
+
+**Push through.** `prosody.write_word` (PW06). The two bayts pass. Alone it frees 2 of the 1,195 marked ṭawīl bayts (915 → 917 passing) and none on bare text, where other readings of the words around it had already made those halves fit; no bayt starts passing in another meter. Measured together with P-0075 to P-0077 in `docs/measurements/2026-12-24-verifier-misread-words.md`.
+
+**Never again.** `tests/verification/test_p0074_ana.py` (run by `check:unit-tests`): the two bayts in Claude's own marks, the word's two readings, its reading at the end of a half, and the words that only look like it.
+
+## P-0075: Three habits of typed verse were misread: «إلاّ», «الّذي» and «امرىء»
+
+- Status: guarded
+- Found: 24 December 2026, by Claude, at 14:12, asking after P-0074 which other words the verifier misreads
+- Area: reading the written marks and letters (`prosody.units`, `readings.py`): real verse as it is typed and printed. The poems of Fanar (no marks) and of Claude (standard spelling) do not have them
+
+**Identify.** `tools/measurements/one_change.py` read again every half of the labelled ṭawīl and kāmil poems that fits no pattern of its meter, with one letter of one word changed. Of 3,192 halves, 315 fitted nothing and 190 of those would fit after one change. Most of those words come once, and are misprints or the poet's licence. Three words come back in poem after poem: «إلاّ» and its like, «ألاّ», «هلاّ», «كلاّ» (19 halves of 15 poems), «الّذي» and «الّذين» (12 halves of 11 poems), «امرىء» (9 halves of 8 poems). In all 24,210 Wikisource bayts, 614 have a shadda typed on an alif, 233 a word like «الّذي» with a shadda and no vowel on its lām, and 129 a word ending in «ىء» (counted on 24 December).
+
+**Diagnose.** Three readings of the letters as typed. The shadda of إلّا is often typed after the alif, as the fatha of «لاَ» is (P-0048), and an alif was doubled for it. The lām of «الّذي» was taken for the article's, which needs no mark, so the word counted as fully marked and its lām was read without a vowel. Older printing writes the final hamza of امرئ beside its seat, so the ى was read as a long vowel, and the analyzer does not know the word in that spelling. P-0048 had fixed the fatha alone and did not ask what else is typed on an alif.
+
+**Design.** A shadda on a plain alif belongs to the letter before it, like the fatha. The article's lām needs no mark only when it has no shadda. A final «ىء» is looked up as typed and as «ئ», because «يضىء» is يضيء: the word gets the analyzer's readings of both.
+
+**Push through.** `prosody.units`, `readings._needs_mark` and `readings.hamza_seat`. The marked halves that fit their meter rise from 2,773 to 2,850 of 3,192 (one_change.py, before and after). Searched again, no word is left that blocks halves in more than three poems. With P-0074, P-0076 and P-0077, marked ṭawīl bayts pass 978 times of 1,195, against 915 (`docs/measurements/2026-12-24-verifier-misread-words.md`).
+
+**Never again.** `tests/verification/test_p0075_typed_marks.py` (run by `check:unit-tests`) replays each habit on its word and in a half that scans only when it is read rightly; each part was seen failing with its fix removed. The search is a tool of the repository now, so the next change to the readings can be followed by the same question.
+
+## P-0076: «فيك» was read as fāʾ and «يَكُ», «عمرو» without its tanwīn, and «وكائن» only as a noun
+
+- Status: guarded
+- Found: 24 December 2026, by Claude, at 14:27, searching bare real verse for words that one change would free (P-0074)
+- Area: the readings of bare words (`readings.py`: FUNCTION_WORDS, CLASSICAL), so the poems of Fanar and any verse without marks
+
+**Identify.** The search of P-0075, on the same halves without their marks: «فيك» blocks 4 halves in 4 poems, «عمرو» 4 in 4 and «وكائن» 5 in 5. «فيك» stands 88 times in the 24,210 Wikisource bayts and twice in the review poems generated so far, «عمرو» 91 times (with its proclitics), «كائن» 24 times (counted on 24 December).
+
+**Diagnose.** «فيك» is the kind of clash that D-0043's table was made to remove, and the table made it: a function word is also recognized after wāw or fāʾ, and «فيك» is fāʾ and «يك», so «فَيَكُ» replaced the analyzer's «فِيكَ». Two such words were listed as ambiguous («فقد», «وبل»), found by chance and not by going through the table. For «عمرو» the analyzer gives one reading with an unmarked end, read sākin (عَمْرْ), so the name never had its case or its tanwīn. «وكائن» in classical verse is «وَكَائِنْ», how many, and the analyzer knows only the noun.
+
+**Design.** Every word of the table after wāw and after fāʾ was set beside the analyzer's readings (58 combinations). «فيك» and «فتك» are words of their own and go back to the analyzer, and «ويك» gets «وَيْكَ» beside «وَيَكُ». In the others the analyzer's extra readings are the homographs the table is there to remove. «عمرو» gets its three cases with and without tanwīn, and «كائن» its sukūn beside the noun.
+
+**Push through.** `readings.CLASSICAL`, `FUNCTION_WORDS` and `AMBIGUOUS_WITH_PROCLITIC`. With P-0077, the bare halves that fit their meter rise from 2,686 to 2,729 of 3,192, and bare ṭawīl bayts pass 889 times of 1,195, against 855 (`docs/measurements/2026-12-24-verifier-misread-words.md`). Searched again, none of the three words blocks a half in two poems.
+
+**Never again.** `tests/verification/test_p0076_p0077_words.py` (run by `check:unit-tests`): bare halves that scan only with these readings, each failing with its entry removed.
+
+## P-0077: A plural pronoun at the end of a half was always read sākin, and one typed with its mark agreed with no analysis
+
+- Status: guarded
+- Found: 24 December 2026, by Claude, at 14:27, reading the halves that no single change frees
+- Area: the prosodic writing at the end of a half (PW08 with PW09) and the binding-mark rule (03 §5): bare and marked verse
+
+**Identify.** 45 of the 471 bare halves that fitted nothing end in a plural pronoun, nearly all at the end of the ṣadr: «عفا الله عنهم», «ما علمتم وذقتم», «نيل منهم». Verse reads them there with the ṣila, «عَنْهُمُو». On marked text, 981 of the 24,210 bayts type the pronoun with its ḍamma («منهمُ»), and a half with one was often not read at all.
+
+**Diagnose.** PW08 says that mīm al-jamʿ may be read with or without its ṣila. The code offered both only before another word: at the end of a half it applied PW09 alone, which lengthens a vowel and finds none on a sākin mīm. P-0062 had noted that bare text already gets both readings, which was true inside a half only. For the typed mark, the analyzer leaves that mīm without one, and the binding-mark rule wants the same mark on the same letter, so «منهمُ» and even «منهمْ» conflicted with «مِنْهُم», the reading they confirm. Words with at most two unmarked letters were saved by the mark-led readings, longer ones were not.
+
+**Design.** At the end of a half a sākin mīm al-jamʿ gets both readings, unless a sukūn is written on it. A letter that the analysis leaves unmarked is read sākin, so it agrees with a written sukūn. A ḍamma written on the pronoun's mīm completes the analysis instead of refusing it.
+
+**Push through.** `prosody.write_word`, `readings.agrees_with_marks` and `readings.with_jam_vowel`. Measured with P-0074 to P-0076 (`docs/measurements/2026-12-24-verifier-misread-words.md`): one more bare ṭawīl bayt passes as kāmil (3 of 1,195), and it is one of these: «يلتفتن إليكم» with its ṣila, on a strained reading of its first word (P-0066). No marked bayt of either meter passes in the other.
+
+**Never again.** `tests/verification/test_p0076_p0077_words.py` (run by `check:unit-tests`): a bare half and a marked one that end in the pronoun, the pronoun with a written sukūn left sākin, and typed marks on it that agree. Each fails with its fix removed.

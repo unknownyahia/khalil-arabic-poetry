@@ -74,10 +74,14 @@ def units(word: str) -> list[Unit]:
             out[-1].dagger = True
             out[-1].vowel = out[-1].vowel or FATHA        # a dagger alif is read ā: its letter has fatha
     # a fatha written on a plain alif after a bare letter belongs to that letter: «لاَ» is لَا, as the lām-alif
-    # ligature is typed (P-0048). A plain alif cannot carry a vowel of its own except at the start of a word
+    # ligature is typed (P-0048). A plain alif cannot carry a vowel of its own except at the start of a word. A shadda
+    # typed there belongs to that letter too («إلاّ» is إِلَّا, «طلاّب» طُلَّاب): an alif is never doubled (P-0075)
     for i in range(1, len(out)):
         a, b = out[i - 1], out[i]
-        if b.ch == "ا" and b.vowel == FATHA and not (b.tanwin or b.sukun or b.shadda or b.dagger) and a.bare:
+        if b.ch == "ا" and b.shadda:
+            a.shadda, b.shadda = True, False
+        if b.ch == "ا" and b.vowel == FATHA and not (b.tanwin or b.sukun or b.dagger) \
+                and not (a.vowel or a.tanwin or a.sukun or a.dagger):
             a.vowel, b.vowel = FATHA, None
     return out
 
@@ -302,8 +306,17 @@ def write_word(reading: str, junction: Junction, final: str | None = None, writt
     alternatives = [w]
     if final is None:
         alternatives = _sila(w, us, written)                                     # PW08
+        if "".join(u.ch for u in us[pro:]) == "أنا" and not us[pro + 1].shadda and w.end == "long":
+            # PW06: before another word verse drops the alif of «أَنَا» (وَمَا أَنَ صَابِرُ), and keeps it only by licence;
+            # at the end of a half it stays. Only the long one was read (P-0074)
+            short = Written(list(w.letters[:-1]), w.shorten_prev, list(w.rules), w.vocalize_prev)
+            short.add("PW06")
+            alternatives = [short, w]
     else:
-        _final(w, final)                                                         # PW09
+        if len(w.letters) >= 2 and w.letters[-1] == ("م", SUKUN):
+            alternatives = _sila(w, us, written)                                 # PW08: «عَنْهُمْ» and «عَنْهُمُو» (P-0077)
+        for alt in alternatives:
+            _final(alt, final)                                                   # PW09
     for alt in alternatives:
         alt.tail = _tail(alt, reading)
     return alternatives

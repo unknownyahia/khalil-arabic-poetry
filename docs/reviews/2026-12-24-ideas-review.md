@@ -114,6 +114,9 @@ Khalīl can run the missing test cheaply, as a blind pair.
 Khalīl has something the Arabic and Persian papers read so far do not: a checker that scans a generated bayt by rule
 and can abstain, measured on 1,596 real bayts. The Arabic systems reviewed on 23 December and the Persian study all ask a classifier
 which meter a poem is closest to, and the Persian authors name that as a limit of their work.
+(Added later on 24 December: a November 2026 preprint, [Tiryaki](https://arxiv.org/abs/2611.12691), scans Ottoman verse
+with every reading kept open, as Khalīl does. It always names a meter and never says that a line fits none, so a
+paper would have to cite it and compare with it. It came as an automatic summary of its full text.)
 [AbjadNLP 2027](https://abjadnlp.com/abjad2027.html), a workshop on languages in Arabic script at COLING 2027, takes
 short papers of four pages until 22 January 2027 and publishes them in the ACL Anthology. Three things stand in the
 way: one friend is not enough raters, so two or three more would be needed; the review is blind, so the paper cannot
