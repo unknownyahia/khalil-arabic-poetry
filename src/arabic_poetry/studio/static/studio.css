@@ -2,7 +2,7 @@
 :root {
   --ground: #FAFAF8; --surface: #FFFFFF; --stone: #F2F1EC; --ink: #16202A; --ink2: #3C4650; --muted: #5B6670;
   --line: #E3E1DA; --field: #D6D3CA; --teal: #0E5E63; --teal-dark: #0A4549; --teal-tint: #EEF5F5;
-  --saffron: #D98E1F; --saffron-tint: #FFF6E6; --fail: #9A3D0D; --fail-tint: #FBEDE4; --unc: #4A5560; --unc-tint: #EEF0F2;
+  --saffron: #D98E1F; --saffron-tint: #FFF6E6; --saffron-text: #8A560B; --fail: #9A3D0D; --fail-tint: #FBEDE4; --unc: #4A5560; --unc-tint: #EEF0F2;
   --sans: "IBM Plex Sans Arabic", system-ui, "Segoe UI", Tahoma, sans-serif;
   --verse: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif;
 }
@@ -113,6 +113,7 @@ fieldset:disabled button:not([aria-pressed="true"]) { opacity: .45; }
 .chip.pass { background: var(--teal); color: #FFFFFF; }
 .chip.fail { background: var(--fail-tint); color: var(--fail); }
 .chip.uncertain { background: var(--unc-tint); color: var(--unc); }
+.chip.strained { background: var(--saffron-tint); color: var(--saffron-text); }
 
 .mizan { padding: 24px 32px; display: flex; flex-direction: column; gap: 16px; }
 .mizanhead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
@@ -122,8 +123,9 @@ fieldset:disabled button:not([aria-pressed="true"]) { opacity: .45; }
 .reading { background: #F7F6F2; border-radius: 14px; padding: 14px 18px; font-family: var(--verse); font-size: 24px; line-height: 2; text-align: center; margin-bottom: 14px; }
 .feetgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 760px) { .feetgrid { grid-template-columns: minmax(0, 1fr); } }
-.feet { display: flex; flex-wrap: wrap; gap: 8px; }
-.foot { display: flex; flex-direction: column; align-items: center; padding: 8px 12px; border-radius: 12px; background: var(--teal-tint); min-width: 96px; }
+.feet { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
+.foot { display: flex; flex-direction: column; align-items: center; padding: 8px 4px; border-radius: 12px; background: var(--teal-tint); min-width: 0; text-align: center; }
+.foot .fheard { font-family: var(--verse); font-size: 22px; line-height: 1.8; color: var(--ink); }
 .foot .fname { font-family: var(--verse); font-size: 19px; color: var(--teal); }
 .foot .fmarks { font-size: 15px; letter-spacing: 2px; color: var(--ink2); }
 .credits { margin: 0; font-size: 13px; color: var(--muted); }

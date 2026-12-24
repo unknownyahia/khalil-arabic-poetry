@@ -266,7 +266,8 @@
       verse.insertAdjacentHTML("beforeend", '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 6.4L21 4.9l-2.5 6.5L23 12l-6.4 2.6 2.5 6.5-6.5-2.5L12 23l-2.6-6.4-6.5 2.5 2.5-6.5L1 12l6.4-2.6L4.9 3 11.4 5.5z" fill="#D98E1F" opacity=".75"></path></svg>');
       verse.appendChild(el("span", "ajuz", shown[1] || "—"));
       var chips = el("span", "chips");
-      chips.appendChild(chip("الوزن", b.meter)); chips.appendChild(chip("الرويّ", b.rawi));
+      chips.appendChild(b.strained ? el("span", "chip strained", "الوزن بقراءةٍ بعيدة") : chip("الوزن", b.meter));
+      chips.appendChild(chip("الرويّ", b.rawi));
       btn.appendChild(verse); btn.appendChild(chips);
       btn.addEventListener("click", function () { state.sel = i; renderBayts(); renderMizan(); });
       li.appendChild(btn); list.appendChild(li);
@@ -277,9 +278,11 @@
   function explain(b, meter) {
     var r = (b.meter_reasons || [])[0];
     if (b.meter === "pass" && b.other_family) return "استقام البيت على " + meter + "، لكن عروضه أو ضربه يخالف ما قبله من القصيدة:";
+    if (b.strained) return "لا يستقيم البيت على " + meter + " إلا بقراءةٍ بعيدة، فالأرجح أنها ليست قراءته، وقد يراه قارئٌ مكسورًا:";   // P-0066
     if (b.meter === "pass" && isFive(state.current)) return "يستقيم البيت كما شُكِّل على " + meter + "، تفعيلةً تفعيلة:";
     if (b.meter === "pass") return "وجد خليل قراءةً يستقيم بها البيت على " + meter + "، تفعيلةً تفعيلة:";
-    if (r === "meter.no_allowed_pattern" && isFive(state.current)) return "لا يستقيم البيت كما شُكِّل على تفاعيل " + meter + ".";
+    if (r === "meter.no_allowed_pattern" && isFive(state.current)) return "لا يستقيم البيت كما شُكِّل على تفاعيل " + meter
+      + (b.breaks ? ": ينكسر " + (b.breaks.half === "sadr" ? "الصدر" : "العجز") + " عند «" + b.breaks.text + "»." : ".");
     if (r === "meter.no_allowed_pattern") return "جرّب خليل قراءات الكلمات، فلم تستقم واحدةٌ منها لأحد الشطرين على تفاعيل " + meter + ".";
     if (r === "meter.ending_pair") return "استقام الشطران، لكن عروض البيت وضربه لا يجتمعان في " + meter + ".";
     if (r === "meter.inconsistent_family") return "استقام البيت على صورةٍ من " + meter + " تخالف صورة القصيدة.";
@@ -298,8 +301,8 @@
     $("mizan").hidden = false;
     $("mizan-title").textContent = "ميزان البيت " + (ORD[state.sel] || ar(state.sel + 1));
     var v = $("verdict");
-    v.className = "chip " + b.meter;
-    v.textContent = { pass: "يستقيم وزنه", fail: "مكسور", uncertain: "لم يقطع" }[b.meter];
+    v.className = "chip " + (b.strained ? "strained" : b.meter);
+    v.textContent = b.strained ? "يستقيم بقراءةٍ بعيدة" : { pass: "يستقيم وزنه", fail: "مكسور", uncertain: "لم يقطع" }[b.meter];
     $("explain").textContent = explain(b, meter);
     var has = !!(b.reading && b.feet);
     $("scansion").hidden = !has;
@@ -309,6 +312,7 @@
         var box = $(pair[0]); clear(box);
         b.feet[pair[1]].forEach(function (f) {
           var foot = el("span", "foot"); foot.title = f.id;
+          if (f.heard) foot.appendChild(el("span", "fheard", f.heard));          // the letters as they are heard (taqṭīʿ)
           foot.appendChild(el("span", "fname", f.name)); foot.appendChild(el("span", "fmarks", f.marks));
           box.appendChild(foot);
         });

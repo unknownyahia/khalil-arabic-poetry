@@ -4,6 +4,8 @@ Khalīl writes classical Arabic verse on a subject you type, and weighs every ba
 
 ![The Khalīl studio: five poems on «ذكرى الطفولة في القرية» in al-ṭawīl on the rawī د, the fourth one open, and the scansion of its second bayt, foot by foot](docs/images/studio-2026-12-24-five.png)
 
+**Look first.** [`docs/index.html`](docs/index.html) is the project's public page (D-0053): forty of these poems with their English, each cut into its feet, a line whose meter breaks when you change one word, and what has been measured. It is one page and one data file, so any static host serves it.
+
 **See it in a minute.** No key, no model and nothing to download but PyYAML: the demo weighs poems that Claude wrote for this project's trials.
 
 ```
@@ -19,7 +21,7 @@ Khalīl is Yahia's personal project (D-0034).
 
 1. **Write.** You give a subject in your own words, a meter (الطويل or الكامل), a rhyme letter and a length. Claude Opus 5.6 answers with five poems that are unlike one another, each on an image of its own and with full tashkīl (D-0050 to D-0052). Ask again and it is told which images you have already seen.
 2. **Weigh.** The verifier reads each bayt exactly as it is marked and accepts it only when both halves fit the meter's feet, the bayts share one ending, and each ends on the rhyme letter with a new rhyme word. Nothing Claude says about its own scansion is used or shown.
-3. **Read.** The studio shows the five by their images, each bayt's verdicts, and the feet of any bayt you pick.
+3. **Read.** The studio shows the five by their images, each bayt's verdicts, and any bayt you pick cut into its feet, with the letters heard in each (taqṭīʿ). A bayt that does not scan names the word where it breaks.
 4. **Be judged.** A friend of Yahia's who knows ʿarūḍ marks poems on pages that do not say who wrote what. The rules that turn his marks into decisions are written down, and in code, before he answers.
 
 Without a key, [Fanar-2-Diwan](https://huggingface.co/QCRI/Fanar-2-Diwan), a small Arabic poetry model by QCRI, writes on your own computer instead ([below](#writing-without-a-key)).
@@ -30,7 +32,7 @@ Without a key, [Fanar-2-Diwan](https://huggingface.co/QCRI/Fanar-2-Diwan), a sma
 | --- | --- | --- |
 | Do the poems keep the meter and the rhyme? | All 160 poems (480 bayts) written this way pass the verifier | D-0050, D-0051 |
 | Does a reader agree? | On the page he marked, all 12 of Claude's bayts shown in Claude's own tashkīl scan. One reader, informally | `docs/measurements/2026-12-24-khalil-review-4.md` |
-| Are they about the subject? | Not knowing the writers, he names Claude's poem the closer to it in 8 pairs of 8, and the better poetry in 6, against Fanar's | the same page |
+| Are they about the subject? | Not knowing the writers, he names Claude's poem the closer to it in 8 pairs of 8, and the better poetry in 6, against the poem by Fanar that Claude had rewritten. Poems from the subject alone are on his next page (H-020) | the same page |
 | Is the tashkīl right? | Where the page chose between two readings that both scan, Claude's was right in 13 bayts of 16, the verifier's own in 1 of 18 | the same page |
 | Do poems on one subject repeat each other? | 2% of pairs open on the same word (62.5% before D-0050), and none of 40 new images repeats one Claude was told of | D-0051 |
 | Is the wording fresh? | As hard for a language model to predict as real verse: 4.30 bits per letter, against 4.23 for neoclassical poets (Qwen3-0.6B) | `docs/measurements/2026-12-24-predictability-variety.json` |

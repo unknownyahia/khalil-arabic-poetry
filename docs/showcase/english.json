@@ -1,0 +1,365 @@
+{
+ "note": "English by Claude, line by line, for the public page (D-0053). Keys are the answers of docs/measurements/2026-12-24-claude-alone-3.json; poems and bayts are in its order.",
+ "answers": {
+  "01.1": {
+   "subject": "A caravan crossing the desert",
+   "poems": [
+    {
+     "image": "The caravan is a needle mending the desert's robe",
+     "bayts": [
+      "As though the camels were a needle in a sheet of sand, darning whatever the wastes tear open,",
+      "they draw the thread of the night march behind the riders, and those long parted come near."
+     ]
+    },
+    {
+     "image": "A she-camel looks back toward her calf behind the dune",
+     "bayts": [
+      "The strong she-camel turned toward her calf, when a dune had already come between her and home.",
+      "She never bore a load across the wilds heavier than this love, which throbs each time the march presses on."
+     ]
+    },
+    {
+     "image": "The embers of a deserted camp speak of those who left",
+     "bayts": [
+      "I am the ember the traveller left at midnight, riding off with my warmth in the ribs of his camels.",
+      "I ask every passing wind for news of them, and under the soil I keep the night talk of the absent."
+     ]
+    },
+    {
+     "image": "A load of frankincense whose scent leads the way to the caravan",
+     "bayts": [
+      "We carried frankincense from al-Shihr through pitch-dark night, and its scent led on to us whoever had missed the caravan.",
+      "Once we had crossed the waste it breathed, as if our long company had turned its pebbles to grass."
+     ]
+    },
+    {
+     "image": "The dunes are camels that knelt down tired and turned to sand",
+     "bayts": [
+      "We passed dunes whose backs seemed the humps of camels that the roads had worn out.",
+      "So we told the camels of our own caravan: keep going, for whoever weariness turns back becomes a dune."
+     ]
+    }
+   ]
+  },
+  "02.1": {
+   "subject": "A stranger's longing for home",
+   "poems": [
+    {
+     "image": "A tortoise carries its house on its back",
+     "bayts": [
+      "I saw a tortoise walking with its house, and told it: lucky you, your home is always here.",
+      "You carry a wall that never leaves its owner. I carry my home as an ache, and travel on."
+     ]
+    },
+    {
+     "image": "The swallow returns to its nest in our roof, and the owner of the roof does not",
+     "bayts": [
+      "The swallow of our roof comes back each year to its nest, still there on the beams of sidr wood.",
+      "Bird, how near you are to the roof of my house, while its owner today shelters in the wilderness."
+     ]
+    },
+    {
+     "image": "Two feet walk in the dark by the map of the old house",
+     "bayts": [
+      "When night blinds me, my steps walk to where the door used to be, and turn,",
+      "and I bump into the walls of my exile as if I were at home, though towns and seas lie between."
+     ]
+    },
+    {
+     "image": "A cloud carries the stranger's tears to the rain spout of his house",
+     "bayts": [
+      "O cloud on your way to the land where I was born, take my tears and water the courtyard with them.",
+      "If one drop of yours taps at its rain spout, its people will know that I have sent word."
+     ]
+    },
+    {
+     "image": "The well at home keeps the echo of a child's voice",
+     "bayts": [
+      "In the belly of the well I left my childhood's voice. It answers my call, laughing, and says it again.",
+      "Here I call out and the earth is deaf, without an echo, while my well goes on chattering in my voice."
+     ]
+    }
+   ]
+  },
+  "03.1": {
+   "subject": "Memories of childhood in the village",
+   "poems": [
+    {
+     "image": "The game of hide-and-seek that never ended",
+     "bayts": [
+      "I covered my eyes with my hands and counted, my village friends lying low among the ears of wheat.",
+      "When I reached ten I saw my hair turning grey, and no voice was there, singing.",
+      "I search behind the straw for a laugh of ours, and only matted dust comes out to me.",
+      "You who hid, your stay in the game has been long. Is it not time to come out? Tomorrow is here."
+     ]
+    },
+    {
+     "image": "The slate of the village school and its ink",
+     "bayts": [
+      "On the slate of the village school my finger traced letters that shone out of black ink.",
+      "When we washed the slate with water and pebbles, what was wiped away seeped into every heart.",
+      "And there was an old teacher who shook his head when a reader slipped, and led him right with the light of his eyes.",
+      "Time has wiped all my slates, and still my heart keeps from that one a line written in love."
+     ]
+    },
+    {
+     "image": "The child is king of the threshing floor on his sledge",
+     "bayts": [
+      "The two oxen wheel me round, the threshing floor is all the world, and my throne above the ears of wheat is iron.",
+      "I am a king, the wheat is my army, and my banner is a shirt that sways in the breath of evening.",
+      "My grandfather winnows with the breeze for a partner: gold falls near, and dust drifts far.",
+      "The winds of age have scattered all my threshing floors. Only the child is left, and he is happy."
+     ]
+    },
+    {
+     "image": "The Eid clothes that mother sewed",
+     "bayts": [
+      "And a robe for the village Eid, its colour chosen by my father, then sewn by a mother's hand.",
+      "I sleep with it for a pillow under my head, and rise before the rooster to ask about tomorrow.",
+      "I run in it between the houses as if I were a crescent hanging over the dome of a mosque.",
+      "The robe grew too small for me, but its thread still pulls a wanderer's heart back to my mother."
+     ]
+    },
+    {
+     "image": "A swallow's nest in the roof of the house",
+     "bayts": [
+      "A swallow in the roof of my childhood home built her nest of clay, close to the cradle.",
+      "In the mornings we open our window for the chicks, and keep the street's cats busy on purpose.",
+      "She leaves when winter blows, and turns back to the green village in the season of roses.",
+      "I left as birds do, but my journey lost the way to the nest in the crush of distance."
+     ]
+    }
+   ]
+  },
+  "04.1": {
+   "subject": "The patience of a thirsty palm",
+   "poems": [
+    {
+     "image": "A sentry at his post on the frontier of sand",
+     "bayts": [
+      "You stood on the frontier of the sands like a sentry whom the army of thirst attacks by turns, and he is unarmed.",
+      "When the water ran out you made do with a drop of dew for provisions, as a man at his post will.",
+      "Your fronds are flags that flutter in the blaze, your trunk a spear in the earth that does not flinch.",
+      "O palm whose word the summer never changed, such is patience: the soldiers fall, and it stays at its post."
+     ]
+    },
+    {
+     "image": "A ship's mast in a sea of mirage",
+     "bayts": [
+      "As though the desert's mirage were a sea, and my palm upon its depths a mast, proud and tall.",
+      "Waves surround her, yet none has wet her mouth, and no flood that shimmers there has fooled her.",
+      "Wild winds lean on her and she bends, but the patience rooted in her veins has never leaned.",
+      "She will come to anchor, and her harbour is a day of steady rain, for every thirst passes after holding firm."
+     ]
+    },
+    {
+     "image": "A thrifty merchant who saves up drops like money",
+     "bayts": [
+      "She counts the dew of the small hours like a careful man who guards a little money against a turn of fortune.",
+      "She is the thirsty palm, putting a drop aside for a lean day that is coming and gives no respite.",
+      "When her purse runs dry she spends from patience, and has never held out a hand to a giver.",
+      "And when the harvest falls due she is generous with that patience's profit, in every house."
+     ]
+    },
+    {
+     "image": "A bitter thirst melted down in the breast into sweet dates",
+     "bayts": [
+      "I taste her fruit, then ask its flavour: O palm, did this honey come out of bitter thirst?",
+      "An age long you smelted the summer's blaze in your breast, and it ran out as gold, with no grudge in it.",
+      "You hid your thirst until it turned to sweetness, and birds and bees circle your clusters.",
+      "I learned patience from you: its beginning is fire, and its end is dates, given with full hands."
+     ]
+    },
+    {
+     "image": "A woodcutter strikes a trunk he thinks dead, and finds dew in it",
+     "bayts": [
+      "He came to her with an axe, thinking the trunk dead, for an age had passed with no rain and no trickle.",
+      "When the blade struck the palm he was startled by dew in her core, which had never told of her state.",
+      "He threw down the hard iron and drew back, saying: such patience, through seven lean years and their terrors?",
+      "I took the dryness of the bark for death, and under it a life was raising, in thirst, a dream of waterfalls."
+     ]
+    }
+   ]
+  },
+  "05.1": {
+   "subject": "Moonlight over the city",
+   "poems": [
+    {
+     "image": "The moon is a thief who steals the dark",
+     "bayts": [
+      "A thief, that moon that looks over the towns: it reached the rooftops and climbed no ladder.",
+      "It stole the darkness from the city, and left nothing but a light on the sleeper's eyelid."
+     ]
+    },
+    {
+     "image": "The full moon is the mirror of the city, a bride",
+     "bayts": [
+      "Our city raised to her mirror the face of a bride, so lovely that it almost smiles.",
+      "The mirror is her full moon, polished. In its light the domes are unveiled, and ringed with stars."
+     ]
+    },
+    {
+     "image": "Moonlight is grey hair on the city's head",
+     "bayts": [
+      "Our city went grey when her full moon rose, and grey hair from the light of the sky is a medal.",
+      "The black of her roofs turned white in one night, until her houses looked like years."
+     ]
+    },
+    {
+     "image": "The jasmine of the full moon falls on the alleys",
+     "bayts": [
+      "From the jasmine of the full moon, blossoms have fallen over the alleys on a quiet breeze.",
+      "The city walks through them barefoot, to be gentle with petals so bright and lovely."
+     ]
+    },
+    {
+     "image": "The moon is a sculptor who carves the city out of the rock of night",
+     "bayts": [
+      "A chisel of light in the moon's hand set to work, carving the night's scowling rock,",
+      "until the city came out of it, a white figure lifting its wrist to the stars."
+     ]
+    }
+   ]
+  },
+  "06.1": {
+   "subject": "Thanks to the first teacher",
+   "poems": [
+    {
+     "image": "The teacher is a bent bow, and the pupil its arrow",
+     "bayts": [
+      "You who bent your back like a bow so as to see an arrow fly to the highest place,",
+      "you taught me the first letters, and if I hit my mark, thanks to the bow fill my tongue."
+     ]
+    },
+    {
+     "image": "A fledgling without wings, dressed by the teacher in feathers of letters",
+     "bayts": [
+      "I came to you a fledgling, with no wing to carry me, the wind about me and the sky all doubt.",
+      "You clothed me in feathers of letters, and whenever I soar, the song rings out with thanks to you."
+     ]
+    },
+    {
+     "image": "A rusty sword that the teacher polished",
+     "bayts": [
+      "You found me rusted, like a sword in the dust, and polished my metal with the shining alif.",
+      "So if I gleam, it is not my own substance that I thank, but the teacher, the first to do me good."
+     ]
+    },
+    {
+     "image": "A star that guides the caravan of a life",
+     "bayts": [
+      "A star at the door of childhood appeared to me, and by it I travelled, guided and sure.",
+      "First of all guides, my caravans send their thanks to you, my teacher, from behind the years."
+     ]
+    },
+    {
+     "image": "The teacher's voice and its echo in the valleys",
+     "bayts": [
+      "Your voice still goes back and forth in my mouth, and I am an echo that the valleys sing.",
+      "You who read the letters before me, teaching: the echo that returns to you is all of it thanks."
+     ]
+    }
+   ]
+  },
+  "07.1": {
+   "subject": "Spring rain on the fields",
+   "poems": [
+    {
+     "image": "The loom of the clouds weaves the fields a robe",
+     "bayts": [
+      "A loom of low cloud, its threads the drops that are stretched over the fields and lifted.",
+      "On it spring has woven, for bare land, a robe embroidered by the bright anemones.",
+      "The wind is a shuttle that goes and comes and goes again between the ears of grain and the clouds,",
+      "until, when the soil has put on its brocade, the clouds are folded away and every thread is lush."
+     ]
+    },
+    {
+     "image": "The cloud is a mother nursing the field in its cradle",
+     "bayts": [
+      "The heavy clouds are a mother who hurried to the crying of a field, distraught in its cradle.",
+      "She held it in the softness of spring, and let her milk down to the lips of the suckling crops.",
+      "The thunder is a lullaby in a beating breast that brings calm to the frightened child.",
+      "So it dozed with a last drop left in its mouth, and woke swaying with the height of a growing boy."
+     ]
+    },
+    {
+     "image": "The cloud is a lover come back, embracing the reproachful field",
+     "bayts": [
+      "You blamed the cloud, field, for going so far. Today it is back, with spring in its hands.",
+      "It laid a traveller's head on your shoulders, and from the embrace tears ran down on you.",
+      "It would never forget a soil where it had left a heart of its own, with ribs that bend over it tenderly.",
+      "So laugh with your flowers: the loveliest lover is the one who comes back after he has been far."
+     ]
+    },
+    {
+     "image": "Rain is a debt the sea repays to the field in silver",
+     "bayts": [
+      "The field is owed a debt by a distant sea. The clouds carried its payment, and gave more besides.",
+      "They counted out silver coins in drops, and in the palm of every thicket lies what they put there.",
+      "The poor among the plains became like a king who holds himself high in crowns of flowers.",
+      "You lender who repaid your debtor with scent, no money is lost that is spread in your soil."
+     ]
+    },
+    {
+     "image": "Rain washes the scarecrow, and it makes peace with the birds",
+     "bayts": [
+      "The field's lonely scarecrow meets the clouds this morning with longing and an open arm.",
+      "Spring washed the dust off it and it smiled, and threw every mask to the rains.",
+      "The birds took shelter from the pouring spray in its soaked shirt, after a quarrel.",
+      "The feud was forgotten, and the word to the rain was: in plenty there is room for all who hunger."
+     ]
+    }
+   ]
+  },
+  "08.1": {
+   "subject": "Eid joy in the neighbourhood",
+   "poems": [
+    {
+     "image": "The lane's lamps are a necklace on the neighbourhood",
+     "bayts": [
+      "Hang on the neck of the lane a necklace of stars, as green as silk brocade.",
+      "On the night of the new moon the neighbourhood is a girl who laughed to the mirror of a friendly evening.",
+      "Its windows pulled the strings tight, and all the houses became the jewels of a sunny Eid.",
+      "And if one house's lamp goes out, the neighbours pour it the light of their souls."
+     ]
+    },
+    {
+     "image": "The drum that woke sleepers in Ramadan now wakes joy",
+     "bayts": [
+      "The drum of the Ramadan waker did not rest a moment until it had brought the Eid to the people.",
+      "Yesterday it beat to wake a sleeper. Today it wakes the dance of weddings.",
+      "The drummer walks, and behind his steps goes a whole neighbourhood that has become one heart with one breath.",
+      "Drum, if his hands fall silent do not fear: your echo is the neighbourhood's pulse after it dozes off."
+     ]
+    },
+    {
+     "image": "A river of takbir runs through the lanes to the prayer ground",
+     "bayts": [
+      "A river of takbir overflowed with the morning, and on its two banks souls came clean.",
+      "It flows down a lane and the doors there come into leaf, and the alley at its sides is a bride.",
+      "The people are waves that embrace one another. No one frowns among them on this day of goodwill.",
+      "And when its tide reached the prayer ground, suns rose over it out of the faces."
+     ]
+    },
+    {
+     "image": "The girls' henna is a garden planted in their palms",
+     "bayts": [
+      "The henna of Eid night on our palms is a garden planted at our fingertips.",
+      "The girls of the quarter sat in a ring of stars, and the white-haired grandmother is the full moon, seated.",
+      "She drew on my palm a laughing crescent, and in our neighbour's hand a narcissus opened.",
+      "So when we shake hands in the morning all the lanes flower, and their scent breathes."
+     ]
+    },
+    {
+     "image": "A man comes home from abroad to his lane on Eid, suitcase in hand",
+     "bayts": [
+      "The traveller came home, his suitcase all exile, and to his heart the lane was all weddings.",
+      "The door of the house called to him before its men did, and the roses hurried to him, then the people.",
+      "How many Eids went by far away, like the lamp of a house with no one sitting round it.",
+      "Today he laughs, as a hand shakes his that holds company for the loneliness of his life."
+     ]
+    }
+   ]
+  }
+ }
+}

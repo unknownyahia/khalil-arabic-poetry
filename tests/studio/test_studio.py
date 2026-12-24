@@ -201,8 +201,8 @@ def test_the_chooser_prefers_a_rhyme_word_not_used_before():
     fresh = studio.chooser("taweel", "ب")(1, list(good), -2.0, [["x", "قول يضرب"]])
     again = studio.chooser("taweel", "ب")(1, list(good), -2.0, [["x", "قول تضرب"]])
     primed = studio.chooser("taweel", "ب", prime=[["x", "حتى تضربا"]])(0, list(good), -2.0, [])
-    assert fresh["new_rhyme_word"] and fresh["done"] and fresh["key"][2] == 1
-    assert not again["new_rhyme_word"] and not again["done"] and again["key"][2] == 0 and again["key"] < fresh["key"]
+    assert fresh["new_rhyme_word"] and fresh["done"] and fresh["key"][3] == 1
+    assert not again["new_rhyme_word"] and not again["done"] and again["key"][3] == 0 and again["key"] < fresh["key"]
     assert not primed["new_rhyme_word"] and not primed["done"]
 
 

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khalīl, Arabic verse weighed</title>
+<meta name="claude:search" content="Khalīl writes classical Arabic verse and weighs every line of it. The page shows forty poems on eight subjects with English beside them, cuts each line into its feet as it is heard, and lets the reader change one word and see the meter break. Teal and saffron, set in Amiri. Also: Arabic prosody, arud, scansion demo, project page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Aref+Ruqaa:wght@700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+/* the studio's own look: teal for what is chosen, saffron for what is lit, Amiri for verse */
+:root{color-scheme:light dark;--bg:light-dark(#FAFAF8,#0E1516);--stone:light-dark(#F2F1EC,#141D1E);--ink:light-dark(#16202A,#ECE9E1);--soft:light-dark(#4A5560,#A9B2B2);--line:light-dark(#DDDAD1,#2A3738);--teal:light-dark(#0E5E63,#7CC4C6);--field:light-dark(#0E5E63,#0A3A3E);--deep:light-dark(#0A4549,#072A2D);--paper:light-dark(#FFFDF8,#14201F);--lit:light-dark(#FFF1D9,#3A2D14);--saffron:#EDAA45;--fail:light-dark(#9A3D0D,#F0A27C);--failbg:light-dark(#FBEDE4,#3A2116)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,3.5vw,46px);line-height:1.08;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.15;font-weight:600;text-wrap:balance}h3{font-size:18px;font-weight:600}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(16px,3vw)}
+.band{padding-block:clamp(40px,6vw,84px)}
+.ar{font-family:Amiri,"Noto Naskh Arabic",serif;direction:rtl}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.field{background:var(--field);color:#fff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:14px}
+.mark{font:700 38px/1.3 "Aref Ruqaa",Amiri,serif}
+.top nav{display:flex;gap:6px 22px;font-size:15px}.top nav a{text-decoration:none;padding-block:10px}.top nav a:hover{text-decoration:underline}
+.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px clamp(24px,4vw,56px);padding-block:10px 40px;align-items:start}
+.say p{margin-top:16px;max-width:34em;color:#E3EFEE}.say .ar{font-size:21px;line-height:1.7;color:#fff;margin-top:10px;text-align:left}
+.say .note{font-size:15px;margin-top:18px;color:#CFE1E0}
+@media(min-width:901px){.say{position:sticky;top:18px}}
+#subjects{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}
+#subjects button{text-align:start;padding:5px 14px 9px;border-radius:12px;background:#ffffff17;line-height:1.25;transition:background .15s}
+#subjects button:not([aria-pressed=true]):hover{background:#ffffff2b}
+#subjects .ar{display:block;font-size:19px;line-height:1.5;text-align:right}#subjects small{font-size:13px;color:#D3E4E3}
+#subjects [aria-pressed=true]{background:var(--saffron);color:#1B1405}#subjects [aria-pressed=true] small{color:#3E2E0B}
+.poem{background:var(--paper);color:var(--ink);border-radius:20px;padding:20px clamp(12px,2.4vw,30px) 18px;text-align:center}
+.five{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;font-size:15px;color:var(--soft)}
+.five button{width:44px;height:44px;border-radius:50%;background:var(--stone);color:var(--ink);font-weight:500}
+.five [aria-pressed=true]{background:var(--teal);color:var(--paper)}
+#title{font-size:clamp(25px,2.8vw,33px);font-weight:700;line-height:1.5;margin-top:12px}#gloss{color:var(--soft)}
+#bayts{display:grid;gap:6px;margin-top:14px}
+#bayts button{display:block;width:100%;padding:10px 12px 12px;border-radius:14px;transition:background .15s}
+#bayts button:not([aria-pressed=true]):hover{background:var(--stone)}#bayts [aria-pressed=true]{background:var(--lit)}
+.halves{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;font-size:clamp(20px,2vw,25px);line-height:1.95}
+#bayts small{display:block;font-size:15px;line-height:1.45;color:var(--soft);max-width:44em;margin:2px auto 0;text-wrap:balance}
+.verdict{margin-top:10px;font-size:15px;color:var(--teal);font-weight:500}
+.scan{background:var(--deep);border-radius:20px;padding:16px clamp(10px,1.6vw,20px) 18px;margin-top:12px}
+.key{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 24px;font-size:15px;color:#CFE1E0}.key b{color:#fff;font-weight:600}
+.key i{display:inline-block;height:9px;border-radius:5px;margin-inline:0 6px;vertical-align:1px}.key .l{width:26px;background:var(--saffron)}.key .s{width:10px;background:#F6E9D2;margin-inline-start:14px}
+.half{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-top:10px;direction:rtl}
+.foot{text-align:center;border-radius:14px;padding:4px 6px 10px;background:#ffffff12}
+.foot .ar{display:block;font-size:clamp(20px,2vw,26px);line-height:1.8;white-space:nowrap}
+.beats{display:flex;gap:4px;justify-content:center;margin:2px auto 8px;max-width:112px}
+.beats i{height:9px;border-radius:5px;flex:1 1 0;background:#F6E9D2;max-width:14px}.beats .l{flex-grow:2.6;max-width:34px;background:var(--saffron)}
+.foot small{display:block;font-size:14px;line-height:1.4;color:#CFE1E0}.foot small.ar{display:inline;font-size:17px;line-height:1.4;color:#fff}.foot small:not(.ar){direction:ltr}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.half{gap:5px}.foot{padding-inline:2px}.foot .ar{font-size:clamp(15px,4.4vw,18px)}.foot small:not(.ar){font-size:13px}}
+@media(max-width:700px){#subjects{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}#subjects button{flex:0 0 200px;scroll-snap-align:start}}
+@media(max-width:560px){.halves{grid-template-columns:minmax(0,1fr)}.top nav a:nth-child(3){display:none}#subjects .ar{font-size:17px}}
+</style>
+<header class="field">
+  <div class="wrap top"><span class="mark ar" lang="ar">خليل</span><nav aria-label="On this page"><a href="#break">Break a bayt</a><a href="#measured">Measured</a><a href="#built">How it is built</a></nav></div>
+  <div class="wrap stage">
+    <div class="say">
+      <h1>Khalīl writes classical Arabic verse and weighs every line</h1>
+      <p class="ar" lang="ar">يكتب الشعر العموديّ على موضوعك، ويزن كلَّ بيتٍ تفعيلةً تفعيلة.</p>
+      <p>Claude writes five poems on a subject. A rule-based verifier made for this project then hears each bayt, a line of two halves, beat by beat, and passes it only if it fits the meter and the rhyme. Choose a subject.</p>
+      <div id="subjects" role="group" aria-label="Subjects"></div>
+      <p class="note">The poems are shown as Claude wrote them on 24 December 2026. The English is Claude's too, line by line.</p>
+    </div>
+    <div>
+    <div class="poem" aria-live="polite">
+      <div class="five" id="five" role="group" aria-label="Five poems on this subject"></div>
+      <h2 id="title" class="ar" lang="ar">سلحفاة تحمل بيتها على ظهرها</h2>
+      <p id="gloss">A tortoise carries its house on its back</p>
+      <div id="bayts"></div>
+      <p class="verdict" id="verdict"></p>
+    </div>
+      <div class="scan" role="group" aria-label="The chosen bayt, cut into its feet">
+        <p class="key"><b id="heard">The chosen bayt, as it is heard</b><span><i class="l"></i>long syllable<i class="s"></i>short, read from the right</span></p>
+        <div id="feet"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+.try{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:28px clamp(24px,5vw,72px);align-items:center}
+.try p{margin-top:14px;max-width:36em}
+#words{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#words button{border-radius:14px;padding:8px 6px 12px;background:var(--stone);line-height:1.3}
+#words .ar{display:block;font-size:26px;line-height:1.7}#words small{font-size:15px;color:var(--soft)}
+#words [aria-pressed=true]{background:var(--field);color:#fff}#words [aria-pressed=true] small{color:#D3E4E3}
+#line{font-size:clamp(25px,3.4vw,42px);line-height:1.9;text-align:center;margin-top:18px}
+#line mark{background:var(--lit);color:inherit;border-radius:10px;padding:2px 8px}#line.no mark{background:var(--failbg);color:var(--fail)}
+#cut .half{direction:rtl;margin-top:8px}#cut .foot{background:var(--stone)}#cut .foot small{color:var(--soft)}#cut .foot small.ar{color:var(--teal)}
+#cut .beats i{background:light-dark(#B9B4A6,#6E7876)}#cut .beats .l{background:var(--saffron)}
+#cut .rest{grid-column:span 2;background:var(--failbg);color:var(--fail)}#cut .rest small{color:var(--fail)}
+#said{margin-top:14px;text-align:center;font-weight:500;max-width:none;color:var(--teal)}#said.no{color:var(--fail)}
+@media(max-width:900px){.try{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){#words{grid-template-columns:1fr 1fr}}
+</style>
+<section class="band" id="break">
+  <div class="wrap try">
+    <div>
+      <h2>Change one word, and the meter breaks</h2>
+      <p>Each of these words says how the tortoise moves along with its house, and each is good Arabic. Two of them keep the beat. The other two open with a long syllable where al-ṭawīl, the meter of this poem, needs a short one.</p>
+      <p>The verifier hears the difference and names the word where the line breaks. No model is asked whether a line scans.</p>
+    </div>
+    <div>
+      <div id="words" role="group" aria-label="Words for how the tortoise moves"></div>
+      <p id="line" class="ar" lang="ar"></p>
+      <div id="cut"></div>
+      <p id="said" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.stone{background:var(--stone)}
+.nums{list-style:none;margin:26px 0 0;padding:0;border-top:2px solid var(--ink)}
+.nums li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:4px 32px;align-items:center;padding-block:20px;border-bottom:1px solid var(--line)}
+.nums strong{font-size:clamp(34px,5vw,58px);line-height:1.05;font-weight:600;color:var(--teal);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.nums p{max-width:40em}
+.limits{margin-top:22px;max-width:46em;color:var(--soft)}
+@media(max-width:700px){.nums li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band stone" id="measured">
+  <div class="wrap">
+    <h2>What has been measured so far</h2>
+    <ul class="nums">
+      <li><strong>160 of 160</strong><p>poems, asked for five at a time, pass the verifier whole: 480 bayts in all. The forty on this page are among them.</p></li>
+      <li><strong>8 of 8</strong><p>pairs in which a reader who was not told who wrote what found Claude's poem closer to the subject than the one it had rewritten, by Fanar-2-Diwan, a small open model. He called Claude's the better poetry in 6. Poems written from the subject alone, like those here, are still with him.</p></li>
+      <li><strong>979 of 1,195</strong><p>bayts of real verse in al-ṭawīl pass as their editors marked them, and 315 of 401 in al-kāmil. None of them passes in the other meter.</p></li>
+      <li><strong>4 of 200</strong><p>pairs of poems on one subject open with the same word. When Claude was asked for one poem at a time it was 5 pairs of 8.</p></li>
+    </ul>
+    <p class="limits">What these numbers do not say: the reader is one friend who knows Arabic prosody, marking informally, and no panel. The verifier knows two of the sixteen classical meters. A pass from it is strong evidence, a fail on real verse is weaker, since it still misreads or cannot read about a fifth of the old poems. All figures are from 24 December 2026.</p>
+  </div>
+</section>
+
+<style>
+.parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 32px;margin-top:26px}
+.parts p{margin-top:6px;color:var(--soft)}
+figure{margin:38px 0 0}figure div{overflow-x:auto;background:#FAFAF8;border:1px solid var(--line);border-radius:16px}
+figure img{display:block;width:100%;min-width:860px;height:auto}figcaption{margin-top:10px;font-size:15px;color:var(--soft)}
+@media(max-width:900px){.parts{grid-template-columns:1fr 1fr}}@media(max-width:560px){.parts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="built">
+  <div class="wrap">
+    <h2>How it is built</h2>
+    <div class="parts">
+      <div><h3>The poet</h3><p>One request to Claude Opus 5.6 brings five poems, each on an image of its own and with every vowel marked. Asked again, it is told which images were already shown. Without a key, Fanar-2-Diwan writes on your own computer.</p></div>
+      <div><h3>The verifier</h3><p>Plain Python and one table of rules. It writes a line as it is heard, turns it into beats and tries every form the meter allows. It answers pass, fail or cannot decide.</p></div>
+      <div><h3>The reader</h3><p>A friend marks pairs of poems without knowing who wrote which. What his marks will decide is written down, and in code, before he answers.</p></div>
+      <div><h3>The record</h3><p>Every mistake is written up, and closed only by a test that was seen to fail without its fix. There are about 80 so far, and more than 50 recorded decisions.</p></div>
+    </div>
+    <figure>
+      <div tabindex="0" role="region" aria-label="Architecture figure, scrolls sideways on a small screen"><img src="architecture/svg/arabic-poetry_architecture_expanded.svg" width="700" height="537" alt="Architecture of Khalīl. A person types a subject, a meter, a rhyme letter and a length on the studio page. The studio server sends them to Claude, which answers with five poems. Each bayt goes through the verifier, and the page gets the poems back with their verdicts and feet. Review pages go to a friend, whose marks come back as measurements."></div>
+      <figcaption>What runs today, from a typed subject to five weighed poems.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+footer{background:var(--deep);color:#DCE9E8}footer .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 40px;align-items:center;padding-block:34px}
+footer .mark{font-size:54px;color:#fff;justify-self:start}footer p+p{margin-top:8px}footer p{max-width:52em;font-size:15px}
+@media(max-width:560px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer><div class="wrap"><span class="mark ar" lang="ar">خليل</span><div>
+  <p>Khalīl is a personal project by Yahia Zagad, built with Claude. It is named after al-Khalīl ibn Aḥmad, who worked out the meters of Arabic verse in the eighth century.</p>
+  <p>The poems and their English are by Claude Opus 5.6 (Anthropic). The feet and verdicts on this page are the verifier's own.</p>
+</div></div></footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const verse = (tag, cls, text) => { const e = make(tag, 'ar' + (cls ? ' ' + cls : ''), text); e.lang = 'ar'; return e; };
+  const press = (box, i) => [...box.children].forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+  const said = beats => [...beats].map(x => x === '-' ? 'long' : 'short').join(' ');
+
+  // a foot: the letters heard in it, its beats, its name
+  const foot = ([heard, ar, latin, beats]) => {
+    const f = make('div', 'foot'), row = make('div', 'beats');
+    row.setAttribute('role', 'img'); row.setAttribute('aria-label', said(beats));
+    for (const b of beats) row.append(make('i', b === '-' ? 'l' : ''));
+    f.append(verse('span', '', heard), row, verse('small', '', ar), make('small', '', latin));
+    return f;
+  };
+  const half = feet => { const h = make('div', 'half'); h.append(...feet.map(foot)); return h; };
+
+  let subjects = [], at = { s: 1, p: 0, b: 0 };
+  const button = (click, ...parts) => { const b = make('button'); b.type = 'button'; b.append(...parts); b.onclick = click; return b; };
+
+  const showBayt = () => {
+    const poem = subjects[at.s].poems[at.p];
+    press($('bayts'), at.b);
+    $('heard').textContent = ['First', 'Second', 'Third', 'Fourth'][at.b] + ' bayt, as it is heard';
+    $('feet').replaceChildren(...poem.bayts[at.b].feet.map(half));
+  };
+  const showPoem = () => {
+    const s = subjects[at.s], poem = s.poems[at.p], n = poem.bayts.length;
+    press($('five'), at.p);
+    $('title').textContent = poem.ar; $('gloss').textContent = poem.en;
+    $('bayts').replaceChildren(...poem.bayts.map((b, i) => {
+      const h = verse('span', 'halves'); h.append(make('span', '', b.halves[0]), make('span', '', b.halves[1]));
+      return button(() => { at.b = i; showBayt(); }, h, make('small', '', b.en));
+    }));
+    $('verdict').textContent = `${n} of ${n} bayts scan in ${s.meter[1]}, and ${n} of ${n} rhyme on\u00a0${s.rawi}`;
+    showBayt();
+  };
+  const showSubject = () => {
+    press($('subjects'), at.s);
+    $('five').replaceChildren(...subjects[at.s].poems.map((p, i) => {
+      const b = button(() => { at.p = i; at.b = 0; showPoem(); }, String(i + 1));
+      b.setAttribute('aria-label', 'Poem ' + (i + 1) + ': ' + p.en); return b;
+    }));
+    showPoem();
+  };
+
+  const showWord = (w, i) => {
+    const t = w.words[i], line = $('line'), no = !t.scans;
+    press($('words'), i);
+    line.replaceChildren(w.before + ' ', make('mark', '', t.word), ' ' + w.after); line.className = 'ar' + (no ? ' no' : '');
+    const h = half(t.feet);
+    if (no) { const r = make('div', 'foot rest'); r.append(verse('span', '', t.rest), make('small', '', 'no foot of al-ṭawīl fits from here')); h.append(r); }
+    $('cut').replaceChildren(h);
+    $('said').className = no ? 'no' : '';
+    $('said').textContent = no ? `The line breaks at ${t.word}, “${t.en}”.` : `The line scans with ${t.word}, “${t.en}”.`;
+  };
+
+  fetch('showcase/poems.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(rows => {
+    const w = rows.pop(); subjects = rows;
+    $('subjects').replaceChildren(...rows.map((s, i) => button(() => { at = { s: i, p: 0, b: 0 }; showSubject(); }, verse('span', '', s.ar), make('small', '', s.en))));
+    showSubject();
+    $('words').replaceChildren(...w.words.map((t, i) => button(() => showWord(w, i), verse('span', '', t.word), make('small', '', t.en))));
+    showWord(w, 2);
+  }).catch(() => { $('verdict').textContent = 'The poems could not be loaded. Reload the page to try again.'; });
+}
+</script>
+</body>
+</html>

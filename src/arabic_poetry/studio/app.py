@@ -11,10 +11,11 @@
   which bind the check (D-0027). `seen` lists the images already shown for the subject, which the five avoid (D-0051);
 - `POST /api/poem`: `{"meter_id", "rawi", "topic", "bayt_count", "seed"?, "tries"?}` to a poem and its verdicts.
   Each bayt is written up to `tries` times (default 4) and the best attempt kept: meter and rawī passed, in a family
-  the poem's earlier bayts share, then a rhyme word not used before, then the model's own likelihood (D-0041). When
-  the studio has a prime bank, the poem is written after a real bayt in its meter and rawī, which the answer names
-  and which is not part of the poem (D-0044). An attempt that repeats real verse the bank knows is never kept while
-  another is left, and a kept one is flagged `copied` (P-0060).
+  the poem's earlier bayts share, then a reading that is not strained (P-0066), then a rhyme word not used before, then
+  the model's own likelihood (D-0041). When the studio has a prime bank, the poem is written after a real bayt in its
+  meter and rawī, which the answer names and which is not part of the poem (D-0044). An attempt that repeats real verse
+  the bank knows is never kept while another is left, and a kept one is flagged `copied` (P-0060). A bayt that scans only
+  by a strained reading is flagged `strained`.
 
 A poem request that carries `Prefer: respond-async`, as the page's do, is not waited on (P-0079): when it is not done within
 a second the answer is 202 with `{"job": id}`, and `GET /api/jobs/<id>` holds for up to 20 seconds and gives the same answer
@@ -39,6 +40,7 @@ from ..generation import copies
 from ..generation.claude import WriterError
 from ..verification import meter as M
 from ..verification import readings as R
+from ..verification import scansion
 from ..verification import verifier as V
 
 METERS = {"taweel": "الطويل", "kamil": "الكامل"}      # the two meters the verifier's rules cover
@@ -48,6 +50,7 @@ CLAUDE_BAYTS = (2, 6)                                # the trials asked for 2 an
 SUBJECT, SEEN, IMAGE = (2, 120), 60, 200             # a subject's length, and the images a request may name
 TRIES, DEFAULT_TRIES = (1, 8), 4                     # attempts per bayt (D-0041)
 OUTCOME_SCORE = {"pass": 2, "uncertain": 1, "fail": 0}
+STRAINED = 36.0                                      # nats: a reading more surprising than this is seldom the poem's (P-0066)
 MAX_BODY = {"/api/poem": 4096, "/api/poems": 32768}
 FIRST_HOLD, HOLD, JOBS_KEPT = 1.0, 20.0, 8           # seconds a page's request may stay silent, and the answers kept (P-0079)
 STATIC = {"/": ("index.html", "text/html; charset=utf-8"), "/studio.css": ("studio.css", "text/css; charset=utf-8"),
@@ -194,6 +197,15 @@ class Studio:
         poem = tuple(entry.get("poem", ())) if entry else ()
         return entry, prime, (self.chooser(meter_id, rawi, prime, poem) if tries > 1 else None)
 
+    def plainest(self, ev: dict, pair):
+        """(match, reading, nats) of the plainest reading a bayt scans by, which is the one shown (P-0067), or None. nats
+        says how far that reading is from what the diacritizer expects (P-0066). It is None where nothing can say so:
+        without a diacritizer, and for a bayt whose every mark the poet wrote, which is read as written (D-0027)."""
+        scorer = getattr(getattr(self.provider, "diacritize", None), "surprise", None)
+        if all(R.fully_marked(w) for h in pair for w in h.split()):
+            scorer = None
+        return V.plainest_scored(ev, scorer)
+
     def copied(self, pair, poem: tuple = ()) -> bool:
         """Whether either half repeats real verse: a half of the pages the bank was built from, or within two letters
         a half of the poem the prime came from (P-0060)."""
@@ -202,10 +214,11 @@ class Studio:
     def chooser(self, meter_id: str, rawi: str, prime: list | None = None, poem: tuple = ()):
         """The studio's choice among a bayt's attempts (D-0041), as fanar.write_poem's `choose`. Its key, highest
         first: the meter passed in a family every earlier passing bayt shares (3), passed in another family (2),
-        uncertain (1), failed (0); then the rawī (passed 2, uncertain 1, failed 0); then a rhyme word that no earlier
-        bayt, nor the prime, ended on (īṭāʾ avoided, D-0044); then the model's mean log-probability of the bayt. A
-        bayt that repeats real verse ranks below every other and never stops the tries (P-0060). A bayt that passes
-        both in the poem's family on a new rhyme word stops them."""
+        uncertain (1), failed (0); then the rawī (passed 2, uncertain 1, failed 0); then a pass that does not rest on a
+        strained reading (P-0066); then a rhyme word that no earlier bayt, nor the prime, ended on (īṭāʾ avoided,
+        D-0044); then the model's mean log-probability of the bayt. A bayt that repeats real verse ranks below every
+        other and never stops the tries (P-0060). A bayt that passes both in the poem's family, by a plain reading and
+        on a new rhyme word, stops them."""
         cache = {}
         primed_ends = {ending(a) for _, a in (prime or [])}
 
@@ -218,26 +231,27 @@ class Studio:
                 for m in v["bayts"][0]["matches"]:
                     fams |= M.bayt_families(self.grammar, meter_id, m["sadr_pattern"], m["ajuz_pattern"], i == 0)
                 meter = "pass" if fams else ("fail" if v["meter"]["outcome"] == "fail" else "uncertain")
-                cache[k] = (meter, v["rawi"]["outcome"], frozenset(fams))
+                shown = self.plainest(v["bayts"][0], pair) if fams else None
+                cache[k] = (meter, v["rawi"]["outcome"], frozenset(fams), shown[2] if shown else None)
             return cache[k]
 
         def choose(i: int, pair, logprob: float, before) -> dict:
             if not pair[0] or not pair[1]:
-                return {"key": (-1, -1, -1, logprob), "done": False, "meter": "uncertain", "rawi": "uncertain"}
+                return {"key": (-1, -1, -1, -1, logprob), "done": False, "meter": "uncertain", "rawi": "uncertain"}
             shared = None
             for j, b in enumerate(before):
                 f = judged(j, b)[2]
                 if f:
                     shared = f if shared is None else (shared & f or shared)
-            meter, rawi_out, fams = judged(i, pair)
+            meter, rawi_out, fams, nats = judged(i, pair)
             in_family = meter == "pass" and (shared is None or bool(fams & shared))
             m = 3 if in_family else (2 if meter == "pass" else OUTCOME_SCORE[meter])
             new_end = ending(pair[1]) not in primed_ends | {ending(b[1]) for b in before}
-            copy = self.copied(pair, poem)
-            return {"key": (-2, -2, -2, logprob) if copy else (m, OUTCOME_SCORE[rawi_out], int(new_end), logprob),
-                    "done": in_family and rawi_out == "pass" and new_end and not copy,
+            copy, plain = self.copied(pair, poem), nats is None or nats <= STRAINED
+            return {"key": (-2, -2, -2, -2, logprob) if copy else (m, OUTCOME_SCORE[rawi_out], int(plain), int(new_end), logprob),
+                    "done": in_family and rawi_out == "pass" and plain and new_end and not copy,
                     "meter": meter, "rawi": rawi_out, "in_family": in_family, "new_rhyme_word": new_end,
-                    "copy": copy, "logprob": round(logprob, 3)}
+                    "surprise": nats, "copy": copy, "logprob": round(logprob, 3)}
 
         return choose
 
@@ -292,8 +306,8 @@ class Studio:
                 b["copied"] = self.copied(pair, source)
             for b, a in zip(checked["bayts"], poem.get("bayt_attempts", [])):
                 b["attempts"] = {"tries": a["tries"], "chosen": a["chosen"],
-                                 "verdicts": [{"meter": x["meter"], "rawi": x["rawi"], "copy": x.get("copy", False)}
-                                              for x in a["attempts"]]}
+                                 "verdicts": [{"meter": x["meter"], "rawi": x["rawi"], "copy": x.get("copy", False),
+                                               "surprise": x.get("surprise")} for x in a["attempts"]]}
             return {"request": req, "poem": checked, "tries": poem.get("first_rawi_tries"),
                     "prime": {k: entry[k] for k in ("poet", "pageid", "bayt")} if entry else None,
                     "seconds": {"write": round(t_write, 2), "check": round(time.time() - t0 - t_write, 2)}}
@@ -306,7 +320,6 @@ class Studio:
         surprising (P-0067), else from the diacritizer (D-0040), since a reader, like Yahia's friend (H-009), needs
         the marks to weigh a bayt."""
         diacritize = getattr(self.provider, "diacritize", None)
-        scorer = getattr(diacritize, "surprise", None)      # the plainest reading that scans is shown (P-0067)
         bayts = []
         for i, (s, a) in enumerate(lines):
             if not s or not a:
@@ -319,16 +332,25 @@ class Studio:
             b = {"sadr": s, "ajuz": a, "meter": v["meter"]["outcome"], "meter_reasons": v["meter"]["reasons"],
                  "rawi": v["rawi"]["outcome"], "rawi_reasons": v["rawi"]["reasons"],
                  "endings": sorted({c["letter"] for c in ev["rawi_candidates"]})}
-            shown = V.plainest_match(ev, scorer)
+            shown = self.plainest(ev, (s, a))
             if shown:
-                m, b["reading"] = shown
-                b["feet"] = [[{"id": f, "name": self.feet[f]["arabic"], "marks": marks(self.feet[f]["pattern"])}
-                              for f in m[f"{h}_feet"]] for h in ("sadr", "ajuz")]
+                m, b["reading"], b["surprise"] = shown
+                b["strained"] = b["surprise"] is not None and b["surprise"] > STRAINED
+                b["feet"] = []
+                for h in ("sadr", "ajuz"):                 # taqṭīʿ: each foot with the letters heard in it
+                    heard = next(p["prosodic_writing"] for p in ev[h]["patterns"] if p["pattern"] == m[f"{h}_pattern"])
+                    cuts = scansion.taqti(heard, [self.feet[f]["pattern"] for f in m[f"{h}_feet"]])
+                    b["feet"].append([{"id": f, "name": self.feet[f]["arabic"], "marks": marks(self.feet[f]["pattern"]), "heard": x}
+                                      for f, x in zip(m[f"{h}_feet"], cuts)])
                 b["families"] = m["families"]
             elif b["meter"] == "uncertain":
                 words = [w for h in (s, a) for w in R.propose_readings(h, self.provider, self.profile)]
                 b["unread"] = [w.text for w in words if w.reason]
                 b["guessed"] = [w.text for w in words if w.only_diacritizer]     # read only by the diacritizer
+            elif all(len(ev[h]["patterns"]) == 1 for h in ("sadr", "ajuz")):      # read in one way: the word it breaks at
+                broken = [scansion.breaks_at(self.grammar, meter_id, h, p["reading"], p["pattern"], i == 0)
+                          for h in ("sadr", "ajuz") for p in ev[h]["patterns"]]
+                b["breaks"] = next((x for x in broken if x), None)
             if "reading" in b:
                 b["shown"] = list(b["reading"])
             elif diacritize is not None:

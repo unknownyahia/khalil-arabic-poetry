@@ -91,11 +91,18 @@ def verify(bayts: list[tuple[str, str]], meter: str, rawi: str, provider: Provid
 
 
 def plainest_match(ev: dict, surprise=None):
-    """(match, [ṣadr reading, ʿajuz reading]) for a bayt that scans, or None: of the bayt's matches, the one whose
+    """(match, [ṣadr reading, ʿajuz reading]), as plainest_scored, or None."""
+    found = plainest_scored(ev, surprise)
+    return found and found[:2]
+
+
+def plainest_scored(ev: dict, surprise=None):
+    """(match, [ṣadr reading, ʿajuz reading], nats) for a bayt that scans, or None: of the bayt's matches, the one whose
     readings the diacritizer finds least surprising (`surprise(bare half, reading) -> nats or None`, CATT's, D-0040),
     the first of equals; the first match when there is no scorer, or no reading it can score. The studio showed the
     first match until 24 December, often a strained reading («لَا يُكَوِّنْ») where a plain one («لَا يَكُونَ») also
-    scans (P-0067)."""
+    scans (P-0067). nats is that reading's surprise, or None where nothing scored it: a large one says that the reading
+    is not the poem's (P-0066)."""
     if not ev["matches"]:
         return None
     found = {h: {p["pattern"]: p["reading"] for p in ev[h]["patterns"]} for h in ("sadr", "ajuz")}
@@ -104,7 +111,7 @@ def plainest_match(ev: dict, surprise=None):
     if not options:
         return None
     if surprise is None:
-        return options[0]
+        return (*options[0], None)
     cache: dict = {}
 
     def score(pair) -> float:
@@ -117,7 +124,8 @@ def plainest_match(ev: dict, surprise=None):
             total += cache[(half, reading)]
         return total
 
-    return min(options, key=lambda o: score(o[1]))
+    best, nats = min(((o, score(o[1])) for o in options), key=lambda x: x[1])
+    return (*best, None if nats == float("inf") else round(nats, 3))
 
 
 def _half(h: HalfEvidence) -> dict:

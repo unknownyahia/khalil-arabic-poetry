@@ -46,9 +46,19 @@ def test_without_a_scorer_or_a_score_the_first_match_stands():
 
 
 def test_the_studio_shows_the_plainest_match():
-    """The studio's check takes its reading, feet and families from `plainest_match`, never from the first match."""
+    """The studio's check takes its reading, feet and families from `Studio.plainest`, never from the first match, and so
+    does the chooser what it knows of the reading (P-0066)."""
     tree = ast.parse((REPO / "src" / "arabic_poetry" / "studio" / "app.py").read_text(encoding="utf-8"))
-    check = next(n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) and n.name == "check")
-    source = ast.unparse(check)
-    assert "V.plainest_match(ev, scorer)" in source
+    source, choose, plainest = (ast.unparse(next(n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) and n.name == name))
+                                for name in ("check", "chooser", "plainest"))
+    assert "self.plainest(ev, (s, a))" in source and "self.plainest(v['bayts'][0], pair)" in choose
+    assert "V.plainest_scored(ev, scorer)" in plainest
     assert "['matches'][0]" not in source and '["matches"][0]' not in source
+
+
+def test_the_score_comes_with_the_reading():
+    m, reading, nats = V.plainest_scored(bayt(), lambda bare, r: SCORES[r])
+    assert reading == [PLAIN, AJUZ] and nats == 47.8
+    assert V.plainest_scored(bayt())[2] is None and V.plainest_scored(bayt(), lambda bare, r: None)[2] is None
+    assert V.plainest_scored({**bayt(), "matches": []}, lambda bare, r: 0.0) is None
+
