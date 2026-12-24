@@ -314,11 +314,11 @@ def expansions(word: str, limit: int) -> list[str]:
 LONG = "long"
 
 
-def by_convention(word: str) -> str | None:
+def by_convention(word: str, ends: bool = False) -> str | None:
     """A partly marked word read by the habit most marked editions follow (P-0086): a letter without a mark is a long vowel,
     the consonant before one, whose own vowel goes unwritten too («صُدورُ»), the article's lām, or a still letter («وَجداً»,
     «يُقدَر»). None for a word with no mark at all, and where the habit gives what cannot be said: a still first letter, or a
-    still letter after another or after a long vowel."""
+    still letter after another or after a long vowel. `ends`: the word closes a bayt, where a hāʾ without a mark is still."""
     us = units(word)
     if not any(u.vowel or u.tanwin for u in us):
         return None
@@ -330,6 +330,9 @@ def by_convention(word: str) -> str | None:
             continue
         if u.ch in "اٱآى" or k == lam:
             state[k] = LONG
+            continue
+        if u.ch == "ه" and nxt is None and k and not u.shadda and not ends:   # a pronoun's, whose vowel follows from the one before
+            state[k] = KASRA if prev.vowel == KASRA or prev.ch == "ي" and not prev.vowel else DAMMA          # it («تُحدِثُه», P-0093)
             continue
         silent = u.ch == "و" and nxt is not None and nxt.ch == "ا" and k + 2 == len(us)          # a plural's «قالوا»
         if nxt is not None and nxt.ch in "اى" and state[k + 1] == LONG and k + 1 != wasl and not silent:
@@ -358,13 +361,29 @@ def by_convention(word: str) -> str | None:
 
 
 def hamza_seat(word: str) -> str | None:
-    """The word with its final «ىء» written «ئ», or None for other words. Older printing writes «امرىء» for امرئ, which
-    the analyzer does not know, and «يضىء» for يضيء, which it does: the word is looked up in both spellings (P-0075)."""
-    at = word.rfind("ى")
+    """The word with its final «ىء» or «يء» written «ئ», or None for other words. Older printing writes «امرىء» for امرئ, which
+    the analyzer does not know, and «يضىء» for يضيء, which it does: the word is looked up in both spellings (P-0075). Sites
+    write «قاريء» too, which is looked up as قارئ only where nothing knows it as it is typed («شيء») (P-0093)."""
+    at = max(word.rfind("ى"), word.rfind("ي"))
     rest = word[at + 1:].lstrip("".join(MARKS)) if at > 0 else ""
     if not rest.startswith("ء") or any(is_arabic_letter(c) for c in rest[1:]):
         return None
     return word[:at] + "ئ" + rest[1:]
+
+
+def without_slip(word: str, analyses: list) -> str:
+    """The word without a short vowel typed on the article's lām («وَالَمَنزِلُ»), where every analysis of its letters has the
+    article there: a slip of the keyboard, since that lām is still or silent (P-0093)."""
+    at = [i for i, ch in enumerate(word) if is_arabic_letter(ch)]
+    us = units(word)
+    k = next((k for k in range(1, min(4, len(us) - 2)) if us[k].ch == "ل" and us[k - 1].ch == "ا"), None)
+    if not analyses or k is None or not us[k].vowel or us[k].shadda or len(at) != len(us):
+        return word
+    for d, *_ in analyses:
+        a = units(d)
+        if len(a) != len(us) or _article_lam(a, _wasl_index(a)) != k:
+            return word
+    return word[:at[k] + 1] + word[at[k + 1]:]
 
 
 def propose_readings(half: str, provider: Provider, profile: Profile) -> list[WordCandidates]:
@@ -384,15 +403,21 @@ def propose_readings(half: str, provider: Provider, profile: Profile) -> list[Wo
     for k, ((w, start), analyses, beside) in enumerate(zip(words, ranked, extra)):
         if analyses and profile.function_words:                  # never where the poet's marks are all there is to go by
             w = as_said(w)
+        if profile.by_convention:
+            w = without_slip(w, analyses)
         if strip_marks(w) in CLASSICAL:
             analyses = [(d, 0.0) for d in CLASSICAL[strip_marks(w)]]
         fixed = function_word(strip_marks(w)) if profile.function_words else None
         if fixed:
             analyses, beside = [(d, -float(i)) for i, d in enumerate(fixed)], None              # in the table's order
         seat = hamza_seat(w)
+        if seat and "ى" not in w and (not profile.by_convention or any(same_letters(d, w) and agrees_with_marks(d, w) for d, *_ in analyses)):
+            seat = None                                          # «شيء», «يضيء»: words as they are typed
         respelled = provider.analyses([strip_marks(seat)], profile.retrieval_bound)[0] if seat else []
         if fully_marked(w) and not respelled:
             forms = [Form(unicodedata.normalize("NFC", w), 0, 1.0)]
+            if profile.by_convention and seat and fully_marked(seat):                                       # «هُنِّىءَ», هُنِّئَ
+                forms.append(Form(unicodedata.normalize("NFC", seat), 1, 0.0))
             if profile.by_convention:
                 # marked editions leave shaddas out as well («حَقاً»): where no analysis has the word as it is typed, those that
                 # double a letter of it are read beside it (P-0086)
@@ -423,7 +448,7 @@ def propose_readings(half: str, provider: Provider, profile: Profile) -> list[Wo
                                                    or (window and analyses[-1][1] == window[-1].score)))
         reason = None if window else ("vocalization.no_analysis" if not analyses else "vocalization.conflicting_marks")
         # beside the analyses, never where they know a long vowel the spelling hides («هَذا», «لَكِن»)
-        plain = by_convention(typed) if profile.by_convention and not fixed and not any(DAGGER in a[0] for a in analyses) else None
+        plain = by_convention(typed, last) if profile.by_convention and not fixed and not any(DAGGER in a[0] for a in analyses) else None
         beside = [beside] if isinstance(beside, str) else beside or []
         if most > 1:
             beside = beside[:profile.known_tries if window else profile.unknown_tries]
@@ -432,7 +457,7 @@ def propose_readings(half: str, provider: Provider, profile: Profile) -> list[Wo
             window = [Form(plain, 0, 0.0), *(f for f in window if f.diac != plain)]
             complete, reason = True, None
         if not window and fully_marked(w):                       # with a final «ىء» no analysis agrees with
-            window, reason = [Form(unicodedata.normalize("NFC", w), 0, 1.0)], None
+            window, reason = [Form(unicodedata.normalize("NFC", s), i, 1.0 - i) for i, s in enumerate((w, seat)) if s and fully_marked(s)], None
         if not window and profile.expand_unmarked:
             window = [Form(d, 0, 0.0) for spelled in (w, seat) if spelled
                       for d in expansions(unicodedata.normalize("NFC", spelled), profile.expand_unmarked)

@@ -255,6 +255,10 @@
     var done = function (t) { btn.textContent = t; setTimeout(function () { btn.textContent = "انسخ القصيدة"; }, 2000); };
     try { navigator.clipboard.writeText(text).then(function () { done("نُسخت ✓"); }, function () { done("تعذّر النسخ"); }); } catch (e) { done("تعذّر النسخ"); }
   });
+  $("edit").addEventListener("click", function () {                         // the poem in the weighing box: change a word there and weigh it again
+    $("verse").value = poemOf(state.current).bayts.map(function (b) { return (b.shown || [b.sadr, b.ajuz]).join(" ... "); }).join("\n");
+    setMode("weigh"); $("verse").focus();
+  });
 
   // --- the poem --------------------------------------------------------------------------------------------
   function title(entry) { return isFive(entry) ? entry.result.request.subject : entry.title || onTopic(entry.result.request.topic); }
@@ -282,7 +286,7 @@
     var r = entry.result, n = r.bayts.length, name = r.meter && r.meter.name, unread = r.bayts.every(function (b) { return b.meter === "uncertain"; });
     state.current = entry;                                                  // the bayt to look at first is the one that does not scan
     state.sel = Math.max(0, r.bayts.map(function (b) { return b.meter; }).indexOf("fail"));
-    $("state").hidden = true; $("poem-actions").hidden = !r.passed; $("five").hidden = true;
+    $("state").hidden = true; $("poem-actions").hidden = !r.passed; $("edit").hidden = true; $("five").hidden = true;
     $("meta").textContent = "شعرٌ من عندك · " + (n === 1 ? "بيتٌ واحد" : baytsWord(n));
     $("poem-title").textContent = r.fits ? (/^مجزوء|^مخلّع/.test(name) ? "" : "بحر ") + name
       : name ? "أقرب البحور: " + name : unread ? "لم يُوزن بعد" : "لا يستقيم على بحر";
@@ -298,7 +302,7 @@
     if (isWeighed(entry)) return showWeighed(entry);
     state.current = entry; state.sel = 0; $("score-rawi").hidden = false;
     var r = entry.result, q = r.request, p = poemOf(entry), n = p.bayts.length, five = isFive(entry);
-    $("state").hidden = true; $("poem-actions").hidden = false;
+    $("state").hidden = true; $("poem-actions").hidden = false; $("edit").hidden = !state.options.weighs;
     renderFive();
     $("meta").textContent = five ? "القصيدة " + (ORDF[entry.pick || 0] || ar(entry.pick + 1)) + " · على موضوع «" + q.subject + "»"
       : meterName(q.meter_id) + " · رويّ " + q.rawi + " · تصنيف «" + q.topic + "» · " + baytsWord(n);
@@ -358,7 +362,8 @@
     if (b.undivided) return "لم يجد خليلٌ أين ينقسم السطر شطرين. اكتب بينهما ثلاث نقاط.";
     if (b.unread) return "لم يجد خليلٌ قراءةً لهذه الكلمات: " + words(b.unread.filter(function (w, i, all) { return all.indexOf(w) === i; })) + (r.marks_only ? ". شكِّلها ثم زِن البيت من جديد." : ".");
     if (b.meter === "pass") return (b.strained ? "لا يستقيم البيت على " + meter + " إلا بقراءةٍ بعيدة، فقد يكون فيه خلل" : "يستقيم البيت على " + meter)
-      + (b.crossing ? "، وفيه كلمةٌ يشترك فيها الشطران (تدوير)" : "") + (b.strained ? ":" : "، تفعيلةً تفعيلة:");
+      + (b.crossing ? "، وفيه كلمةٌ يشترك فيها الشطران (تدوير)" : "")
+      + (b.moved ? "، إذا انقسم شطراه بعد «" + b.shown[0].split(" ").pop() + "»" : "") + (b.strained ? ":" : "، تفعيلةً تفعيلة:");
     if (b.other) return "لا يستقيم هذا البيت على " + meter + " كبقية الأبيات، وإنما على " + b.other + ".";
     if (b.breaks && b.breaks.length) return "لا يستقيم البيت على " + meter + ". يستقيم كلُّه إلا عند " + broken(b) + ": فلعل فيها خطأً في النقل أو التشكيل، أو كسرًا في الوزن.";
     return meter ? "لا يستقيم البيت على " + meter + "، وليس الخلل في كلمةٍ واحدة." : "لا يستقيم البيت على بحرٍ من البحور الستة عشر، ولا يقرب من أحدها.";

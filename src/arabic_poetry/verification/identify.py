@@ -4,7 +4,8 @@
 the one whose marks the diacritizer finds least surprising, searched for word by word, so nothing is cut for want of room.
 A bayt whose halves do not scan apart is read once more as one line, because poets let a word cross from one half into the
 other (tadwīr), and editors either break the word («النب ⁂ تِ») or leave it whole on one side: the place where the meter
-divides must then fall inside a word beside the written division.
+divides must then fall inside a word beside the written division. Where that fails too, the division itself may be off by a word
+or by a part of one («البَشي ⁂ رِ»), and is moved only for a reading that is plain.
 
 `meter_of` names the meter of one bayt or of several together: the entry whose readings of all of them are the plainest,
 where a bayt that does not fit costs as much as a reading no reader would choose.
@@ -15,7 +16,7 @@ from dataclasses import dataclass, replace
 from functools import lru_cache
 
 from . import meter as M
-from .prosody import START, SUKUN, Junction, Written, write_word
+from .prosody import SHADDA, START, SUKUN, Junction, Written, units, write_word
 from .readings import Profile, Provider, WordCandidates, by_convention, propose_readings, segment, strip_marks
 
 # A kāmil with no mutafāʿilun in it is also a line of rajaz, or of sarīʿ where its last feet are cut, and a short wāfir with no
@@ -24,8 +25,10 @@ YIELD = ("kamil", "wafir")
 MISFIT = 36.0                    # nats: what a bayt that does not fit adds to its poem's meter, the studio's bar for a strained reading (P-0066)
 UNRANKED = 1.0                   # nats: any but the provider's first reading of a word, where nothing says how plain it is
 UNSCORED = 6.0                   # nats: a word whose letters the diacritizer cannot line up with the text's
-LICENCE = 5.0                    # nats: a pronoun's hāʾ drawn out after a still letter (PW16), which the marks do not show
+LICENCE = 5.0                    # nats: a pronoun's hāʾ drawn out after a still letter (PW16), or a pronoun's ending said otherwise
+#                                  than it is marked (PW18): the marks do not show the one and deny the other
 SILA = 2.0                       # nats: a plural pronoun's mīm drawn out («لَهُمُو», PW08), which they do not show either
+MOVED = 12.0                     # nats: a bayt divided elsewhere than where its text divides it reads at least this plainly (P-0092)
 MIM = ("م", "م" + SUKUN)          # how the readings write that mīm where no ḍamma is typed on it
 
 
@@ -83,7 +86,7 @@ def paths(words: list[WordCandidates], role: str | None, begins: frozenset, lice
                         continue
                     read = alt.said or form.diac
                     nats = cost(k, read) if cost else UNRANKED * (form is not wc.forms[0])
-                    total = path.nats + (UNSCORED if nats is None else nats) + LICENCE * ("PW16" in alt.rules) \
+                    total = path.nats + (UNSCORED if nats is None else nats) + LICENCE * any(r in alt.rules for r in ("PW16", "PW18")) \
                         + SILA * (read.endswith(MIM) and alt.end == "long")
                     key = (beats, Junction(True, alt.end, alt.tail))
                     if key not in found or total < found[key].nats:
@@ -98,8 +101,9 @@ def paths(words: list[WordCandidates], role: str | None, begins: frozenset, lice
 
 @dataclass(frozen=True)
 class Match:
-    """A reading of the bayt that scans: the rules' entry, the two halves' patterns, readings and writing, whether a word
-    crosses from one half into the other, and the reading's distance in nats (0 where nothing says)."""
+    """A reading of the bayt that scans: the rules' entry, the two halves' patterns, readings and writing, the reading's distance
+    in nats (0 where nothing says), whether a word crosses from one half into the other, and whether the halves divide at
+    another word than in the text."""
     entry: str
     families: tuple
     patterns: tuple
@@ -107,22 +111,23 @@ class Match:
     heard: tuple
     nats: float = 0.0
     crossing: bool = False
+    moved: bool = False
 
 
 def _heard(letters) -> str:
     return Written(list(letters)).text
 
 
-def _cost(provider, words: list[WordCandidates]):
+def _cost(provider, words: list[WordCandidates], ends: bool = True):
     """cost(k, reading): how much less plain a reading of the k-th word is than the plainest of the readings it may have, by the
     diacritizer; None without one. What the page says costs nothing, whatever the diacritizer thinks of it: a word whose marks
-    leave one reading, and a partly marked word read by the habit of marked editions (P-0086)."""
+    leave one reading, and a partly marked word read by the habit of marked editions (P-0086). `ends`: the last word is a rhyme."""
     scorer = getattr(getattr(provider, "diacritize", None), "scorer", None)
     if scorer is None:
         return None
     said = scorer([w.text for w in words])
     floors = [min((c for f in w.forms if (c := said(k, f.diac)) is not None), default=0.0) for k, w in enumerate(words)]
-    habit = [by_convention(w.text) for w in words]
+    habit = [by_convention(w.text, ends and k == len(words) - 1) for k, w in enumerate(words)]
 
     def cost(k: int, reading: str) -> float | None:
         if reading == habit[k]:
@@ -147,9 +152,10 @@ def _apart(g, left: list[Path], right: list[Path], first: bool) -> list[Match]:
     return out
 
 
-def _joined(t: Tables, provider, profile: Profile, words: list[WordCandidates], near: int, after: int) -> list[Match]:
-    """The entries the bayt fits as one line, where the meter divides inside a word: after the start of the word `near` and
-    before the start of the word `after`."""
+def _joined(t: Tables, provider, profile: Profile, words: list[WordCandidates], near: int, after: int, typed: int | None = None) -> list[Match]:
+    """The entries the bayt fits as one line, where the meter divides after the start of the word `near` and before the start of
+    the word `after`: inside a word, or between two whose sounds run together. The text divides before the word `typed`, or
+    inside one (None)."""
     out = []
     for p in paths(words, "ajuz", t.begins["whole"], profile.licences, _cost(provider, words)):
         for m, s, a in t.whole.get(p.pattern, ()):
@@ -158,7 +164,8 @@ def _joined(t: Tables, provider, profile: Profile, words: list[WordCandidates], 
                 k = max(i for i, at in enumerate(p.starts) if at < cut)
                 out.append(Match(m, tuple(sorted(M.bayt_families(t.grammar, m, s, a, False))), (s, a),
                                  (" ".join(p.readings[:k + 1]), " ".join(p.readings[k + 1:])),
-                                 (_heard(p.letters[:cut]), _heard(p.letters[cut:])), p.nats, True))
+                                 (_heard(p.letters[:cut]), _heard(p.letters[cut:])), p.nats, cut not in p.starts,
+                                 cut in p.starts and k + 1 != typed))
     return out
 
 
@@ -175,26 +182,53 @@ def matches(sadr: str, ajuz: str, provider: Provider, profile: Profile, first: b
     """Every entry the bayt fits, with one reading for each pair of patterns, and what stood in the way: the words that no
     reading was found for (`unread`). `first`: whether the bayt opens its poem, so that its ṣadr may end as its ʿajuz does;
     None asks how it looks (`opens`). `across`: whether a word may cross from one half into the other."""
-    t, first = tables(), opens(sadr, ajuz) if first is None else first
+    t, asked, first = tables(), first, opens(sadr, ajuz) if first is None else first
     ws = propose_readings(sadr, provider, profile if first else replace(profile, licences=False))   # licences of the end are the rhyme's
     wa = propose_readings(ajuz, provider, profile)
     if not ws or not wa:
         return [], {"unread": []}
     n, unread, out = len(ws), [w.text for w in ws + wa if not w.forms], []
     if not unread:
-        left = paths(ws, "sadr", t.begins["sadr"], profile.licences, _cost(provider, ws))
+        cost = _cost(provider, ws, first)
+        left = paths(ws, "sadr", t.begins["sadr"], profile.licences, cost)
         if first:
-            left += paths(ws, "ajuz", t.begins["sadr"], profile.licences, _cost(provider, ws))
+            left += paths(ws, "ajuz", t.begins["sadr"], profile.licences, cost)
         right = paths(wa, "ajuz", t.begins["ajuz"], profile.licences, _cost(provider, wa))
         out = _apart(t.grammar, left, right, first)
         if out or not across:
             return out, {"unread": []}
-        out = _joined(t, provider, profile, ws + wa, n - 1, n + 1)                  # the word left whole on one side
+        out = _joined(t, provider, profile, ws + wa, n - 1, n + 1, n)               # the word left whole on one side
     if across and all(w.forms for w in ws[:-1] + wa[1:]):                            # or broken between the two, into what may be no words
-        joined = propose_readings(" ".join([*(w.text for w in ws[:-1]), ws[-1].text + wa[0].text, *(w.text for w in wa[1:])]), provider, profile)
-        if len(joined) == n + len(wa) - 1 and all(w.forms for w in joined):
-            out += _joined(t, provider, profile, joined, n - 1, n)
+        left, right = [w.text for w in ws], [w.text for w in wa]
+        wholes = {w: bool(provider.analyses([strip_marks(w)], 1)[0]) for w in rejoined(left[-1], right[0])}
+        for whole, known in wholes.items():
+            joined = propose_readings(" ".join([*left[:-1], whole, *right[1:]]), provider, profile)
+            if len(joined) == n + len(wa) - 1 and all(w.forms for w in joined):
+                # where the pieces are known to be one word, the meter may divide inside the word after it («رَسُو ⁂ لِ اللهِ»)
+                out += _joined(t, provider, profile, joined, n - 1, n + known)
+        out = out or _moved(left, right, [w for w, known in wholes.items() if known], provider, profile, asked)
     return out, {"unread": [] if out else unread}
+
+
+def rejoined(left: str, right: str) -> list[str]:
+    """The word that two pieces make: put together, and where a doubled letter was written once in each, with its shadda
+    («الد ⁂ دهر»)."""
+    a, b = units(left), units(right)
+    out = [left + right]
+    if a and b and a[-1].ch == b[0].ch and not (a[-1].vowel or a[-1].tanwin or a[-1].shadda or b[0].shadda):
+        out.append(left[:left.rindex(a[-1].ch)] + right[0] + SHADDA + right[1:])
+    return out
+
+
+def _moved(left: list[str], right: list[str], wholes: list[str], provider, profile: Profile, first: bool | None) -> list[Match]:
+    """The entries a bayt fits when it is divided a word before or after the place its text divides it, or when the word broken there
+    (`wholes`) belongs whole to one half; none but the plain readings (P-0092)."""
+    places = [p for w in wholes for p in ((left[:-1] + [w], right[1:]), (left[:-1], [w] + right[1:]))]
+    out = []
+    for s, a in [*places, (left + right[:1], right[1:]), (left[:-1], left[-1:] + right)]:
+        if s and a:
+            out += [replace(m, moved=True) for m in matches(" ".join(s), " ".join(a), provider, profile, first, False)[0] if m.nats <= MOVED]
+    return out
 
 
 def half_fits(half: str, provider: Provider, profile: Profile) -> set:
@@ -307,7 +341,7 @@ def nearest(sadr: str, ajuz: str, provider: Provider, profile: Profile, meter: s
                     allowed.setdefault(p, []).append(e)
         if not words:
             return None
-        cost, best = _cost(provider, words), {}
+        cost, best = _cost(provider, words, role == "ajuz"), {}
         for p in paths(words, role, t.begins[role], profile.licences, cost) if all(w.forms for w in words) else []:
             for e in allowed.get(p.pattern, ()):
                 best[e] = min(best.get(e, (p.nats, None)), (p.nats, None), key=lambda x: x[0])

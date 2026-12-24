@@ -45,21 +45,33 @@ def test_a_poem_that_no_longer_passes_stops_the_build(monkeypatch):
         raise AssertionError("a broken bayt went onto the page")
 
 
-def test_each_of_the_sixteen_lines_is_named_its_meter_by_the_verifier_alone(tmp_path, monkeypatch):
-    *rows, own = load("docs/showcase/meters.json")
-    assert own["id"] == "own" and own["said"]["fits"] and own["said"]["passed"] == 2               # the verse waiting in the visitor's box
-    assert len({r["id"] for r in rows}) == 16 and all(r["en"].strip() and r["by"].strip() and len(r["feet"]) == 2 for r in rows)
-    m, lines = tool(), load("docs/showcase/lines.json")
-    lines[2]["halves"], lines[4]["halves"] = lines[4]["halves"], lines[2]["halves"]                # basīṭ and kāmil exchanged
-    wrong = tmp_path / "lines.json"
-    wrong.write_text(json.dumps(lines, ensure_ascii=False), encoding="utf-8")
-    monkeypatch.setattr(m, "LINES", wrong)
+def refused(m, monkeypatch, path, lines, why):
+    path.write_text(json.dumps(lines, ensure_ascii=False), encoding="utf-8")
+    monkeypatch.setattr(m, "LINES", path)
     try:
         m.meters(m.studio())
     except SystemExit as e:
-        assert "does not say basit" in str(e)
+        assert why in str(e)
     else:
-        raise AssertionError("a line went onto the page under another meter's name")
+        raise AssertionError(f"a line went onto the page that should have been refused: {why}")
+
+
+def test_each_of_the_sixteen_lines_is_named_its_meter_by_the_verifier_alone(tmp_path, monkeypatch):
+    *rows, own = load("docs/showcase/meters.json")
+    assert own["id"] == "own" and own["said"]["fits"] and own["said"]["passed"] == 2               # the verse waiting in the visitor's box
+    assert len({r["id"] for r in rows}) == 16 and all(len(r["lines"]) == 2 for r in rows)
+    assert all(x["en"].strip() and x["by"].strip() and len(x["feet"]) == 2 for r in rows for x in r["lines"])
+    assert all(r["lines"][1]["by"].startswith("Claude, on ") and not r["lines"][0]["by"].startswith("Claude") for r in rows)
+    m, wrong = tool(), tmp_path / "lines.json"
+    lines = load("docs/showcase/lines.json")
+    lines[2]["halves"], lines[4]["halves"] = lines[4]["halves"], lines[2]["halves"]                # basīṭ and kāmil exchanged
+    refused(m, monkeypatch, wrong, lines, "does not say basit")
+    lines = load("docs/showcase/lines.json")
+    lines[2]["claude"], lines[4]["claude"] = lines[4]["claude"], lines[2]["claude"]
+    refused(m, monkeypatch, wrong, lines, "does not say basit")
+    lines = load("docs/showcase/lines.json")
+    lines[2]["claude"]["halves"] = lines[2]["halves"]                                              # al-Mutanabbī's, called Claude's
+    refused(m, monkeypatch, wrong, lines, "in none of Claude's trials")
 
 
 def test_the_verifier_the_page_ships_needs_nothing_installed_and_says_what_the_studio_says(tmp_path):
@@ -119,11 +131,11 @@ def test_the_numbers_on_the_page_are_the_measured_ones():
     five, one = alone["sameness, five unlike poems"], alone["sameness, today's rewrites"]
     assert f"{five['same opening word']} of {five['pairs of poems']} pairs of poems on one subject" in said
     assert f"it was {one['same opening word']} pairs of {one['pairs of poems']}" in said
-    real = load("docs/measurements/2026-12-24-verifier-typed-text.json")["versions"]["after P-0080 to P-0088"]["odd bayts"]["marked, camel+catt"]
+    every = load("docs/measurements/2026-12-24-all-meters-2.json")
+    real = every["two meters"]["after P-0089 to P-0093"]["odd bayts"]["marked, camel+catt"]
     taweel, kamil = real["taweel on taweel"], real["kamil on kamil"]
     assert f"{taweel['pass']:,} of {sum(taweel.values()):,} bayts of real verse in al-ṭawīl" in said and f"{kamil['pass']} of {sum(kamil.values())} in al-kāmil" in said
-    every = load("docs/measurements/2026-12-24-all-meters.json")
-    seen, hand = every["runs"]["never seen, final"]["all"], every["read by hand"]["fifth sample"]["counts"]
+    seen, hand = every["never seen"]["after"]["all"], every["read by hand"]["counts"]
     other = seen["passes, another is plainer"] + seen["only another"]
     assert f"{seen['named right']:,} of {seen['bayts']:,} bayts in fourteen meters, none seen before" in said and sum(hand.values()) == other
     assert f"{other} are given another, and in {hand['the page is wrong'] + hand['short wāfir filed under hazaj']} of these it is the page" in said

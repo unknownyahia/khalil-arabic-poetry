@@ -108,6 +108,11 @@ Status:
 | P-0086 | What marked editions leave unmarked was looked up in a lexicon that lacks the words | guarded | Claude, reading where labelled bayts break |
 | P-0087 | «الى» and «الا», written without their hamza, were taken for words with all their marks | guarded | Claude, reading where labelled bayts break |
 | P-0088 | A word the analyzer does not know could be weighed in one way only, and one wrong mark failed its bayt | guarded | Claude, reading where labelled bayts break |
+| P-0089 | «الِانْتِظَار», «يَكْرَهُ» and «وَتَاللَّهِ» were written as nobody says them | guarded | Claude, reading where labelled bayts break |
+| P-0090 | A mark typed by habit on a pronoun's end decided the meter | guarded | Claude, reading where labelled bayts break |
+| P-0091 | A rhyme on a doubled letter, or on «الْحَيَاةِ», was said in a way that no rhyme is | guarded | Claude, reading where labelled bayts break |
+| P-0092 | A bayt divided one word off fit no meter, and nothing said why | guarded | Claude, reading where labelled bayts break |
+| P-0093 | «قاريء», «وَالَمَنزِلُ» and «تُحدِثُه» had no reading that a reader would give them | guarded | Claude, reading where labelled bayts break |
 
 ## P-0001: A digest in the design package was typed by hand, not computed
 
@@ -1543,3 +1548,83 @@ With the four fixed, all 56 first-round and all 15 second-round versions pass th
 **Push through.** Up to six ways for a word that nothing else reads, three for any other (`any-meter.yaml`): the bayts named right rose from 1,684 to 1,792 of 2,100, and those that pass only another meter from 49 to 65.
 
 **Never again.** `tests/verification/test_p0085_p0088_marked_text_steers.py` holds the order, the ceiling, that no two ways weigh the same, and where they are offered. Seen failing with the fix removed.
+
+## P-0089: «الِانْتِظَار», «يَكْرَهُ» and «وَتَاللَّهِ» were written as nobody says them
+
+- Status: guarded
+- Found: 24 December 2026, by Claude, between 19:28 and 19:33, reading where the last 106 of the fifth sample's 191 bayts that fit no meter break
+- Area: `prosody.write_word` (PW03, PW08), so the study's profile and the studio's poems as well as pasted verse
+
+**Identify.** A noun that begins with a hamzat al-waṣl of its own, after the article, was written with two still letters at its start: «الِابْتِسَامِ», properly marked, came out as اْلِابْتِسَامِ. Any hāʾ at a word's end after a vowel was drawn out as a pronoun's, so «يَكْرَهُ» and «يُشْبِهُ» ended on a long ū. «وَتَاللَّهِ» kept its alif. A bayt with one of these failed however well it was marked. Claude has written none of them so far (0 of 6,234 words), and a poem on waiting or longing, «الِانْتِظَار», «الِاشْتِيَاق», would have been refused.
+
+**Diagnose.** Three rules knew the usual case and took it for the only one. Hamzat al-waṣl was looked for at the start of a word, and never after the article. A final hāʾ was not asked whose it was. The oath was known by its bare spelling alone (P-0049), and it is nearly always said after و.
+
+**Design.** The noun is known by the pattern of its letters, as the verbal nouns of the seventh to tenth forms are, and the lām takes a kasra. That is the rule of the handbooks, and real verse was asked before it was trusted: with the rule alone, bayts read rightly fell from 49 to 36 of 73. Poets say the hamza of these nouns more often than they drop it, «الْإِرْتِحَالِ». So both ways are tried (PW17), and only a kasra typed on the lām decides. A hāʾ is the word's own when its vowel is not the one a pronoun's would take after that letter, when the word has the article, or when its root is one of those that end in hāʾ. «يَا أَللَّهُ» may keep its hamza too.
+
+**Push through.** On 73 real bayts with such a noun or the oath, the meter is named rightly for 62, against 49. On 400 with a word of a root in hāʾ, for 347 against 335, and none is lost. Such bayts are rare: among 2,100 drawn from every meter not one turned on it (`docs/measurements/2026-12-24-all-meters-2.md`). One real bayt of the two-meter benchmark no longer passes: its poet says «أَنْتَهِ» with a long ī, a licence that the old rule let through because it drew out every hāʾ.
+
+**Never again.** `tests/verification/test_p0089_to_p0093_real_verse.py` replays the words of P-0089, a pronoun's hāʾ that must still be drawn out, and nouns that only look alike («الْأَحْبَاب»). Each part was seen failing with its fix removed.
+
+## P-0090: A mark typed by habit on a pronoun's end decided the meter
+
+- Status: guarded
+- Found: 24 December 2026, by Claude, between 19:09 and 19:28, reading where the fifth sample's bayts break
+- Area: `prosody._sila`, `camel.complete`, `identify.LICENCE`
+
+**Identify.** One bayt with «لَهُمُ» scans only with لَهُمْ, and one with «بِأَنَّهُمْ» only with بِأَنَّهُمُو. The site had typed the other mark, and both failed. «بِجِسْمِيَ» had to be said بِجِسْمِي. The other way round, one «إِنِّي» needs إِنِّيَ, and no reading offered it.
+
+**Diagnose.** The rule that a typed mark binds (D-0027) was made for a poet's own marks. Printed verse and sites put a ḍamma or a sukūn on that mīm, and a fatḥa on that yāʾ, by habit or by machine, whatever the line needs: 1.8% of 47,124 real bayts have the mīm with ḍamma. P-0083 had found the same of «وَهُوَ».
+
+**Design.** In verse that people typed, the other way of saying the ending is tried too (PW18), and costs as much as any licence, so the typed one wins wherever it scans. The analyzer's readings with a speaker's yāʾ come in two forms, ī and iya. A poet's marks bind as before: in the studio's own poems nothing changes.
+
+**Push through.** Of 2,100 bayts that nobody had looked at (`docs/measurements/2026-12-24-all-meters-2.md`), five more are named rightly for this alone, and none is lost.
+
+**Never again.** `tests/verification/test_p0089_to_p0093_real_verse.py` replays P-0090's words, and holds that a poet's marks still bind. Each part was seen failing with its fix removed.
+
+## P-0091: A rhyme on a doubled letter, or on «الْحَيَاةِ», was said in a way that no rhyme is
+
+- Status: guarded
+- Found: 24 December 2026, by Claude, between 19:09 and 20:00, reading where the fifth sample's bayts break
+- Area: `prosody._write`, `prosody._rhymes`
+
+**Identify.** A bayt that closes on «قَدْ دَلّْ» was written with two still lāms, which no meter ends on. «مِنَ الْخَلِي» for الْخَلِيِّ had no reading. «هُدَاةِ», with its kasra typed, was read هُدَاهْ, though the poem rhymes on -ātī.
+
+**Diagnose.** The rules wrote the last word of a line as they write any other and then lengthened or stilled its end. How a rhyme treats a doubled letter was nowhere in them, and the tāʾ marbūṭa was always a still hāʾ there (PW11).
+
+**Design.** A doubled letter that ends a bayt still is said once (PW19); this is no licence but how such rhymes are counted. Where the ending is not typed, a doubled yāʾ or wāw may end as a long vowel. A tāʾ marbūṭa with a vowel may keep it, as a tāʾ (PW20). The last two are for verse that people typed.
+
+**Push through.** Of 2,100 bayts that nobody had looked at (`docs/measurements/2026-12-24-all-meters-2.md`), three more are named rightly for this alone, and none is lost.
+
+**Never again.** `tests/verification/test_p0089_to_p0093_real_verse.py` replays P-0091's endings, and that inside a line a doubled letter is still two. Each part was seen failing with its fix removed.
+
+## P-0092: A bayt divided one word off fit no meter, and nothing said why
+
+- Status: guarded
+- Found: 24 December 2026, by Claude, between 19:09 and 19:28, reading where the fifth sample's bayts break
+- Area: `identify.matches`
+
+**Identify.** In one bayt the site broke a word, «الْبَشِي ⁂ رِ», though the meter divides after it. Another is divided one word late. Both are sound, and both were told that a word breaks them.
+
+**Diagnose.** The halves were weighed as they were typed, or as one line that divides inside a word beside the typed place (D-0054). A division that is simply in the wrong place was a case nobody had thought of, though five of the 191 bayts that fit no meter are broken so and one is divided so.
+
+**Design.** Where nothing else fits, the bayt is tried divided a word earlier and a word later, and with a broken word put back whole on either side. Dividing anywhere was tried first: it gave five bayts the meter of their page and six another, and those six cost 10 to 36 nats, the five 0 to 3.4. So the place moves by one word at most, and only for a reading within 12 nats of the plainest. The page then says where the halves divide.
+
+**Push through.** Of 2,100 bayts that nobody had looked at (`docs/measurements/2026-12-24-all-meters-2.md`), six more are named rightly for this alone, and none is lost.
+
+**Never again.** `tests/verification/test_p0089_to_p0093_real_verse.py` divides one bayt early, late and inside a word (P-0092), and two words off, which must fail; `tests/studio/test_weigh.py` holds what both pages are told. Each part was seen failing with its fix removed.
+
+## P-0093: «قاريء», «وَالَمَنزِلُ» and «تُحدِثُه» had no reading that a reader would give them
+
+- Status: guarded
+- Found: 24 December 2026, by Claude, between 19:09 and 19:30, reading where the fifth sample's bayts break
+- Area: `readings.propose_readings`, `readings.by_convention`
+
+**Identify.** «قاريء» is how many sites type قارئ, and it was read with a long ī. «هُنِّىءَ» had only that reading. «وَالَمَنزِلُ» carries a fatḥa on the article's lām, a slip of the keyboard, and was read as a word that begins with a long ā. «تُحدِثُه» was read with a still hāʾ, since its last letter has no mark.
+
+**Diagnose.** Each is a habit of typing that the rules for marks took at its word. P-0075 had taught them «ىء» and not «يء». P-0086's habit, that a letter without a mark is still, is right inside a word and wrong for a pronoun's hāʾ, which is left unmarked because everybody knows its vowel: 7% of real bayts have such a word.
+
+**Design.** «يء» is looked up as «ئ» only where nothing knows the word as it is typed, since «شيء» is one. The vowel on the lām is dropped only where every analysis of the letters has the article there. A final hāʾ without a mark takes the vowel that the letter before it asks for.
+
+**Push through.** On the fifth sample, where they were found, three more bayts are named rightly for this alone. Among 2,100 that nobody had looked at not one turned on it (`docs/measurements/2026-12-24-all-meters-2.md`): these habits are rare.
+
+**Never again.** `tests/verification/test_p0089_to_p0093_real_verse.py` replays P-0093's words beside the ones that must stay as they are typed. Each part was seen failing with its fix removed.

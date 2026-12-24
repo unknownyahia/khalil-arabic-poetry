@@ -132,6 +132,8 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 #names .ar{display:block;font-size:20px;line-height:1.6}#names small{font-size:13px;color:#D3E4E3}
 #names [aria-pressed=true]{background:var(--saffron);color:#1B1405}#names [aria-pressed=true] small{color:#3E2E0B}
 #known{background:var(--paper);color:var(--ink);border-radius:20px;padding:18px clamp(12px,2.4vw,30px) 20px;text-align:center}
+#whose{display:inline-flex;gap:4px;margin-top:10px;padding:4px;border-radius:999px;background:var(--stone)}
+#whose button{min-height:40px;border-radius:999px;padding:4px 16px;font-size:15px}#whose [aria-pressed=true]{background:var(--teal);color:var(--paper)}
 #known h3{font-size:22px}#known h3 small{font-weight:400;font-size:16px;color:var(--soft)}
 #known .halves{margin-top:8px;font-size:clamp(21px,2.1vw,27px)}#known p{margin:8px auto 0;max-width:40em;text-wrap:balance}#known .by{font-size:15px;color:var(--soft)}
 .sixteen .field p{color:#E3EFEE}
@@ -142,14 +144,15 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 <section class="band field" id="meters">
   <div class="wrap sixteen">
     <div>
-      <h2>Sixteen meters, sixteen lines</h2>
-      <p>Arabic verse has sixteen classical meters. Here is a line in each, most of them famous.</p>
+      <h2>Sixteen meters, two lines in each</h2>
+      <p>Arabic verse has sixteen classical meters. Here is a line in each that readers know, and one that Claude wrote when it was asked for poems in that meter.</p>
       <p>The verifier was given each line alone, with its vowels marked, and named the meter itself. Where a line does not scan, it points at the word where it breaks.</p>
       <div id="names" role="group" aria-label="The sixteen meters"></div>
     </div>
     <div>
       <div id="known" aria-live="polite">
         <h3 id="meter"></h3>
+        <div id="whose" role="group" aria-label="Whose line"></div>
         <div class="halves ar" lang="ar" id="known-line"></div>
         <p id="known-en"></p>
         <p class="by" id="known-by"></p>
@@ -208,8 +211,8 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
       <li><strong>792 of 795</strong><p>of the same bayts are accepted by <a href="https://github.com/cnemri/pyarud">pyarud</a>, a scanner that other people wrote. It was not told the meter, and named the right one for 263 of the 265 poems.</p></li>
       <li><strong>8 of 8</strong><p>pairs in which a reader who was not told who wrote what found Claude's poem closer to the subject than the one it had rewritten, by Fanar-2-Diwan, a small open model. He called Claude's the better poetry in 6.</p></li>
       <li><strong>7 of 16</strong><p>of Claude's poems on a second page he would publish as they are. He marked a mistake in 6 of their 48 bayts.</p></li>
-      <li><strong>1,061 of 1,195</strong><p>bayts of real verse in al-ṭawīl pass as their editors marked them, and 350 of 401 in al-kāmil. One of them passes in the other meter as well.</p></li>
-      <li><strong>1,826 of 2,100</strong><p>bayts in fourteen meters, none seen before, are given the meter that the page they come from names. 83 are given another, and in 48 of these it is the page that is wrong.</p></li>
+      <li><strong>1,060 of 1,195</strong><p>bayts of real verse in al-ṭawīl pass as their editors marked them, and 350 of 401 in al-kāmil. One of them passes in the other meter as well.</p></li>
+      <li><strong>1,840 of 2,100</strong><p>bayts in fourteen meters, none seen before, are given the meter that the page they come from names. 91 are given another, and in 48 of these it is the page that is wrong.</p></li>
       <li><strong>4 of 200</strong><p>pairs of poems on one subject open with the same word. When Claude was asked for one poem at a time it was 5 pairs of 8.</p></li>
     </ul>
     <p class="limits">What these numbers do not say: the reader is one friend who knows Arabic prosody, marking informally, and no panel. He has read poems in two of the sixteen meters; in the others there is only the verifier's word and the other scanner's. No prosodist has checked its rules. A pass from it is strong evidence, a fail on real verse is weaker, since it still misreads or cannot read about one old bayt in nine. All figures are from 24 December 2026.</p>
@@ -307,17 +310,20 @@ footer .mark{font-size:54px;color:#fff;justify-self:start}footer p+p{margin-top:
     $('said').textContent = no ? `The line breaks at ${t.word}, “${t.en}”.` : `The line scans with ${t.word}, “${t.en}”.`;
   };
 
+  let whose = 0;                                            // 0 the line readers know, 1 Claude's; it stays as chosen from meter to meter
   const showMeter = (m, i) => {
-    press($('names'), i);
+    const line = m.lines[whose];
+    press($('names'), i); press($('whose'), whose);
     $('meter').replaceChildren(verse('span', '', m.meter[0]), ' ', m.meter[1], ' ', make('small', '', m.meter[2]));
-    $('known-line').replaceChildren(make('span', '', m.halves[0]), make('span', '', m.halves[1]));
-    $('known-en').textContent = m.en; $('known-by').textContent = m.by[0].toUpperCase() + m.by.slice(1);
-    $('known-feet').replaceChildren(...m.feet.map(half));
+    $('known-line').replaceChildren(make('span', '', line.halves[0]), make('span', '', line.halves[1]));
+    $('known-en').textContent = line.en; $('known-by').textContent = line.by[0].toUpperCase() + line.by.slice(1);
+    $('known-feet').replaceChildren(...line.feet.map(half));
   };
   fetch('showcase/meters.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(rows => {
-    const own = rows.pop();
-    $('names').replaceChildren(...rows.map((m, i) => button(() => showMeter(m, i), verse('span', '', m.meter[0]), make('small', '', m.meter[1]))));
-    showMeter(rows[2], 2); window.page.own?.(own);
+    const own = rows.pop(); let now = 2;
+    $('names').replaceChildren(...rows.map((m, i) => button(() => showMeter(m, now = i), verse('span', '', m.meter[0]), make('small', '', m.meter[1]))));
+    $('whose').replaceChildren(...['A known line', 'One by Claude'].map((name, i) => button(() => { whose = i; showMeter(rows[now], now); }, name)));
+    showMeter(rows[now], now); window.page.own?.(own);
   }).catch(() => { $('known-en').textContent = 'The lines could not be loaded. Reload the page to try again.'; });
 
   fetch('showcase/poems.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(rows => {
@@ -353,7 +359,7 @@ footer .mark{font-size:54px;color:#fff;justify-self:start}footer p+p{margin-top:
   })().catch(e => { python = null; throw e; });
 
   const names = list => list.map(w => '«' + w + '»').join(', ');
-  const verdict = b => b.scans ? (b.crossing ? 'It scans, and one word belongs to both halves.' : 'It scans.')
+  const verdict = b => b.scans ? (b.crossing ? 'It scans, and one word belongs to both halves.' : b.moved ? 'It scans when its halves divide here, not where you divided it.' : 'It scans.')
     : b.why === 'breaks' ? (b.breaks.length ? `It breaks at ${names(b.breaks.map(x => x.text))}.` : 'It does not scan, and no single word is to blame.')
     : b.why === 'other' ? `It scans in ${b.other}, not in the meter of the rest.`
     : b.why === 'unread' ? `Not weighed. These words have no vowels: ${names(b.words)}.` : 'Not weighed. Put three dots between its two halves.';

@@ -55,7 +55,7 @@ def _bayt(w: dict, sadr: str, ajuz: str, meter: str | None, fits: bool, reader, 
         return {**b, "meter": "fail", "other": rules["meters"][other]["arabic"] if other else None,
                 "breaks": [{"half": h, "word": k, "text": t} for h, k, t in near.breaks] if near else []}
     cut = [scansion.taqti(heard, [rules["feet"][f]["pattern"] for f in feet]) for heard, feet in zip(m.heard, I.feet(m))]
-    return {**b, "meter": "pass", "shown": list(m.readings), "reading": list(m.readings), "crossing": m.crossing,
+    return {**b, "meter": "pass", "shown": list(m.readings), "reading": list(m.readings), "crossing": m.crossing, "moved": m.moved,
             "surprise": round(m.nats, 1), "strained": m.nats > STRAINED,
             "feet": [[{"id": f, "name": rules["feet"][f]["arabic"], "marks": scansion.marks(rules["feet"][f]["pattern"]), "heard": x}
                       for f, x in zip(feet, cuts)] for feet, cuts in zip(I.feet(m), cut)]}

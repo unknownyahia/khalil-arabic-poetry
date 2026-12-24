@@ -68,6 +68,17 @@ def test_a_bayt_written_in_one_piece_is_divided(studio):
     assert prose["bayts"][0]["undivided"] and prose["meter"] is None
 
 
+def test_a_bayt_divided_a_word_off_is_shown_where_the_meter_divides_it(studio):
+    """P-0092, and both pages are told."""
+    from arabic_poetry.studio import page
+    sadr, ajuz = MUALLAQA.split("\n")[0].split(" ... ")
+    first, *rest = ajuz.split()
+    typed = f"{sadr} {first} ... {' '.join(rest)}"
+    b = studio.weigh({"text": typed})["bayts"][0]
+    assert b["meter"] == "pass" and b["moved"] and [h.split()[-1] for h in b["shown"]] == [sadr.split()[-1], rest[-1]]
+    assert json.loads(page.weigh(typed))["bayts"][0]["moved"] is True and not studio.weigh({"text": MUALLAQA})["bayts"][0]["moved"]
+
+
 def test_words_with_no_marks_are_named_where_only_marks_are_read(studio):
     r = studio.weigh({"text": "على قدر أهل العزم تأتي العزائم ... وتأتي على قدر الكرام المكارم"})
     assert r["bayts"][0]["meter"] == "uncertain" and "العزائم" in r["bayts"][0]["unread"] and r["meter"] is None
@@ -85,6 +96,19 @@ def test_the_examples_on_the_page_show_what_they_are_there_to_show(studio):
 def test_a_line_that_two_meters_share_says_so(studio):
     r = studio.weigh({"text": "يَا سَاكِنًا فِي مُهْجَتِي لَا تَبْتَعِدْ ... قَلْبِي عَلَى أَحْبَابِهِ لَا يَصْبِرُ"})
     assert r["meter"]["name"] == "الرجز" and r["also"] == ["الكامل"]
+
+
+def test_a_poem_that_the_studio_wrote_can_go_to_the_scale(studio):
+    """«عدّلها وزِنها» puts a poem in the box as a person would type it, and every poem of the public page is named its own meter there."""
+    script = (REPO / "src/arabic_poetry/studio/static/studio.js").read_text(encoding="utf-8")
+    press = script[script.index('$("edit").addEventListener'):][:500]
+    between, after = re.findall(r'\.join\((".*?")\)', press)[:2]
+    poems = json.loads((REPO / "docs/showcase/poems.json").read_text(encoding="utf-8"))
+    asked = [(r["meter"][0], p) for r in poems for p in r.get("poems", ())]
+    assert len(asked) >= 40
+    for meter, p in asked:
+        r = studio.weigh({"text": json.loads(after).join(json.loads(between).join(b["halves"]) for b in p["bayts"])})
+        assert r["fits"] and r["passed"] == len(p["bayts"]) and meter in (r["meter"]["name"], *r["also"]), p["ar"]
 
 
 @pytest.mark.parametrize("req", [None, {}, {"text": 5}, {"text": ""}, {"text": "1234 ... ***"}, {"text": "\n".join([MUALLAQA] * 11)}])

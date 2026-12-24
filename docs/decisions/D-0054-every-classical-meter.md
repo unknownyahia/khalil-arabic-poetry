@@ -47,6 +47,11 @@ Option 4.
 - **On the public page** (D-0053): one famous line in each of the sixteen meters, named and cut by the verifier when the page
   is built. The build stops where it names another.
 
+- **A second round** (the same evening): reading where the bayts that still fit no meter break showed five more habits of verse and of
+  typing (P-0089 to P-0093). Among them: a noun such as «الِانْتِظَار», which poets say with its hamza or without it, and a bayt that its
+  page divides one word off. On 2,100 bayts that nobody had looked at, 1,840 are named as their page names them, where the verifier
+  of the afternoon named 1,826 (`docs/measurements/2026-12-24-all-meters-2.md`).
+
 ## Why
 
 - A rule names the meter and shows why: the reading, the feet, and the letters heard in each. A classifier gives a name.

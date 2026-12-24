@@ -73,7 +73,7 @@ def weigh(text: str) -> str:
     for b in r["bayts"]:
         shown = {"halves": b["shown"], "scans": b["meter"] == "pass"}
         if b["meter"] == "pass":
-            shown.update(crossing=b["crossing"], feet=[[foot(f["id"], f["heard"]) for f in half] for half in b["feet"]])
+            shown.update(crossing=b["crossing"], moved=b["moved"], feet=[[foot(f["id"], f["heard"]) for f in half] for half in b["feet"]])
         elif b.get("undivided"):
             shown["why"] = "undivided"
         elif b.get("unread"):

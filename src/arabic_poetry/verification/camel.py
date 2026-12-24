@@ -79,8 +79,11 @@ def complete(analysis: dict) -> list[str]:
     enclitic = next((a for a, b, tag in reversed(spans) if any(t in tag for t in ENCLITIC_TAGS)), None)
     end = (enclitic if enclitic is not None else len(us)) - 1
     last = us[end] if end >= 0 else None
+    mine = "1S" in spans[-1][2] and any(t in spans[-1][2] for t in ENCLITIC_TAGS) and len(us) > 1 and us[-1].ch == "ي" and us[-1].bare \
+        and us[-2].vowel == KASRA
     if last is None or last.vowel or last.tanwin or last.sukun or (last.ch in LONG_LETTERS and last.bare):
-        return [render(us)]
+        said = render(us)
+        return [said, said + FATHA] if mine else [said]           # «إِنِّي» and «إِنِّيَ»: verse says either (P-0090)
     if analysis.get("cas") == "u":
         endings = [(DAMMA, None), (FATHA, None), (KASRA, None)]
         if analysis.get("pos") in NOUNISH and analysis.get("stt") == "i" and enclitic is None:

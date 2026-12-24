@@ -9,8 +9,9 @@ subjects, none of them on a review page. docs/showcase/english.json gives the En
 goes through the studio's own check in Claude's marks, and the build stops if one no longer passes. The last record holds
 one half with four words tried in one place, for the part of the page where a word breaks the meter.
 
-meters.json is one well-known line in each of the sixteen meters (docs/showcase/lines.json, with its poet and English). The
-verifier is given the line alone and must name its meter itself (D-0054); the build stops where it names another. Its last row is
+meters.json is two lines in each of the sixteen meters: a well-known one, with its poet, and one that Claude wrote in its trials
+(docs/showcase/lines.json, with the English of both; D-0055). The verifier is given each line alone and must name its meter
+itself (D-0054); the build stops where it names another. Its last row is
 the verse a visitor finds in the box where they can weigh their own, already weighed.
 
 verifier.json is the verifier's marks-only part, file by file as text: the page runs it in the visitor's browser (D-0056).
@@ -33,6 +34,7 @@ from arabic_poetry.verification import readings as R  # noqa: E402
 from arabic_poetry.verification import scansion, verifier  # noqa: E402
 
 ANSWERS = REPO / "docs/measurements/2026-12-24-claude-alone-3.json"
+TRIALS = [ANSWERS, REPO / "docs/measurements/2026-12-24-claude-meters-1.json"]
 ENGLISH = REPO / "docs/showcase/english.json"
 OUT = REPO / "docs/showcase/poems.json"
 LINES, OUT_METERS = REPO / "docs/showcase/lines.json", REPO / "docs/showcase/meters.json"
@@ -99,14 +101,22 @@ def words(s: A.Studio) -> dict:
 
 
 def meters(s: A.Studio) -> list:
-    """A well-known line in each meter, named and cut by the verifier from its marks alone."""
-    out = []
+    """Two lines in each meter, a well-known one and one from Claude's trials, named and cut by the verifier from their marks alone."""
+    out, written = [], {tuple(b) for path in TRIALS for r in json.loads(path.read_text(encoding="utf-8"))["rows"] for p in r["poems"] for b in p["lines"]}
+
+    def cut(meter: str, halves: list) -> list:
+        r = s.weigh({"text": " ... ".join(halves)})
+        if not r["fits"] or r["meter"]["of"] != meter:
+            raise SystemExit(f"refused: the verifier does not say {meter} of «{halves[0]}»: {r['meter']}")
+        return [[P.foot(f["id"], f["heard"]) for f in half] for half in r["bayts"][0]["feet"]]
+
     for line in json.loads(LINES.read_text(encoding="utf-8")):
-        r = s.weigh({"text": " ... ".join(line["halves"])})
-        if not r["fits"] or r["meter"]["of"] != line["meter"]:
-            raise SystemExit(f"refused: the verifier does not say {line['meter']} of «{line['halves'][0]}»: {r['meter']}")
-        out.append({"id": line["meter"], "meter": P.name(line["meter"]), "halves": line["halves"], "by": line["by"], "en": line["en"],
-                    "feet": [[P.foot(f["id"], f["heard"]) for f in half] for half in r["bayts"][0]["feet"]]})
+        meter, c = line["meter"], line["claude"]
+        if tuple(c["halves"]) not in written:
+            raise SystemExit(f"refused: «{c['halves'][0]}» is in none of Claude's trials")
+        out.append({"id": meter, "meter": P.name(meter),
+                    "lines": [{"halves": line["halves"], "by": line["by"], "en": line["en"], "feet": cut(meter, line["halves"])},
+                              {"halves": c["halves"], "by": f"Claude, on {c['subject']}", "en": c["en"], "feet": cut(meter, c["halves"])}]})
     if [m["id"] for m in out] != list(P.METERS):
         raise SystemExit("refused: lines.json is one line in each of the sixteen meters, in their order")
     return out

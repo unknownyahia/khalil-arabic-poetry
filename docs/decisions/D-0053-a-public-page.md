@@ -27,6 +27,9 @@ Option 2: `docs/index.html`.
 - **The English** is Claude's, one line for each bayt, in `docs/showcase/english.json`. The page says so.
 - **A word that breaks the meter**: four words for how a tortoise moves, tried in one place. Two scan and two do not, which
   shows a person without Arabic what weighing is, and that the verifier says no.
+- **Two lines in each meter** (added the same evening): beside the line that readers know, one that Claude wrote when it was asked for
+  poems in that meter (D-0051, D-0055), with its English. The build weighs both, and refuses a line of Claude's that is in none of
+  the trials' answers.
 - **The numbers** are the README's, with what they do not say beside them. A test holds each to its measurement.
 - It is published as a private page on claude.ai for Yahia to look at and share, or not. In the repository it is one page
   and one data file under `docs/`, the folder that GitHub Pages serves, for the day the repository is public.
