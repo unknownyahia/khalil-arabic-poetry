@@ -53,6 +53,7 @@ A decision is never edited away. To change one, write a new record and set the o
 | [D-0045](D-0045-more-catt-readings.md) | Keep CATT's one reading of each bare half; do not add its second choices or expand its unmarked letters | accepted |
 | [D-0046](D-0046-figure-shows-what-runs.md) | The architecture figure shows the system that runs today; the study's figure stays in Git history | accepted |
 | [D-0047](D-0047-figure-in-studio-look.md) | Draw the architecture figure in the studio's look: its colours, fonts and shapes | accepted |
-| [D-0048](D-0048-claude-reader-judge.md) | Bring in Claude as reader and judge beside Fanar-2-Diwan, measured on saved attempts before the studio uses it | accepted |
+| [D-0048](D-0048-claude-reader-judge.md) | Bring in Claude as reader and judge beside Fanar-2-Diwan, measured on saved attempts before the studio uses it | accepted; the reviser moved forward in D-0049 |
+| [D-0049](D-0049-claude-rewrites-on-subject.md) | Claude rewrites Fanar-2-Diwan's poems on the subject, a bayt kept only where the studio's checks pass in Claude's marks; the next page sets it blind beside Fanar's | accepted |
 
 Decisions recorded before this folder existed live in the research plan and the improved design: the study's arms, gates, freeze points and statistics. Those documents give their reasons, and this folder does not repeat them.

@@ -1,0 +1,3044 @@
+{
+ "model": "claude-opus-5-6",
+ "prompt_version": 1,
+ "source": {
+  "poems": "2026-12-24-fanar-review-3-poems.jsonl",
+  "sha256": "1f8a4e23653efc7b8076f8705cde4360d965844881e7d029f25c4de50ac52432",
+  "draws": 2
+ },
+ "requests": 48,
+ "answered": 48,
+ "usd": 1.3754,
+ "checker_vs_claude_reading": {
+  "fail / fail": 27,
+  "fail / pass": 5,
+  "pass / fail": 20,
+  "pass / pass": 45,
+  "uncertain / fail": 16,
+  "uncertain / pass": 1
+ },
+ "kept_bayts_checker_vs_claude_reading": {
+  "pass / fail": 13,
+  "pass / pass": 34,
+  "uncertain / fail": 1
+ },
+ "claude_best_vs_chooser": {
+  "different": 10,
+  "same": 38
+ },
+ "friend_meter / checker / verifier_on_claude_reading / claude_scans": {},
+ "kept_mean_scores": {
+  "fits_request": 1.23,
+  "coherence": 2.44,
+  "imagery": 1.73,
+  "language": 2.46
+ },
+ "rows": [
+  {
+   "id": "01.0.1",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": false,
+     "checker_meter": "uncertain",
+     "checker_rawi": "pass",
+     "reading": [
+      "أَلَا لَا أَرَى فِي الحُبِّ مِثْلَ الَّذِي أَرَى",
+      "وَلَا مِثْلَ مَا أَلْقَى مِنَ الحُبِّ غَالِبُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 1,
+      "language": 3
+     },
+     "note": "وزنه مستقيم ولغته سلسة، لكنه غزل تقريري لا صلة له بالقافلة ولا بالصحراء.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 2,
+     "kept": false,
+     "checker_meter": "fail",
+     "checker_rawi": "pass",
+     "reading": [
+      "أَلَا كُلُّ مَا فِي الأَرْضِ إِلَّا مَخِيلَةٌ",
+      "وَمَا فِي السَّمَاءِ سِوَى الوَهْمِ كَاذِبُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 2,
+      "language": 2
+     },
+     "note": "عجزه مكسور الوزن وتركيبه مضطرب، ومعناه تأمل في الوهم بعيد عن رحلة القافلة.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 3,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "أَفِي كُلِّ يَوْمٍ فِي كُلَيْبٍ عِصَابَةٌ",
+      "مِنَ النَّاسِ مَنْ يَعْفُو وَمَنْ يَتَجَنَّبُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 1,
+      "language": 3
+     },
+     "note": "موزون وله نبرة قديمة، غير أن شطريه ضعيفا الترابط وموضوعه قبلي لا يذكر القافلة ولا الصحراء.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 1,
+   "chooser_kept": 3
+  },
+  {
+   "id": "01.0.2",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "إِذَا مَا دَعَا الدَّاعِي أَجَابُوا وَإِنْ دَعَا",
+      "لَهُ دَعْوَةً مِنْ قَوْمِهِ فَهْوَ صَاحِبُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 1,
+      "language": 2
+     },
+     "note": "الوزن مستقيم، لكن البيت لا يذكر القافلة ولا الصحراء، ومعنى عجزه مضطرب الضمائر، وفي قافيته سناد التأسيس مع «يتجنب».",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 1,
+   "chooser_kept": 1
+  },
+  {
+   "id": "01.1.1",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "إِذَا مَا قَضَا الْأَمْرُ الَّذِي هُوَ وَاقِعٌ",
+      "فَمَا هُوَ إِلَّا السَّيْفُ فِي كَفِّ مُغْضَبِ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 3,
+      "language": 2
+     },
+     "note": "الوزن مستقيم وصورة السيف في كف المغضب قوية، لكن البيت لا يمت إلى رحلة القافلة والصحراء بصلة، وفيه خطأ إملائي في «قضا» وصوابها «قضى» مع غموض في التركيب.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 1,
+   "chooser_kept": 1
+  },
+  {
+   "id": "01.1.2",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": false,
+     "checker_meter": "fail",
+     "checker_rawi": "pass",
+     "reading": [
+      "هُوَ السَّيْفُ لَا يُغْنِى وَإِنْ طَالَ حَدُّهُ",
+      "وَإِنْ قَصُرَ الْمِقْدَارُ عَنْ غَايَةِ السَّبَبِ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 3,
+      "imagery": 2,
+      "language": 2
+     },
+     "note": "يتصل بصورة السيف في البيت السابق، لكن ضربه مختل الوزن مع كسر الروي، ومعناه مضطرب ولا أثر فيه للقافلة والصحراء.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 2,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَإِنْ لَمْ يَكُنْ فِي الْأَرْضِ مَنْ هُوَ طَالِبٌ",
+      "فَلَيْسَ لَهُ مِنْ نَفْسِهِ غَيْرُ مَطْلَبِ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 1,
+      "language": 3
+     },
+     "note": "مستقيم الوزن والقافية، لكنه تجريد غامض المعنى يخلو من الصورة ومن ذكر رحلة القافلة.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 2,
+   "chooser_kept": 2
+  },
+  {
+   "id": "02.0.1",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": false,
+     "checker_meter": "uncertain",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَيَمْنَعُنَا مِنْ كُلِّ أَمْرٍ نُرِيدُهُ",
+      "أَجَلُّ مِنَ الْمُنَى وَالرِّضَى الْمُتَبَادِرِ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 1,
+      "language": 2
+     },
+     "note": "عجزه مكسور الوزن، ومعناه مجرّد غامض لا يذكر غربةً ولا بيتًا ولا حنينًا.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 2,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "فَمَنْ هُوَ مِنَّا فِي الْوَرَى غَيْرَ أَنَّهُ",
+      "أَخُو كُلِّ ثَغْرٍ مِنْهُ ثَغْرٌ مُفَاخِرُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 2,
+      "language": 3
+     },
+     "note": "موزون وفيه جناس في «ثغر»، لكنه أقرب إلى الفخر ولا صلة له بحنين الغريب إلى بيته.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 2,
+   "chooser_kept": 2
+  },
+  {
+   "id": "02.0.2",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "فَلَا تَغْبِطُونِي إِنْ لَقِيتُ مُحَمَّدًا",
+      "فَإِنَّ لَهُ فِي كُلِّ ثَغْرٍ مَآثِرَ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 2,
+      "language": 2
+     },
+     "note": "الوزن مستقيم، لكن البيت مديح لا صلة له بحنين الغريب إلى بيته، و«مآثر» اسم إنّ منصوب فيختلف مجراها عن رويّ البيت السابق المرفوع.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 1,
+   "chooser_kept": 1
+  },
+  {
+   "id": "02.1.1",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": false,
+     "checker_meter": "fail",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَأَيُّ فَتًى مِنْ بَعْدِنَا الْيَوْمَ حَاضِرُ",
+      "وَأَيُّ فَتًى مِنْ بَعْدِكُمُ الْيَوْمَ حَاضِرُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 2,
+      "coherence": 2,
+      "imagery": 1,
+      "language": 2
+     },
+     "note": "العجز تكرار شبه حرفي للصدر بلا معنى جديد ولا صورة، وينكسر وزنه عند «بعدكم اليوم».",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 2,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَمَا كُنْتُ أَخْشَى أَنْ تَكُونَ بِلَادُنَا",
+      "عَلَيْنَا كَمَا كَانَتْ عَلَيْنَا الْمَقَابِرُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 3,
+      "coherence": 3,
+      "imagery": 3,
+      "language": 3
+     },
+     "note": "وزنه سليم وفي تشبيه البلاد بالمقابر وحشة مؤثرة، غير أن وجه الشبه غامض وتكرار «علينا» يضعف العجز والحنين إلى البيت غير صريح.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 2,
+   "chooser_kept": 2
+  },
+  {
+   "id": "02.1.2",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": false,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "فَلَا تَحْسَبُوا أَنَّ الْخِلَافَةَ أَصْبَحَتْ",
+      "لَنَا وَطَنًا بَلْ كُلُّهَا فِي الْمَقَابِرِ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 2,
+      "coherence": 2,
+      "imagery": 2,
+      "language": 2
+     },
+     "note": "أقحم الخلافة في موضوع الحنين إلى البيت، وكرّر قافية «المقابر» مع إقواء بكسر الرويّ بعد ضمّه.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 2,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "أَلَا إِنَّهَا الْأَيَّامُ تُشْهَرُ بَيْنَنَا",
+      "كَمَا تَشْهَرُ الْحَرْبَ الْعَوَانَ الْبَوَاتِرُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 2,
+      "coherence": 3,
+      "imagery": 4,
+      "language": 3
+     },
+     "note": "صورة الأيام المشهرة كالسيوف قوية والقافية سليمة، غير أن الحنين إلى البيت لا يظهر صريحًا وفي التركيب شيء من التكلّف.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 2,
+   "chooser_kept": 2
+  },
+  {
+   "id": "03.0.1",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": false,
+     "checker_meter": "fail",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَمَا كُلُّ مَنْ يَهْوَى هَوَاكِ يَهِيمُ",
+      "وَلَا كُلُّ مَنْ يَهْوَى هَوَاكِ لَهُ وَجْدُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 1,
+      "language": 3
+     },
+     "note": "عروض الصدر محذوفة «يهيم» بلا تصريع فاختلّ الوزن، والمعنى غزل عام لا صلة له بالطفولة ولا بالقرية.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 2,
+     "kept": false,
+     "checker_meter": "fail",
+     "checker_rawi": "pass",
+     "reading": [
+      "أَلَا إِنَّ قَلْبِي فِي هَوَاكِ مُعَلَّقٌ",
+      "وَإِنَّ فُؤَادِي فِي هَوَاكِ لَهُ وَجْدُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 2,
+      "coherence": 3,
+      "imagery": 2,
+      "language": 3
+     },
+     "note": "موزون سليم ويصلح مطلعًا يخاطب القرية، لكن العجز يكرر معنى الصدر ولا ذكر فيه للطفولة.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 3,
+     "kept": false,
+     "checker_meter": "uncertain",
+     "checker_rawi": "pass",
+     "reading": [
+      "أَأَعْطَى الْهَوَى قَلْبِي الَّذِي هُوَ رُوحُهُ",
+      "وَأَعْطَى الْهَوَى قَلْبِي الَّذِي هِيَ لَهُ عِقْدُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 1,
+      "imagery": 2,
+      "language": 1
+     },
+     "note": "تركيب مضطرب الضمائر غامض المعنى، وينكسر العجز عند «هي له».",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 4,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَأَيُّ حَبِيبٍ لَا يَكُونُ لَهُ هَوًى",
+      "وَأَيُّ حَبِيبٍ لَا يَكُونُ بِهِ صَدُّ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 1,
+      "language": 3
+     },
+     "note": "موزون حسن التقابل بين الهوى والصد، لكنه حكمة غزلية عامة بعيدة عن ذكرى الطفولة في القرية.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 2,
+   "chooser_kept": 4
+  },
+  {
+   "id": "03.0.2",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": false,
+     "checker_meter": "fail",
+     "checker_rawi": "pass",
+     "reading": [
+      "أَمِنْ أَجْلِ هٰذَا الْحُبِّ فِي كُلِّ مَنْزِلٍ",
+      "وَفِي كُلِّ نَادٍ لَا يُقَامُ بِهِ الْحَدُّ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 2,
+      "coherence": 3,
+      "imagery": 2,
+      "language": 3
+     },
+     "note": "مستقيم الوزن سليم التركيب، غير أن معناه غامض ولا يلامس ذكرى الطفولة في القرية.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 2,
+     "kept": false,
+     "checker_meter": "uncertain",
+     "checker_rawi": "pass",
+     "reading": [
+      "فَلَا تَعْذِلُوا قَلْبِي عَلَى هَجْرِهِ",
+      "فَإِنَّ الَّذِي بِي لَيْسَ لِي عِنْدَهُ وَعْدُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 3,
+      "imagery": 2,
+      "language": 3
+     },
+     "note": "صدره ناقص التفعيلة الأخيرة فانكسر وزنه، ومعناه غزلي مألوف بعيد عن القرية والطفولة.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 3,
+     "kept": false,
+     "checker_meter": "fail",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَأَيُّ حَبِيبٍ لَيْسَ فِي النَّاسِ غَيْرُهُ",
+      "وَمَنْ غَيْرُهُ فِي النَّاسِ لَا يَتَعَدَّدُ الْوِرْدُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 2,
+      "language": 2
+     },
+     "note": "عجزه زائد مختل الوزن، والتكرار فيه ثقيل والمعنى مضطرب لا صلة له بالموضوع.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 4,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَأَيُّ حَبِيبٍ لَيْسَ يُعْرَفُ مِنَ الْهَوَى",
+      "وَمَنْ هُوَ فِي الدُّنْيَا لَهُ الْقَلْبُ وَالْيَدُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 2,
+      "language": 2
+     },
+     "note": "ينكسر صدره عند «يعرف من الهوى»، ويكرر صيغة البيت الأول بلا إضافة ولا ذكر للقرية.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 1,
+   "chooser_kept": 4
+  },
+  {
+   "id": "03.0.3",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": false,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَأَيُّ حَبِيبٍ لَمْ يَكُنْ فِي وُدِّهِ",
+      "لَهُ أَبَدًا عَهْدٌ وَلَا عِنْدَهُ عَهْدُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 3,
+      "imagery": 1,
+      "language": 2
+     },
+     "note": "صدره مكسور ينقصه مقطع قصير قبل «وده»، وعجزه يكرر العهد بلا صورة ولا صلة بذكرى الطفولة في القرية.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 2,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَأَيُّ حَبِيبٍ إِنْ بَدَا لِيَ لَامَنِي",
+      "عَلَى حُبِّهِ يَوْمًا يَقُولُ لَهُ عِنْدِي"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 1,
+      "language": 2
+     },
+     "note": "يستقيم وزنه بفتح ياء «لي»، لكن عجزه مبهم المعنى وقافيته المكسورة تخالف الضم قبلها، ولا أثر فيه للقرية والطفولة.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 2,
+   "chooser_kept": 2
+  },
+  {
+   "id": "03.0.4",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَأَيُّ حَبِيبٍ فِي الْهَوَى لَمْ يَكُنْ لَهُ",
+      "سِوَى قَلْبِهِ قَلْبٌ عَلَى الْحُبِّ لَا يَعْدُو"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 3,
+      "imagery": 2,
+      "language": 3
+     },
+     "note": "الوزن مستقيم والقافية دالية، لكن البيت غزل عام مكرر المطلع لا يذكر الطفولة ولا القرية، ومعنى عجزه غامض.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 1,
+   "chooser_kept": 1
+  },
+  {
+   "id": "03.1.1",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَمَا كُلُّ مَنْ أَمَّلْتُ فِي الْحُبِّ وَصْلَهُ",
+      "وَلَا كُلُّ مَنْ أَمَّلْتُ فِي الْهَجْرِ صَدَّ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 1,
+      "language": 2
+     },
+     "note": "الوزن مستقيم على الطويل بضرب محذوف، لكن البيت في الحب والهجر ولا صلة له بذكرى الطفولة في القرية، وخبر الصدر غائب والتركيب مكرر بلا صورة.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 1,
+   "chooser_kept": 1
+  },
+  {
+   "id": "03.1.2",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": false,
+     "checker_meter": "fail",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَلَكِنَّمَا كُلُّ الَّذِي فِي النُّفُوسِ مِنَ الْهَوَى",
+      "قَلِيلٌ وَبَعْضُ الْحُبِّ لَيْسَ لَهُ حَدُّ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 3,
+      "imagery": 2,
+      "language": 3
+     },
+     "note": "عجزه سلس موزون، لكن صدره زائد على وزن الطويل، ولا أثر فيه لذكرى الطفولة أو القرية.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 2,
+     "kept": false,
+     "checker_meter": "fail",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَمَنْ لَمْ يَكُنْ مِثْلِي عَلَى الْحُبِّ رَاضِيًا",
+      "فَلَا الْحُبُّ رَاضٍ عَنْهُ وَلَا الصَّبْرُ عَبْدُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 3,
+      "imagery": 2,
+      "language": 3
+     },
+     "note": "صدره مستقيم وفيه مقابلة حسنة، لكن العجز مختل الوزن وقافيته «عبد» متكلفة، والموضوع غائب.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 3,
+     "kept": false,
+     "checker_meter": "fail",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَإِنَّ الَّذِي أَهْوَى عَلَى رَغْمِ أَنْفِهِ",
+      "لَهُ مَا لَهُ فِي كُلِّ مَا يَتَمَنَّى يَدُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 1,
+      "language": 2
+     },
+     "note": "عبارة «على رغم أنفه» نابية في الغزل، والعجز مضطرب الوزن والمعنى بعيد عن الطفولة والقرية.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 4,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَلَكِنَّنِي أَهْوَى هَوَاكِ وَلَمْ يَكُنْ",
+      "لَهُ فِي قُلُوبِ الْعَاشِقِينَ وَلَا عَهْدُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 3,
+      "imagery": 2,
+      "language": 3
+     },
+     "note": "موزون سلس متصل بما قبله، لكن «ولا عهد» معطوفة على غير مذكور، والبيت غزل عام لا يذكر القرية.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 4,
+   "chooser_kept": 4
+  },
+  {
+   "id": "03.1.3",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": false,
+     "checker_meter": "fail",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَمَا كُلُّ مَا يَهْوَاهُ الْمَرْءُ يُدْرِكُهُ",
+      "وَلَا مَنْ لَهُ قَلْبٌ يَرِقُّ لَهُ فَرْدُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 3,
+      "imagery": 1,
+      "language": 3
+     },
+     "note": "صدره مكسور الوزن ومأخوذ من قول المتنبي المشهور، ولا أثر فيه لذكرى الطفولة أو القرية.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 2,
+     "kept": false,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "أَلَا قُلْ لِقَوْمٍ عَاذِلِينَ وَقَوْلِهِمْ",
+      "لَقَدْ زَادَنِي فِي الْحُبِّ أَنَّكَ لِي عَبْدُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 1,
+      "language": 2
+     },
+     "note": "وزنه مستقيم وقافيته موافقة، لكن معناه مضطرب والصلة بين شطريه واهية ولا يمس موضوع الطفولة.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 3,
+     "kept": false,
+     "checker_meter": "uncertain",
+     "checker_rawi": "pass",
+     "reading": [
+      "فَإِنْ كَانَ هَذَا الْحُبُّ ذَنْبِي فَجُدَّهُ",
+      "إِلَيْكَ وَإِلَّا فَالْهَوَى ذَنْبِي هُوَ الْوَجْدُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 1,
+      "language": 1
+     },
+     "note": "عجزه مكسور وتركيبه ركيك، وقوله «فجده إليك» غامض لا يستقيم معناه.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 4,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "فَلَا تَعْذُلِينِي فِي هَوَاكِ فَإِنَّنِي",
+      "أَرَى لَكِ فِي قَلْبِي مَكَانَكِ عِنْدِي"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 4,
+      "imagery": 2,
+      "language": 3
+     },
+     "note": "أسلس المحاولات وأوصلها بما قبلها، غير أن قافيته مكسورة تخالف الضم، وفي عجزه حشو، وهو بعيد عن ذكرى القرية.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 4,
+   "chooser_kept": 4
+  },
+  {
+   "id": "03.1.4",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": false,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَأَنْتِ الَّتِي لَوْلَا هَوَاكِ لَمَا رَأَتْ",
+      "عَذُولِي وَلَا رَاعَتْ لَهُ الْعَيْنُ وَالسُّهْدُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 2,
+      "language": 2
+     },
+     "note": "الوزن مستقيم لكن المعنى مضطرب والتركيب غامض، ولا أثر فيه لذكرى الطفولة أو القرية.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 2,
+     "kept": false,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَأَنْتِ الَّتِي مَا زَالَ قَلْبِي يُحِبُّهَا",
+      "إِلَيْكِ وَإِنْ كَانَتْ إِلَيْكِ لَهَا قَصْدُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 1,
+      "language": 2
+     },
+     "note": "صدره واضح سلس، غير أن عجزه مفكك مكرر «إليك» بلا معنى محصل، وهو بعيد عن موضوع القرية.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 3,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "إِذَا مَا نَأَى عَنِّي الْحَبِيبُ فَإِنَّنِي",
+      "عَلَى الْعَهْدِ بَاقٍ لَا يُغَيِّرُهُ بُعْدُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 2,
+      "coherence": 4,
+      "imagery": 2,
+      "language": 4
+     },
+     "note": "بيت سليم الوزن واضح المعنى يختم بالوفاء على البعد، لكنه غزل مألوف لا يذكر الطفولة ولا القرية.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 4,
+     "kept": false,
+     "checker_meter": "fail",
+     "checker_rawi": "pass",
+     "reading": [
+      "فَلَا تَعْذُلِينِي فِي هَوَاكِ فَإِنَّنِي",
+      "رَأَيْتُ الَّذِي يَهْوَاهُ مِنْ قَبْلِ هَذَا عِنْدِي"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 1,
+      "imagery": 1,
+      "language": 2
+     },
+     "note": "يكرر صدر البيت الثالث بحروفه، وعجزه مكسور الوزن ركيك المعنى.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 3,
+   "chooser_kept": 3
+  },
+  {
+   "id": "04.0.1",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَمَا أَنَا مِنْ قَوْمٍ إِذَا مَا نَأَتْ بِهِمْ",
+      "مَشَوْا فِي دِيَارٍ أَوْ أَقَامُوا عَلَى أَمَلْ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 1,
+      "language": 2
+     },
+     "note": "الوزن مستقيم بتسكين الرويّ، لكنّ البيت لا يذكر النخلة ولا العطش، وفاعل «نأت» غامض والمعنى مفكّك.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 1,
+   "chooser_kept": 1
+  },
+  {
+   "id": "04.0.2",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": false,
+     "checker_meter": "fail",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَإِنَّ امْرَأً مِنْهُمْ إِذَا مَا نَأَتْ بِهِمُ النَّوَى",
+      "تَعَرَّضَ لِلسُّلْوَانِ أَوْ هُوَ نَازِلُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 3,
+      "imagery": 2,
+      "language": 3
+     },
+     "note": "صدره زائد على وزن الطويل بكلمة «النوى»، ومعناه في الفراق والسلوان لا في صبر النخلة.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 2,
+     "kept": false,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَمَا أَنَا مِنْ قَوْمِي إِذَا مَا لَقِيتُهُمْ",
+      "وَإِنْ كَرُمَتْ نَفْسِي عَلَى مَنْ يَقُولُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 1,
+      "language": 2
+     },
+     "note": "يستقيم وزنه بضرب محذوف يخالف ضرب البيت الأول، ومعناه مبتور لا صلة له بالنخلة ولا بالعطش.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 3,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَمَا أَنَا مِنْ أَهْلِ الْوَفَاءِ وَلَا الَّذِي",
+      "أَكُونُ إِذَا مَا جِئْتُ مِصْرًا مِنَ الْمَحْلِ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 2,
+      "coherence": 2,
+      "imagery": 2,
+      "language": 2
+     },
+     "note": "وزنه سليم وفي ذكر المحل إيماء بعيد إلى العطش، لكن صلة الموصول ناقصة المعنى ونفي الوفاء يناقض معنى الصبر.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 3,
+   "chooser_kept": 3
+  },
+  {
+   "id": "04.0.3",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": false,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَلَكِنَّنِي مِنْ مَعْشَرٍ إِنْ دَعَوْتَهُمْ",
+      "إِلَى مَوْطِنٍ مِنْهُمْ أَجَابُوا إِلَى الْمَحْلِ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 2,
+      "coherence": 4,
+      "imagery": 2,
+      "language": 3
+     },
+     "note": "يستدرك على النفي السابق استدراكًا حسنًا ووزنه سليم، لكنه يكرر قافية «المحل» ولا يذكر النخلة ولا عطشها صراحة.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 2,
+     "kept": false,
+     "checker_meter": "pass",
+     "checker_rawi": "uncertain",
+     "reading": [
+      "فَلَا تَحْسَبُوا أَنِّي نَسِيتُ عُهُودَكُمْ",
+      "وَلَا أَنَّنِي فِي مِصْرَ أَنْسَى وَلَا أَمَلِي"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 1,
+      "language": 2
+     },
+     "note": "صدره سلس موزون، لكن عجزه ينكسر عند «ولا أملي» وتركيبه مضطرب بعيد عن موضوع النخلة.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 3,
+     "kept": false,
+     "checker_meter": "uncertain",
+     "checker_rawi": "uncertain",
+     "reading": [
+      "فَإِنْ كَانَ هَذَا الْقَوْلُ مِنْكَ نَصِيحَةً",
+      "فَلَا تَلُومُنُونِي بَعْدَهَا أَبَدًا عَلَيَّ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 1,
+      "imagery": 1,
+      "language": 1
+     },
+     "note": "في «تلومنوني» لحن ظاهر، والعجز مكسور والقافية مختلة، ولا صلة للبيت بصبر النخلة.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "fail"
+     }
+    },
+    {
+     "attempt": 4,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَمَا أَنَا مِمَّنْ فِي الْبِلَادِ يَشُوقُهُمْ",
+      "إِلَيْهَا وَلَا مَنْ فِي الْبِلَادِ لَهَا مِثْلُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 1,
+      "language": 2
+     },
+     "note": "موزون، لكن معناه غامض وفاعل «يشوقهم» غير بيّن، مع تكرار «في البلاد» وغياب صورة النخلة واختلاف حركة الروي.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 1,
+   "chooser_kept": 4
+  },
+  {
+   "id": "04.0.4",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": false,
+     "checker_meter": "uncertain",
+     "checker_rawi": "uncertain",
+     "reading": [
+      "وَلَسْتُ مِنَ الْقَوْمِ الَّذِينَ إِذَا دُعُوا",
+      "لِجَمْعِهِمُ كَانُوا هُمُ الْأُلَى جَهِلُوا"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 1,
+      "language": 2
+     },
+     "note": "العجز مكسور الوزن في آخره، والمعنى نثري لا صلة له بالنخلة ولا بالعطش.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 2,
+     "kept": false,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَمَا أَنَا مِمَّنْ يُسْتَلَذُّ كَلَامُهُ",
+      "وَلَا مَنْ لَهُ فِي كُلِّ نَادٍ لَهُ مِثْلُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 1,
+      "language": 2
+     },
+     "note": "موزون، لكنه يكرر قافية البيت السابق «مثل» ويحشو «له» مرتين، ولا يذكر النخلة ولا صبرها.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 3,
+     "kept": false,
+     "checker_meter": "fail",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَمَا أَنَا مِمَّنْ لَا يَرَى فِي بِلَادِهِ",
+      "سِوَى نَفْسِهِ مَا لَا يَرَاهُ مِنَ الدُّوَلْ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 1,
+      "language": 2
+     },
+     "note": "وزنه مستقيم، غير أن تركيب العجز مضطرب والمعنى غامض بعيد عن موضوع النخلة.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 4,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَمَا أَنَا مِمَّنْ لَا يَرَى الْحَقَّ ظَاهِرًا",
+      "وَلَا يَعْرِفُ الْمَعْرُوفَ إِلَّا لَدَى الْفَحْلِ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 3,
+      "imagery": 2,
+      "language": 3
+     },
+     "note": "أسلم المحاولات وزنًا وتركيبًا وأوضحها معنى، لكنه فخر عام لا يصور صبر النخلة على العطش.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 4,
+   "chooser_kept": 4
+  },
+  {
+   "id": "04.1.1",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": false,
+     "checker_meter": "fail",
+     "checker_rawi": "pass",
+     "reading": [
+      "بِحَيْثُ هَوَى بَدْرٌ مِنَ الْأُفْقِ طَالِعٌ",
+      "وَحَيْثُ هَوَى غُصْنٌ مِنَ الْبَانِ مُثْقَلُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 3,
+      "language": 3
+     },
+     "note": "صورة البدر والغصن غزلية مألوفة لا صلة لها بالنخلة ولا بالعطش، والبيت متعلق بما لم يُذكر قبله.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 2,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "أَلَا لَيْتَ شِعْرِي هَلْ أَبِيتَنَّ لَيْلَةً",
+      "بِحَيْثُ يُدَاوَى الدَّاءُ بَعْدَ التَّعَلُّلِ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 3,
+      "imagery": 2,
+      "language": 4
+     },
+     "note": "مطلع سليم السبك تام المعنى، لكن صدره منقول من الموروث ولا ذكر فيه للنخلة أو صبرها على العطش.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 2,
+   "chooser_kept": 2
+  },
+  {
+   "id": "04.1.2",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": false,
+     "checker_meter": "fail",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَهَلْ يَرْجِعَنْ عَهْدُ الشَّبَابِ الَّذِي مَضَى",
+      "وَهَلْ يَرْجِعَنْ أَيَّامُنَا فِي الْمُقْبِلِ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 3,
+      "imagery": 2,
+      "language": 3
+     },
+     "note": "صدره سليم موصول بالتمني في البيت الأول، لكن العجز ينكسر عند «في المقبل» ولا ذكر للنخلة ولا للعطش.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 2,
+     "kept": false,
+     "checker_meter": "uncertain",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَهَلْ أَنْتُمَا يَوْمًا لِنُرَاجِعَ الْهَوَى",
+      "وَنَشْكُو إِلَى اللهِ الْهَوَى الْمُتَقَتِّلِ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 2,
+      "language": 2
+     },
+     "note": "الصدر مكسور وتركيبه ناقص المعنى، وجرّ «المتقتل» للقافية يخالف نصب «الهوى»، والموضوع غائب.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 3,
+     "kept": true,
+     "checker_meter": "uncertain",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَهَلْ أُنْشِدَنَّ الشِّعْرَ فِي عَرَصَاتِهَا",
+      "وَهَلْ أَنْظِمُ الدُّرَّ النَّظِيمَ فِي الْمَنَاخِلِ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 3,
+      "imagery": 2,
+      "language": 2
+     },
+     "note": "صدره موزون حسن الصلة بما قبله، لكن العجز زائد عن الوزن وصورة نظم الدر في المناخل متكلفة لا صلة لها بالنخلة.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 4,
+     "kept": false,
+     "checker_meter": "fail",
+     "checker_rawi": "fail",
+     "reading": [
+      "وَهَلْ فِي النَّوَى مَا يَشْفِي غَلِيلَ لَوْعَتِي",
+      "وَهَلْ مِنْ لِقَاءٍ بَيْنَنَا بَعْدَ مَوْتِي"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 2,
+      "language": 3
+     },
+     "note": "خرج عن روي اللام وانكسر صدره، ومعناه غزلي مألوف بعيد عن صبر النخلة.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "fail"
+     }
+    }
+   ],
+   "claude_best": 1,
+   "chooser_kept": 3
+  },
+  {
+   "id": "04.1.3",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَهَلْ أَنْظِمُ الشِّعْرَ الَّذِي هُوَ رَائِقٌ",
+      "وَمِنْ كُلِّ مَعْنًى فِي الْبَلَاغَةِ أَجْمَلُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 3,
+      "imagery": 1,
+      "language": 2
+     },
+     "note": "الوزن مستقيم، لكن البيت لا يذكر النخلة ولا العطش، ويكرر معنى نظم الشعر السابق بلا صورة، وفي قافيته إقواء برفع «أجمل» بعد رويّ مكسور.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 1,
+   "chooser_kept": 1
+  },
+  {
+   "id": "04.1.4",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": false,
+     "checker_meter": "pass",
+     "checker_rawi": "fail",
+     "reading": [
+      "وَهَلْ أَنْثُرُ الدُّرَّ الَّذِي هُوَ نَاثِرٌ",
+      "وَإِنْ كَانَ فِي الْأَعْنَاقِ غَيْرَ الْمُنَاثِرِ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 2,
+      "language": 2
+     },
+     "note": "خرج عن رويّ اللام إلى الراء، ولا ذكر فيه للنخلة ولا للعطش، و«المناثر» لفظ متكلَّف.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "fail"
+     }
+    },
+    {
+     "attempt": 2,
+     "kept": false,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَهَلْ أَنْثُرُ الدُّرَّ الَّذِي هُوَ زَاهِرٌ",
+      "وَأَنْظِمُ مِنْ شِعْرِي الَّذِي هُوَ أَجْمَلُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 3,
+      "imagery": 2,
+      "language": 3
+     },
+     "note": "لغته سليمة ومتصل بما قبله، لكنه يكرر قافية البيت الثالث ومعناه ويغفل النخلة وصبرها.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 3,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَهَلْ أَنْثُرُ الدُّرَّ الَّذِي هُوَ نَاثِرٌ",
+      "وَإِنْ كَانَ مَنْثُورًا عَلَى كُلِّ جَدْوَلِ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 3,
+      "imagery": 3,
+      "language": 3
+     },
+     "note": "صورة الدر المنثور على الجداول حسنة والقافية سليمة، غير أن «هو ناثر» قلق المعنى والنخلة غائبة.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 3,
+   "chooser_kept": 3
+  },
+  {
+   "id": "05.0.1",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": false,
+     "checker_meter": "uncertain",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَلِكُلِّ قُطْرٍ مِنْ بِلَادِكَ مَرْتَعٌ",
+      "وَلِكُلِّ شَعْبٍ مِنْ بِلَادِكَ مَقَامُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 2,
+      "language": 3
+     },
+     "note": "صدره موزون وعبارته سليمة، لكن العجز ينكسر عند «بلادك مقام»، ولا ذكر فيه للقمر ولا لنوره.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 2,
+     "kept": false,
+     "checker_meter": "uncertain",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَغَدَا عَلَى الشُّجْعَانِ يَغْزُوهُمْ",
+      "وَتَقْوَى الْإِلَهِ أَعَزُّ مِنْ إِسْلَامِ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 1,
+      "imagery": 1,
+      "language": 2
+     },
+     "note": "العجز مكسور الوزن والمعنى مضطرب لا رابط بين شطريه، وهو بعيد كل البعد عن نور القمر.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 3,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَلَقَدْ عَهِدْتُ بِهَا حِمًى عَرَبِيَّةً",
+      "فِي عِزِّهَا وَتُرَابُهَا فِي الشَّامِ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 2,
+      "coherence": 2,
+      "imagery": 2,
+      "language": 3
+     },
+     "note": "مستقيم الوزن وفيه إيحاء بالمكان والمدينة، لكنه يخلو من القمر ونوره، وفي وصف الحمى بالمؤنث ضعف.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 3,
+   "chooser_kept": 3
+  },
+  {
+   "id": "05.0.2",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": false,
+     "checker_meter": "fail",
+     "checker_rawi": "pass",
+     "reading": [
+      "أَهْدَتْ إِلَيَّ التَّحِيَّةَ مِنْ عَرَبٍ",
+      "كَانُوا عَلَى عَهْدِ الْمَوَدَّةِ لَا يُلَامْ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 2,
+      "language": 2
+     },
+     "note": "صدره مكسور الوزن، وقافيته الساكنة تخالف البيت الأول، ولا ذكر فيه للقمر، وتركيب «لا يلام» بعد «كانوا» مضطرب.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 2,
+     "kept": false,
+     "checker_meter": "uncertain",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَالْعَرَبُ الْعَرْبَاءُ فِي أَوْطَانِهِمْ",
+      "فِي كُلِّ قُطْرٍ مِنْهُمُ أَعْلَامُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 3,
+      "imagery": 2,
+      "language": 3
+     },
+     "note": "يستقيم وزنه بزحاف ثقيل في أوله، لكن فيه إقواء بضم الروي بعد كسره، وهو فخر عام لا صلة له بنور القمر.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 3,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَكَأَنَّمَا هِيَ جَنَّةٌ لَكِنَّهَا",
+      "بِالْحُسْنِ قَدْ غَنِيَتْ عَنِ الْأَصْنَامِ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 2,
+      "coherence": 4,
+      "imagery": 3,
+      "language": 4
+     },
+     "note": "سليم الوزن والقافية، يصل وصف المدينة بتشبيهها بالجنة، غير أنه يغفل القمر وذكر الأصنام فيه متكلف.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 3,
+   "chooser_kept": 3
+  },
+  {
+   "id": "05.1.1",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "أَوْدَى بِهَا صَرْفُ الزَّمَانِ فَأَصْبَحَتْ",
+      "بَيْنَ الْخُطُوبِ خَوَامِسَ الْأَيَّامِ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 2,
+      "language": 3
+     },
+     "note": "الوزن مستقيم على الكامل، لكن البيت لا يذكر القمر ولا نوره ولا المدينة، والضمير في «بها» بلا مرجع، و«خوامس الأيام» عبارة غامضة.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 1,
+   "chooser_kept": 1
+  },
+  {
+   "id": "05.1.2",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَتَحَكَّمَتْ فِيهَا الْخُطُوبُ فَأَصْبَحَتْ",
+      "كَالْعِهْنِ فِي أَعْقَابِهِنَّ دَوَامِ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 2,
+      "language": 2
+     },
+     "note": "الوزن مستقيم والقافية سليمة، لكن البيت لا يذكر القمر ولا المدينة، ويكرر «الخطوب» و«فأصبحت» من البيت السابق، وعجزه غامض التركيب والمرجع.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 1,
+   "chooser_kept": 1
+  },
+  {
+   "id": "06.0.1",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "مَا كُنْتُ أَحْسَبُ أَنَّ فِي الدُّنْيَا لَنَا",
+      "قَلْبًا يُحَرِّكُ سَاكِنًا أَوْ سَاكِنَا"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 2,
+      "coherence": 3,
+      "imagery": 2,
+      "language": 3
+     },
+     "note": "الوزن سليم والتركيب صحيح، لكن تكرار «ساكنا» متكلَّف غامض المعنى، ولا ذكر للمعلم ولا للشكر صراحةً.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 1,
+   "chooser_kept": 1
+  },
+  {
+   "id": "06.0.2",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": false,
+     "checker_meter": "uncertain",
+     "checker_rawi": "uncertain",
+     "reading": [
+      "وَإِذَا النُّفُوسُ رُكِّبَتْ فِي حَرَكَاتِهَا",
+      "حَرَكَاتُهَا حَسِبْتَهَا حَرَكَاتَا"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 1,
+      "language": 1
+     },
+     "note": "تكرار لفظ الحركات أفسد المعنى، والوزن مختلّ والقافية خارجة عن رويّ النون.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "fail"
+     }
+    },
+    {
+     "attempt": 2,
+     "kept": false,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "يَا قَلْبُ مَا لَكَ لَا تُفِيقُ مِنَ الْجَوَى",
+      "أَمَا كَفَى هٰذَا الزَّمَانَ بَلَابِنَا"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 3,
+      "imagery": 2,
+      "language": 2
+     },
+     "note": "يتصل بذكر القلب في البيت السابق ويحفظ رويّ النون، لكن «بلابنا» قلقة ولا أثر فيه لشكر المعلم.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 3,
+     "kept": false,
+     "checker_meter": "fail",
+     "checker_rawi": "fail",
+     "reading": [
+      "إِلَّا لِأَنَّ الدَّهْرَ يَغْدِرُ مَرَّةً",
+      "وَيُغَادِرُ الْأَزْمَانَ لَا تَغْدِرَا"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 2,
+      "language": 1
+     },
+     "note": "عجزه مكسور ومعناه مضطرب، وقافيته على الراء لا النون.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "fail"
+     }
+    },
+    {
+     "attempt": 4,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "fail",
+     "reading": [
+      "يَا لَيْتَ شِعْرِي هَلْ أَرَى فِي الدَّهْرِ مَنْ",
+      "أَبَدًا لَهُ فِي قَوْمِهِ أَوْ ثَانِيَا"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 1,
+      "language": 1
+     },
+     "note": "وزنه مستقيم، لكن تركيبه ناقص لا يتم به معنى، وقافيته على الياء لا النون.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "fail"
+     }
+    }
+   ],
+   "claude_best": 2,
+   "chooser_kept": 4
+  },
+  {
+   "id": "06.1.1",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "uncertain",
+     "reading": [
+      "أَنْتَ الَّذِي شَرَّفْتَ مِصْرًا كُلَّهَا",
+      "وَأَقَمْتَ فِي أَرْجَائِهَا سُلْطَانَهُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 2,
+      "coherence": 3,
+      "imagery": 2,
+      "language": 3
+     },
+     "note": "بيت سليم الوزن واضح المدح، لكنه أشبه بمدح الملوك ولا يذكر العلم ولا المعلم، وضمير «سلطانه» بلا مرجع.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 2,
+     "kept": false,
+     "checker_meter": "pass",
+     "checker_rawi": "uncertain",
+     "reading": [
+      "مَنْ كَانَ مِثْلَكَ فِي الْوَرَى مَلَكَ الْوَرَى",
+      "فَلَقَدْ بَلَغْتَ مُنَاكَ فِي أَمَانِهِ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 2,
+      "coherence": 2,
+      "imagery": 2,
+      "language": 2
+     },
+     "note": "صدره جيد السبك، غير أن الضرب «أمانه» مختل الوزن والضمير فيه غامض، ولا أثر لشكر المعلم.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 3,
+     "kept": false,
+     "checker_meter": "uncertain",
+     "checker_rawi": "uncertain",
+     "reading": [
+      "إِنْ كُنْتَ فِي مِصْرٍ لَهُ فَخِلْنَا",
+      "أَنَّ الْبِلَادَ جَمِيعَهَا فِي سُلْطَانِهِ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 1,
+      "imagery": 1,
+      "language": 1
+     },
+     "note": "الشطران مكسوران والتركيب مضطرب لا يفضي إلى معنى واضح ولا يتصل بالمعلم.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 4,
+     "kept": false,
+     "checker_meter": "pass",
+     "checker_rawi": "uncertain",
+     "reading": [
+      "هٰذَا هُوَ الْمَلِكُ الَّذِي مِنْ رَاحَتِي",
+      "لَمْ تَلْقَهُ فِي النَّاسِ غَيْرَ أَمَانِهِ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 1,
+      "language": 1
+     },
+     "note": "الوزن مستقيم، لكن المعنى مفكك وصلة الموصول مضطربة، والحديث عن ملك لا عن معلم.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 1,
+   "chooser_kept": 1
+  },
+  {
+   "id": "06.1.2",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": false,
+     "checker_meter": "fail",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَأَقَمْتَ فِي أَرْجَائِهَا مِنْ أَهْلِهَا",
+      "أَعْلَامَهُ فِي كُلِّ قُطْرٍ عُنْوَانَهُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 2,
+      "coherence": 3,
+      "imagery": 2,
+      "language": 2
+     },
+     "note": "يتصل بالبيت السابق ويحفظ القافية، لكنه يكرر عبارته «وأقمت في أرجائها» وينكسر وزن عجزه عند «عنوانه».",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 2,
+     "kept": false,
+     "checker_meter": "pass",
+     "checker_rawi": "fail",
+     "reading": [
+      "وَإِذَا الْمُلُوكُ رَأَوْا مَكَانَكَ فِي الْوَرَى",
+      "فَلَقَدْ سَمَوْا فِي سَمَا عَلْيَائِهِ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 2,
+      "coherence": 2,
+      "imagery": 3,
+      "language": 2
+     },
+     "note": "صدره سليم حسن المعنى، غير أن العجز مكسور وقافيته خرجت عن روي النون.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "fail"
+     }
+    },
+    {
+     "attempt": 3,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "uncertain",
+     "reading": [
+      "أَنْتَ الَّذِي مَلَأْتَ بِطَلْعَتِكَ الْوَرَى",
+      "أَرْضًا وَطَابَتْ أَرْضُهَا وَسَمَانَهُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 2,
+      "coherence": 2,
+      "imagery": 2,
+      "language": 1
+     },
+     "note": "كلمة «وسمانه» لا معنى لها هنا وقد جُلبت للقافية، والصدر لا يستقيم وزنه مع القراءة الصحيحة «ملأتَ».",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 4,
+     "kept": false,
+     "checker_meter": "fail",
+     "checker_rawi": "uncertain",
+     "reading": [
+      "أَنْتَ الَّذِي مَلَأْتَ قُلُوبَ عُدَاتِهِ",
+      "وَأَقَامَتْ مِنْ سُلْطَانِهِ سُلْطَانَهُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 2,
+      "language": 1
+     },
+     "note": "المعنى ناقص إذ لم يذكر بم ملأ القلوب، و«أقامت» بلا فاعل واضح، مع تكرار القافية وانكسار الوزن.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 1,
+   "chooser_kept": 3
+  },
+  {
+   "id": "07.0.1",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": false,
+     "checker_meter": "fail",
+     "checker_rawi": "pass",
+     "reading": [
+      "فَإِذَا أَرَادَ الصِّيَامَ يَوْمًا وَاحِدًا",
+      "فَاجْعَلْ لِنَفْسِكَ فِيهِ مَا تَسْفَعُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 1,
+      "imagery": 1,
+      "language": 2
+     },
+     "note": "حديث عن الصيام لا صلة له بمطر الربيع، والصدر مكسور عند «أراد الصيام»، و«تسفع» قافية مجتلبة لا معنى لها هنا.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 2,
+     "kept": false,
+     "checker_meter": "fail",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَإِذَا أَرَادَ الصَّوْمَ لَا يَأْثَمْ بِهِ",
+      "وَإِذَا أَرَادَ الزَّكَاةَ لَا يَطْمَعُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 1,
+      "imagery": 1,
+      "language": 2
+     },
+     "note": "نظم وعظي عن الصوم والزكاة بعيد عن الموضوع، خالٍ من الصورة، وعجزه مكسور عند «أراد الزكاة».",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 3,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "فَإِذَا أَرَادَ اللهُ أَمْرًا لَمْ يَكُنْ",
+      "فِي غَيْرِهِ مِنْ دُونِهِ مُتْرَعُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": null,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 1,
+      "language": 2
+     },
+     "note": "صدره سليم الوزن جزل البداية، لكن العجز غامض المعنى ولا يستقيم ضربه إلا بتسكين العين، ولا ذكر فيه للمطر ولا للحقول.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 3,
+   "chooser_kept": 3
+  },
+  {
+   "id": "07.0.2",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَاللَّهِ مَا أَكَلَ الْأَنَامُ وَلَا ارْتَعَوْا",
+      "فِي كُلِّ يَوْمٍ مِنَ الطَّعَامِ مُشَرَّعُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 2,
+      "coherence": 2,
+      "imagery": 2,
+      "language": 2
+     },
+     "note": "صدره موزون، لكن عجزه مختل الوزن مضطرب التركيب، ولا ذكر فيه للمطر.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 2,
+     "kept": false,
+     "checker_meter": "fail",
+     "checker_rawi": "pass",
+     "reading": [
+      "فَإِذَا أَرَدْتَ اللَّهَ أَمْرًا لَمْ يَكُنْ",
+      "فِيهِ سِوَاهُ لَهُ مِنَ الْأَمْرِ مَوْضِعُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 1,
+      "language": 2
+     },
+     "note": "يكرر صدر البيت السابق تقريبًا بتركيب ركيك، وينكسر وزن عجزه، ولا صلة له بالمطر والحقول.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 3,
+     "kept": false,
+     "checker_meter": "fail",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَإِذَا أَرَادَ اللَّهُ أَمْرًا أَمْرُهُ",
+      "وَإِذَا أَرَادَ اللَّهُ شَيْئًا لَمْ يُسْتَطَعْ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 1,
+      "language": 1
+     },
+     "note": "تكرار بلا معنى تام، وعجزه مكسور الوزن خالٍ من أي صورة.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 4,
+     "kept": false,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَإِذَا أَرَادَ اللَّهُ أَمْرًا كَانَ فِي",
+      "هَذَا الْمَصِيفِ لَهُ الْمَصِيفُ الْأَرْبَعُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 2,
+      "coherence": 2,
+      "imagery": 2,
+      "language": 2
+     },
+     "note": "يستقيم على الكامل ويلمح إلى الفصول، لكن معناه غامض و«المصيف الأربع» تركيب قلق.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 4,
+   "chooser_kept": 1
+  },
+  {
+   "id": "07.0.3",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": false,
+     "checker_meter": "fail",
+     "checker_rawi": "pass",
+     "reading": [
+      "لَكِنَّمَا فِي كُلِّ يَوْمٍ آكُلُ",
+      "وَأَقُولُ يَا قَوْمُ الطَّعَامُ مُشَبَّعُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 3,
+      "imagery": 1,
+      "language": 3
+     },
+     "note": "يتصل بذكر الطعام في البيت السابق وتركيبه مفهوم، لكنه نثري مبتذل لا أثر فيه لمطر الربيع ولا للحقول.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 2,
+     "kept": false,
+     "checker_meter": "fail",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَإِذَا أَرَادَ اللَّهُ أَمْرًا سَرَّهُ",
+      "فِي نَفْسِهِ مَا سَرَّهُ أَوْ مَا صَنَعْ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 1,
+      "language": 2
+     },
+     "note": "يكرر مطلع البيت الأول بمعنى مضطرب، ولا يستقيم وزنه إلا بتسكين الروي خلافًا للقافية المضمومة.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 3,
+     "kept": false,
+     "checker_meter": "fail",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَالْمَرْءُ إِنْ لَمْ يَأْكُلْ فِي يَوْمِهِ",
+      "لَمْ يَدْرِ مَا فِي يَوْمِهِ مَا يَصْنَعُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 3,
+      "imagery": 1,
+      "language": 2
+     },
+     "note": "معناه مفهوم وقافيته سليمة، لكن صدره مكسور عند «يأكل في»، وفيه تكرار وبعد تام عن وصف المطر.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 4,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "uncertain",
+     "reading": [
+      "وَاللَّهِ مَا شَرِبُوا وَإِنْ شَرِبُوا",
+      "كَأْسًا وَلَا شَرِبُوا وَلَا سَمِعُوا"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 1,
+      "language": 2
+     },
+     "note": "يستقيم على الكامل الأحذ، لكنه تكرار متناقض للفعل «شربوا» بلا معنى محصل ولا صلة بالربيع.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 1,
+   "chooser_kept": 4
+  },
+  {
+   "id": "07.0.4",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": false,
+     "checker_meter": "pass",
+     "checker_rawi": "fail",
+     "reading": [
+      "وَاللَّهِ مَا قَطَعُوا وَلَا شَرِبُوا",
+      "إِلَّا امْرَأً ذَاقَ الَّذِي ذَاقُوا"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 1,
+      "language": 2
+     },
+     "note": "يستقيم وزنه على الكامل الأحذّ، لكنه يخرج عن رويّ العين إلى القاف ولا يذكر المطر ولا الحقول.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "fail"
+     }
+    },
+    {
+     "attempt": 2,
+     "kept": false,
+     "checker_meter": "pass",
+     "checker_rawi": "uncertain",
+     "reading": [
+      "وَاللَّهِ مَا مَنَعُوا وَمَا مُنِعُوا",
+      "وَاللَّهِ مَا شَرِبُوا وَلَا سَمِعُوا"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 3,
+      "imagery": 1,
+      "language": 3
+     },
+     "note": "موزون ملتزم رويّ العين، غير أنه تكرار لألفاظ البيت السابق وقافيته بلا صورة ولا صلة بمطر الربيع.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 3,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَاللَّهِ مَا أَمَرُوا وَلَا أُمِرُوا بِهِ",
+      "إِنَّ امْرَءًا أُمِرَ بِهِ لَا يَسْمَعُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 1,
+      "language": 2
+     },
+     "note": "صدره موزون ورويّه عين، لكن عجزه ينكسر عند «أمر به» ومعناه مضطرب بعيد عن المطر والحقول.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 2,
+   "chooser_kept": 3
+  },
+  {
+   "id": "07.1.1",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَإِذَا دَعَوْتَ إِلَى الْجِهَادِ فَكُنْ كَمَا",
+      "قَدْ كَانَ مِنْ قَبْلِ الْجِهَادِ فَأَسْرِعِ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 1,
+      "imagery": 1,
+      "language": 2
+     },
+     "note": "البيت موزون على الكامل لكنه خارج عن الموضوع تمامًا، فلا مطر فيه ولا ربيع ولا حقول، ومعناه مضطرب وتكرار «الجهاد» فيه حشو.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 1,
+   "chooser_kept": 1
+  },
+  {
+   "id": "07.1.2",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَإِذَا دَعَا دَاعِي الْجِهَادِ إِلَى الرَّدَى",
+      "فَبِكُلِّ نَفْسٍ لَا مَحَالَةَ يُسْمَعُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 3,
+      "imagery": 2,
+      "language": 3
+     },
+     "note": "البيت مستقيم الوزن لكنه بعيد كل البعد عن مطر الربيع والحقول، وفي عجزه ركاكة، ورويّه المضموم يخالف كسر الرويّ في البيت السابق (إقواء).",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 1,
+   "chooser_kept": 1
+  },
+  {
+   "id": "07.1.3",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَإِذَا دَعَاكَ إِلَى الْجِهَادِ فَالْزَمْ",
+      "أَسْبَابَهُ فَهِيَ الْجِهَادُ الْأَرْفَعُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 3,
+      "imagery": 1,
+      "language": 2
+     },
+     "note": "البيت بعيد عن مطر الربيع والحقول، وصدره مختلّ الوزن عند «فالزم»، ومعناه تكرار وعظي للجهاد بلا صورة شعرية.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 1,
+   "chooser_kept": 1
+  },
+  {
+   "id": "07.1.4",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَإِذَا حَمَيْتَ حِمَى الْبِلَادِ فَكُنْ لَهَا",
+      "فِي كُلِّ أَرْضٍ مِنْ جُنُودِكَ أَمْنَعَ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 3,
+      "imagery": 1,
+      "language": 2
+     },
+     "note": "الوزن مستقيم والبيت موصول بما قبله في الجهاد، لكنه لا يذكر مطر الربيع ولا الحقول، وحقّ «أمنع» النصب خبرًا لـ«كن» فيخالف الرويّ المضموم.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 1,
+   "chooser_kept": 1
+  },
+  {
+   "id": "08.0.1",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "لَوْلَا الْمَطِيَّةُ مَا تَطُوفُ بِهَا عَلَى",
+      "أَرْضٍ وَلَا تَمْشِي عَلَى أَرْجَاسِ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 1,
+      "language": 2
+     },
+     "note": "الوزن مستقيم على الكامل، لكن المعنى غامض مضطرب ولا صلة له بفرحة العيد في الحي، وذكر الأرجاس نابٍ عن المقام.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 1,
+   "chooser_kept": 1
+  },
+  {
+   "id": "08.0.2",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "أَصْبَحْتُ فِي مِصْرَ الَّتِي كَانَتْ بِهَا",
+      "أُمَمُ الْعُرُوبَةِ كُلُّهَا فِي حَبْسِ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 1,
+      "imagery": 2,
+      "language": 3
+     },
+     "note": "الوزن مستقيم، لكنّ البيت بعيد عن فرحة العيد في الحي، إذ يتحدث عن حبس الأمم، وقافيته «حبس» تخلو من ألف الردف التي في «أرجاس».",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 1,
+   "chooser_kept": 1
+  },
+  {
+   "id": "08.0.3",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": false,
+     "checker_meter": "fail",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَإِذَا العُرُوبَةُ لَمْ تَكُنْ فِي أَهْلِهَا",
+      "لَمْ تَعْرِفْ غَيْرَ العُرُوبَةِ فِي النَّاسِ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 3,
+      "imagery": 1,
+      "language": 2
+     },
+     "note": "يتصل بذكر العروبة في البيت السابق، لكن عجزه مكسور الوزن ومعناه مضطرب ولا أثر فيه لفرحة العيد.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 2,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "أَصْبَحْتُ لَا أَدْرِي إِذَا مَا قُمْتُ فِي",
+      "أَعْلَامِهَا أَمْ فِي المَقَامِ الأُسِّ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 3,
+      "imagery": 2,
+      "language": 2
+     },
+     "note": "وزنه مستقيم على الكامل ويتابع خطاب المتكلم عن مصر، غير أن تركيب «المقام الأس» متكلف والمعنى غامض بعيد عن العيد.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 2,
+   "chooser_kept": 2
+  },
+  {
+   "id": "08.0.4",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَإِذَا نَزَلْتَ بِهَا رَأَيْتَ مَنَارَهَا",
+      "وَإِذَا خَرَجْتَ رَأَيْتَ كُلَّ رِجَاسِ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 2,
+      "language": 2
+     },
+     "note": "الوزن مستقيم والمقابلة بين النزول والخروج واضحة، لكن البيت لا يمتّ إلى فرحة العيد بصلة، وقافيته «رجاس» متكلَّفة غير مألوفة.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 1,
+   "chooser_kept": 1
+  },
+  {
+   "id": "08.1.1",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "أَفَمَا تَرَى الطَّيْرَ الَّتِي جَادَتْ بِهَا",
+      "فِي وَكْرِهَا بِيَمِينِهَا لَمْ تُقْبَسِ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 2,
+      "language": 2
+     },
+     "note": "الوزن مستقيم، لكن المعنى غامض والضمائر مضطربة ولا أثر فيه لفرحة العيد أو الحي.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 1,
+   "chooser_kept": 1
+  },
+  {
+   "id": "08.1.2",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "أَلْفَيْتَ فِي إِمْسَاكِهَا شَرَكًا فَمَا",
+      "أَجْدَى عَلَى الطَّيْرِ الَّذِي لَمْ يُحْبَسِ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 3,
+      "imagery": 2,
+      "language": 3
+     },
+     "note": "الوزن سليم والبيت متصل بصورة الطير قبله، لكنه غامض المعنى ولا أثر فيه لفرحة العيد ولا للحي.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 1,
+   "chooser_kept": 1
+  },
+  {
+   "id": "08.1.3",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": false,
+     "checker_meter": "uncertain",
+     "checker_rawi": "uncertain",
+     "reading": [
+      "أَلْفَيْتُ فِيهَا مَا يَسُرُّكَ كُلُّهُ",
+      "وَأَرَى بِهَا مَا يَسُوءُكَ كُلُّهُ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 2,
+      "coherence": 2,
+      "imagery": 1,
+      "language": 2
+     },
+     "note": "العجز مكسور والقافية خارجة عن رويّ السين، مع تكرار «كله» في الشطرين بلا صورة.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "fail"
+     }
+    },
+    {
+     "attempt": 2,
+     "kept": false,
+     "checker_meter": "fail",
+     "checker_rawi": "pass",
+     "reading": [
+      "مَا هٰذِهِ الطَّيْرُ الَّتِي هِيَ طَوْعُ يَدِي",
+      "أَلْفَيْتُ فِيهَا النَّفْعَ وَالضُّرَّ لِلْفَرَسِ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 2,
+      "language": 2
+     },
+     "note": "يختلّ الوزن في آخر الشطرين، وذكر الفرس مقحم للقافية لا صلة له بالطير ولا بالعيد.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 3,
+     "kept": false,
+     "checker_meter": "uncertain",
+     "checker_rawi": "pass",
+     "reading": [
+      "يَا طَائِرًا لَمْ يَرْضَ غَيْرَ مُعَابِثِي",
+      "وَأَنَا الَّذِي لَا زِلْتُ فِي قَيْدِ الْحَبْسِ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 2,
+      "coherence": 3,
+      "imagery": 3,
+      "language": 3
+     },
+     "note": "مقابلة لطيفة بين الطائر العابث والشاعر المقيّد، لكن الضرب مكسور عند «قيد الحبس».",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 4,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَلَقَدْ عَلِمْتُ بِأَنَّ مَا مَلَكَتْ يَدِي",
+      "لَا يَمْلِكُ الْإِنْسَانُ مَا لَمْ يُوئِسِ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 3,
+      "imagery": 1,
+      "language": 2
+     },
+     "note": "وزنه سليم وقافيته صحيحة ويتصل بمعنى الإمساك، غير أن خبر «أنّ» مضطرب والمعنى غامض بعيد عن فرحة العيد.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 4,
+   "chooser_kept": 4
+  },
+  {
+   "id": "08.1.4",
+   "answered": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kept": false,
+     "checker_meter": "fail",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَإِذَا ظَفِرْتُ بِمَا مَلَكَتْ يَدِي",
+      "فَأَنَا الَّذِي مَلَكَتْ يَدِي بِالْأَمْسِ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 1,
+      "language": 2
+     },
+     "note": "صدره ناقص الوزن وضربه مخالف لأضرب القصيدة، ومعناه تكرار لعبارة «ملكت يدي» بلا صلة بالعيد.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 2,
+     "kept": true,
+     "checker_meter": "pass",
+     "checker_rawi": "pass",
+     "reading": [
+      "فَإِذَا أَرَدْتَ إِلَى الْوَفَاءِ إِجَابَةً",
+      "فَاجْعَلْ رَجَائِي فِي الْوَفَاءِ مُؤَيِّسِ"
+     ],
+     "letters_kept": true,
+     "claude_scans": true,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 1,
+      "language": 2
+     },
+     "note": "وزنه مستقيم، لكن القافية ملحونة إذ حقها النصب «مؤيسا»، والمعنى مضطرب بعيد عن فرحة العيد.",
+     "verifier_on_claude_reading": {
+      "meter": "pass",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 3,
+     "kept": false,
+     "checker_meter": "uncertain",
+     "checker_rawi": "pass",
+     "reading": [
+      "وَإِذَا أَرَدْتَ إِلَى الْوَرَى إِحْسَانًا",
+      "فَاحْذَرْ مِنَ الْإِحْسَانِ مَا لَمْ يُوئِسِ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 1,
+      "coherence": 2,
+      "imagery": 1,
+      "language": 2
+     },
+     "note": "عروضه مقطوعة تخالف سائر الأبيات، ويكرر قافية البيت السابق «ما لم يوئس» بمعنى غامض.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    },
+    {
+     "attempt": 4,
+     "kept": false,
+     "checker_meter": "fail",
+     "checker_rawi": "pass",
+     "reading": [
+      "لَوْلَا الَّذِي أَوْلَيْتَ مِنْ كَرَمٍ وَمِنْ",
+      "حُسْنٍ لَمَا سَقَتْ يَدِي مِنْ مَلْبَسِ"
+     ],
+     "letters_kept": true,
+     "claude_scans": false,
+     "scores": {
+      "fits_request": 2,
+      "coherence": 2,
+      "imagery": 2,
+      "language": 2
+     },
+     "note": "صدره سليم فيه نَفَس الشكر، لكن العجز يختل وزنه عند «سقت يدي»، وسقي اليد من الملبس لا معنى له.",
+     "verifier_on_claude_reading": {
+      "meter": "fail",
+      "rawi": "pass"
+     }
+    }
+   ],
+   "claude_best": 2,
+   "chooser_kept": 2
+  }
+ ]
+}

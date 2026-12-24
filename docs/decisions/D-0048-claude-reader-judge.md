@@ -1,6 +1,6 @@
 # D-0048: Bring in Claude as reader and judge beside Fanar-2-Diwan, measured on saved attempts before the studio uses it
 
-- Status: accepted
+- Status: accepted; as judge it cannot bring in the subject (its trial), so the reviser moved forward in D-0049
 - Date: 24 December 2026
 - Decided by: Yahia proposed at 11:10 to bring in one of the most capable models, so that the poems are good in meaning as well as in meter and rawī; Claude chose the roles and the order of the work, under his standing permission to choose
 - Recorded: 24 December 2026
@@ -66,3 +66,10 @@ the key. The model, prices, effort and limits are pinned in `configs/external/cl
 The first measurement is in: if Claude's readings scan no better against the friend's marks than the checker's, or
 its scores do not follow his judgements, drop that role. Revisit too if the monthly credit would not cover the
 studio's use (the measurement gives the cost per bayt), or when a newer Claude model is listed.
+
+## Measured, 24 December 2026
+
+The trial ran on Yahia's computer: 48 answers for $1.38 (`docs/measurements/2026-12-24-claude-trial-3.md`). As judge,
+Claude found the attempts miss the subject together, so no choice among them brings it in; D-0049 moves the reviser
+forward. At 11:48 Yahia told his friend he need not mark the third page, so the comparison of Claude's readings with
+his marks moves to the fourth page, under the rules D-0049 writes down.

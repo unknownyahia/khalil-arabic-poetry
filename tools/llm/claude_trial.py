@@ -4,6 +4,7 @@
     python tools/llm/ask_claude.py <requests.jsonl> <responses.jsonl>          # on the computer that has the key
     python tools/llm/claude_trial.py assess <requests.jsonl> <responses.jsonl> <poems.jsonl> <out.json>
         [--marks=<friend's marks.json>]
+    python tools/llm/claude_trial.py report <out.json> <responses.jsonl> <out.md>
 
 `prepare` makes one request per bayt of a run's poems (draws below --draws, the review page's poems): the request
 (meter, rawī, subject, number of bayts), the bayts the chooser kept before it, and the attempts the chooser weighed
@@ -84,16 +85,21 @@ def user_prompt(p: dict, k: int, attempts: list) -> str:
             f"the attempts:\n{tried}")
 
 
-def prepare(poems_path: Path, out: Path, draws: int, model_key: str) -> dict:
+def settings_line(model_key: str, system: str, schema: dict, prompt_version: int, source: dict) -> dict:
+    """The requests file's first line: the model, its prices, the limits and the prompt, from configs/external/claude.yaml."""
     import yaml
     cfg = yaml.safe_load((REPO / "configs" / "external" / "claude.yaml").read_text(encoding="utf-8"))
     model = cfg["models"][model_key]
+    return {"kind": "settings", "prompt_version": prompt_version, "model": model["id"], "model_key": model_key,
+            "prices": {k: model[k] for k in ("input_usd_per_mtok", "output_usd_per_mtok")},
+            **cfg["request"], "key_env": cfg["key_env"], "spend_cap_usd": cfg["spend_cap_usd"],
+            "sdk_install": cfg["sdk"]["install"], "system": system, "schema": schema, "source": source}
+
+
+def prepare(poems_path: Path, out: Path, draws: int, model_key: str) -> dict:
     raw = poems_path.read_bytes()
-    settings = {"kind": "settings", "prompt_version": PROMPT_VERSION, "model": model["id"], "model_key": model_key,
-                "prices": {k: model[k] for k in ("input_usd_per_mtok", "output_usd_per_mtok")},
-                **cfg["request"], "key_env": cfg["key_env"], "spend_cap_usd": cfg["spend_cap_usd"],
-                "sdk_install": cfg["sdk"]["install"], "system": SYSTEM, "schema": SCHEMA,
-                "source": {"poems": poems_path.name, "sha256": hashlib.sha256(raw).hexdigest(), "draws": draws}}
+    settings = settings_line(model_key, SYSTEM, SCHEMA, PROMPT_VERSION,
+                             {"poems": poems_path.name, "sha256": hashlib.sha256(raw).hexdigest(), "draws": draws})
     items = []
     for line in raw.decode("utf-8").splitlines():
         p = json.loads(line)
@@ -190,10 +196,81 @@ def assess(requests: list, answers: dict, poems: dict, marks: dict | None, provi
             "rows": rows}
 
 
+def report(out: dict, responses: list, name: str) -> str:
+    """The assessment as a page, every number counted from `out` and the responses (CLAUDE.md, rule 15)."""
+    att = [a for r in out["rows"] for a in r.get("attempts", [])]
+    kept = [a for a in att if a.get("kept")]
+    dist = lambda key, xs: ", ".join(f"{v}: {n}" for v, n in sorted(Counter(a["scores"].get(key) for a in xs
+                                                                          if a.get("scores")).items(), key=str))
+    own = Counter((str(a["claude_scans"]).lower(), a["verifier_on_claude_reading"]["meter"])
+                  for a in att if "verifier_on_claude_reading" in a)
+    slots = Counter(sum(a["checker_meter"] == "pass" and a["checker_rawi"] == "pass" for a in r.get("attempts", []))
+                    for r in out["rows"])
+    best_fit = Counter(max(a["scores"]["fits_request"] for a in r["attempts"]
+                           if a["checker_meter"] == "pass" and a["checker_rawi"] == "pass")
+                       for r in out["rows"] if any(a["checker_meter"] == "pass" and a["checker_rawi"] == "pass"
+                                                   for a in r.get("attempts", [])))
+    tokens = [sum(x["usage"][k] for x in responses) for k in ("input_tokens", "output_tokens")]
+    secs = sorted(x["seconds"] for x in responses)
+    import statistics
+    table = lambda d: "\n".join(f"| {k} | {n} |" for k, n in d.items())
+    return f"""# Claude as reader and judge of the third page's attempts (D-0048)
+
+{out['model']}, prompt version {out['prompt_version']}, on the attempts the studio's chooser weighed for the third
+page's poems (`{out['source']['poems']}`, sha256 {out['source']['sha256'][:12]}, draws below {out['source']['draws']}),
+copies of real verse left out. Counted from `{name}` by `tools/llm/claude_trial.py report`.
+
+- Requests: {out['requests']}, answered {out['answered']}; attempts {len(att)}, readings that kept every letter
+  {sum(a.get('letters_kept') is True for a in att)}.
+- Cost: ${out['usd']:.2f} ({tokens[0]} input and {tokens[1]} output tokens); seconds per answer, median
+  {statistics.median(secs)}, longest {secs[-1]}.
+
+## Readings: the verifier on Claude's tashkīl, the marks binding
+
+The checker's own verdict on the attempt (CAMeL Tools and CATT, D-0040) / the verifier's verdict on Claude's
+reading.
+
+| All attempts | Count |
+| --- | ---: |
+{table(out['checker_vs_claude_reading'])}
+
+| The kept bayts | Count |
+| --- | ---: |
+{table(out['kept_bayts_checker_vs_claude_reading'])}
+
+Claude's own answer to "does it scan in your reading" / the verifier's verdict on that reading:
+
+| Claude / verifier | Count |
+| --- | ---: |
+{table({f"{a} / {b}": n for (a, b), n in sorted(own.items())})}
+
+## Meaning: Claude's scores, 1 (poor) to 5 (excellent)
+
+- Fits the request, all attempts: {dist('fits_request', att)}; the kept bayts: {dist('fits_request', kept)}.
+- Imagery, all attempts: {dist('imagery', att)}.
+- Mean scores of the kept bayts: {', '.join(f"{k} {v}" for k, v in out['kept_mean_scores'].items())}.
+
+## Could choosing fix the meaning?
+
+- Attempts passing the checker (meter and rawī) per bayt: {', '.join(f"{k} passing in {n}" for k, n in sorted(slots.items()))} of {len(out['rows'])}.
+- Per bayt, the best fit to the request among the attempts that pass: {', '.join(f"{k} in {n}" for k, n in sorted(best_fit.items()))}.
+- Claude's choice against the chooser's: {', '.join(f"{k} {n}" for k, n in out['claude_best_vs_chooser'].items())}.
+
+Fanar is given one of its model card's topics, never the subject (`configs/external/fanar-2-diwan.yaml`), so the
+attempts miss the subject together and no choice among them can bring it in. What follows is D-0049.
+"""
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     pos = [a for a in argv if not a.startswith("--")]
     opt = dict(a[2:].split("=", 1) for a in argv if a.startswith("--") and "=" in a)
+    if pos[0] == "report":
+        out = json.loads(Path(pos[1]).read_text(encoding="utf-8"))
+        responses = [json.loads(x) for x in Path(pos[2]).read_text(encoding="utf-8").splitlines() if x.strip()]
+        Path(pos[3]).write_text(report(out, [r for r in responses if r.get("final", True)], Path(pos[1]).name),
+                                encoding="utf-8")
+        return
     if pos[0] == "prepare":
         print(json.dumps(prepare(Path(pos[1]), Path(pos[2]), int(opt.get("draws", 2)), opt.get("model", "primary"))))
         return
