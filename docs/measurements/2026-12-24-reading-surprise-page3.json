@@ -1,0 +1,4478 @@
+{
+ "assessment": "2026-12-24-fanar-review-3-assessment.json",
+ "draws": 2,
+ "provider": "camel_mle_calima_msa_r13+catt_eo_v2",
+ "bayts": 47,
+ "hypothesis": "the readings the friend calls wrong have a larger surprise than those he calls right; a threshold for the chooser is chosen on the second page's hand-read labels, not his answers",
+ "counts": {
+  "aligned": 47
+ },
+ "rows": [
+  {
+   "key": "01.0.1",
+   "meter_id": "taweel",
+   "reading": [
+    "أَفِي كُلِّ يَوْمٌ فِي كَلِيبٌ عِصَابَةٍ",
+    "مِنْ النَّاسِ مِنْ يَعْفُو وَمِنْ يَتَجَنَّبُ"
+   ],
+   "aligned": true,
+   "surprise": 37.135,
+   "exact_words": 5,
+   "nontop_words": 2,
+   "words": [
+    {
+     "written": "أفي",
+     "reading": "أَفِي",
+     "catt": "أَفِي",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "كل",
+     "reading": "كُلِّ",
+     "catt": "كُلِّ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "يوم",
+     "reading": "يَوْمٌ",
+     "catt": "يَوْمٍ",
+     "exact": true,
+     "rank": 3
+    },
+    {
+     "written": "في",
+     "reading": "فِي",
+     "catt": "فِي",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "كليب",
+     "reading": "كَلِيبٌ",
+     "catt": "كُلَيْبٍ",
+     "exact": true,
+     "rank": 3
+    },
+    {
+     "written": "عصابة",
+     "reading": "عِصَابَةٍ",
+     "catt": "عِصَابَةٌ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "من",
+     "reading": "مِنْ",
+     "catt": "مِنْ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "الناس",
+     "reading": "النَّاسِ",
+     "catt": "النَّاسِ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "من",
+     "reading": "مِنْ",
+     "catt": "مَنْ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "يعفو",
+     "reading": "يَعْفُو",
+     "catt": "يَعْفُو",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "ومن",
+     "reading": "وَمِنْ",
+     "catt": "وَمَنْ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "يتجنب",
+     "reading": "يَتَجَنَّبُ",
+     "catt": "يَتَجَنَّبُ",
+     "exact": false,
+     "rank": 0
+    }
+   ]
+  },
+  {
+   "key": "01.0.2",
+   "meter_id": "taweel",
+   "reading": [
+    "إِذَا مَا دَعَا الدَّاعِي أَجَابُوا وَإِنْ دَعَا",
+    "لَهُ دَعْوَةً مِنْ قَوْمَهُ فَهْوَ صَاحِبِ"
+   ],
+   "aligned": true,
+   "surprise": 57.586,
+   "exact_words": 6,
+   "nontop_words": 1,
+   "words": [
+    {
+     "written": "إذا",
+     "reading": "إِذَا",
+     "catt": "إذَا",
+     "exact": true,
+     "rank": "fixed"
+    },
+    {
+     "written": "ما",
+     "reading": "مَا",
+     "catt": "مَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "دعا",
+     "reading": "دَعَا",
+     "catt": "دَعَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "الداعي",
+     "reading": "الدَّاعِي",
+     "catt": "الدَّاعِيَ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "أجابوا",
+     "reading": "أَجَابُوا",
+     "catt": "أَجَابُوا",
+     "exact": false,
+     "rank": "catt"
+    },
+    {
+     "written": "وإن",
+     "reading": "وَإِنْ",
+     "catt": "وَإِنْ",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "دعا",
+     "reading": "دَعَا",
+     "catt": "دَعَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "له",
+     "reading": "لَهُ",
+     "catt": "لَهُ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "دعوة",
+     "reading": "دَعْوَةً",
+     "catt": "دَعْوَةٌ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "من",
+     "reading": "مِنْ",
+     "catt": "مِنْ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "قومه",
+     "reading": "قَوْمَهُ",
+     "catt": "قَوْمِهِ",
+     "exact": true,
+     "rank": 3
+    },
+    {
+     "written": "فهو",
+     "reading": "فَهْوَ",
+     "catt": "فَهُوَ",
+     "exact": true,
+     "rank": "fixed"
+    },
+    {
+     "written": "صاحب",
+     "reading": "صَاحِبِ",
+     "catt": "صَاحِبٌ",
+     "exact": true,
+     "rank": 0
+    }
+   ]
+  },
+  {
+   "key": "01.1.1",
+   "meter_id": "taweel",
+   "reading": [
+    "إِذَا مَا قَضَا الْأَمْرُ الَّذِي هُوَ وَاقِعٍ",
+    "فَمَا هُوَ إِلَّا السَّيْفِ فِي كَفَّ مُغْضِبُ"
+   ],
+   "aligned": true,
+   "surprise": 35.943,
+   "exact_words": 4,
+   "nontop_words": 0,
+   "words": [
+    {
+     "written": "إذا",
+     "reading": "إِذَا",
+     "catt": "إِذَا",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "ما",
+     "reading": "مَا",
+     "catt": "مَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "قضا",
+     "reading": "قَضَا",
+     "catt": "قَضَا",
+     "exact": false,
+     "rank": "catt"
+    },
+    {
+     "written": "الأمر",
+     "reading": "الْأَمْرُ",
+     "catt": "الْأَمْرُ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "الذي",
+     "reading": "الَّذِي",
+     "catt": "الَّذِي",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "هو",
+     "reading": "هُوَ",
+     "catt": "هُوَ",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "واقع",
+     "reading": "وَاقِعٍ",
+     "catt": "وَاقِعَ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "فما",
+     "reading": "فَمَا",
+     "catt": "فَمَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "هو",
+     "reading": "هُوَ",
+     "catt": "هُوَ",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "إلا",
+     "reading": "إِلَّا",
+     "catt": "إِلَّا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "السيف",
+     "reading": "السَّيْفِ",
+     "catt": "السَّيْفُ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "في",
+     "reading": "فِي",
+     "catt": "فِي",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "كف",
+     "reading": "كَفَّ",
+     "catt": "كَفِّ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "مغضب",
+     "reading": "مُغْضِبُ",
+     "catt": "مُغْضَبٍ",
+     "exact": true,
+     "rank": 0
+    }
+   ]
+  },
+  {
+   "key": "01.1.2",
+   "meter_id": "taweel",
+   "reading": [
+    "وَإِنْ لَمْ يَكُنْ فِي الْأَرْضِ مِنْ هُوَ طَالَبَ",
+    "فَلَيْسَ لَهُ مِنْ نَفْسِهِ غَيْرِ مَطْلَبٌ"
+   ],
+   "aligned": true,
+   "surprise": 39.389,
+   "exact_words": 4,
+   "nontop_words": 2,
+   "words": [
+    {
+     "written": "وإن",
+     "reading": "وَإِنْ",
+     "catt": "وَإِنْ",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "لم",
+     "reading": "لَمْ",
+     "catt": "لَمْ",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "يكن",
+     "reading": "يَكُنْ",
+     "catt": "يَكُنْ",
+     "exact": false,
+     "rank": 2
+    },
+    {
+     "written": "في",
+     "reading": "فِي",
+     "catt": "فِي",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "الأرض",
+     "reading": "الْأَرْضِ",
+     "catt": "الْأَرْضِ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "من",
+     "reading": "مِنْ",
+     "catt": "مَنْ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "هو",
+     "reading": "هُوَ",
+     "catt": "هُوَ",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "طالب",
+     "reading": "طَالَبَ",
+     "catt": "طَالِبٌ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "فليس",
+     "reading": "فَلَيْسَ",
+     "catt": "فَلَيْسَ",
+     "exact": false,
+     "rank": 1
+    },
+    {
+     "written": "له",
+     "reading": "لَهُ",
+     "catt": "لَهُ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "من",
+     "reading": "مِنْ",
+     "catt": "مِنْ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "نفسه",
+     "reading": "نَفْسِهِ",
+     "catt": "نَفْسِهِ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "غير",
+     "reading": "غَيْرِ",
+     "catt": "غَيْرُ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "مطلب",
+     "reading": "مَطْلَبٌ",
+     "catt": "مَطْلَبِ",
+     "exact": true,
+     "rank": 0
+    }
+   ]
+  },
+  {
+   "key": "02.0.1",
+   "meter_id": "taweel",
+   "reading": [
+    "فَمِنْ هُوَ مِنَّا فِي الْوَرَى غَيْرِ أَنَّهُ",
+    "أَخُو كُلِّ ثَغْرٌ مِنْهُ ثَغْرٌ مَفَاخِرٌ"
+   ],
+   "aligned": true,
+   "surprise": 33.374,
+   "exact_words": 4,
+   "nontop_words": 3,
+   "words": [
+    {
+     "written": "فمن",
+     "reading": "فَمِنْ",
+     "catt": "فَمَنْ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "هو",
+     "reading": "هُوَ",
+     "catt": "هُوَ",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "منا",
+     "reading": "مِنَّا",
+     "catt": "مِنَّا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "في",
+     "reading": "فِي",
+     "catt": "فِي",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "الورى",
+     "reading": "الْوَرَى",
+     "catt": "الْوَرَى",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "غير",
+     "reading": "غَيْرِ",
+     "catt": "غَيْرَ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "أنه",
+     "reading": "أَنَّهُ",
+     "catt": "أَنَّهُ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "أخو",
+     "reading": "أَخُو",
+     "catt": "أَخُو",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "كل",
+     "reading": "كُلِّ",
+     "catt": "كُلِّ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "ثغر",
+     "reading": "ثَغْرٌ",
+     "catt": "ثَغْرٍ",
+     "exact": true,
+     "rank": 3
+    },
+    {
+     "written": "منه",
+     "reading": "مِنْهُ",
+     "catt": "مِنْهُ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "ثغر",
+     "reading": "ثَغْرٌ",
+     "catt": "ثَغْرٌ",
+     "exact": false,
+     "rank": 3
+    },
+    {
+     "written": "مفاخر",
+     "reading": "مَفَاخِرٌ",
+     "catt": "مُفَاخِرٌ",
+     "exact": true,
+     "rank": 3
+    }
+   ]
+  },
+  {
+   "key": "02.0.2",
+   "meter_id": "taweel",
+   "reading": [
+    "فَلَا تَغْبِطُونِي إِنْ لَقِيْتِ مُحَمَّدًا",
+    "فَإِنَّ لَهُ فِي كُلِّ ثَغْرَ مَآثِرَ"
+   ],
+   "aligned": true,
+   "surprise": 32.41,
+   "exact_words": 2,
+   "nontop_words": 3,
+   "words": [
+    {
+     "written": "فلا",
+     "reading": "فَلَا",
+     "catt": "فَلَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "تغبطوني",
+     "reading": "تَغْبِطُونِي",
+     "catt": "تَغْبِطُونِي",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "إن",
+     "reading": "إِنْ",
+     "catt": "إِنْ",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "لقيت",
+     "reading": "لَقِيْتِ",
+     "catt": "لَقِيتُ",
+     "exact": true,
+     "rank": 1
+    },
+    {
+     "written": "محمدا",
+     "reading": "مُحَمَّدًا",
+     "catt": "مُحَمَّدًا",
+     "exact": false,
+     "rank": "catt"
+    },
+    {
+     "written": "فإن",
+     "reading": "فَإِنَّ",
+     "catt": "فَإِنَّ",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "له",
+     "reading": "لَهُ",
+     "catt": "لَهُ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "في",
+     "reading": "فِي",
+     "catt": "فِي",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "كل",
+     "reading": "كُلِّ",
+     "catt": "كُلِّ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "ثغر",
+     "reading": "ثَغْرَ",
+     "catt": "ثَغْرٍ",
+     "exact": true,
+     "rank": 1
+    },
+    {
+     "written": "مآثر",
+     "reading": "مَآثِرَ",
+     "catt": "مَآثِرَ",
+     "exact": false,
+     "rank": 1
+    }
+   ]
+  },
+  {
+   "key": "02.1.1",
+   "meter_id": "taweel",
+   "reading": [
+    "وَمَا كُنْتُ أَخْشَى أَنْ تُكَوِّنْ بِلَادِنَا",
+    "عَلَينَا كَمَا كَانَتْ عَلَينَا الْمَقَابِرِ"
+   ],
+   "aligned": true,
+   "surprise": 83.12,
+   "exact_words": 5,
+   "nontop_words": 1,
+   "words": [
+    {
+     "written": "وما",
+     "reading": "وَمَا",
+     "catt": "وَمَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "كنت",
+     "reading": "كُنْتُ",
+     "catt": "كُنْتُ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "أخشى",
+     "reading": "أَخْشَى",
+     "catt": "أَخْشَى",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "أن",
+     "reading": "أَنْ",
+     "catt": "أَنْ",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "تكون",
+     "reading": "تُكَوِّنْ",
+     "catt": "تَكُونَ",
+     "exact": true,
+     "rank": 5
+    },
+    {
+     "written": "بلادنا",
+     "reading": "بِلَادِنَا",
+     "catt": "بِلَادُنَا",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "علينا",
+     "reading": "عَلَينَا",
+     "catt": "عَلَيْنَا",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "كما",
+     "reading": "كَمَا",
+     "catt": "كَمَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "كانت",
+     "reading": "كَانَتْ",
+     "catt": "كَانَتْ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "علينا",
+     "reading": "عَلَينَا",
+     "catt": "عَلَيْنَا",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "المقابر",
+     "reading": "الْمَقَابِرِ",
+     "catt": "الْمَقَابِرُ",
+     "exact": true,
+     "rank": 0
+    }
+   ]
+  },
+  {
+   "key": "02.1.2",
+   "meter_id": "taweel",
+   "reading": [
+    "أَلَا إِنَّهَا الْأَيَّامِ تَشْهَرَ بَيْنَنَا",
+    "كَمَا تَشْهَرُ الْحَرْبِ الْعَوَانُ الْبَوَاتِرُ"
+   ],
+   "aligned": true,
+   "surprise": 42.478,
+   "exact_words": 6,
+   "nontop_words": 3,
+   "words": [
+    {
+     "written": "ألا",
+     "reading": "أَلَا",
+     "catt": "أَلَا",
+     "exact": false,
+     "rank": 3
+    },
+    {
+     "written": "إنها",
+     "reading": "إِنَّهَا",
+     "catt": "إِنَّهَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "الأيام",
+     "reading": "الْأَيَّامِ",
+     "catt": "الْأَيَّامُ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "تشهر",
+     "reading": "تَشْهَرَ",
+     "catt": "تُشَهَّرُ",
+     "exact": true,
+     "rank": 1
+    },
+    {
+     "written": "بيننا",
+     "reading": "بَيْنَنَا",
+     "catt": "بَيْنَنَا",
+     "exact": false,
+     "rank": 7
+    },
+    {
+     "written": "كما",
+     "reading": "كَمَا",
+     "catt": "كَمَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "تشهر",
+     "reading": "تَشْهَرُ",
+     "catt": "تُشْهِرُ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "الحرب",
+     "reading": "الْحَرْبِ",
+     "catt": "الْحَرْبُ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "العوان",
+     "reading": "الْعَوَانُ",
+     "catt": "الْعَوَانَ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "البواتر",
+     "reading": "الْبَوَاتِرُ",
+     "catt": "الْبَوَاتِر",
+     "exact": true,
+     "rank": 0
+    }
+   ]
+  },
+  {
+   "key": "03.0.1",
+   "meter_id": "taweel",
+   "reading": [
+    "وَأَيُّ حَبِيبٌ لَا يُكَوِّنْ لَهُ هَوَّى",
+    "وَأَيُّ حَبِيبٌ لَا يُكَوِّنْ بِهِ صَدِّ"
+   ],
+   "aligned": true,
+   "surprise": 150.175,
+   "exact_words": 6,
+   "nontop_words": 7,
+   "words": [
+    {
+     "written": "وأي",
+     "reading": "وَأَيُّ",
+     "catt": "وَأَيُّ",
+     "exact": false,
+     "rank": 4
+    },
+    {
+     "written": "حبيب",
+     "reading": "حَبِيبٌ",
+     "catt": "حَبِيبٍ",
+     "exact": true,
+     "rank": 6
+    },
+    {
+     "written": "لا",
+     "reading": "لَا",
+     "catt": "لَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "يكون",
+     "reading": "يُكَوِّنْ",
+     "catt": "يَكُونُ",
+     "exact": true,
+     "rank": 5
+    },
+    {
+     "written": "له",
+     "reading": "لَهُ",
+     "catt": "لَهُ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "هوى",
+     "reading": "هَوَّى",
+     "catt": "هَوًى",
+     "exact": true,
+     "rank": 4
+    },
+    {
+     "written": "وأي",
+     "reading": "وَأَيُّ",
+     "catt": "وَأَيُّ",
+     "exact": false,
+     "rank": 4
+    },
+    {
+     "written": "حبيب",
+     "reading": "حَبِيبٌ",
+     "catt": "حَبِيبٍ",
+     "exact": true,
+     "rank": 6
+    },
+    {
+     "written": "لا",
+     "reading": "لَا",
+     "catt": "لَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "يكون",
+     "reading": "يُكَوِّنْ",
+     "catt": "يَكُونُ",
+     "exact": true,
+     "rank": 5
+    },
+    {
+     "written": "به",
+     "reading": "بِهِ",
+     "catt": "بِهِ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "صد",
+     "reading": "صَدِّ",
+     "catt": "صَدَّ",
+     "exact": true,
+     "rank": 0
+    }
+   ]
+  },
+  {
+   "key": "03.0.2",
+   "meter_id": "taweel",
+   "reading": [
+    "وَأَيُّ حَبِيبٌ لَيْسَ يَعْرِفْ مِنْ الْهَوَى",
+    "وَمِنْ هُوَ فِي الدُّنْيَا لَهُ الْقَلْبِ وَالْيَدُ"
+   ],
+   "aligned": true,
+   "surprise": 45.608,
+   "exact_words": 4,
+   "nontop_words": 4,
+   "words": [
+    {
+     "written": "وأي",
+     "reading": "وَأَيُّ",
+     "catt": "وَأَيُّ",
+     "exact": false,
+     "rank": 4
+    },
+    {
+     "written": "حبيب",
+     "reading": "حَبِيبٌ",
+     "catt": "حَبِيبٍ",
+     "exact": true,
+     "rank": 6
+    },
+    {
+     "written": "ليس",
+     "reading": "لَيْسَ",
+     "catt": "لَيْسَ",
+     "exact": false,
+     "rank": 1
+    },
+    {
+     "written": "يعرف",
+     "reading": "يَعْرِفْ",
+     "catt": "يُعْرَفُ",
+     "exact": true,
+     "rank": 2
+    },
+    {
+     "written": "من",
+     "reading": "مِنْ",
+     "catt": "مِنْ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "الهوى",
+     "reading": "الْهَوَى",
+     "catt": "الْهَوَى",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "ومن",
+     "reading": "وَمِنْ",
+     "catt": "وَمَنْ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "هو",
+     "reading": "هُوَ",
+     "catt": "هُوَ",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "في",
+     "reading": "فِي",
+     "catt": "فِي",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "الدنيا",
+     "reading": "الدُّنْيَا",
+     "catt": "الدُّنْيَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "له",
+     "reading": "لَهُ",
+     "catt": "لَهُ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "القلب",
+     "reading": "الْقَلْبِ",
+     "catt": "الْقَلْبُ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "واليد",
+     "reading": "وَالْيَدُ",
+     "catt": "وَالْيَدُ",
+     "exact": false,
+     "rank": 0
+    }
+   ]
+  },
+  {
+   "key": "03.0.3",
+   "meter_id": "taweel",
+   "reading": [
+    "وَأَيٌّ حَبِيبً إِنْ بَدَا لَيَّ لَامَنِي",
+    "عَلَى حُبَّهُ يَوْمَا يَقُولَ لَهُ عِنْدِي"
+   ],
+   "aligned": true,
+   "surprise": 78.722,
+   "exact_words": 7,
+   "nontop_words": 6,
+   "words": [
+    {
+     "written": "وأي",
+     "reading": "وَأَيٌّ",
+     "catt": "وَأَيُّ",
+     "exact": true,
+     "rank": 7
+    },
+    {
+     "written": "حبيب",
+     "reading": "حَبِيبً",
+     "catt": "حَبِيبٍ",
+     "exact": true,
+     "rank": 7
+    },
+    {
+     "written": "إن",
+     "reading": "إِنْ",
+     "catt": "إنْ",
+     "exact": true,
+     "rank": "fixed"
+    },
+    {
+     "written": "بدا",
+     "reading": "بَدَا",
+     "catt": "بَدَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "لي",
+     "reading": "لَيَّ",
+     "catt": "لِي",
+     "exact": true,
+     "rank": 3
+    },
+    {
+     "written": "لامني",
+     "reading": "لَامَنِي",
+     "catt": "لَامَنِي",
+     "exact": false,
+     "rank": "catt"
+    },
+    {
+     "written": "على",
+     "reading": "عَلَى",
+     "catt": "عَلَى",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "حبه",
+     "reading": "حُبَّهُ",
+     "catt": "حُبِّهِ",
+     "exact": true,
+     "rank": 3
+    },
+    {
+     "written": "يوما",
+     "reading": "يَوْمَا",
+     "catt": "يَوْمًا",
+     "exact": true,
+     "rank": 1
+    },
+    {
+     "written": "يقول",
+     "reading": "يَقُولَ",
+     "catt": "يَقُولُ",
+     "exact": true,
+     "rank": 1
+    },
+    {
+     "written": "له",
+     "reading": "لَهُ",
+     "catt": "لَهُ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "عندي",
+     "reading": "عِنْدِي",
+     "catt": "عِنْدِي",
+     "exact": false,
+     "rank": 0
+    }
+   ]
+  },
+  {
+   "key": "03.0.4",
+   "meter_id": "taweel",
+   "reading": [
+    "وَأَيُّ حَبِيبٌ فِي الْهَوَى لَمْ يَكُنْ لَهُ",
+    "سِوَى قَلْبِهِ قَلْبٍ عَلَى الْحُبِّ لَا يَعْدُو"
+   ],
+   "aligned": true,
+   "surprise": 12.05,
+   "exact_words": 2,
+   "nontop_words": 4,
+   "words": [
+    {
+     "written": "وأي",
+     "reading": "وَأَيُّ",
+     "catt": "وَأَيُّ",
+     "exact": false,
+     "rank": 4
+    },
+    {
+     "written": "حبيب",
+     "reading": "حَبِيبٌ",
+     "catt": "حَبِيبٍ",
+     "exact": true,
+     "rank": 6
+    },
+    {
+     "written": "في",
+     "reading": "فِي",
+     "catt": "فِي",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "الهوى",
+     "reading": "الْهَوَى",
+     "catt": "الْهَوَى",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "لم",
+     "reading": "لَمْ",
+     "catt": "لَمْ",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "يكن",
+     "reading": "يَكُنْ",
+     "catt": "يَكُنْ",
+     "exact": false,
+     "rank": 2
+    },
+    {
+     "written": "له",
+     "reading": "لَهُ",
+     "catt": "لَهُ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "سوى",
+     "reading": "سِوَى",
+     "catt": "سِوَى",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "قلبه",
+     "reading": "قَلْبِهِ",
+     "catt": "قَلْبِهِ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "قلب",
+     "reading": "قَلْبٍ",
+     "catt": "قَلْبٌ",
+     "exact": true,
+     "rank": 3
+    },
+    {
+     "written": "على",
+     "reading": "عَلَى",
+     "catt": "عَلَى",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "الحب",
+     "reading": "الْحُبِّ",
+     "catt": "الْحُبِّ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "لا",
+     "reading": "لَا",
+     "catt": "لَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "يعدو",
+     "reading": "يَعْدُو",
+     "catt": "يَعْدُو",
+     "exact": false,
+     "rank": 0
+    }
+   ]
+  },
+  {
+   "key": "03.1.1",
+   "meter_id": "taweel",
+   "reading": [
+    "وَمَا كُلِّ مِنْ أَمَّلْتَ فِي الْحُبِّ وُصْلَةُ",
+    "وَلَا كُلِّ مِنْ أَمَّلْتَ فِي الْهَجْرَ صَدِّ"
+   ],
+   "aligned": true,
+   "surprise": 47.362,
+   "exact_words": 9,
+   "nontop_words": 4,
+   "words": [
+    {
+     "written": "وما",
+     "reading": "وَمَا",
+     "catt": "وَمَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "كل",
+     "reading": "كُلِّ",
+     "catt": "كُلُّ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "من",
+     "reading": "مِنْ",
+     "catt": "مَنْ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "أملت",
+     "reading": "أَمَّلْتَ",
+     "catt": "أَمَلْت",
+     "exact": true,
+     "rank": 10
+    },
+    {
+     "written": "في",
+     "reading": "فِي",
+     "catt": "فِي",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "الحب",
+     "reading": "الْحُبِّ",
+     "catt": "الْحُبِّ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "وصله",
+     "reading": "وُصْلَةُ",
+     "catt": "وَصَلَهُ",
+     "exact": true,
+     "rank": 37
+    },
+    {
+     "written": "ولا",
+     "reading": "وَلَا",
+     "catt": "وَلَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "كل",
+     "reading": "كُلِّ",
+     "catt": "كُلُّ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "من",
+     "reading": "مِنْ",
+     "catt": "مَنْ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "أملت",
+     "reading": "أَمَّلْتَ",
+     "catt": "أَمَلْتَ",
+     "exact": true,
+     "rank": 10
+    },
+    {
+     "written": "في",
+     "reading": "فِي",
+     "catt": "فِي",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "الهجر",
+     "reading": "الْهَجْرَ",
+     "catt": "الْهَجْرِ",
+     "exact": true,
+     "rank": 1
+    },
+    {
+     "written": "صد",
+     "reading": "صَدِّ",
+     "catt": "صَدْ",
+     "exact": true,
+     "rank": 0
+    }
+   ]
+  },
+  {
+   "key": "03.1.2",
+   "meter_id": "taweel",
+   "reading": [
+    "وَلَٰكِنَّنِي أَهْوِي هُوَاكَ وَلَمْ يَكُنْ",
+    "لَهُ فِي قُلُوبِ الْعَاشِقِينَ وَلَا عَهْدَ"
+   ],
+   "aligned": true,
+   "surprise": 11.643,
+   "exact_words": 3,
+   "nontop_words": 2,
+   "words": [
+    {
+     "written": "ولكنني",
+     "reading": "وَلَٰكِنَّنِي",
+     "catt": "وَلَكِنَّنِي",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "أهوى",
+     "reading": "أَهْوِي",
+     "catt": "أَهْوَى",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "هواك",
+     "reading": "هُوَاكَ",
+     "catt": "هَوَاكَ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "ولم",
+     "reading": "وَلَمْ",
+     "catt": "وَلَمْ",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "يكن",
+     "reading": "يَكُنْ",
+     "catt": "يَكُنْ",
+     "exact": false,
+     "rank": 2
+    },
+    {
+     "written": "له",
+     "reading": "لَهُ",
+     "catt": "لَهُ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "في",
+     "reading": "فِي",
+     "catt": "فِي",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "قلوب",
+     "reading": "قُلُوبِ",
+     "catt": "قُلُوبِ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "العاشقين",
+     "reading": "الْعَاشِقِينَ",
+     "catt": "الْعَاشِقِينَ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "ولا",
+     "reading": "وَلَا",
+     "catt": "وَلَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "عهد",
+     "reading": "عَهْدَ",
+     "catt": "عَهْدَ",
+     "exact": false,
+     "rank": 1
+    }
+   ]
+  },
+  {
+   "key": "03.1.3",
+   "meter_id": "taweel",
+   "reading": [
+    "فَلَا تَعْذُلِينِي فِي هُوَاكَ فَإِنَّنِي",
+    "أَرِي لَكُّ فِي قَلْبِي مَكَانَكَ عِنْدِي"
+   ],
+   "aligned": true,
+   "surprise": 39.71,
+   "exact_words": 5,
+   "nontop_words": 2,
+   "words": [
+    {
+     "written": "فلا",
+     "reading": "فَلَا",
+     "catt": "فَلَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "تعذليني",
+     "reading": "تَعْذُلِينِي",
+     "catt": "تَعْذِلِينِي",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "في",
+     "reading": "فِي",
+     "catt": "فِي",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "هواك",
+     "reading": "هُوَاكَ",
+     "catt": "هَوَاكَ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "فإنني",
+     "reading": "فَإِنَّنِي",
+     "catt": "فَإِنْنِي",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "أرى",
+     "reading": "أَرِي",
+     "catt": "أَرَى",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "لك",
+     "reading": "لَكُّ",
+     "catt": "لَكَ",
+     "exact": true,
+     "rank": 2
+    },
+    {
+     "written": "في",
+     "reading": "فِي",
+     "catt": "فِي",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "قلبي",
+     "reading": "قَلْبِي",
+     "catt": "قَلْبِي",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "مكانك",
+     "reading": "مَكَانَكَ",
+     "catt": "مَكَانَكَ",
+     "exact": false,
+     "rank": 1
+    },
+    {
+     "written": "عندي",
+     "reading": "عِنْدِي",
+     "catt": "عِنْدِي",
+     "exact": false,
+     "rank": 0
+    }
+   ]
+  },
+  {
+   "key": "03.1.4",
+   "meter_id": "taweel",
+   "reading": [
+    "إِذَا مَا نَأَى عَنِّي الْحَبِيبُ فَإِنَّنِي",
+    "عَلَى الْعَهْدِ بَاقٍ لَا يُغَيِّرُهُ بُعْدَ"
+   ],
+   "aligned": true,
+   "surprise": 13.95,
+   "exact_words": 3,
+   "nontop_words": 0,
+   "words": [
+    {
+     "written": "إذا",
+     "reading": "إِذَا",
+     "catt": "إذَا",
+     "exact": true,
+     "rank": "fixed"
+    },
+    {
+     "written": "ما",
+     "reading": "مَا",
+     "catt": "مَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "نأى",
+     "reading": "نَأَى",
+     "catt": "نَأَى",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "عني",
+     "reading": "عَنِّي",
+     "catt": "عَنِّي",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "الحبيب",
+     "reading": "الْحَبِيبُ",
+     "catt": "الْحَبِيبُ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "فإنني",
+     "reading": "فَإِنَّنِي",
+     "catt": "فَإِنْنِي",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "على",
+     "reading": "عَلَى",
+     "catt": "عَلَى",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "العهد",
+     "reading": "الْعَهْدِ",
+     "catt": "الْعَهْدِ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "باق",
+     "reading": "بَاقٍ",
+     "catt": "بَاقٍ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "لا",
+     "reading": "لَا",
+     "catt": "لَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "يغيره",
+     "reading": "يُغَيِّرُهُ",
+     "catt": "يُغَيِّرُهُ",
+     "exact": false,
+     "rank": "catt"
+    },
+    {
+     "written": "بعد",
+     "reading": "بُعْدَ",
+     "catt": "بِعَدَ",
+     "exact": true,
+     "rank": 0
+    }
+   ]
+  },
+  {
+   "key": "04.0.1",
+   "meter_id": "taweel",
+   "reading": [
+    "وَمَا أَنْأَ مِنْ قَوْمٍ إِذَا مَا نَأَتْ بِهِم",
+    "مَشَوْا فِي دِيَارٌ أَوْ أَقَامُوا عَلَى أَمْلٍ"
+   ],
+   "aligned": true,
+   "surprise": 73.946,
+   "exact_words": 5,
+   "nontop_words": 3,
+   "words": [
+    {
+     "written": "وما",
+     "reading": "وَمَا",
+     "catt": "وَمَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "أنا",
+     "reading": "أَنْأَ",
+     "catt": "أَنَا",
+     "exact": true,
+     "rank": 12
+    },
+    {
+     "written": "من",
+     "reading": "مِنْ",
+     "catt": "مِنْ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "قوم",
+     "reading": "قَوْمٍ",
+     "catt": "قَوْمٍ",
+     "exact": false,
+     "rank": 1
+    },
+    {
+     "written": "إذا",
+     "reading": "إِذَا",
+     "catt": "إذَا",
+     "exact": true,
+     "rank": "fixed"
+    },
+    {
+     "written": "ما",
+     "reading": "مَا",
+     "catt": "مَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "نأت",
+     "reading": "نَأَتْ",
+     "catt": "نَأْتِ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "بهم",
+     "reading": "بِهِم",
+     "catt": "بِهِمْ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "مشوا",
+     "reading": "مَشَوْا",
+     "catt": "مَشَوْا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "في",
+     "reading": "فِي",
+     "catt": "فِي",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "ديار",
+     "reading": "دِيَارٌ",
+     "catt": "دِيَارٍ",
+     "exact": true,
+     "rank": 3
+    },
+    {
+     "written": "أو",
+     "reading": "أَوْ",
+     "catt": "أَوْ",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "أقاموا",
+     "reading": "أَقَامُوا",
+     "catt": "أَقَامُوا",
+     "exact": false,
+     "rank": "catt"
+    },
+    {
+     "written": "على",
+     "reading": "عَلَى",
+     "catt": "عَلَى",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "أمل",
+     "reading": "أَمْلٍ",
+     "catt": "أَمْلٍ",
+     "exact": false,
+     "rank": "catt"
+    }
+   ]
+  },
+  {
+   "key": "04.0.2",
+   "meter_id": "taweel",
+   "reading": [
+    "وَمَا أَنْأَ مِنْ أَهْلِ الْوَفَاءُ وَلَا الَّذِي",
+    "أَكُونُ إِذَا مَا جِئْتُ مِصْرًا مِنْ الْمَحْلِ"
+   ],
+   "aligned": true,
+   "surprise": 48.138,
+   "exact_words": 4,
+   "nontop_words": 2,
+   "words": [
+    {
+     "written": "وما",
+     "reading": "وَمَا",
+     "catt": "وَمَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "أنا",
+     "reading": "أَنْأَ",
+     "catt": "أَنَا",
+     "exact": true,
+     "rank": 12
+    },
+    {
+     "written": "من",
+     "reading": "مِنْ",
+     "catt": "مِنْ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "أهل",
+     "reading": "أَهْلِ",
+     "catt": "أَهْلِ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "الوفاء",
+     "reading": "الْوَفَاءُ",
+     "catt": "الْوَفَاءِ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "ولا",
+     "reading": "وَلَا",
+     "catt": "وَلَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "الذي",
+     "reading": "الَّذِي",
+     "catt": "الَّذِي",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "أكون",
+     "reading": "أَكُونُ",
+     "catt": "أَكُونُ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "إذا",
+     "reading": "إِذَا",
+     "catt": "إِذَا",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "ما",
+     "reading": "مَا",
+     "catt": "مَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "جئت",
+     "reading": "جِئْتُ",
+     "catt": "جِئْتُ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "مصرا",
+     "reading": "مِصْرًا",
+     "catt": "مِصْرًا",
+     "exact": false,
+     "rank": "catt"
+    },
+    {
+     "written": "من",
+     "reading": "مِنْ",
+     "catt": "مِنَ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "المحل",
+     "reading": "الْمَحْلِ",
+     "catt": "الْمَحِلِّ",
+     "exact": true,
+     "rank": 1
+    }
+   ]
+  },
+  {
+   "key": "04.0.3",
+   "meter_id": "taweel",
+   "reading": [
+    "وَمَا أَنْأَ مِمَّنْ فِي الْبِلَادِ يَشُوقُهُمْ",
+    "إِلَيهَا وَلَا مِنْ فِي الْبِلَادِ لَهَا مِثْلَ"
+   ],
+   "aligned": true,
+   "surprise": 55.936,
+   "exact_words": 4,
+   "nontop_words": 1,
+   "words": [
+    {
+     "written": "وما",
+     "reading": "وَمَا",
+     "catt": "وَمَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "أنا",
+     "reading": "أَنْأَ",
+     "catt": "أَنَا",
+     "exact": true,
+     "rank": 12
+    },
+    {
+     "written": "ممن",
+     "reading": "مِمَّنْ",
+     "catt": "مِمَّنْ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "في",
+     "reading": "فِي",
+     "catt": "فِي",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "البلاد",
+     "reading": "الْبِلَادِ",
+     "catt": "الْبِلَادِ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "يشوقهم",
+     "reading": "يَشُوقُهُمْ",
+     "catt": "يَشُوقُهُمْ",
+     "exact": false,
+     "rank": "catt"
+    },
+    {
+     "written": "إليها",
+     "reading": "إِلَيهَا",
+     "catt": "إلَيْهَا",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "ولا",
+     "reading": "وَلَا",
+     "catt": "وَلَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "من",
+     "reading": "مِنْ",
+     "catt": "مَنْ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "في",
+     "reading": "فِي",
+     "catt": "فِي",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "البلاد",
+     "reading": "الْبِلَادِ",
+     "catt": "الْبِلَادِ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "لها",
+     "reading": "لَهَا",
+     "catt": "لَهَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "مثل",
+     "reading": "مِثْلَ",
+     "catt": "مِثْلٌ",
+     "exact": true,
+     "rank": 0
+    }
+   ]
+  },
+  {
+   "key": "04.0.4",
+   "meter_id": "taweel",
+   "reading": [
+    "وَمَا أَنْأَ مِمَّنْ لَا يَرِي الْحَقَّ ظَاهِراً",
+    "وَلَا يَعْرِفُ الْمَعْرُوفُ إِلَّا لَدَى الْفَحْلُ"
+   ],
+   "aligned": true,
+   "surprise": 91.458,
+   "exact_words": 6,
+   "nontop_words": 1,
+   "words": [
+    {
+     "written": "وما",
+     "reading": "وَمَا",
+     "catt": "وَمَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "أنا",
+     "reading": "أَنْأَ",
+     "catt": "أَنَا",
+     "exact": true,
+     "rank": 12
+    },
+    {
+     "written": "ممن",
+     "reading": "مِمَّنْ",
+     "catt": "مِمَّنْ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "لا",
+     "reading": "لَا",
+     "catt": "لَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "يرى",
+     "reading": "يَرِي",
+     "catt": "يَرَى",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "الحق",
+     "reading": "الْحَقَّ",
+     "catt": "الْحَقَّ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "ظاهرا",
+     "reading": "ظَاهِراً",
+     "catt": "ظَاهِرًا",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "ولا",
+     "reading": "وَلَا",
+     "catt": "وَلَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "يعرف",
+     "reading": "يَعْرِفُ",
+     "catt": "يُعْرَفُ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "المعروف",
+     "reading": "الْمَعْرُوفُ",
+     "catt": "الْمَعْرُوفُ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "إلا",
+     "reading": "إِلَّا",
+     "catt": "إلَّا",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "لدى",
+     "reading": "لَدَى",
+     "catt": "لَدَى",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "الفحل",
+     "reading": "الْفَحْلُ",
+     "catt": "الْفَحْلِ",
+     "exact": true,
+     "rank": 0
+    }
+   ]
+  },
+  {
+   "key": "04.1.1",
+   "meter_id": "taweel",
+   "reading": [
+    "أَلَا لَيْتَ شِعْرِي هَلْ أَبَيْتُنَّ لَيْلَةٍ",
+    "بِحَيْثُ يُدَاوَى الدَّاءِ بُعْدَ التَّعَلُّلِ"
+   ],
+   "aligned": true,
+   "surprise": 55.092,
+   "exact_words": 4,
+   "nontop_words": 1,
+   "words": [
+    {
+     "written": "ألا",
+     "reading": "أَلَا",
+     "catt": "أَلَا",
+     "exact": false,
+     "rank": 3
+    },
+    {
+     "written": "ليت",
+     "reading": "لَيْتَ",
+     "catt": "لَيْتَ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "شعري",
+     "reading": "شِعْرِي",
+     "catt": "شِعْرِي",
+     "exact": false,
+     "rank": "catt"
+    },
+    {
+     "written": "هل",
+     "reading": "هَلْ",
+     "catt": "هَلْ",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "أبيتن",
+     "reading": "أَبَيْتُنَّ",
+     "catt": "أَبِيتَنَّ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "ليلة",
+     "reading": "لَيْلَةٍ",
+     "catt": "لَيْلَةً",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "بحيث",
+     "reading": "بِحَيْثُ",
+     "catt": "بِحَيْثُ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "يداوى",
+     "reading": "يُدَاوَى",
+     "catt": "يُدَاوَى",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "الداء",
+     "reading": "الدَّاءِ",
+     "catt": "الدَّاءُ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "بعد",
+     "reading": "بُعْدَ",
+     "catt": "بَعْدَ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "التعلل",
+     "reading": "التَّعَلُّلِ",
+     "catt": "التَّعَلُّلِ",
+     "exact": false,
+     "rank": "catt"
+    }
+   ]
+  },
+  {
+   "key": "04.1.3",
+   "meter_id": "taweel",
+   "reading": [
+    "وَهَلْ أَنْظِمُ الشِّعْرِ الَّذِي هُوَ رَائِقً",
+    "وَمِنْ كُلِّ مَعْنَى فِي الْبَلَاغَةُ أُجْمَلْ"
+   ],
+   "aligned": true,
+   "surprise": 34.173,
+   "exact_words": 6,
+   "nontop_words": 3,
+   "words": [
+    {
+     "written": "وهل",
+     "reading": "وَهَلْ",
+     "catt": "وَهَلْ",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "أنظم",
+     "reading": "أَنْظِمُ",
+     "catt": "أُنْظِمُ",
+     "exact": true,
+     "rank": 6
+    },
+    {
+     "written": "الشعر",
+     "reading": "الشِّعْرِ",
+     "catt": "الشِّعْرَ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "الذي",
+     "reading": "الَّذِي",
+     "catt": "الَّذِي",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "هو",
+     "reading": "هُوَ",
+     "catt": "هُوَ",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "رائق",
+     "reading": "رَائِقً",
+     "catt": "رَائِقٌ",
+     "exact": true,
+     "rank": 4
+    },
+    {
+     "written": "ومن",
+     "reading": "وَمِنْ",
+     "catt": "وَمِنْ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "كل",
+     "reading": "كُلِّ",
+     "catt": "كُلِّ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "معنى",
+     "reading": "مَعْنَى",
+     "catt": "مَعْنًى",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "في",
+     "reading": "فِي",
+     "catt": "فِي",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "البلاغة",
+     "reading": "الْبَلَاغَةُ",
+     "catt": "الْبَلَاغَةِ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "أجمل",
+     "reading": "أُجْمَلْ",
+     "catt": "أَجْمِلُ",
+     "exact": true,
+     "rank": 12
+    }
+   ]
+  },
+  {
+   "key": "04.1.4",
+   "meter_id": "taweel",
+   "reading": [
+    "وَهَلْ أَنْثُرُ الدَّرُّ الَّذِي هُوَ نَاثِرُ",
+    "وَإِنْ كَانَ مَنْثُورَا عَلَى كُلِّ جَدْوَلِ"
+   ],
+   "aligned": true,
+   "surprise": 34.657,
+   "exact_words": 5,
+   "nontop_words": 0,
+   "words": [
+    {
+     "written": "وهل",
+     "reading": "وَهَلْ",
+     "catt": "وَهَلْ",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "أنثر",
+     "reading": "أَنْثُرُ",
+     "catt": "أَنْثَرُ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "الدر",
+     "reading": "الدَّرُّ",
+     "catt": "الدُّرَّ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "الذي",
+     "reading": "الَّذِي",
+     "catt": "الَّذِي",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "هو",
+     "reading": "هُوَ",
+     "catt": "هُوَ",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "ناثر",
+     "reading": "نَاثِرُ",
+     "catt": "نَاثِرٌ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "وإن",
+     "reading": "وَإِنْ",
+     "catt": "وَإِنْ",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "كان",
+     "reading": "كَانَ",
+     "catt": "كَانَ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "منثورا",
+     "reading": "مَنْثُورَا",
+     "catt": "مَنْثُورًا",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "على",
+     "reading": "عَلَى",
+     "catt": "عَلَى",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "كل",
+     "reading": "كُلِّ",
+     "catt": "كُلِّ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "جدول",
+     "reading": "جَدْوَلِ",
+     "catt": "جَدْوَلٍ",
+     "exact": true,
+     "rank": 0
+    }
+   ]
+  },
+  {
+   "key": "05.0.1",
+   "meter_id": "kamil",
+   "reading": [
+    "وَلَقَدْ عَهِدْتَ بِهَا حِمَى عَرَبِيَّةٍ",
+    "فِي عِزُّهَا وَتُرَابُهَا فِي الشَّأْمُ"
+   ],
+   "aligned": true,
+   "surprise": 64.384,
+   "exact_words": 6,
+   "nontop_words": 2,
+   "words": [
+    {
+     "written": "ولقد",
+     "reading": "وَلَقَدْ",
+     "catt": "وَلَقَدْ",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "عهدت",
+     "reading": "عَهِدْتَ",
+     "catt": "عَهِدْتُ",
+     "exact": true,
+     "rank": 1
+    },
+    {
+     "written": "بها",
+     "reading": "بِهَا",
+     "catt": "بِهَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "حمى",
+     "reading": "حِمَى",
+     "catt": "حُمَّى",
+     "exact": true,
+     "rank": 1
+    },
+    {
+     "written": "عربية",
+     "reading": "عَرَبِيَّةٍ",
+     "catt": "عَرَبِيَّةٌ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "في",
+     "reading": "فِي",
+     "catt": "فِي",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "عزها",
+     "reading": "عِزُّهَا",
+     "catt": "عِزِّهَا",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "وترابها",
+     "reading": "وَتُرَابُهَا",
+     "catt": "وَتُرَابِهَا",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "في",
+     "reading": "فِي",
+     "catt": "فِي",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "الشام",
+     "reading": "الشَّأْمُ",
+     "catt": "الشَّامِ",
+     "exact": true,
+     "rank": 0
+    }
+   ]
+  },
+  {
+   "key": "05.0.2",
+   "meter_id": "kamil",
+   "reading": [
+    "وَكَأَنَّمَا هِيَ جَنَّةٍ لَٰكِنَّهَا",
+    "بِالْحُسْنُ قَدْ غَنِيَتْ عَنْ الْأَصْنَامَ"
+   ],
+   "aligned": true,
+   "surprise": 31.603,
+   "exact_words": 4,
+   "nontop_words": 4,
+   "words": [
+    {
+     "written": "وكأنما",
+     "reading": "وَكَأَنَّمَا",
+     "catt": "وَكَأَنَّمَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "هي",
+     "reading": "هِيَ",
+     "catt": "هِيَ",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "جنة",
+     "reading": "جَنَّةٍ",
+     "catt": "جُنَّةٌ",
+     "exact": true,
+     "rank": 3
+    },
+    {
+     "written": "لكنها",
+     "reading": "لَٰكِنَّهَا",
+     "catt": "لَكِنَّهَا",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "بالحسن",
+     "reading": "بِالْحُسْنُ",
+     "catt": "بِالْحُسَنِ",
+     "exact": true,
+     "rank": 3
+    },
+    {
+     "written": "قد",
+     "reading": "قَدْ",
+     "catt": "قَدْ",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "غنيت",
+     "reading": "غَنِيَتْ",
+     "catt": "غَنِيَتْ",
+     "exact": false,
+     "rank": 3
+    },
+    {
+     "written": "عن",
+     "reading": "عَنْ",
+     "catt": "عَنْ",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "الأصنام",
+     "reading": "الْأَصْنَامَ",
+     "catt": "الْأَصْنَامِ",
+     "exact": true,
+     "rank": 1
+    }
+   ]
+  },
+  {
+   "key": "05.1.1",
+   "meter_id": "kamil",
+   "reading": [
+    "أَوْدَى بِهَا صَرْفِ الزَّمَانِ فَأَصْبَحَتْ",
+    "بَيْنَ الْخُطُوبِ خَوَامِسُ الْأَيَّامِ"
+   ],
+   "aligned": true,
+   "surprise": 11.827,
+   "exact_words": 2,
+   "nontop_words": 1,
+   "words": [
+    {
+     "written": "أودى",
+     "reading": "أَوْدَى",
+     "catt": "أَوْدَى",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "بها",
+     "reading": "بِهَا",
+     "catt": "بِهَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "صرف",
+     "reading": "صَرْفِ",
+     "catt": "صَرْفُ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "الزمان",
+     "reading": "الزَّمَانِ",
+     "catt": "الزَّمَانِ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "فأصبحت",
+     "reading": "فَأَصْبَحَتْ",
+     "catt": "فَأَصْبَحَتْ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "بين",
+     "reading": "بَيْنَ",
+     "catt": "بَيْنَ",
+     "exact": false,
+     "rank": 3
+    },
+    {
+     "written": "الخطوب",
+     "reading": "الْخُطُوبِ",
+     "catt": "الْخُطُوبِ",
+     "exact": false,
+     "rank": "catt"
+    },
+    {
+     "written": "خوامس",
+     "reading": "خَوَامِسُ",
+     "catt": "خَوَامِسُ",
+     "exact": false,
+     "rank": "catt"
+    },
+    {
+     "written": "الأيام",
+     "reading": "الْأَيَّامِ",
+     "catt": "الْأَيَامِ",
+     "exact": true,
+     "rank": 0
+    }
+   ]
+  },
+  {
+   "key": "05.1.2",
+   "meter_id": "kamil",
+   "reading": [
+    "وَتَحَكَّمَتْ فِيهَا الْخُطُوبُ فَأَصْبَحَتْ",
+    "كَالْعِهْنُ فِي أَعْقَابَهُنَّ دَوَامُ"
+   ],
+   "aligned": true,
+   "surprise": 29.492,
+   "exact_words": 3,
+   "nontop_words": 1,
+   "words": [
+    {
+     "written": "وتحكمت",
+     "reading": "وَتَحَكَّمَتْ",
+     "catt": "وَتَحَكَّمَتْ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "فيها",
+     "reading": "فِيهَا",
+     "catt": "فِيهَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "الخطوب",
+     "reading": "الْخُطُوبُ",
+     "catt": "الْخُطُوبُ",
+     "exact": false,
+     "rank": "catt"
+    },
+    {
+     "written": "فأصبحت",
+     "reading": "فَأَصْبَحَتْ",
+     "catt": "فَأَصْبَحَتْ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "كالعهن",
+     "reading": "كَالْعِهْنُ",
+     "catt": "كَالْعِهْنِ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "في",
+     "reading": "فِي",
+     "catt": "فِي",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "أعقابهن",
+     "reading": "أَعْقَابَهُنَّ",
+     "catt": "أَعْقَابِهِنَّ",
+     "exact": true,
+     "rank": 3
+    },
+    {
+     "written": "دوام",
+     "reading": "دَوَامُ",
+     "catt": "دَوَامِ",
+     "exact": true,
+     "rank": 0
+    }
+   ]
+  },
+  {
+   "key": "06.0.1",
+   "meter_id": "kamil",
+   "reading": [
+    "مَا كُنْتُ أَحْسِبْ أَنَّ فِي الدُّنْيَا لَنَا",
+    "قَلْباً يُحَرِّكُ سَاكِناً أَوْ سَاكِناً"
+   ],
+   "aligned": true,
+   "surprise": 90.018,
+   "exact_words": 4,
+   "nontop_words": 1,
+   "words": [
+    {
+     "written": "ما",
+     "reading": "مَا",
+     "catt": "مَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "كنت",
+     "reading": "كُنْتُ",
+     "catt": "كُنْتُ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "أحسب",
+     "reading": "أَحْسِبْ",
+     "catt": "أَحْسَبُ",
+     "exact": true,
+     "rank": 2
+    },
+    {
+     "written": "أن",
+     "reading": "أَنَّ",
+     "catt": "أَنَّ",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "في",
+     "reading": "فِي",
+     "catt": "فِي",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "الدنيا",
+     "reading": "الدُّنْيَا",
+     "catt": "الدُّنْيَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "لنا",
+     "reading": "لَنَا",
+     "catt": "لَنَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "قلبا",
+     "reading": "قَلْباً",
+     "catt": "قَلْبًا",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "يحرك",
+     "reading": "يُحَرِّكُ",
+     "catt": "يُحَرِّكُ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "ساكنا",
+     "reading": "سَاكِناً",
+     "catt": "سَاكِنًا",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "أو",
+     "reading": "أَوْ",
+     "catt": "أَوْ",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "ساكنا",
+     "reading": "سَاكِناً",
+     "catt": "سَاكِنًا",
+     "exact": true,
+     "rank": 0
+    }
+   ]
+  },
+  {
+   "key": "06.0.2",
+   "meter_id": "kamil",
+   "reading": [
+    "يَا لَيْتَ شِعْرِي هَلْ أَرِي فِي الدَّهْرُ مِنْ",
+    "أَبْدَأْ لَهُ فِي قَوْمَهُ أَوْ ثَانِياً"
+   ],
+   "aligned": true,
+   "surprise": 99.709,
+   "exact_words": 5,
+   "nontop_words": 2,
+   "words": [
+    {
+     "written": "يا",
+     "reading": "يَا",
+     "catt": "يَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "ليت",
+     "reading": "لَيْتَ",
+     "catt": "لَيْتَ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "شعري",
+     "reading": "شِعْرِي",
+     "catt": "شِعْرِي",
+     "exact": false,
+     "rank": "catt"
+    },
+    {
+     "written": "هل",
+     "reading": "هَلْ",
+     "catt": "هَلْ",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "أرى",
+     "reading": "أَرِي",
+     "catt": "أَرَى",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "في",
+     "reading": "فِي",
+     "catt": "فِي",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "الدهر",
+     "reading": "الدَّهْرُ",
+     "catt": "الدَّهْرِ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "من",
+     "reading": "مِنْ",
+     "catt": "مِنْ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "أبدا",
+     "reading": "أَبْدَأْ",
+     "catt": "أَبَدًا",
+     "exact": true,
+     "rank": 2
+    },
+    {
+     "written": "له",
+     "reading": "لَهُ",
+     "catt": "لَهُ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "في",
+     "reading": "فِي",
+     "catt": "فِي",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "قومه",
+     "reading": "قَوْمَهُ",
+     "catt": "قَوْمِهِ",
+     "exact": true,
+     "rank": 3
+    },
+    {
+     "written": "أو",
+     "reading": "أَوْ",
+     "catt": "أَوْ",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "ثانيا",
+     "reading": "ثَانِياً",
+     "catt": "ثَانِيًا",
+     "exact": true,
+     "rank": 0
+    }
+   ]
+  },
+  {
+   "key": "06.1.1",
+   "meter_id": "kamil",
+   "reading": [
+    "أَنْتَ الَّذِي شَرَّفْتَ مِصْرًا كُلُّهَا",
+    "وَأَقَمْتَ فِي أَرْجَائِهَا سُلْطَانَهَ"
+   ],
+   "aligned": true,
+   "surprise": 11.793,
+   "exact_words": 2,
+   "nontop_words": 1,
+   "words": [
+    {
+     "written": "أنت",
+     "reading": "أَنْتَ",
+     "catt": "أَنْتَ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "الذي",
+     "reading": "الَّذِي",
+     "catt": "الَّذِي",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "شرفت",
+     "reading": "شَرَّفْتَ",
+     "catt": "شَرَّفْتَ",
+     "exact": false,
+     "rank": 1
+    },
+    {
+     "written": "مصرا",
+     "reading": "مِصْرًا",
+     "catt": "مِصْرًا",
+     "exact": false,
+     "rank": "catt"
+    },
+    {
+     "written": "كلها",
+     "reading": "كُلُّهَا",
+     "catt": "كُلَّهَا",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "وأقمت",
+     "reading": "وَأَقَمْتَ",
+     "catt": "وَأَقَمْت",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "في",
+     "reading": "فِي",
+     "catt": "فِي",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "أرجائها",
+     "reading": "أَرْجَائِهَا",
+     "catt": "أَرْجَائِهَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "سلطانه",
+     "reading": "سُلْطَانَهَ",
+     "catt": "سُلْطَانَهَ",
+     "exact": false,
+     "rank": "catt"
+    }
+   ]
+  },
+  {
+   "key": "06.1.2",
+   "meter_id": "kamil",
+   "reading": [
+    "أَنْتَ الَّذِي مَلَأَتْ بِطَلْعَتُكَ الْوَرَى",
+    "أَرْضاً وَطَابَتْ أَرْضِهَا وَسَمَانُهُ"
+   ],
+   "aligned": true,
+   "surprise": 41.516,
+   "exact_words": 4,
+   "nontop_words": 0,
+   "words": [
+    {
+     "written": "أنت",
+     "reading": "أَنْتَ",
+     "catt": "أَنْتَ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "الذي",
+     "reading": "الَّذِي",
+     "catt": "الَّذِي",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "ملأت",
+     "reading": "مَلَأَتْ",
+     "catt": "مَلأْتَ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "بطلعتك",
+     "reading": "بِطَلْعَتُكَ",
+     "catt": "بِطَلْعَتِكَ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "الورى",
+     "reading": "الْوَرَى",
+     "catt": "الْوَرَى",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "أرضا",
+     "reading": "أَرْضاً",
+     "catt": "أَرْضًاً",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "وطابت",
+     "reading": "وَطَابَتْ",
+     "catt": "وَطَابَتْ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "أرضها",
+     "reading": "أَرْضِهَا",
+     "catt": "أَرْضُهَا",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "وسمانه",
+     "reading": "وَسَمَانُهُ",
+     "catt": "وَسَمَانُهُ",
+     "exact": false,
+     "rank": "catt"
+    }
+   ]
+  },
+  {
+   "key": "07.0.1",
+   "meter_id": "kamil",
+   "reading": [
+    "فَإِذَا أَرَادَ اللَّٰهُ أَمْراً لَمْ يَكُنْ",
+    "فِي غَيْرِهِ مِنْ دُونِهِ مُتَرَعِّ"
+   ],
+   "aligned": true,
+   "surprise": 21.577,
+   "exact_words": 2,
+   "nontop_words": 1,
+   "words": [
+    {
+     "written": "فإذا",
+     "reading": "فَإِذَا",
+     "catt": "فَإِذَا",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "أراد",
+     "reading": "أَرَادَ",
+     "catt": "أَرَادَ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "الله",
+     "reading": "اللَّٰهُ",
+     "catt": "اللَّهُ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "أمرا",
+     "reading": "أَمْراً",
+     "catt": "أَمْرًا",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "لم",
+     "reading": "لَمْ",
+     "catt": "لَمْ",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "يكن",
+     "reading": "يَكُنْ",
+     "catt": "يَكُنْ",
+     "exact": false,
+     "rank": 2
+    },
+    {
+     "written": "في",
+     "reading": "فِي",
+     "catt": "فِي",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "غيره",
+     "reading": "غَيْرِهِ",
+     "catt": "غَيْرِهِ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "من",
+     "reading": "مِنْ",
+     "catt": "مِنْ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "دونه",
+     "reading": "دُونِهِ",
+     "catt": "دُونِهِ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "مترع",
+     "reading": "مُتَرَعِّ",
+     "catt": "مُتَرَعِّ",
+     "exact": false,
+     "rank": "catt"
+    }
+   ]
+  },
+  {
+   "key": "07.0.2",
+   "meter_id": "kamil",
+   "reading": [
+    "وَاللَّٰهُ مَا أَكْلِ الْأَنَامُ وَلَا اِرْتَعَوْا",
+    "فِي كُلِّ يَوْمَ مِنْ الطَّعَامِ مُشَرِّعُ"
+   ],
+   "aligned": true,
+   "surprise": 52.217,
+   "exact_words": 6,
+   "nontop_words": 1,
+   "words": [
+    {
+     "written": "والله",
+     "reading": "وَاللَّٰهُ",
+     "catt": "وَاللَّهِ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "ما",
+     "reading": "مَا",
+     "catt": "مَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "أكل",
+     "reading": "أَكْلِ",
+     "catt": "أَكَلَ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "الأنام",
+     "reading": "الْأَنَامُ",
+     "catt": "الْأَنَامَ",
+     "exact": true,
+     "rank": 3
+    },
+    {
+     "written": "ولا",
+     "reading": "وَلَا",
+     "catt": "وَلَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "ارتعوا",
+     "reading": "اِرْتَعَوْا",
+     "catt": "ارْتَعُوا",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "في",
+     "reading": "فِي",
+     "catt": "فِي",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "كل",
+     "reading": "كُلِّ",
+     "catt": "كُلِّ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "يوم",
+     "reading": "يَوْمَ",
+     "catt": "يَوْمٍ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "من",
+     "reading": "مِنْ",
+     "catt": "مِنْ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "الطعام",
+     "reading": "الطَّعَامِ",
+     "catt": "الطَّعَامِ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "مشرع",
+     "reading": "مُشَرِّعُ",
+     "catt": "مُشَرَّعٌ",
+     "exact": true,
+     "rank": 0
+    }
+   ]
+  },
+  {
+   "key": "07.0.3",
+   "meter_id": "kamil",
+   "reading": [
+    "وَاللَّٰهُ مَا شَرِبُوا وَإِنْ شَرِبُوا",
+    "كَأْسَا وَلَا شَرِبُوا وَلَا سَمِعُوا"
+   ],
+   "aligned": true,
+   "surprise": 18.395,
+   "exact_words": 2,
+   "nontop_words": 0,
+   "words": [
+    {
+     "written": "والله",
+     "reading": "وَاللَّٰهُ",
+     "catt": "وَاَللَّهِ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "ما",
+     "reading": "مَا",
+     "catt": "مَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "شربوا",
+     "reading": "شَرِبُوا",
+     "catt": "شَرِبُوا",
+     "exact": false,
+     "rank": "catt"
+    },
+    {
+     "written": "وإن",
+     "reading": "وَإِنْ",
+     "catt": "وَإِنْ",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "شربوا",
+     "reading": "شَرِبُوا",
+     "catt": "شَرِبُوا",
+     "exact": false,
+     "rank": "catt"
+    },
+    {
+     "written": "كأسا",
+     "reading": "كَأْسَا",
+     "catt": "كَأْسًا",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "ولا",
+     "reading": "وَلَا",
+     "catt": "وَلَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "شربوا",
+     "reading": "شَرِبُوا",
+     "catt": "شَرِبُوا",
+     "exact": false,
+     "rank": "catt"
+    },
+    {
+     "written": "ولا",
+     "reading": "وَلَا",
+     "catt": "وَلَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "سمعوا",
+     "reading": "سَمِعُوا",
+     "catt": "سَمِعُوا",
+     "exact": false,
+     "rank": "catt"
+    }
+   ]
+  },
+  {
+   "key": "07.0.4",
+   "meter_id": "kamil",
+   "reading": [
+    "وَاللَّٰهُ مَا أُمِرُوا وَلَا أُمَرُوا بِهِ",
+    "إِنَّ امْرُءًا أَمْرٌ بِهِ لَا يَسْمَعْ"
+   ],
+   "aligned": true,
+   "surprise": 22.543,
+   "exact_words": 3,
+   "nontop_words": 1,
+   "words": [
+    {
+     "written": "والله",
+     "reading": "وَاللَّٰهُ",
+     "catt": "وَاَللَّهِ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "ما",
+     "reading": "مَا",
+     "catt": "مَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "أمروا",
+     "reading": "أُمِرُوا",
+     "catt": "أُمِرُوا",
+     "exact": false,
+     "rank": "catt"
+    },
+    {
+     "written": "ولا",
+     "reading": "وَلَا",
+     "catt": "وَلَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "أمروا",
+     "reading": "أُمَرُوا",
+     "catt": "أُمَرُوا",
+     "exact": false,
+     "rank": "catt"
+    },
+    {
+     "written": "به",
+     "reading": "بِهِ",
+     "catt": "بِهِ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "إن",
+     "reading": "إِنَّ",
+     "catt": "إِنَّ",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "امرءا",
+     "reading": "امْرُءًا",
+     "catt": "امْرُءًا",
+     "exact": false,
+     "rank": "catt"
+    },
+    {
+     "written": "أمر",
+     "reading": "أَمْرٌ",
+     "catt": "أَمَرَ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "به",
+     "reading": "بِهِ",
+     "catt": "بِهِ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "لا",
+     "reading": "لَا",
+     "catt": "لَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "يسمع",
+     "reading": "يَسْمَعْ",
+     "catt": "يَسْمَعُ",
+     "exact": true,
+     "rank": 2
+    }
+   ]
+  },
+  {
+   "key": "07.1.1",
+   "meter_id": "kamil",
+   "reading": [
+    "وَإِذَا دَعَوْتُ إِلَى الْجِهَادِ فَكُنْ كَمَا",
+    "قَدْ كَانَ مِنْ قَبْلُ الْجِهَادِ فَأَسْرُعْ"
+   ],
+   "aligned": true,
+   "surprise": 37.056,
+   "exact_words": 3,
+   "nontop_words": 3,
+   "words": [
+    {
+     "written": "وإذا",
+     "reading": "وَإِذَا",
+     "catt": "وَإِذَا",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "دعوت",
+     "reading": "دَعَوْتُ",
+     "catt": "دَعَوْتَ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "إلى",
+     "reading": "إِلَى",
+     "catt": "إِلَى",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "الجهاد",
+     "reading": "الْجِهَادِ",
+     "catt": "الْجِهَادِ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "فكن",
+     "reading": "فَكُنْ",
+     "catt": "فَكُنْ",
+     "exact": false,
+     "rank": 1
+    },
+    {
+     "written": "كما",
+     "reading": "كَمَا",
+     "catt": "كَمَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "قد",
+     "reading": "قَدْ",
+     "catt": "قَدْ",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "كان",
+     "reading": "كَانَ",
+     "catt": "كَانَ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "من",
+     "reading": "مِنْ",
+     "catt": "مِنْ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "قبل",
+     "reading": "قَبْلُ",
+     "catt": "قِبَلِ",
+     "exact": true,
+     "rank": 11
+    },
+    {
+     "written": "الجهاد",
+     "reading": "الْجِهَادِ",
+     "catt": "الْجِهَادِ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "فأسرع",
+     "reading": "فَأَسْرُعْ",
+     "catt": "فَأَسْرَعَ",
+     "exact": true,
+     "rank": 12
+    }
+   ]
+  },
+  {
+   "key": "07.1.2",
+   "meter_id": "kamil",
+   "reading": [
+    "وَإِذَا دَعَا دَاعِي الْجِهَادِ إِلَى الرَّدَى",
+    "فَبِكُلُّ نَفْسٍ لَا مُحَالَةَ يَسْمَعْ"
+   ],
+   "aligned": true,
+   "surprise": 30.389,
+   "exact_words": 5,
+   "nontop_words": 4,
+   "words": [
+    {
+     "written": "وإذا",
+     "reading": "وَإِذَا",
+     "catt": "وَإِذَا",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "دعا",
+     "reading": "دَعَا",
+     "catt": "دَعَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "داعي",
+     "reading": "دَاعِي",
+     "catt": "دَاعِيَ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "الجهاد",
+     "reading": "الْجِهَادِ",
+     "catt": "الْجِهَادِ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "إلى",
+     "reading": "إِلَى",
+     "catt": "إلَى",
+     "exact": true,
+     "rank": "fixed"
+    },
+    {
+     "written": "الردى",
+     "reading": "الرَّدَى",
+     "catt": "الرَّدَى",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "فبكل",
+     "reading": "فَبِكُلُّ",
+     "catt": "فَبِكُلِّ",
+     "exact": true,
+     "rank": 12
+    },
+    {
+     "written": "نفس",
+     "reading": "نَفْسٍ",
+     "catt": "نَفْسٍ",
+     "exact": false,
+     "rank": 3
+    },
+    {
+     "written": "لا",
+     "reading": "لَا",
+     "catt": "لَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "محالة",
+     "reading": "مُحَالَةَ",
+     "catt": "مَحَالَةَ",
+     "exact": true,
+     "rank": 10
+    },
+    {
+     "written": "يسمع",
+     "reading": "يَسْمَعْ",
+     "catt": "يَسْمَعُ",
+     "exact": true,
+     "rank": 2
+    }
+   ]
+  },
+  {
+   "key": "07.1.3",
+   "meter_id": "kamil",
+   "reading": [
+    "وَإِذَا دَعَاكَ إِلَى الْجِهَادِ فَأَلْزَمُ",
+    "أَسْبَابَهُ فَهِيَ الْجِهَادِ الْأَرْفَعُ"
+   ],
+   "aligned": true,
+   "surprise": 29.81,
+   "exact_words": 3,
+   "nontop_words": 0,
+   "words": [
+    {
+     "written": "وإذا",
+     "reading": "وَإِذَا",
+     "catt": "وَإِذَا",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "دعاك",
+     "reading": "دَعَاكَ",
+     "catt": "دَعَاكَ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "إلى",
+     "reading": "إِلَى",
+     "catt": "إِلَى",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "الجهاد",
+     "reading": "الْجِهَادِ",
+     "catt": "الْجِهَادِ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "فالزم",
+     "reading": "فَأَلْزَمُ",
+     "catt": "فَالْزَمْ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "أسبابه",
+     "reading": "أَسْبَابَهُ",
+     "catt": "أَسْبَابُهُ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "فهي",
+     "reading": "فَهِيَ",
+     "catt": "فَهِيَ",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "الجهاد",
+     "reading": "الْجِهَادِ",
+     "catt": "الْجِهَادُ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "الأرفع",
+     "reading": "الْأَرْفَعُ",
+     "catt": "الْأَرْفَعُ",
+     "exact": false,
+     "rank": 0
+    }
+   ]
+  },
+  {
+   "key": "07.1.4",
+   "meter_id": "kamil",
+   "reading": [
+    "وَإِذَا حَمَيْتَ حِمَى الْبِلَادِ فَكُنْ لَهَا",
+    "فِي كُلِّ أَرْضٍ مِنْ جُنُودَكَ أَمْنَعْ"
+   ],
+   "aligned": true,
+   "surprise": 38.342,
+   "exact_words": 4,
+   "nontop_words": 5,
+   "words": [
+    {
+     "written": "وإذا",
+     "reading": "وَإِذَا",
+     "catt": "وَإِذَا",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "حميت",
+     "reading": "حَمَيْتَ",
+     "catt": "حُمِيَتْ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "حمى",
+     "reading": "حِمَى",
+     "catt": "حُمَّى",
+     "exact": true,
+     "rank": 1
+    },
+    {
+     "written": "البلاد",
+     "reading": "الْبِلَادِ",
+     "catt": "الْبِلَادِ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "فكن",
+     "reading": "فَكُنْ",
+     "catt": "فَكُنْ",
+     "exact": false,
+     "rank": 1
+    },
+    {
+     "written": "لها",
+     "reading": "لَهَا",
+     "catt": "لَهَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "في",
+     "reading": "فِي",
+     "catt": "فِي",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "كل",
+     "reading": "كُلِّ",
+     "catt": "كُلِّ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "أرض",
+     "reading": "أَرْضٍ",
+     "catt": "أَرْضٍ",
+     "exact": false,
+     "rank": 1
+    },
+    {
+     "written": "من",
+     "reading": "مِنْ",
+     "catt": "مِنْ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "جنودك",
+     "reading": "جُنُودَكَ",
+     "catt": "جُنُودِكَ",
+     "exact": true,
+     "rank": 1
+    },
+    {
+     "written": "أمنع",
+     "reading": "أَمْنَعْ",
+     "catt": "أَمْنَعَ",
+     "exact": true,
+     "rank": 2
+    }
+   ]
+  },
+  {
+   "key": "08.0.1",
+   "meter_id": "kamil",
+   "reading": [
+    "لَوْلَا الْمَطِيَّةُ مَا تَطُوفُ بِهَا عَلَى",
+    "أَرْضٍ وَلَا تَمْشِي عَلَى أَرْجَاسَ"
+   ],
+   "aligned": true,
+   "surprise": 7.146,
+   "exact_words": 2,
+   "nontop_words": 2,
+   "words": [
+    {
+     "written": "لولا",
+     "reading": "لَوْلَا",
+     "catt": "لَوْلَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "المطية",
+     "reading": "الْمَطِيَّةُ",
+     "catt": "الْمَطِيَّةُ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "ما",
+     "reading": "مَا",
+     "catt": "مَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "تطوف",
+     "reading": "تَطُوفُ",
+     "catt": "تَطُوَّفَ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "بها",
+     "reading": "بِهَا",
+     "catt": "بِهَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "على",
+     "reading": "عَلَى",
+     "catt": "عَلَى",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "أرض",
+     "reading": "أَرْضٍ",
+     "catt": "أَرْضٍ",
+     "exact": false,
+     "rank": 1
+    },
+    {
+     "written": "ولا",
+     "reading": "وَلَا",
+     "catt": "وَلَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "تمشي",
+     "reading": "تَمْشِي",
+     "catt": "تَمْشِي",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "على",
+     "reading": "عَلَى",
+     "catt": "عَلَى",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "أرجاس",
+     "reading": "أَرْجَاسَ",
+     "catt": "أَرْجَاسٍ",
+     "exact": true,
+     "rank": 1
+    }
+   ]
+  },
+  {
+   "key": "08.0.2",
+   "meter_id": "kamil",
+   "reading": [
+    "أَصْبَحْتِ فِي مِصْرَ الَّتِي كَانَتْ بِهَا",
+    "أُمَمُ الْعُرُوبَةِ كُلُّهَا فِي حَبْسَ"
+   ],
+   "aligned": true,
+   "surprise": 13.993,
+   "exact_words": 3,
+   "nontop_words": 3,
+   "words": [
+    {
+     "written": "أصبحت",
+     "reading": "أَصْبَحْتِ",
+     "catt": "أَصْبَحْتُ",
+     "exact": true,
+     "rank": 1
+    },
+    {
+     "written": "في",
+     "reading": "فِي",
+     "catt": "فِي",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "مصر",
+     "reading": "مِصْرَ",
+     "catt": "مِصْرَ",
+     "exact": false,
+     "rank": 1
+    },
+    {
+     "written": "التي",
+     "reading": "الَّتِي",
+     "catt": "الَّتِي",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "كانت",
+     "reading": "كَانَتْ",
+     "catt": "كَانَتْ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "بها",
+     "reading": "بِهَا",
+     "catt": "بِهَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "أمم",
+     "reading": "أُمَمُ",
+     "catt": "أُمَمُ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "العروبة",
+     "reading": "الْعُرُوبَةِ",
+     "catt": "الْعَرُوبَةِ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "كلها",
+     "reading": "كُلُّهَا",
+     "catt": "كُلُّهَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "في",
+     "reading": "فِي",
+     "catt": "فِي",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "حبس",
+     "reading": "حَبْسَ",
+     "catt": "حَبْسِ",
+     "exact": true,
+     "rank": 1
+    }
+   ]
+  },
+  {
+   "key": "08.0.3",
+   "meter_id": "kamil",
+   "reading": [
+    "أَصْبَحْتِ لَا أَدْرِي إِذَا مَا قُمْتَ فِي",
+    "أَعْلَامُهَا أَمْ فِي الْمَقَامَ الْأَسْ"
+   ],
+   "aligned": true,
+   "surprise": 16.716,
+   "exact_words": 4,
+   "nontop_words": 3,
+   "words": [
+    {
+     "written": "أصبحت",
+     "reading": "أَصْبَحْتِ",
+     "catt": "أَصْبَحْتُ",
+     "exact": true,
+     "rank": 1
+    },
+    {
+     "written": "لا",
+     "reading": "لَا",
+     "catt": "لَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "أدري",
+     "reading": "أَدْرِي",
+     "catt": "أَدْرِي",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "إذا",
+     "reading": "إِذَا",
+     "catt": "إِذَا",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "ما",
+     "reading": "مَا",
+     "catt": "مَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "قمت",
+     "reading": "قُمْتَ",
+     "catt": "قُمْتُ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "في",
+     "reading": "فِي",
+     "catt": "فِي",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "أعلامها",
+     "reading": "أَعْلَامُهَا",
+     "catt": "أَعْلَامِهَا",
+     "exact": true,
+     "rank": 6
+    },
+    {
+     "written": "أم",
+     "reading": "أَمْ",
+     "catt": "أَمْ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "في",
+     "reading": "فِي",
+     "catt": "فِي",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "المقام",
+     "reading": "الْمَقَامَ",
+     "catt": "الْمَقَامِ",
+     "exact": true,
+     "rank": 1
+    },
+    {
+     "written": "الأس",
+     "reading": "الْأَسْ",
+     "catt": "الْأَسْ",
+     "exact": false,
+     "rank": "catt"
+    }
+   ]
+  },
+  {
+   "key": "08.0.4",
+   "meter_id": "kamil",
+   "reading": [
+    "وَإِذَا نَزَلْتُ بِهَا رَأَيْتُ مَنَارُهَا",
+    "وَإِذَا خَرَجْتِ رَأَيْتُ كُلِّ رِجَاسٍ"
+   ],
+   "aligned": true,
+   "surprise": 32.989,
+   "exact_words": 6,
+   "nontop_words": 1,
+   "words": [
+    {
+     "written": "وإذا",
+     "reading": "وَإِذَا",
+     "catt": "وَإِذَا",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "نزلت",
+     "reading": "نَزَلْتُ",
+     "catt": "نَزَلْت",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "بها",
+     "reading": "بِهَا",
+     "catt": "بِهَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "رأيت",
+     "reading": "رَأَيْتُ",
+     "catt": "رَأَيْت",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "منارها",
+     "reading": "مَنَارُهَا",
+     "catt": "مَنَارَهَا",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "وإذا",
+     "reading": "وَإِذَا",
+     "catt": "وَإِذَا",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "خرجت",
+     "reading": "خَرَجْتِ",
+     "catt": "خَرَجَتْ",
+     "exact": true,
+     "rank": 2
+    },
+    {
+     "written": "رأيت",
+     "reading": "رَأَيْتُ",
+     "catt": "رَأَيْتَ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "كل",
+     "reading": "كُلِّ",
+     "catt": "كُلَّ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "رجاس",
+     "reading": "رِجَاسٍ",
+     "catt": "رِجَاسٍ",
+     "exact": false,
+     "rank": "catt"
+    }
+   ]
+  },
+  {
+   "key": "08.1.1",
+   "meter_id": "kamil",
+   "reading": [
+    "أَفَمَا تَرِي الطَّيْرَ الَّتِي جَادَتْ بِهَا",
+    "فِي وَكْرِهَا بِيَمِينَهَا لَمْ تَقْبِسْ"
+   ],
+   "aligned": true,
+   "surprise": 28.805,
+   "exact_words": 3,
+   "nontop_words": 3,
+   "words": [
+    {
+     "written": "أفما",
+     "reading": "أَفَمَا",
+     "catt": "أَفَمَا",
+     "exact": false,
+     "rank": "catt"
+    },
+    {
+     "written": "ترى",
+     "reading": "تَرِي",
+     "catt": "تَرَى",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "الطير",
+     "reading": "الطَّيْرَ",
+     "catt": "الطَّيْرَ",
+     "exact": false,
+     "rank": 1
+    },
+    {
+     "written": "التي",
+     "reading": "الَّتِي",
+     "catt": "الَّتِي",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "جادت",
+     "reading": "جَادَتْ",
+     "catt": "جَادَتْ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "بها",
+     "reading": "بِهَا",
+     "catt": "بِهَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "في",
+     "reading": "فِي",
+     "catt": "فِي",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "وكرها",
+     "reading": "وَكْرِهَا",
+     "catt": "وَكْرِهَا",
+     "exact": false,
+     "rank": "catt"
+    },
+    {
+     "written": "بيمينها",
+     "reading": "بِيَمِينَهَا",
+     "catt": "بِيَمِينِهَا",
+     "exact": true,
+     "rank": 1
+    },
+    {
+     "written": "لم",
+     "reading": "لَمْ",
+     "catt": "لَمْ",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "تقبس",
+     "reading": "تَقْبِسْ",
+     "catt": "تُقْبَسْ",
+     "exact": true,
+     "rank": 2
+    }
+   ]
+  },
+  {
+   "key": "08.1.2",
+   "meter_id": "kamil",
+   "reading": [
+    "أَلْفَيْتَ فِي إِمْسَاكُهَا شِرْكاً فَمَا",
+    "أَجْدَى عَلَى الطَّيْرُ الَّذِي لَمْ يَحْبِسْ"
+   ],
+   "aligned": true,
+   "surprise": 59.125,
+   "exact_words": 5,
+   "nontop_words": 2,
+   "words": [
+    {
+     "written": "ألفيت",
+     "reading": "أَلْفَيْتَ",
+     "catt": "أَلْفَيْتُ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "في",
+     "reading": "فِي",
+     "catt": "فِي",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "إمساكها",
+     "reading": "إِمْسَاكُهَا",
+     "catt": "إمْسَاكِهَا",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "شركا",
+     "reading": "شِرْكاً",
+     "catt": "شِرَكًا",
+     "exact": true,
+     "rank": 3
+    },
+    {
+     "written": "فما",
+     "reading": "فَمَا",
+     "catt": "فَمَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "أجدى",
+     "reading": "أَجْدَى",
+     "catt": "أَجْدَى",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "على",
+     "reading": "عَلَى",
+     "catt": "عَلَى",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "الطير",
+     "reading": "الطَّيْرُ",
+     "catt": "الطَّيْرِ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "الذي",
+     "reading": "الَّذِي",
+     "catt": "الَّذِي",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "لم",
+     "reading": "لَمْ",
+     "catt": "لَمْ",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "يحبس",
+     "reading": "يَحْبِسْ",
+     "catt": "يُحْبَسْ",
+     "exact": true,
+     "rank": 2
+    }
+   ]
+  },
+  {
+   "key": "08.1.3",
+   "meter_id": "kamil",
+   "reading": [
+    "وَلَقَدْ عَلِمْتِ بِأَنَّ مَا مَلَكَتْ يَدَيْ",
+    "لَا يَمْلِكُ الْإِنْسَانِ مَا لَمْ يُوئِسْ"
+   ],
+   "aligned": true,
+   "surprise": 29.94,
+   "exact_words": 4,
+   "nontop_words": 1,
+   "words": [
+    {
+     "written": "ولقد",
+     "reading": "وَلَقَدْ",
+     "catt": "وَلَقَدْ",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "علمت",
+     "reading": "عَلِمْتِ",
+     "catt": "عَلِمْت",
+     "exact": true,
+     "rank": 2
+    },
+    {
+     "written": "بأن",
+     "reading": "بِأَنَّ",
+     "catt": "بِأَنَّ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "ما",
+     "reading": "مَا",
+     "catt": "مَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "ملكت",
+     "reading": "مَلَكَتْ",
+     "catt": "مَلَكْت",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "يدي",
+     "reading": "يَدَيْ",
+     "catt": "يَدِي",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "لا",
+     "reading": "لَا",
+     "catt": "لَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "يملك",
+     "reading": "يَمْلِكُ",
+     "catt": "يَمْلِكُ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "الإنسان",
+     "reading": "الْإِنْسَانِ",
+     "catt": "الْإِنْسَانُ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "ما",
+     "reading": "مَا",
+     "catt": "مَا",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "لم",
+     "reading": "لَمْ",
+     "catt": "لَمْ",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "يوئس",
+     "reading": "يُوئِسْ",
+     "catt": "يُوئِسْ",
+     "exact": false,
+     "rank": "catt"
+    }
+   ]
+  },
+  {
+   "key": "08.1.4",
+   "meter_id": "kamil",
+   "reading": [
+    "فَإِذَا أَرَدْتَ إِلَى الْوَفَاءُ إِجَابَةُ",
+    "فَاجْعَلْ رَجَائِي فِي الْوَفَاءُ مُؤَيِّسِ"
+   ],
+   "aligned": true,
+   "surprise": 43.496,
+   "exact_words": 4,
+   "nontop_words": 1,
+   "words": [
+    {
+     "written": "فإذا",
+     "reading": "فَإِذَا",
+     "catt": "فَإِذَا",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "أردت",
+     "reading": "أَرَدْتَ",
+     "catt": "أَرَدْتَ",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "إلى",
+     "reading": "إِلَى",
+     "catt": "إلَى",
+     "exact": true,
+     "rank": "fixed"
+    },
+    {
+     "written": "الوفاء",
+     "reading": "الْوَفَاءُ",
+     "catt": "الْوَفَاءِ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "إجابة",
+     "reading": "إِجَابَةُ",
+     "catt": "إجَابَةً",
+     "exact": true,
+     "rank": 1
+    },
+    {
+     "written": "فاجعل",
+     "reading": "فَاجْعَلْ",
+     "catt": "فَاجْعَلْ",
+     "exact": false,
+     "rank": "catt"
+    },
+    {
+     "written": "رجائي",
+     "reading": "رَجَائِي",
+     "catt": "رَجَائِي",
+     "exact": false,
+     "rank": 0
+    },
+    {
+     "written": "في",
+     "reading": "فِي",
+     "catt": "فِي",
+     "exact": false,
+     "rank": "fixed"
+    },
+    {
+     "written": "الوفاء",
+     "reading": "الْوَفَاءُ",
+     "catt": "الْوَفَاءِ",
+     "exact": true,
+     "rank": 0
+    },
+    {
+     "written": "مؤيس",
+     "reading": "مُؤَيِّسِ",
+     "catt": "مُؤَيِّسِ",
+     "exact": false,
+     "rank": "catt"
+    }
+   ]
+  }
+ ]
+}

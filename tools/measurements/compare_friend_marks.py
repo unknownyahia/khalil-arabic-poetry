@@ -10,6 +10,10 @@ about the first page and its notes is written for 2026-12-23-friend-marks.json o
 reports can be made again; for any other marks file the report holds only the counts, with --title for its heading
 and --about for the poems the page held (on 24 December the first page's facts went into the second page's report
 before this option existed; caught before commit).
+
+From the third page on (P-0066), the page also asks, for each bayt the checker passed, whether the reading it scanned
+the bayt with is right. When the marks hold any such answer, each row records the reading and his answer, and the
+report adds a table of his answers against his meter marks.
 """
 import difflib
 import json
@@ -24,7 +28,8 @@ VERDICTS = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--ver
                 "the ones the page held, from the final run's assessment under D-0036's rule")
 TITLE = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--title=")), "Yahia's friend's marks against the verifier")
 ABOUT = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--about=")), "the poems on the marking page")
-HUMAN = {"meter": {"ok": "scans", "broken": "broken", "unsure": "unsure"}, "rawi": {"ok": "right", "wrong": "wrong"}}
+HUMAN = {"meter": {"ok": "scans", "broken": "broken", "unsure": "unsure"}, "rawi": {"ok": "right", "wrong": "wrong"},
+         "reading": {"ok": "right", "wrong": "wrong"}}
 FIRST_PAGE = "2026-12-23-friend-marks.json"
 
 
@@ -54,7 +59,8 @@ def note_halves(notes: dict, poems: dict) -> dict:
 def main():
     given = json.loads(MARKS.read_text(encoding="utf-8"))
     poems = {(p["request_id"], p["draw"]): p for p in json.loads(ASSESSMENT.read_text(encoding="utf-8"))["poems_detail"]}
-    rows, table = [], {k: Counter() for k in ("meter", "rawi")}
+    rows, table = [], {k: Counter() for k in ("meter", "rawi", "reading")}
+    asked = any("reading" in m for m in given["marks"].values())     # the page asked about the checker's readings
     for key in sorted(given["marks"], key=lambda k: tuple(int(x) for x in k.split("."))):
         req, draw, bayt = key.split(".")
         p = poems[(f"dev-readiness-{req}", int(draw))]
@@ -65,12 +71,18 @@ def main():
             human = HUMAN[k].get(mark.get(k), "not marked")
             row[f"{k}_friend"], row[f"{k}_verifier"] = human, b[k]
             table[k][(human, b[k])] += 1
+        if asked and b.get("reading"):
+            row["reading"] = b["reading"]
+            row["reading_friend"] = HUMAN["reading"].get(mark.get("reading"), "not marked")
+            table["reading"][(row["reading_friend"], row["meter_friend"])] += 1
         rows.append(row)
     shown = sum(1 for p in poems.values() if p["draw"] < 2 for _ in p["bayts"])
     out = {"page": given["page"], "bayts_on_page": shown, "bayts_marked": len(rows),
            "meter": {f"friend {h} / verifier {v}": n for (h, v), n in sorted(table["meter"].items())},
            "rawi": {f"friend {h} / verifier {v}": n for (h, v), n in sorted(table["rawi"].items())},
            "notes": given["notes"], "note_halves": note_halves(given["notes"], poems), "rows": rows}
+    if asked:
+        out["reading"] = {f"reading {r} / meter {h}": n for (r, h), n in sorted(table["reading"].items())}
     OUT_JSON.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     def grid(k, humans, verdicts=("pass", "fail", "uncertain")):
@@ -91,8 +103,25 @@ def main():
         scans_failed=m[("scans", "fail")], broken=sum(m[("broken", v)] for v in ("pass", "fail", "uncertain")),
         broken_failed=m[("broken", "fail")],
         rawi_right_pass=r[("right", "pass")], rawi_wrong_pass=r[("wrong", "pass")],
-        rawi_right_fail=r[("right", "fail")], rawi_wrong_fail=r[("wrong", "fail")]), encoding="utf-8")
+        rawi_right_fail=r[("right", "fail")], rawi_wrong_fail=r[("wrong", "fail")]) + (readings_md(table["reading"])
+                                                                                       if asked else ""),
+        encoding="utf-8")
     print(OUT_JSON, OUT_MD)
+
+
+def readings_md(t: Counter) -> str:
+    """His answers on the checker's readings (P-0066), against his own meter marks."""
+    marks = ("scans", "broken", "unsure", "not marked")
+    lines = ["| His answer on the reading \\ his meter mark | " + " | ".join(marks) + " |", "| --- |" + " --- |" * len(marks)]
+    for r in ("right", "wrong", "not marked"):
+        lines.append(f"| {r} | " + " | ".join(str(t[(r, h)]) for h in marks) + " |")
+    total = sum(t.values())
+    right = sum(t[("right", h)] for h in marks)
+    wrong = sum(t[("wrong", h)] for h in marks)
+    return ("\n## The checker's readings\n\nOf the bayts he marked, the checker passed {total}. For each, the page showed "
+            "the reading it scanned the bayt with and asked whether that reading is right (P-0066). He called {right} "
+            "right and {wrong} wrong, and left {rest} unmarked.\n\n{grid}\n").format(total=total, right=right, wrong=wrong,
+                                                                        rest=total - right - wrong, grid="\n".join(lines))
 
 
 TEMPLATE = """# Yahia's friend's marks against the verifier, 23 December 2026 (H-006)
