@@ -39,6 +39,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib import resources
 
 from ..generation import copies
+from ..generation import claude as C
 from ..generation.claude import WriterError
 from ..verification import identify as I
 from ..verification import meter as M
@@ -47,7 +48,7 @@ from ..verification import readings as R
 from ..verification import scansion
 from ..verification import verifier as V
 
-METERS = {"taweel": "الطويل", "kamil": "الكامل"}      # the two meters the verifier's rules cover
+METERS = {"taweel": "الطويل", "kamil": "الكامل"}      # Fanar's; Claude's are generation.claude.offered() (D-0055)
 RAWI = ["ب", "د", "ر", "س", "ع", "ل", "م", "ن"]       # the rawī letters of the study's scope (rawi.PILOT_INVENTORY)
 BAYTS = (2, 8)
 CLAUDE_BAYTS = (2, 6)                                # the trials asked for 2 and 4 (D-0052)
@@ -102,7 +103,7 @@ class Studio:
             self.fanar = fanar
         self.known = frozenset((prime_bank or {}).get("known_halves", ()))     # real verse, folded (P-0060)
         self.profile = R.profile_from(profile_cfg, getattr(provider, "profile", "fixture"))
-        self.provider, self.grammar = provider, M.load()
+        self.provider, self.grammar = provider, M.load_all()                    # the study's two among them, unchanged (D-0054)
         self.reader = reader or provider
         self.any = R.profile_from(any_cfg, getattr(self.reader, "profile", "fixture")) if any_cfg else None
         self._weighing = threading.Lock()
@@ -138,7 +139,9 @@ class Studio:
                 "decision_rule": self.profile.decision_rule}
 
     def options(self) -> dict:
-        out = {"meters": [{"id": k, "name": v} for k, v in METERS.items()], "rawi": RAWI, "writers": [],
+        offered = {"claude": C.offered() if self.claude is not None else {}, "fanar": METERS if self.fanar else {}}
+        out = {"meters": [{"id": k, "name": v, "line": C.line(k), "writers": [w for w in offered if k in offered[w]]}
+                          for k, v in {**offered["claude"], **offered["fanar"]}.items()], "rawi": RAWI, "writers": [],
                "weighs": {"bayts": WEIGHED, "marks_only": isinstance(self.reader, R.MarksOnly)} if self.any else None}
         if self.claude is not None:
             out["writers"].append("claude")
@@ -154,13 +157,13 @@ class Studio:
 
     # --- a poem -----------------------------------------------------------------------------------------------
     @staticmethod
-    def form(req: dict, bayts: tuple) -> dict:
-        """The part of a request both writers share."""
+    def form(req: dict, bayts: tuple, meters: dict) -> dict:
+        """The part of a request both writers share. meters: the writer's."""
         if not isinstance(req, dict):
             raise Invalid("the request is a JSON object")
         meter, rawi, count = req.get("meter_id"), req.get("rawi"), req.get("bayt_count")
-        if meter not in METERS:
-            raise Invalid(f"meter_id is one of {sorted(METERS)}")
+        if meter not in meters:
+            raise Invalid(f"meter_id is one of {sorted(meters)}")
         if rawi not in RAWI:
             raise Invalid("rawi is one of " + " ".join(RAWI))
         if not isinstance(count, int) or isinstance(count, bool) or not bayts[0] <= count <= bayts[1]:
@@ -179,7 +182,7 @@ class Studio:
 
     def validate_subject(self, req: dict) -> dict:
         """A request to Claude."""
-        out = {**self.form(req, CLAUDE_BAYTS), "subject": self.one_line(req.get("subject"), SUBJECT, "subject")}
+        out = {**self.form(req, CLAUDE_BAYTS, C.offered()), "subject": self.one_line(req.get("subject"), SUBJECT, "subject")}
         seen = req.get("seen") or []
         if not isinstance(seen, list) or len(seen) > SEEN:
             raise Invalid(f"seen is a list of at most {SEEN} images")
@@ -187,7 +190,7 @@ class Studio:
 
     def validate(self, req: dict) -> dict:
         """A request to Fanar."""
-        form = self.form(req, BAYTS)
+        form = self.form(req, BAYTS, METERS)
         meter, rawi, count, topic, seed = form["meter_id"], form["rawi"], form["bayt_count"], req.get("topic"), req.get("seed")
         if topic not in self.cfg["vocabulary"]["topics"]:
             raise Invalid("topic is one of the model's topics (GET /api/options)")

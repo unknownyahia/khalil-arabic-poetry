@@ -16,6 +16,7 @@ import time
 from collections import OrderedDict
 
 METERS = {"taweel": "الطويل", "kamil": "الكامل"}         # asked for by name alone, as their trials were (D-0050, D-0051)
+JOINED = ()                                              # the other meters whose trial held, as the studio lists them (D-0055)
 POEMS = 5
 
 TEXT = """You are a master poet and prosodist of classical Arabic: ʿarūḍ, grammar and rhetoric. {opening}
@@ -56,6 +57,26 @@ SCHEMA = {
     "additionalProperties": False}
 
 
+def _foot(rules: dict, foot: str) -> str:
+    """The name readers know: فعَلْ of «فعو (فعَلْ)». The study's file writes one foot the other way round."""
+    arabic = rules["feet"][foot]["arabic"]
+    return "فعولن" if foot == "faulun_h" else (re.search(r"\((.+)\)", arabic) or [None, arabic])[1]
+
+
+def offered() -> dict:
+    """{id: name} of the meters Claude is asked for in the studio."""
+    return {**METERS, **{m: meter(m)[0] for m in JOINED}}
+
+
+def line(meter_id: str) -> str:
+    """A meter's line as readers recite it, up to its first ʿarūḍ: «مستفعلن فاعلن مستفعلن فعِلن»."""
+    from ..verification import meter as M
+    rules = M.load_all().rules
+    m = rules["meters"][meter_id]
+    ends = m["arud"][next(iter(m["families"].values()))["arud"]]["feet"]
+    return " ".join(_foot(rules, f[0]) for f in [*m["hashw"], ends])
+
+
 def meter(meter_id: str) -> tuple:
     """(its name, its line): how a request names a meter. The line, for every meter but the two whose trials did without it,
     is the feet, the variations and the endings that the verifier's rules take, written out from those rules (D-0055)."""
@@ -63,9 +84,7 @@ def meter(meter_id: str) -> tuple:
         return METERS[meter_id], None
     from ..verification import meter as M
     rules = M.load_all().rules
-    m, feet = rules["meters"][meter_id], rules["feet"]
-    # the name readers know: فعَلْ of «فعو (فعَلْ)»; the study's file writes one foot the other way round
-    name = lambda f: "فعولن" if f == "faulun_h" else (re.search(r"\((.+)\)", feet[f]["arabic"]) or [None, feet[f]["arabic"]])[1]
+    m, name = rules["meters"][meter_id], lambda f: _foot(rules, f)
     either = lambda ids: " or ".join(dict.fromkeys(map(name, ids)))
     also = dict.fromkeys(f"{name(f[0])} may be {either(f[1:])}" for f in m["hashw"] if len(f) > 1)
     ends = "; ".join(f"{either(m['arud'][x['arud']]['feet'])} ⁂ {either(m['darb'][x['darb']]['feet'])}" for x in m["families"].values())

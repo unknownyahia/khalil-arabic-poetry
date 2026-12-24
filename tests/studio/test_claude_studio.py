@@ -279,3 +279,28 @@ def test_the_page_asks_not_to_be_kept_waiting():
     """P-0079: the page reaches the server in one place, and says there that it will come back for the answer."""
     page = (REPO / "src/arabic_poetry/studio/static/studio.js").read_text(encoding="utf-8")
     assert page.count("fetch(") == 1 and '"Prefer": "respond-async"' in page and "/api/jobs/" in page
+
+
+def test_a_meter_that_joined_is_asked_for_and_weighed_in_its_own_rules(monkeypatch):
+    """D-0055: al-Mutanabbī's bayts in al-basīṭ, handed back as Claude's. Fanar keeps its two meters."""
+    monkeypatch.setattr(C, "JOINED", ("basit",))
+    bayts = [["وَاحَرَّ قَلْبَاهُ مِمَّنْ قَلْبُهُ شَبِمُ", "وَمَنْ بِجِسْمِي وَحَالِي عِنْدَهُ سَقَمُ"],
+             ["أَنَا الَّذِي نَظَرَ الْأَعْمَى إِلَى أَدَبِي", "وَأَسْمَعَتْ كَلِمَاتِي مَنْ بِهِ صَمَمُ"]]
+    text = json.dumps({"poems": [{"image": "صورة", "likelihood": 0.05, "bayts": [{"sadr": s, "ajuz": a, "feet": "…"} for s, a in bayts]}]})
+    s, client = studio(message(text))
+    assert [(m["id"], m["name"], m["line"], m["writers"]) for m in s.options()["meters"]][2:] == [("basit", "البسيط", "مستفعلن فاعلن مستفعلن فعِلن", ["claude"])]
+    out = s.write_five({"meter_id": "basit", "rawi": "م", "subject": "الفخر", "bayt_count": 2})
+    asked = client.asked[0]["messages"][0]["content"]
+    assert asked.startswith("Request: meter البسيط, rawī م, ") and "The line of البسيط, as the checker has it: مستفعلن فاعلن مستفعلن and then" in asked
+    first = out["poems"][0]
+    assert first["passes"] and [f["name"] for f in first["poem"]["bayts"][1]["feet"][0]] == ["متَفْعلن (مفاعلن)", "فعِلن", "مستفعلن", "فعِلن"]
+    with pytest.raises(A.Invalid):
+        A.Studio.form({"meter_id": "basit", "rawi": "م", "bayt_count": 2}, A.BAYTS, A.METERS)
+
+
+def test_a_meter_that_has_not_joined_is_refused():
+    s, client = studio()
+    assert "madid" not in C.JOINED and all(m["writers"] == ["claude"] for m in s.options()["meters"])
+    with pytest.raises(A.Invalid):
+        s.write_five({"meter_id": "madid", "rawi": "م", "subject": "الفخر", "bayt_count": 2})
+    assert client.asked == []

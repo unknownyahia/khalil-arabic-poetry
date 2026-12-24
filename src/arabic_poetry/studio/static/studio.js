@@ -8,7 +8,6 @@
   var AR = "٠١٢٣٤٥٦٧٨٩";
   var ORD = ["الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن"];
   var ORDF = ["الأولى", "الثانية", "الثالثة", "الرابعة", "الخامسة"];
-  var FEET = { taweel: "فعولن مفاعيلن فعولن مفاعلن", kamil: "متفاعلن متفاعلن متفاعلن" };
   var EXAMPLES = ["حنين الغريب إلى بيته", "مطر الربيع على الحقول", "شكر المعلم الأول"];
   var VERSE = [["للمتنبي", "الْخَيْلُ وَاللَّيْلُ وَالْبَيْدَاءُ تَعْرِفُنِي ... وَالسَّيْفُ وَالرُّمْحُ وَالْقِرْطَاسُ وَالْقَلَمُ"],
     ["للمعرّي", "غَيْرُ مُجْدٍ فِي مِلَّتِي وَاعْتِقَادِي ... نَوْحُ بَاكٍ وَلَا تَرَنُّمُ شَادِي\nوَشَبِيهٌ صَوْتُ النَّعِيِّ إِذَا قِيسَ بِصَوْتِ الْبَشِيرِ فِي كُلِّ نَادِي"],
@@ -98,16 +97,26 @@
     b.addEventListener("click", function () { $("subject").value = s; $("subject").focus(); });
     $("examples").appendChild(b);
   });
+  function renderMeters(list) {                                             // two buttons, or a list when there are more (D-0055)
+    var box = $("meters"), menu = $("meter"), long = list.length > 3;
+    var now = list.filter(function (m) { return m.id === state.meter; })[0] || list[0];
+    state.meter = now.id; box.hidden = long; menu.hidden = $("meter-line").hidden = !long;
+    clear(box); clear(menu);
+    list.forEach(function (m) {
+      if (long) { var op = el("option", null, m.name); op.value = m.id; op.selected = m === now; menu.appendChild(op); return; }
+      var b = el("button"); b.type = "button"; b.setAttribute("aria-pressed", String(m === now));
+      b.appendChild(el("span", "name", m.name)); b.appendChild(el("span", "feet-line", m.line));
+      b.addEventListener("click", function () { state.meter = m.id; renderForm(); });
+      box.appendChild(b);
+    });
+    $("meter-line").textContent = now.line;
+  }
+  $("meter").addEventListener("change", function (e) { state.meter = e.target.value; renderForm(); $("meter").focus(); });
   function renderForm() {
     renderWriter();
-    var o = state.options, meters = $("meters"), letters = $("letters"), topic = $("topic");
-    clear(meters); clear(letters); clear(topic);
-    o.meters.forEach(function (m) {
-      var b = el("button"); b.type = "button"; b.setAttribute("aria-pressed", String(state.meter === m.id));
-      b.appendChild(el("span", "name", m.name)); b.appendChild(el("span", "feet-line", FEET[m.id] || ""));
-      b.addEventListener("click", function () { state.meter = m.id; renderForm(); });
-      meters.appendChild(b);
-    });
+    var o = state.options, letters = $("letters"), topic = $("topic");
+    clear(letters); clear(topic);
+    renderMeters(o.meters.filter(function (m) { return m.writers.indexOf(state.writer) >= 0; }));
     o.rawi.forEach(function (c) {
       var b = el("button", null, c); b.type = "button"; b.setAttribute("aria-pressed", String(state.rawi === c));
       b.setAttribute("aria-label", "رويّ " + c);

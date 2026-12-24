@@ -50,15 +50,12 @@ def prepare(out: Path, model_key: str = "primary") -> dict:
 
 
 def studio():
-    """The studio's check, with the rules of every classical meter in place of its two."""
+    """The studio's check, from the marks alone, as where Claude writes."""
     import yaml
     from arabic_poetry.studio.app import Studio
-    from arabic_poetry.verification import meter as M, readings as R
+    from arabic_poetry.verification import readings as R
     profile, any_meter = (yaml.safe_load((REPO / "configs/verification" / f).read_text(encoding="utf-8")) for f in ("personal-two-meter.yaml", "any-meter.yaml"))
-    s = Studio(None, profile, None, R.MarksOnly(), any_cfg=any_meter)
-    s.grammar = M.load_all()
-    s.feet = s.grammar.rules["feet"]
-    return s
+    return Studio(None, profile, None, R.MarksOnly(), any_cfg=any_meter)
 
 
 def check_poem(s, meter: str, rawi: str, lines: list) -> dict:

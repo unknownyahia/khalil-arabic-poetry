@@ -48,6 +48,7 @@ a:hover { color: var(--teal-dark); }
 .letters { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
 .letters button { height: 44px; border-radius: 10px; font-family: var(--verse); font-size: 22px; background: var(--surface); border: 1px solid var(--field); }
 .letters button[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: #FFFFFF; }
+.meter-line { font-family: var(--verse); font-size: 17px; line-height: 1.8; color: var(--teal); }
 .input { height: 48px; border-radius: 12px; border: 1px solid var(--field); background: var(--surface); padding: 0 14px; font-size: 16px; }
 .verse-input { height: auto; min-height: 180px; padding: 12px 14px; resize: vertical; font-family: var(--verse); font-size: 19px; line-height: 1.9; }
 .modes button { min-height: 58px; }
