@@ -85,14 +85,16 @@ def user_prompt(p: dict, k: int, attempts: list) -> str:
             f"the attempts:\n{tried}")
 
 
-def settings_line(model_key: str, system: str, schema: dict, prompt_version: int, source: dict) -> dict:
-    """The requests file's first line: the model, its prices, the limits and the prompt, from configs/external/claude.yaml."""
+def settings_line(model_key: str, system: str, schema: dict, prompt_version: int, source: dict,
+                  request: str | None = None) -> dict:
+    """The requests file's first line: the model, its prices, the limits and the prompt, from configs/external/claude.yaml.
+    request: a section of that file whose limits replace the usual ones (variety_request, D-0050)."""
     import yaml
     cfg = yaml.safe_load((REPO / "configs" / "external" / "claude.yaml").read_text(encoding="utf-8"))
     model = cfg["models"][model_key]
     return {"kind": "settings", "prompt_version": prompt_version, "model": model["id"], "model_key": model_key,
             "prices": {k: model[k] for k in ("input_usd_per_mtok", "output_usd_per_mtok")},
-            **cfg["request"], "key_env": cfg["key_env"], "spend_cap_usd": cfg["spend_cap_usd"],
+            **{**cfg["request"], **(cfg[request] if request else {})}, "key_env": cfg["key_env"], "spend_cap_usd": cfg["spend_cap_usd"],
             "sdk_install": cfg["sdk"]["install"], "system": system, "schema": schema, "source": source}
 
 

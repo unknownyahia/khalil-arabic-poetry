@@ -7,11 +7,15 @@ sdk: {package: anthropic, version: 2.25.0, install: "pip install anthropic==2.25
 models:
   primary: {id: claude-opus-5-6, input_usd_per_mtok: 4, output_usd_per_mtok: 20}      # the docs' place to start
   stronger: {id: claude-fable-5-2, input_usd_per_mtok: 8, output_usd_per_mtok: 40}    # where Opus falls short
+  judge: {id: claude-sonnet-5-6, input_usd_per_mtok: 2, output_usd_per_mtok: 10}      # not the writer: it never judges its own verse (D-0050)
 request:
   effort: medium            # adaptive thinking is always on; effort sets its depth: low, medium, high, xhigh, max
   max_tokens: 16000         # thinking counts toward it
   timeout_seconds: 180      # one request, retries aside (rule 14); the SDK's default is ten minutes
   retries: 2                # the SDK retries timeouts, connection errors, 429 and 5xx; a 400 stops the run
   schema_retries: 1         # a reply that misses the JSON schema is asked again once, then recorded as failed
+variety_request:            # five whole poems in one answer (D-0050): a longer reply, so more room and more time
+  max_tokens: 24000
+  timeout_seconds: 300
 key_env: ANTHROPIC_API_KEY  # set on the computer that runs the calls; never in the repo, a file it holds, or chat
 spend_cap_usd: 10           # the run stops before a request that could take it past this, at its worst case
