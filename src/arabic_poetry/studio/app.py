@@ -218,9 +218,11 @@ class Studio:
 
     def check(self, lines: list, meter_id: str, rawi: str) -> dict:
         """Every bayt alone, then the poem as a whole, under the studio's profile. Each bayt also gets `shown`: the
-        halves with tashkīl, from the reading that scans when there is one, else from the diacritizer (D-0040),
-        since a reader, like Yahia's friend (H-009), needs the marks to weigh a bayt."""
+        halves with tashkīl, from the reading that scans when there is one, the one the diacritizer finds least
+        surprising (P-0067), else from the diacritizer (D-0040), since a reader, like Yahia's friend (H-009), needs
+        the marks to weigh a bayt."""
         diacritize = getattr(self.provider, "diacritize", None)
+        scorer = getattr(diacritize, "surprise", None)      # the plainest reading that scans is shown (P-0067)
         bayts = []
         for i, (s, a) in enumerate(lines):
             if not s or not a:
@@ -233,10 +235,9 @@ class Studio:
             b = {"sadr": s, "ajuz": a, "meter": v["meter"]["outcome"], "meter_reasons": v["meter"]["reasons"],
                  "rawi": v["rawi"]["outcome"], "rawi_reasons": v["rawi"]["reasons"],
                  "endings": sorted({c["letter"] for c in ev["rawi_candidates"]})}
-            if ev["matches"]:
-                m = ev["matches"][0]
-                b["reading"] = [next(p["reading"] for p in ev[h]["patterns"] if p["pattern"] == m[f"{h}_pattern"])
-                                for h in ("sadr", "ajuz")]
+            shown = V.plainest_match(ev, scorer)
+            if shown:
+                m, b["reading"] = shown
                 b["feet"] = [[{"id": f, "name": self.feet[f]["arabic"], "marks": marks(self.feet[f]["pattern"])}
                               for f in m[f"{h}_feet"]] for h in ("sadr", "ajuz")]
                 b["families"] = m["families"]

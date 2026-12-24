@@ -135,6 +135,24 @@ class CattEO:
     def __call__(self, texts: list[str]) -> list[str]:
         return [unicodedata.normalize("NFC", t) for t in self.model.do_tashkeel_batch(texts, verbose=False)]
 
+    def surprise(self, bare: str, reading: str) -> float | None:
+        """How much less likely the model finds `reading` of the bare text than its own best reading, in nats: the
+        sum over the letters of the best mark's log-probability less the reading's mark's (P-0067). None when the
+        reading's letters do not line up with the text's. The reading's letters may differ from the written ones by
+        the spellings the verifier treats as one (ى and ي, ة and ه, the hamza seats): its marks are scored on the
+        written letters."""
+        import numpy as np
+        m = self.model
+        ids = m._prepare_batch_input([m._preprocess_text(bare)])[0, 1:-1]
+        logits = m._run_decoder(m._run_encoder(ids[None]))[0]
+        logp = logits - logits.max(-1, keepdims=True)
+        logp = logp - np.log(np.exp(logp).sum(-1, keepdims=True))
+        letters, target = (x[1:-1] for x in m.tokenizer.encode(reading, test_match=False))     # without BOS and EOS
+        if len(letters) != len(ids):
+            return None
+        space = ids == m.tokenizer.letters_map[" "]
+        return float((logp.max(-1) - logp[np.arange(len(ids)), target])[~space].sum())
+
     def alternatives(self, texts: list[str], k: int, floor: float = 0.15) -> list[list[str]]:
         """Up to k readings of each text, the model's best first: the others change one or two of the letters where
         the model was least sure (a second mark with probability at least `floor`) to that second mark."""

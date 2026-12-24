@@ -86,6 +86,7 @@ Status:
 | P-0064 | A long ī or ū written at the end of the ʿajuz was taken for the rawī | guarded | Claude, reading the studio's rawī failures |
 | P-0065 | P-0063 was committed without its row in the problem index, and the check passed | guarded | Claude, adding the next row |
 | P-0066 | On the second page, the checker passed 13 bayts that Yahia's friend calls broken, against 7 he scans | open | Claude, comparing page 2's marks |
+| P-0067 | The studio showed the first reading that scans, often a strained one, where a plain reading also scans | guarded | Claude, after the friend said the tashkīl is the problem |
 
 ## P-0001: A digest in the design package was typed by hand, not computed
 
@@ -1158,3 +1159,19 @@ Correction, 23 December 2026, 07:20: the first fix had a Windows fallback that k
 **Push through.** Not yet: the third page is ready to send.
 
 **Never again.** Not yet.
+
+## P-0067: The studio showed the first reading that scans, often a strained one, where a plain reading also scans
+
+- Status: guarded
+- Found: 24 December 2026, by Claude, at 10:09, after Yahia's friend said of the third page that the tashkīl, not the meter, is its problem
+- Area: the tashkīl the studio shows for a bayt that scans (`Studio.check`), and the reading the review pages show
+
+**Identify.** For a bayt that scans, the studio shows the reading the verifier scanned it with, taken from the verifier's first match (`ev["matches"][0]`). Matches come in the order of their pattern strings, which says nothing about how a reader would read the bayt. On the third page's 47 bayts that scan, the reading of the first match is not the plainest in 21 (`docs/measurements/2026-12-24-studio-shown-reading.json`). 03.0.1 was shown as «وَأَيٌّ حَبِيبً لَا يُكَوِّنْ لَهُ هَوَّى» where «وَأَيُّ حَبِيبٌ لَا يَكُونَ لَهُ هُوَى» scans as well; likewise «فَلِيسٌ» for «فَلَيْسَ» (01.1.2) and «أُكَوِّنْ» for «أَكُونُ» (04.0.2).
+
+**Diagnose.** Nothing in the studio chose among the readings that scan; the review pages' assessment chose the one whose words agree most with CATT's (P-0066), but the studio did not. By CATT's surprise at the reading (`CattEO.surprise`: how much less likely CATT's model finds it than its own reading, in nats), the first match has a median of 39.1 on those 47 bayts, and 27 of them score above 36; the reading CATT finds least surprising has 34.7, and 21.
+
+**Design.** Show the match whose readings CATT finds least surprising, the first of equals, and the first match when there is no diacritizer or no score (`verifier.plainest_match`). The verdicts do not change: only which of the readings that scan is shown, with its feet and families. The scorer moved from the measurement tool into the package unchanged (`CattEO.surprise`); the committed scores of P-0066 rebuild byte for byte with it. The review pages' assessment uses the same choice from now on (`tools/measurements/assess_fanar.py`, `passing_reading`). Case endings are still often wrong in every reading that scans («حَبِيبٌ» after «أَيُّ»); whether to take them from CATT waits for the friend's notes on the third page.
+
+**Push through.** `verifier.plainest_match` and `CattEO.surprise`; `Studio.check` and `assess_fanar.passing_reading` call it. Measured with the package's own function by `tools/measurements/studio_shown_reading.py`.
+
+**Never again.** `tests/verification/test_shown_reading.py` (run by `check:unit-tests`): the choice on 03.0.1's two readings, the fall-backs, and a check that `Studio.check` takes its reading from `plainest_match` and never from the first match, which fails on the studio as it was.

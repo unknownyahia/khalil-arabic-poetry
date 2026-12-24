@@ -8,7 +8,7 @@ For each bayt of the page's poems (draws below --draws) that has a `reading` (th
 chose, of the readings that scan, the one closest to CATT's, tools/measurements/assess_fanar.py), it records:
 
 - `surprise`: how much less likely CATT's model finds the checker's reading than its own best reading of the same bare
-  halves, in nats: the sum, over every letter, of the log-probability of CATT's best mark less that of the reading's
+  halves, in nats (`CattEO.surprise`, moved into the package on 24 December for the studio, P-0067): the sum, over every letter, of the log-probability of CATT's best mark less that of the reading's
   mark, from the same per-letter distributions CATT diacritizes with. 0 when the reading is CATT's own. Case endings
   count too, since a reader who rejects a wrong case ending rejects the reading.
 - `exact_words`: words that are not CATT's word letter for letter, marks included (what the assessment minimized).
@@ -34,24 +34,6 @@ from arabic_poetry.verification import readings as R  # noqa: E402
 
 ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
 DRAWS = int(next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--draws=")), "2"))
-
-
-def surprise(model, bare: str, reading: str) -> tuple[float, bool]:
-    """(nats, aligned): CATT's best reading's log-probability less the reading's, letter by letter."""
-    import numpy as np
-    ids = model._prepare_batch_input([model._preprocess_text(bare)])[0, 1:-1]
-    logits = model._run_decoder(model._run_encoder(ids[None]))[0]
-    logp = logits - logits.max(-1, keepdims=True)
-    logp = logp - np.log(np.exp(logp).sum(-1, keepdims=True))
-    letters_, target = (x[1:-1] for x in model.tokenizer.encode(reading, test_match=False))   # without BOS and EOS
-    if len(letters_) != len(ids):
-        return float("nan"), False
-    # the reading's letters may differ from the written ones only by the spellings the verifier treats as one
-    # (readings.same_letters: ى and ي, ة and ه, the hamza seats): its marks are scored on the written letters
-    space = ids == model.tokenizer.letters_map[" "]
-    best = logp.max(-1)
-    got = logp[np.arange(len(ids)), target]
-    return float((best - got)[~space].sum()), True
 
 
 def provenance(word: R.WordCandidates, chosen: str) -> str | int:
@@ -86,8 +68,8 @@ def main():
                 continue
             words_out, bad, nats = [], False, 0.0
             for written, read in zip(pair, b["reading"]):
-                n, ok = surprise(provider.diacritize.model, R.strip_marks(written), unicodedata.normalize("NFC", read))
-                nats, bad = nats + n, bad or not ok
+                n = provider.diacritize.surprise(R.strip_marks(written), unicodedata.normalize("NFC", read))
+                nats, bad = nats + (float("nan") if n is None else n), bad or n is None
                 read_words = unicodedata.normalize("NFC", read).split()
                 catt_words = unicodedata.normalize("NFC", provider.diacritize([R.strip_marks(written)])[0]).split()
                 cands = R.propose_readings(written, provider, profile)

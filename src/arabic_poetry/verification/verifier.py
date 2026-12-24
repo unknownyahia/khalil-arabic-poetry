@@ -90,6 +90,36 @@ def verify(bayts: list[tuple[str, str]], meter: str, rawi: str, provider: Provid
             "elapsed_ms": {"readings": t_readings, "meter": t_meter, "rawi": t_rawi}}
 
 
+def plainest_match(ev: dict, surprise=None):
+    """(match, [ṣadr reading, ʿajuz reading]) for a bayt that scans, or None: of the bayt's matches, the one whose
+    readings the diacritizer finds least surprising (`surprise(bare half, reading) -> nats or None`, CATT's, D-0040),
+    the first of equals; the first match when there is no scorer, or no reading it can score. The studio showed the
+    first match until 24 December, often a strained reading («لَا يُكَوِّنْ») where a plain one («لَا يَكُونَ») also
+    scans (P-0067)."""
+    if not ev["matches"]:
+        return None
+    found = {h: {p["pattern"]: p["reading"] for p in ev[h]["patterns"]} for h in ("sadr", "ajuz")}
+    options = [(m, [found["sadr"].get(m["sadr_pattern"]), found["ajuz"].get(m["ajuz_pattern"])]) for m in ev["matches"]]
+    options = [(m, pair) for m, pair in options if pair[0] and pair[1]]
+    if not options:
+        return None
+    if surprise is None:
+        return options[0]
+    cache: dict = {}
+
+    def score(pair) -> float:
+        total = 0.0
+        for half, reading in zip((ev["sadr"]["text"], ev["ajuz"]["text"]), pair):
+            if (half, reading) not in cache:
+                cache[(half, reading)] = surprise(strip_marks(half), reading)
+            if cache[(half, reading)] is None:
+                return float("inf")
+            total += cache[(half, reading)]
+        return total
+
+    return min(options, key=lambda o: score(o[1]))
+
+
 def _half(h: HalfEvidence) -> dict:
     return {"text": h.text, "coverage_complete": h.coverage_complete,
             "patterns": [{"pattern": p, "reading": h.evidence[p][0], "prosodic_writing": h.evidence[p][1],

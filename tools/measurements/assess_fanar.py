@@ -53,21 +53,11 @@ def worst(outcomes):
 
 
 def passing_reading(v, provider, pair):
-    """The reading with which the verifier scanned a passing bayt, for a reader to judge (P-0066): of the pairs of
-    readings that match, the one whose words agree most with CATT's own reading of each half, when the provider has
-    CATT, as the reading a reader is likeliest to choose; ties to the first."""
-    b = v["bayts"][0]
-    found = {h: {x["pattern"]: x.get("reading") for x in b[h]["patterns"]} for h in ("sadr", "ajuz")}
-    pairs = [(found["sadr"].get(m["sadr_pattern"]), found["ajuz"].get(m["ajuz_pattern"])) for m in b["matches"]]
-    pairs = [x for x in pairs if x[0] and x[1]]
-    if not pairs:
-        return None
-    catt = getattr(provider, "diacritize", None)
-    if catt is None:
-        return list(pairs[0])
-    best = [unicodedata.normalize("NFC", w).split() for w in catt([R.strip_marks(h) for h in pair])]
-    agree = lambda x: sum(a == b for half, ref in zip(x, best) for a, b in zip(unicodedata.normalize("NFC", half).split(), ref))
-    return list(max(pairs, key=agree))
+    """The reading with which the verifier scanned a passing bayt, for a reader to judge (P-0066): the one the studio
+    shows, the plainest that scans by CATT's surprise (`verifier.plainest_match`, P-0067). Up to commit 63a6390 it
+    was the pair whose words agree most with CATT's reading; the third page's readings were chosen that way."""
+    shown = V.plainest_match(v["bayts"][0], getattr(getattr(provider, "diacritize", None), "surprise", None))
+    return list(shown[1]) if shown else None
 
 
 def main():
