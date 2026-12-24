@@ -1,10 +1,10 @@
 {
  "name": "arabic-poetry-expanded",
  "title": "Khal\u012bl, the Arabic Poetry Research Platform: system architecture",
- "description": "The research core prepares permitted data, adapts the model, generates one sealed pool of K candidates per request, verifies and ranks every candidate, and compares selection arms on that same pool. Blind packets carry served poems to expert reviewers and their ratings back; only cleared results leave the platform.",
+ "description": "The studio writes each bayt with Fanar-2-Diwan after a real first bayt, checks every attempt's meter and raw\u012b with Khal\u012bl's rule-based verifier, passes over attempts that repeat real verse, and keeps the best of its attempts, four by default. Trials, real verse and a friend's marks measure the result.",
  "units": "pt (1/72 in)",
  "width": 700.0,
- "height": 536.9,
+ "height": 522.9,
  "elements": [
   {
    "id": "logo-corner-0",
@@ -179,12 +179,12 @@
    "kind": "label",
    "x": 41.0,
    "y": 24.9,
-   "w": 374.240234375,
+   "w": 448.40673828125,
    "h": 8.54,
    "group": "header",
    "lines": [
     {
-     "text": "Data, adaptation, generation, formal verification, selection and blind evaluation around one sealed candidate pool",
+     "text": "What runs today: Fanar-2-Diwan writes, a rule-based verifier checks each bayt's meter and raw\u012b, and the studio keeps the best attempt",
      "size": 7.0,
      "weight": 400,
      "color": "#475569",
@@ -209,7 +209,7 @@
    "w": 165.1120703125,
    "h": 12.5,
    "group": "header",
-   "title": "Formal checks cover two classical meters, eight raw\u012b letters and poems of 2 or 4 bayts.",
+   "title": "The verifier's rules cover \u0627\u0644\u0637\u0648\u064a\u0644 and \u0627\u0644\u0643\u0627\u0645\u0644 and the raw\u012b letters \u0628 \u062f \u0631 \u0633 \u0639 \u0644 \u0645 \u0646; the studio writes poems of 2 to 8 bayts.",
    "fill": "#FFF8EE",
    "stroke": "#E8B56E",
    "sw": 0.6,
@@ -276,12 +276,12 @@
    "kind": "label",
    "x": 15.799999999999999,
    "y": 48.0,
-   "w": 96.71410546875,
+   "w": 89.70941601562501,
    "h": 7.69,
    "group": "interface",
    "lines": [
     {
-     "text": "Researcher & interface",
+     "text": "You & the studio page",
      "size": 6.3,
      "weight": 700,
      "color": "#24518A",
@@ -306,7 +306,7 @@
    "w": 50,
    "h": 46.0,
    "group": "interface",
-   "title": "Runs every study step from the command line",
+   "title": "Asks for a poem on the studio page",
    "sw": 0.6,
    "rx": 4,
    "icon": {
@@ -320,7 +320,7 @@
    },
    "lines": [
     {
-     "text": "Researcher",
+     "text": "Yahia",
      "size": 7.0,
      "weight": 600,
      "color": "#0F172A",
@@ -339,7 +339,7 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "cli-frame-bg",
+   "id": "page-frame-bg",
    "kind": "band",
    "x": 74.0,
    "y": 59.0,
@@ -358,7 +358,7 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "cli-bar",
+   "id": "page-bar",
    "kind": "band",
    "x": 74.0,
    "y": 59.0,
@@ -377,7 +377,7 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "cli-bar-flat",
+   "id": "page-bar-flat",
    "kind": "band",
    "x": 74.0,
    "y": 65.5,
@@ -395,7 +395,7 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "cli-bar-rule",
+   "id": "page-bar-rule",
    "kind": "band",
    "x": 74.0,
    "y": 69.9,
@@ -413,14 +413,14 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "cli-frame",
+   "id": "page-frame",
    "kind": "band",
    "x": 74.0,
    "y": 59.0,
    "w": 378.0,
    "h": 46.0,
    "group": "interface",
-   "title": "Terminal",
+   "title": "The studio page in a browser",
    "stroke": "#9DBBE0",
    "sw": 0.7,
    "rx": 5,
@@ -433,7 +433,7 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "cli-dot-0",
+   "id": "page-dot-0",
    "kind": "dot",
    "x": 79.15,
    "y": 63.24999999999999,
@@ -451,7 +451,7 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "cli-dot-1",
+   "id": "page-dot-1",
    "kind": "dot",
    "x": 83.75,
    "y": 63.24999999999999,
@@ -469,7 +469,7 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "cli-dot-2",
+   "id": "page-dot-2",
    "kind": "dot",
    "x": 88.35000000000001,
    "y": 63.24999999999999,
@@ -487,16 +487,16 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "cli-label",
+   "id": "page-label",
    "kind": "label",
    "x": 96.0,
    "y": 60.9,
-   "w": 103.728515625,
+   "w": 146.51953125,
    "h": 7.32,
    "group": "interface",
    "lines": [
     {
-     "text": "Terminal \u00b7 offline \u00b7 one writer per run",
+     "text": "127.0.0.1:8765 \u00b7 in a browser on the same computer",
      "size": 6.0,
      "weight": 400,
      "color": "#64748B",
@@ -514,18 +514,18 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "cli",
+   "id": "page",
    "kind": "card",
-   "x": 222.401171875,
+   "x": 221.6568359375,
    "y": 73.0,
-   "w": 81.19765625,
+   "w": 82.686328125,
    "h": 13,
    "group": "interface",
-   "title": "Command-line entry point of the arabic_poetry package",
+   "title": "The approved poem-studio design, ported to a local page (D-0039)",
    "sw": 0.6,
    "rx": 4,
    "icon": {
-    "name": "square-terminal",
+    "name": "globe",
     "size": 7.6,
     "color": "#24518A",
     "badge": "#E1EAF6",
@@ -535,7 +535,7 @@
    },
    "lines": [
     {
-     "text": "arabic-poetry CLI",
+     "text": "Poem studio page",
      "size": 7.4,
      "weight": 600,
      "color": "#0F172A",
@@ -555,139 +555,11 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "cmd-0",
+   "id": "ask-0",
    "kind": "card",
-   "x": 143.7255126953125,
+   "x": 128.9918595703125,
    "y": 89.5,
-   "w": 20.393701171875,
-   "h": 9.6,
-   "group": "interface",
-   "fill": "#F3F7FC",
-   "stroke": "#C3D5EC",
-   "sw": 0.5,
-   "rx": 2.4,
-   "lines": [
-    {
-     "text": "data",
-     "size": 6.3,
-     "weight": 500,
-     "color": "#24518A",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.56,
-     "italic": false
-    }
-   ],
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "padx": 3.6,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "cmd-1",
-   "kind": "card",
-   "x": 167.3192138671875,
-   "y": 89.5,
-   "w": 32.43076171875,
-   "h": 9.6,
-   "group": "interface",
-   "fill": "#F3F7FC",
-   "stroke": "#C3D5EC",
-   "sw": 0.5,
-   "rx": 2.4,
-   "lines": [
-    {
-     "text": "baseline",
-     "size": 6.3,
-     "weight": 500,
-     "color": "#24518A",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.56,
-     "italic": false
-    }
-   ],
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "padx": 3.6,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "cmd-2",
-   "kind": "card",
-   "x": 202.9499755859375,
-   "y": 89.5,
-   "w": 24.558837890625,
-   "h": 9.6,
-   "group": "interface",
-   "fill": "#F3F7FC",
-   "stroke": "#C3D5EC",
-   "sw": 0.5,
-   "rx": 2.4,
-   "lines": [
-    {
-     "text": "verify",
-     "size": 6.3,
-     "weight": 500,
-     "color": "#24518A",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.56,
-     "italic": false
-    }
-   ],
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "padx": 3.6,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "cmd-3",
-   "kind": "card",
-   "x": 230.70881347656248,
-   "y": 89.5,
-   "w": 25.361718749999998,
-   "h": 9.6,
-   "group": "interface",
-   "fill": "#F3F7FC",
-   "stroke": "#C3D5EC",
-   "sw": 0.5,
-   "rx": 2.4,
-   "lines": [
-    {
-     "text": "select",
-     "size": 6.3,
-     "weight": 500,
-     "color": "#24518A",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.56,
-     "italic": false
-    }
-   ],
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "padx": 3.6,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "cmd-4",
-   "kind": "card",
-   "x": 259.27053222656247,
-   "y": 89.5,
-   "w": 34.15341796875,
+   "w": 70.26418125,
    "h": 9.6,
    "group": "interface",
    "fill": "#E1EAF6",
@@ -696,7 +568,7 @@
    "rx": 2.4,
    "lines": [
     {
-     "text": "generate",
+     "text": "meter: \u0627\u0644\u0637\u0648\u064a\u0644 or \u0627\u0644\u0643\u0627\u0645\u0644",
      "size": 6.3,
      "weight": 500,
      "color": "#0B1F3A",
@@ -715,11 +587,11 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "cmd-5",
+   "id": "ask-1",
    "kind": "card",
-   "x": 296.6239501953125,
+   "x": 202.4560408203125,
    "y": 89.5,
-   "w": 20.73515625,
+   "w": 69.215625,
    "h": 9.6,
    "group": "interface",
    "fill": "#F3F7FC",
@@ -728,7 +600,7 @@
    "rx": 2.4,
    "lines": [
     {
-     "text": "train",
+     "text": "raw\u012b: one of 8 letters",
      "size": 6.3,
      "weight": 500,
      "color": "#24518A",
@@ -747,11 +619,11 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "cmd-6",
+   "id": "ask-2",
    "kind": "card",
-   "x": 320.55910644531247,
+   "x": 274.8716658203125,
    "y": 89.5,
-   "w": 32.89833984375,
+   "w": 22.26708984375,
    "h": 9.6,
    "group": "interface",
    "fill": "#F3F7FC",
@@ -760,7 +632,7 @@
    "rx": 2.4,
    "lines": [
     {
-     "text": "evaluate",
+     "text": "topic",
      "size": 6.3,
      "weight": 500,
      "color": "#24518A",
@@ -779,11 +651,11 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "cmd-7",
+   "id": "ask-3",
    "kind": "card",
-   "x": 356.6574462890625,
+   "x": 300.3387556640625,
    "y": 89.5,
-   "w": 25.617041015625,
+   "w": 36.509765625,
    "h": 9.6,
    "group": "interface",
    "fill": "#F3F7FC",
@@ -792,7 +664,71 @@
    "rx": 2.4,
    "lines": [
     {
-     "text": "report",
+     "text": "2\u20138 bayts",
+     "size": 6.3,
+     "weight": 500,
+     "color": "#24518A",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.56,
+     "italic": false
+    }
+   ],
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "padx": 3.6,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "ask-4",
+   "kind": "card",
+   "x": 340.0485212890625,
+   "y": 89.5,
+   "w": 21.888720703125,
+   "h": 9.6,
+   "group": "interface",
+   "fill": "#F3F7FC",
+   "stroke": "#C3D5EC",
+   "sw": 0.5,
+   "rx": 2.4,
+   "lines": [
+    {
+     "text": "seed",
+     "size": 6.3,
+     "weight": 500,
+     "color": "#24518A",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.56,
+     "italic": false
+    }
+   ],
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "padx": 3.6,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "ask-5",
+   "kind": "card",
+   "x": 365.13724199218746,
+   "y": 89.5,
+   "w": 31.8708984375,
+   "h": 9.6,
+   "group": "interface",
+   "fill": "#F3F7FC",
+   "stroke": "#C3D5EC",
+   "sw": 0.5,
+   "rx": 2.4,
+   "lines": [
+    {
+     "text": "1\u20138 tries",
      "size": 6.3,
      "weight": 500,
      "color": "#24518A",
@@ -816,7 +752,7 @@
    "x": 0,
    "y": 0,
    "group": "interface",
-   "title": "The researcher runs the CLI",
+   "title": "Yahia fills in the request",
    "stroke": "#64748B",
    "sw": 0.75,
    "layout": "top",
@@ -891,7 +827,7 @@
    "w": 149.0,
    "h": 46.0,
    "group": "inputs",
-   "title": "Model snapshots, tool data and corpora, each pinned by revision and SHA-256",
+   "title": "QCRI's Fanar-2-Diwan at a pinned revision, CATT's release by its SHA-256, CAMeL Tools 1.6.0 with calima-msa-r13; downloaded, never shipped (D-0028)",
    "fill": "#F7F5FE",
    "stroke": "#B9A9EA",
    "sw": 0.7,
@@ -907,7 +843,7 @@
    },
    "lines": [
     {
-     "text": "Models, tools & corpora",
+     "text": "Models & tools",
      "size": 7.4,
      "weight": 600,
      "color": "#0F172A",
@@ -917,7 +853,7 @@
      "italic": false
     },
     {
-     "text": "Qwen3 Base \u00b7 e5-small \u00b7 CAMeL Tools",
+     "text": "Fanar-2-Diwan \u00b7 CATT \u00b7 CAMeL Tools",
      "size": 6.3,
      "weight": 400,
      "color": "#475569",
@@ -927,7 +863,7 @@
      "italic": false
     },
     {
-     "text": "permitted corpora and editions",
+     "text": "each at a pinned version",
      "size": 6.3,
      "weight": 400,
      "color": "#475569",
@@ -952,7 +888,7 @@
    "x": 0,
    "y": 0,
    "group": "inputs",
-   "title": "Pinned inputs enter through the source and model registry",
+   "title": "The studio loads the pinned model and tools once, at start",
    "stroke": "#6E55C8",
    "sw": 0.85,
    "layout": "top",
@@ -971,11 +907,11 @@
     ],
     [
      497.0,
-     221.0
+     149.0
     ],
     [
      451.2,
-     221.0
+     149.0
     ]
    ],
    "head_end": true,
@@ -985,7 +921,7 @@
    "id": "l-inputs-n",
    "kind": "badge",
    "x": 501.5,
-   "y": 141.645,
+   "y": 108.145,
    "w": 8.4,
    "h": 8.4,
    "group": "inputs",
@@ -1005,7 +941,7 @@
    "id": "l-inputs",
    "kind": "label",
    "x": 512.3,
-   "y": 142.0,
+   "y": 108.5,
    "w": 20.656494140625,
    "h": 15.38,
    "group": "inputs",
@@ -1044,9 +980,9 @@
    "x": 10.0,
    "y": 120.0,
    "w": 449.0,
-   "h": 305.0,
+   "h": 291.0,
    "group": "core",
-   "title": "Research core: the arabic_poetry Python package",
+   "title": "The arabic_poetry Python package: the studio and the verifier",
    "fill": "#FFFFFF",
    "stroke": "#0D9488",
    "sw": 1.0,
@@ -1083,12 +1019,12 @@
    "kind": "label",
    "x": 23.8,
    "y": 125.5,
-   "w": 163.57531640625,
+   "w": 171.82044140624998,
    "h": 7.69,
    "group": "core",
    "lines": [
     {
-     "text": "Research core \u00b7 arabic_poetry package",
+     "text": "Studio & verifier \u00b7 arabic_poetry package",
      "size": 6.3,
      "weight": 700,
      "color": "#0F766E",
@@ -1108,14 +1044,14 @@
   {
    "id": "core-sub",
    "kind": "label",
-   "x": 309.54228515625,
+   "x": 327.24013671875,
    "y": 125.9,
-   "w": 142.45771484375,
+   "w": 124.75986328125,
    "h": 7.56,
    "group": "core",
    "lines": [
     {
-     "text": "Python \u00b7 offline CLI \u00b7 immutable, manifested runs",
+     "text": "Python \u00b7 no GPU, tested on two CPU cores",
      "size": 6.2,
      "weight": 400,
      "color": "#64748B",
@@ -1133,11 +1069,12 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "a-cli",
+   "id": "a-request",
    "kind": "arrow",
    "x": 0,
    "y": 0,
    "group": "core",
+   "title": "The request goes to the studio server",
    "stroke": "#1E3A5F",
    "sw": 0.9,
    "layout": "top",
@@ -1147,11 +1084,11 @@
    "gap": 3.0,
    "pts": [
     [
-     289.5,
+     225.0,
      105.6
     ],
     [
-     289.5,
+     225.0,
      136.8
     ]
    ],
@@ -1159,9 +1096,9 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "l-cli-n",
+   "id": "l-request-n",
    "kind": "badge",
-   "x": 168.559130859375,
+   "x": 185.908984375,
    "y": 108.165,
    "w": 8.4,
    "h": 8.4,
@@ -1179,16 +1116,16 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "l-cli",
+   "id": "l-request",
    "kind": "label",
-   "x": 179.359130859375,
+   "x": 196.708984375,
    "y": 108.4,
-   "w": 105.640869140625,
+   "w": 23.791015625,
    "h": 7.93,
    "group": "core",
    "lines": [
     {
-     "text": "commands \u00b7 configs \u00b7 protocol file",
+     "text": "request",
      "size": 6.5,
      "weight": 500,
      "color": "#334155",
@@ -1206,43 +1143,117 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "guard",
+   "id": "a-answer",
+   "kind": "arrow",
+   "x": 0,
+   "y": 0,
+   "group": "core",
+   "title": "The poem and its verdicts come back to the page",
+   "stroke": "#1E3A5F",
+   "sw": 0.9,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "pts": [
+    [
+     297.0,
+     137.4
+    ],
+    [
+     297.0,
+     106.2
+    ]
+   ],
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "l-answer-n",
+   "kind": "badge",
+   "x": 301.5,
+   "y": 108.165,
+   "w": 8.4,
+   "h": 8.4,
+   "group": "core",
+   "title": "Flow 5",
+   "fill": "#1E3A5F",
+   "rx": 4.2,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "num": "5",
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "l-answer",
+   "kind": "label",
+   "x": 312.29999999999995,
+   "y": 108.4,
+   "w": 130.42529296875,
+   "h": 7.93,
+   "group": "core",
+   "lines": [
+    {
+     "text": "poem with tashk\u012bl, verdicts, feet, attempts",
+     "size": 6.5,
+     "weight": 500,
+     "color": "#334155",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.93,
+     "italic": false
+    }
+   ],
+   "layout": "none",
+   "halign": "left",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "server",
    "kind": "card",
    "x": 18.0,
    "y": 138.0,
    "w": 432.0,
    "h": 22.0,
    "group": "core",
-   "title": "Every command passes this guard before it reads or writes anything",
-   "fill": "#F7F5FE",
-   "stroke": "#B9A9EA",
+   "title": "python -m arabic_poetry.studio (D-0039)",
+   "fill": "#F3F7FC",
+   "stroke": "#9DBBE0",
    "sw": 0.6,
    "rx": 3.5,
    "icon": {
-    "name": "shield-check",
+    "name": "square-terminal",
     "size": 8.8,
-    "color": "#5B3FB0",
-    "badge": "#ECE7FB",
+    "color": "#24518A",
+    "badge": "#E1EAF6",
     "badge_size": 13,
     "badge_stroke": null,
     "badge_round": false
    },
    "lines": [
     {
-     "text": "Preflight guard  \u203a  schemas, digests, permissions and protocol state",
+     "text": "Studio server  \u203a  standard-library HTTP on 127.0.0.1, one poem at a time",
      "size": 6.8,
      "weight": 600,
-     "color": "#5B3FB0",
+     "color": "#24518A",
      "tracking": 0.0,
      "upper": false,
      "lh": 8.16,
      "italic": false
     },
     {
-     "text": "checked before any work: a refused command writes nothing, and final requests open only after the freeze",
+     "text": "loads the model once, and checks each request before any work: meter, raw\u012b, topic, 2\u20138 bayts, 1\u20138 tries",
      "size": 6.3,
      "weight": 400,
-     "color": "#5B3FB0",
+     "color": "#24518A",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.69,
@@ -1259,453 +1270,10 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "protocol",
-   "kind": "card",
-   "x": 18.0,
-   "y": 163.0,
-   "w": 432.0,
-   "h": 16.0,
-   "group": "core",
-   "title": "Each phase is frozen, with its digests, before its data is opened",
-   "fill": "#F3FAF8",
-   "stroke": "#86CFC4",
-   "sw": 0.6,
-   "rx": 3.2,
-   "icon": {
-    "name": "milestone",
-    "size": 7,
-    "color": "#0F766E",
-    "badge": "#DDF2EE",
-    "badge_size": 10,
-    "badge_stroke": null,
-    "badge_round": false
-   },
-   "lines": [
-    {
-     "text": "Study protocol  \u203a",
-     "size": 6.7,
-     "weight": 600,
-     "color": "#0F766E",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 8.04,
-     "italic": false
-    }
-   ],
-   "layout": "left",
-   "halign": "left",
-   "valign": "center",
-   "pad": 1.5,
-   "padx": 6,
-   "gap": 5,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "step-0",
-   "kind": "card",
-   "x": 97.897705078125,
-   "y": 166.2,
-   "w": 45.101513671875004,
-   "h": 9.6,
-   "group": "core",
-   "fill": "#FFFFFF",
-   "stroke": "#86CFC4",
-   "sw": 0.5,
-   "rx": 2.4,
-   "lines": [
-    {
-     "text": "Qualification",
-     "size": 6.3,
-     "weight": 500,
-     "color": "#0F766E",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.56,
-     "italic": false
-    }
-   ],
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "padx": 3.6,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "step-sep-0",
-   "kind": "label",
-   "x": 145.19921875,
-   "y": 166.6,
-   "w": 2.53623046875,
-   "h": 8.05,
-   "group": "core",
-   "lines": [
-    {
-     "text": "\u203a",
-     "size": 6.6,
-     "weight": 400,
-     "color": "#64748B",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 8.05,
-     "italic": false
-    }
-   ],
-   "layout": "none",
-   "halign": "left",
-   "valign": "center",
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "step-1",
-   "kind": "card",
-   "x": 151.19921875,
-   "y": 166.2,
-   "w": 20.366015625,
-   "h": 9.6,
-   "group": "core",
-   "fill": "#FFFFFF",
-   "stroke": "#86CFC4",
-   "sw": 0.5,
-   "rx": 2.4,
-   "lines": [
-    {
-     "text": "Pilot",
-     "size": 6.3,
-     "weight": 500,
-     "color": "#0F766E",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.56,
-     "italic": false
-    }
-   ],
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "padx": 3.6,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "step-sep-1",
-   "kind": "label",
-   "x": 173.76523437499998,
-   "y": 166.6,
-   "w": 2.53623046875,
-   "h": 8.05,
-   "group": "core",
-   "lines": [
-    {
-     "text": "\u203a",
-     "size": 6.6,
-     "weight": 400,
-     "color": "#64748B",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 8.05,
-     "italic": false
-    }
-   ],
-   "layout": "none",
-   "halign": "left",
-   "valign": "center",
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "step-2",
-   "kind": "card",
-   "x": 179.76523437499998,
-   "y": 166.2,
-   "w": 26.859814453124997,
-   "h": 9.6,
-   "group": "core",
-   "fill": "#FFFFFF",
-   "stroke": "#86CFC4",
-   "sw": 0.5,
-   "rx": 2.4,
-   "lines": [
-    {
-     "text": "Bridge",
-     "size": 6.3,
-     "weight": 500,
-     "color": "#0F766E",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.56,
-     "italic": false
-    }
-   ],
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "padx": 3.6,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "step-sep-2",
-   "kind": "label",
-   "x": 208.82504882812498,
-   "y": 166.6,
-   "w": 2.53623046875,
-   "h": 8.05,
-   "group": "core",
-   "lines": [
-    {
-     "text": "\u203a",
-     "size": 6.6,
-     "weight": 400,
-     "color": "#64748B",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 8.05,
-     "italic": false
-    }
-   ],
-   "layout": "none",
-   "halign": "left",
-   "valign": "center",
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "step-3",
-   "kind": "card",
-   "x": 214.82504882812498,
-   "y": 166.2,
-   "w": 34.894775390625,
-   "h": 9.6,
-   "group": "core",
-   "fill": "#DDF2EE",
-   "stroke": "#0D9488",
-   "sw": 0.5,
-   "rx": 2.4,
-   "lines": [
-    {
-     "text": "Final test",
-     "size": 6.3,
-     "weight": 600,
-     "color": "#0B1F3A",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.56,
-     "italic": false
-    }
-   ],
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "padx": 3.6,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "step-sep-3",
-   "kind": "label",
-   "x": 251.91982421874997,
-   "y": 166.6,
-   "w": 2.53623046875,
-   "h": 8.05,
-   "group": "core",
-   "lines": [
-    {
-     "text": "\u203a",
-     "size": 6.6,
-     "weight": 400,
-     "color": "#64748B",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 8.05,
-     "italic": false
-    }
-   ],
-   "layout": "none",
-   "halign": "left",
-   "valign": "center",
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "step-4",
-   "kind": "card",
-   "x": 257.91982421874997,
-   "y": 166.2,
-   "w": 32.618408203125,
-   "h": 9.6,
-   "group": "core",
-   "fill": "#FFFFFF",
-   "stroke": "#86CFC4",
-   "sw": 0.5,
-   "rx": 2.4,
-   "lines": [
-    {
-     "text": "Analysis",
-     "size": 6.3,
-     "weight": 500,
-     "color": "#0F766E",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.56,
-     "italic": false
-    }
-   ],
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "padx": 3.6,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "step-sep-4",
-   "kind": "label",
-   "x": 292.73823242187495,
-   "y": 166.6,
-   "w": 2.53623046875,
-   "h": 8.05,
-   "group": "core",
-   "lines": [
-    {
-     "text": "\u203a",
-     "size": 6.6,
-     "weight": 400,
-     "color": "#64748B",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 8.05,
-     "italic": false
-    }
-   ],
-   "layout": "none",
-   "halign": "left",
-   "valign": "center",
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "step-5",
-   "kind": "card",
-   "x": 298.73823242187495,
-   "y": 166.2,
-   "w": 30.94189453125,
-   "h": 9.6,
-   "group": "core",
-   "fill": "#FFFFFF",
-   "stroke": "#86CFC4",
-   "sw": 0.5,
-   "rx": 2.4,
-   "lines": [
-    {
-     "text": "Release",
-     "size": 6.3,
-     "weight": 500,
-     "color": "#0F766E",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.56,
-     "italic": false
-    }
-   ],
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "padx": 3.6,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "protocol-note",
-   "kind": "label",
-   "x": 360.95087890625,
-   "y": 167.0,
-   "w": 83.04912109375,
-   "h": 7.56,
-   "group": "core",
-   "lines": [
-    {
-     "text": "frozen before its data opens",
-     "size": 6.2,
-     "weight": 400,
-     "color": "#0F766E",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.56,
-     "italic": false
-    }
-   ],
-   "layout": "none",
-   "halign": "right",
-   "valign": "center",
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "sec-data-key",
+   "id": "sec-write-key",
    "kind": "band",
    "x": 18.0,
-   "y": 186.245,
-   "w": 3.2,
-   "h": 3.2,
-   "group": "core",
-   "fill": "#24518A",
-   "sw": 0.6,
-   "rx": 0.8,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "sec-data",
-   "kind": "label",
-   "x": 23.8,
-   "y": 184.0,
-   "w": 77.05921289062499,
-   "h": 7.69,
-   "group": "core",
-   "lines": [
-    {
-     "text": "Data & adaptation",
-     "size": 6.3,
-     "weight": 700,
-     "color": "#24518A",
-     "tracking": 0.085,
-     "upper": true,
-     "lh": 7.69,
-     "italic": false
-    }
-   ],
-   "layout": "none",
-   "halign": "left",
-   "valign": "center",
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "sec-gen-key",
-   "kind": "band",
-   "x": 18.0,
-   "y": 257.245,
+   "y": 172.245,
    "w": 3.2,
    "h": 3.2,
    "group": "core",
@@ -1721,16 +1289,16 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "sec-gen",
+   "id": "sec-write",
    "kind": "label",
    "x": 23.8,
-   "y": 255.0,
-   "w": 74.58289453124999,
+   "y": 170.0,
+   "w": 62.2159453125,
    "h": 7.69,
    "group": "core",
    "lines": [
     {
-     "text": "Generate & select",
+     "text": "Write & choose",
      "size": 6.3,
      "weight": 700,
      "color": "#0F766E",
@@ -1748,10 +1316,10 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "sec-eval-key",
+   "id": "sec-check-key",
    "kind": "band",
    "x": 18.0,
-   "y": 328.245,
+   "y": 243.245,
    "w": 3.2,
    "h": 3.2,
    "group": "core",
@@ -1767,16 +1335,16 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "sec-eval",
+   "id": "sec-check",
    "kind": "label",
    "x": 23.8,
-   "y": 326.0,
-   "w": 73.201693359375,
+   "y": 241.0,
+   "w": 63.90833203125,
    "h": 7.69,
    "group": "core",
    "lines": [
     {
-     "text": "Verify & evaluate",
+     "text": "Check \u00b7 verifier",
      "size": 6.3,
      "weight": 700,
      "color": "#047857",
@@ -1794,20 +1362,16 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "interfaces-zone",
+   "id": "sec-measure-key",
    "kind": "band",
-   "x": 347.5,
-   "y": 252.5,
-   "w": 106.0,
-   "h": 142.0,
+   "x": 18.0,
+   "y": 314.245,
+   "w": 3.2,
+   "h": 3.2,
    "group": "core",
-   "stroke": "#86CFC4",
+   "fill": "#24518A",
    "sw": 0.6,
-   "rx": 4.5,
-   "dash": [
-    2.2,
-    1.6
-   ],
+   "rx": 0.8,
    "layout": "top",
    "halign": "center",
    "valign": "center",
@@ -1817,137 +1381,21 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "sec-interfaces",
+   "id": "sec-measure",
    "kind": "label",
-   "x": 379.3778271484375,
-   "y": 254.8,
-   "w": 42.244345703125006,
-   "h": 7.2,
+   "x": 23.8,
+   "y": 312.0,
+   "w": 65.05525195312501,
+   "h": 7.69,
    "group": "core",
    "lines": [
     {
-     "text": "Interfaces",
-     "size": 5.9,
+     "text": "Measure & mark",
+     "size": 6.3,
      "weight": 700,
-     "color": "#0F766E",
+     "color": "#24518A",
      "tracking": 0.085,
      "upper": true,
-     "lh": 7.2,
-     "italic": false
-    }
-   ],
-   "layout": "none",
-   "halign": "center",
-   "valign": "center",
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "m-registry",
-   "kind": "band",
-   "x": 351.0,
-   "y": 193.0,
-   "w": 99.0,
-   "h": 56.0,
-   "group": "core",
-   "title": "Every source and model is registered with its revision, digests and permitted uses",
-   "fill": "#FFFFFF",
-   "stroke": "#C3D5EC",
-   "sw": 0.6,
-   "rx": 4,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "m-registry-head",
-   "kind": "card",
-   "x": 356.0,
-   "y": 198.0,
-   "w": 89.0,
-   "h": 18,
-   "group": "core",
-   "sw": 0.6,
-   "rx": 4,
-   "icon": {
-    "name": "library",
-    "size": 9.4,
-    "color": "#24518A",
-    "badge": "#E1EAF6",
-    "badge_size": 14,
-    "badge_stroke": null,
-    "badge_round": false
-   },
-   "lines": [
-    {
-     "text": "Source & Model",
-     "size": 7.4,
-     "weight": 600,
-     "color": "#0F172A",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 8.88,
-     "italic": false
-    },
-    {
-     "text": "Registry",
-     "size": 7.4,
-     "weight": 600,
-     "color": "#0F172A",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 8.88,
-     "italic": false
-    }
-   ],
-   "layout": "left",
-   "halign": "left",
-   "valign": "center",
-   "gap": 4.5,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "m-registry-desc",
-   "kind": "label",
-   "x": 356.0,
-   "y": 220.5,
-   "w": 89.0,
-   "h": 23.07,
-   "group": "core",
-   "lines": [
-    {
-     "text": "Pinned corpora, editions",
-     "size": 6.3,
-     "weight": 400,
-     "color": "#475569",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.69,
-     "italic": false
-    },
-    {
-     "text": "and model snapshots, each",
-     "size": 6.3,
-     "weight": 400,
-     "color": "#475569",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.69,
-     "italic": false
-    },
-    {
-     "text": "with its permitted uses",
-     "size": 6.3,
-     "weight": 400,
-     "color": "#475569",
-     "tracking": 0.0,
-     "upper": false,
      "lh": 7.69,
      "italic": false
     }
@@ -1960,436 +1408,14 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "m-prepare",
-   "kind": "band",
-   "x": 240.0,
-   "y": 193.0,
-   "w": 99.0,
-   "h": 56.0,
-   "group": "core",
-   "fill": "#FFFFFF",
-   "stroke": "#C3D5EC",
-   "sw": 0.6,
-   "rx": 4,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "m-prepare-head",
-   "kind": "card",
-   "x": 245.0,
-   "y": 198.0,
-   "w": 89.0,
-   "h": 18,
-   "group": "core",
-   "sw": 0.6,
-   "rx": 4,
-   "icon": {
-    "name": "scroll-text",
-    "size": 9.4,
-    "color": "#24518A",
-    "badge": "#E1EAF6",
-    "badge_size": 14,
-    "badge_stroke": null,
-    "badge_round": false
-   },
-   "lines": [
-    {
-     "text": "Corpus",
-     "size": 7.4,
-     "weight": 600,
-     "color": "#0F172A",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 8.88,
-     "italic": false
-    },
-    {
-     "text": "Preparation",
-     "size": 7.4,
-     "weight": 600,
-     "color": "#0F172A",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 8.88,
-     "italic": false
-    }
-   ],
-   "layout": "left",
-   "halign": "left",
-   "valign": "center",
-   "gap": 4.5,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "m-prepare-desc",
-   "kind": "label",
-   "x": 245.0,
-   "y": 220.5,
-   "w": 89.0,
-   "h": 23.07,
-   "group": "core",
-   "lines": [
-    {
-     "text": "Adapters and quarantine;",
-     "size": 6.3,
-     "weight": 400,
-     "color": "#475569",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.69,
-     "italic": false
-    },
-    {
-     "text": "canonical and matching",
-     "size": 6.3,
-     "weight": 400,
-     "color": "#475569",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.69,
-     "italic": false
-    },
-    {
-     "text": "text; meter, raw\u012b labels",
-     "size": 6.3,
-     "weight": 400,
-     "color": "#475569",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.69,
-     "italic": false
-    }
-   ],
-   "layout": "none",
-   "halign": "left",
-   "valign": "center",
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "m-split",
-   "kind": "band",
-   "x": 129.0,
-   "y": 193.0,
-   "w": 99.0,
-   "h": 56.0,
-   "group": "core",
-   "fill": "#FFFFFF",
-   "stroke": "#C3D5EC",
-   "sw": 0.6,
-   "rx": 4,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "m-split-head",
-   "kind": "card",
-   "x": 134.0,
-   "y": 198.0,
-   "w": 89.0,
-   "h": 18,
-   "group": "core",
-   "sw": 0.6,
-   "rx": 4,
-   "icon": {
-    "name": "split",
-    "size": 9.4,
-    "color": "#24518A",
-    "badge": "#E1EAF6",
-    "badge_size": 14,
-    "badge_stroke": null,
-    "badge_round": false
-   },
-   "lines": [
-    {
-     "text": "Clusters",
-     "size": 7.4,
-     "weight": 600,
-     "color": "#0F172A",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 8.88,
-     "italic": false
-    },
-    {
-     "text": "& Split",
-     "size": 7.4,
-     "weight": 600,
-     "color": "#0F172A",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 8.88,
-     "italic": false
-    }
-   ],
-   "layout": "left",
-   "halign": "left",
-   "valign": "center",
-   "gap": 4.5,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "m-split-desc",
-   "kind": "label",
-   "x": 134.0,
-   "y": 220.5,
-   "w": 89.0,
-   "h": 23.07,
-   "group": "core",
-   "lines": [
-    {
-     "text": "Near-duplicate clusters;",
-     "size": 6.3,
-     "weight": 400,
-     "color": "#475569",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.69,
-     "italic": false
-    },
-    {
-     "text": "train, validation, test",
-     "size": 6.3,
-     "weight": 400,
-     "color": "#475569",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.69,
-     "italic": false
-    },
-    {
-     "text": "and held-out poets",
-     "size": 6.3,
-     "weight": 400,
-     "color": "#475569",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.69,
-     "italic": false
-    }
-   ],
-   "layout": "none",
-   "halign": "left",
-   "valign": "center",
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "m-lora",
+   "id": "m-bank",
    "kind": "band",
    "x": 18.0,
-   "y": 193.0,
+   "y": 179.0,
    "w": 99.0,
    "h": 56.0,
    "group": "core",
-   "fill": "#FFFFFF",
-   "stroke": "#C3D5EC",
-   "sw": 0.6,
-   "rx": 4,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "m-lora-head",
-   "kind": "card",
-   "x": 23.0,
-   "y": 198.0,
-   "w": 89.0,
-   "h": 18,
-   "group": "core",
-   "sw": 0.6,
-   "rx": 4,
-   "icon": {
-    "name": "graduation-cap",
-    "size": 9.4,
-    "color": "#24518A",
-    "badge": "#E1EAF6",
-    "badge_size": 14,
-    "badge_stroke": null,
-    "badge_round": false
-   },
-   "lines": [
-    {
-     "text": "LoRA",
-     "size": 7.4,
-     "weight": 600,
-     "color": "#0F172A",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 8.88,
-     "italic": false
-    },
-    {
-     "text": "Adaptation",
-     "size": 7.4,
-     "weight": 600,
-     "color": "#0F172A",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 8.88,
-     "italic": false
-    }
-   ],
-   "layout": "left",
-   "halign": "left",
-   "valign": "center",
-   "gap": 4.5,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "m-lora-desc",
-   "kind": "label",
-   "x": 23.0,
-   "y": 220.5,
-   "w": 89.0,
-   "h": 23.07,
-   "group": "core",
-   "lines": [
-    {
-     "text": "Trains on the train split",
-     "size": 6.3,
-     "weight": 400,
-     "color": "#475569",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.69,
-     "italic": false
-    },
-    {
-     "text": "with approved subjects;",
-     "size": 6.3,
-     "weight": 400,
-     "color": "#475569",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.69,
-     "italic": false
-    },
-    {
-     "text": "checkpoints, exact resume",
-     "size": 6.3,
-     "weight": 400,
-     "color": "#475569",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.69,
-     "italic": false
-    }
-   ],
-   "layout": "none",
-   "halign": "left",
-   "valign": "center",
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "a-data-0",
-   "kind": "arrow",
-   "x": 0,
-   "y": 0,
-   "group": "core",
-   "stroke": "#0D9488",
-   "sw": 0.85,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "pts": [
-    [
-     350.5,
-     221.0
-    ],
-    [
-     340.2,
-     221.0
-    ]
-   ],
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "a-data-1",
-   "kind": "arrow",
-   "x": 0,
-   "y": 0,
-   "group": "core",
-   "stroke": "#0D9488",
-   "sw": 0.85,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "pts": [
-    [
-     239.5,
-     221.0
-    ],
-    [
-     229.2,
-     221.0
-    ]
-   ],
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "a-data-2",
-   "kind": "arrow",
-   "x": 0,
-   "y": 0,
-   "group": "core",
-   "stroke": "#0D9488",
-   "sw": 0.85,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "pts": [
-    [
-     128.5,
-     221.0
-    ],
-    [
-     118.2,
-     221.0
-    ]
-   ],
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "m-generate",
-   "kind": "band",
-   "x": 18.0,
-   "y": 264.0,
-   "w": 99.0,
-   "h": 56.0,
-   "group": "core",
+   "title": "D-0044: the poem is written after a real bayt, which is not part of it",
    "fill": "#FFFFFF",
    "stroke": "#B4E2DB",
    "sw": 0.6,
@@ -2403,10 +1429,126 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "m-generate-head",
+   "id": "m-bank-head",
    "kind": "card",
    "x": 23.0,
-   "y": 269.0,
+   "y": 184.0,
+   "w": 89.0,
+   "h": 18,
+   "group": "core",
+   "sw": 0.6,
+   "rx": 4,
+   "icon": {
+    "name": "library",
+    "size": 9.4,
+    "color": "#0F766E",
+    "badge": "#DDF2EE",
+    "badge_size": 14,
+    "badge_stroke": null,
+    "badge_round": false
+   },
+   "lines": [
+    {
+     "text": "Prime Bank",
+     "size": 7.4,
+     "weight": 600,
+     "color": "#0F172A",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 8.88,
+     "italic": false
+    },
+    {
+     "text": "of Real Bayts",
+     "size": 7.4,
+     "weight": 600,
+     "color": "#0F172A",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 8.88,
+     "italic": false
+    }
+   ],
+   "layout": "left",
+   "halign": "left",
+   "valign": "center",
+   "gap": 4.5,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "m-bank-desc",
+   "kind": "label",
+   "x": 23.0,
+   "y": 206.5,
+   "w": 89.0,
+   "h": 23.07,
+   "group": "core",
+   "lines": [
+    {
+     "text": "A real first bayt in the",
+     "size": 6.3,
+     "weight": 400,
+     "color": "#475569",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.69,
+     "italic": false
+    },
+    {
+     "text": "meter and raw\u012b, by seed;",
+     "size": 6.3,
+     "weight": 400,
+     "color": "#475569",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.69,
+     "italic": false
+    },
+    {
+     "text": "read first, not part of it",
+     "size": 6.3,
+     "weight": 400,
+     "color": "#475569",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.69,
+     "italic": false
+    }
+   ],
+   "layout": "none",
+   "halign": "left",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "m-write",
+   "kind": "band",
+   "x": 129.0,
+   "y": 179.0,
+   "w": 99.0,
+   "h": 56.0,
+   "group": "core",
+   "title": "D-0037, D-0038, D-0042",
+   "fill": "#FFFFFF",
+   "stroke": "#B4E2DB",
+   "sw": 0.6,
+   "rx": 4,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "m-write-head",
+   "kind": "card",
+   "x": 134.0,
+   "y": 184.0,
    "w": 89.0,
    "h": 18,
    "group": "core",
@@ -2423,7 +1565,7 @@
    },
    "lines": [
     {
-     "text": "Candidate",
+     "text": "Fanar-2-Diwan",
      "size": 7.4,
      "weight": 600,
      "color": "#0F172A",
@@ -2433,7 +1575,7 @@
      "italic": false
     },
     {
-     "text": "Generation",
+     "text": "Writer",
      "size": 7.4,
      "weight": 600,
      "color": "#0F172A",
@@ -2451,16 +1593,16 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "m-generate-desc",
+   "id": "m-write-desc",
    "kind": "label",
-   "x": 23.0,
-   "y": 291.5,
+   "x": 134.0,
+   "y": 206.5,
    "w": 89.0,
    "h": 23.07,
    "group": "core",
    "lines": [
     {
-     "text": "Qwen3 base or adapted;",
+     "text": "Forces the request's tags",
      "size": 6.3,
      "weight": 400,
      "color": "#475569",
@@ -2470,7 +1612,7 @@
      "italic": false
     },
     {
-     "text": "K seeded slots under one",
+     "text": "after every half line;",
      "size": 6.3,
      "weight": 400,
      "color": "#475569",
@@ -2480,7 +1622,7 @@
      "italic": false
     },
     {
-     "text": "token and time budget",
+     "text": "temperature 0.55, top-p 0.92",
      "size": 6.3,
      "weight": 400,
      "color": "#475569",
@@ -2498,14 +1640,130 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "m-pool",
+   "id": "m-copy",
    "kind": "band",
-   "x": 129.0,
-   "y": 264.0,
+   "x": 240.0,
+   "y": 179.0,
    "w": 99.0,
    "h": 56.0,
    "group": "core",
-   "title": "Once sealed, a pool never changes; all arms are compared on it",
+   "title": "P-0060: a copy is never kept while another attempt is left",
+   "fill": "#FFFFFF",
+   "stroke": "#B4E2DB",
+   "sw": 0.6,
+   "rx": 4,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "m-copy-head",
+   "kind": "card",
+   "x": 245.0,
+   "y": 184.0,
+   "w": 89.0,
+   "h": 18,
+   "group": "core",
+   "sw": 0.6,
+   "rx": 4,
+   "icon": {
+    "name": "shield-check",
+    "size": 9.4,
+    "color": "#0F766E",
+    "badge": "#DDF2EE",
+    "badge_size": 14,
+    "badge_stroke": null,
+    "badge_round": false
+   },
+   "lines": [
+    {
+     "text": "Copy",
+     "size": 7.4,
+     "weight": 600,
+     "color": "#0F172A",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 8.88,
+     "italic": false
+    },
+    {
+     "text": "Guard",
+     "size": 7.4,
+     "weight": 600,
+     "color": "#0F172A",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 8.88,
+     "italic": false
+    }
+   ],
+   "layout": "left",
+   "halign": "left",
+   "valign": "center",
+   "gap": 4.5,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "m-copy-desc",
+   "kind": "label",
+   "x": 245.0,
+   "y": 206.5,
+   "w": 89.0,
+   "h": 23.07,
+   "group": "core",
+   "lines": [
+    {
+     "text": "Flags a half that repeats a",
+     "size": 6.3,
+     "weight": 400,
+     "color": "#475569",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.69,
+     "italic": false
+    },
+    {
+     "text": "known half, or the prime's",
+     "size": 6.3,
+     "weight": 400,
+     "color": "#475569",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.69,
+     "italic": false
+    },
+    {
+     "text": "poem within two letters",
+     "size": 6.3,
+     "weight": 400,
+     "color": "#475569",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.69,
+     "italic": false
+    }
+   ],
+   "layout": "none",
+   "halign": "left",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "m-choose",
+   "kind": "band",
+   "x": 351.0,
+   "y": 179.0,
+   "w": 99.0,
+   "h": 56.0,
+   "group": "core",
+   "title": "D-0041: meter in the poem's family, then raw\u012b, then a new rhyme word, then likelihood; copies rank last",
    "fill": "#F3FAF8",
    "stroke": "#0F766E",
    "sw": 1.0,
@@ -2519,17 +1777,17 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "m-pool-head",
+   "id": "m-choose-head",
    "kind": "card",
-   "x": 134.0,
-   "y": 269.0,
+   "x": 356.0,
+   "y": 184.0,
    "w": 89.0,
    "h": 18,
    "group": "core",
    "sw": 0.6,
    "rx": 4,
    "icon": {
-    "name": "lock",
+    "name": "list-ordered",
     "size": 9.4,
     "color": "#FFFFFF",
     "badge": "#0F766E",
@@ -2539,7 +1797,7 @@
    },
    "lines": [
     {
-     "text": "Sealed",
+     "text": "Bayt",
      "size": 7.4,
      "weight": 600,
      "color": "#0F172A",
@@ -2549,122 +1807,7 @@
      "italic": false
     },
     {
-     "text": "Candidate Pool",
-     "size": 7.4,
-     "weight": 600,
-     "color": "#0F172A",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 8.88,
-     "italic": false
-    }
-   ],
-   "layout": "left",
-   "halign": "left",
-   "valign": "center",
-   "gap": 4.5,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "m-pool-desc",
-   "kind": "label",
-   "x": 134.0,
-   "y": 291.5,
-   "w": 89.0,
-   "h": 23.07,
-   "group": "core",
-   "lines": [
-    {
-     "text": "Immutable record of all K",
-     "size": 6.3,
-     "weight": 400,
-     "color": "#475569",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.69,
-     "italic": false
-    },
-    {
-     "text": "slots; every selection arm",
-     "size": 6.3,
-     "weight": 400,
-     "color": "#475569",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.69,
-     "italic": false
-    },
-    {
-     "text": "reads this same pool",
-     "size": 6.3,
-     "weight": 400,
-     "color": "#475569",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.69,
-     "italic": false
-    }
-   ],
-   "layout": "none",
-   "halign": "left",
-   "valign": "center",
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "m-select",
-   "kind": "band",
-   "x": 240.0,
-   "y": 264.0,
-   "w": 99.0,
-   "h": 56.0,
-   "group": "core",
-   "fill": "#FFFFFF",
-   "stroke": "#B4E2DB",
-   "sw": 0.6,
-   "rx": 4,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "m-select-head",
-   "kind": "card",
-   "x": 245.0,
-   "y": 269.0,
-   "w": 89.0,
-   "h": 18,
-   "group": "core",
-   "sw": 0.6,
-   "rx": 4,
-   "icon": {
-    "name": "git-compare-arrows",
-    "size": 9.4,
-    "color": "#0F766E",
-    "badge": "#DDF2EE",
-    "badge_size": 14,
-    "badge_stroke": null,
-    "badge_round": false
-   },
-   "lines": [
-    {
-     "text": "Selection",
-     "size": 7.4,
-     "weight": 600,
-     "color": "#0F172A",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 8.88,
-     "italic": false
-    },
-    {
-     "text": "Arms",
+     "text": "Chooser",
      "size": 7.4,
      "weight": 600,
      "color": "#0F172A",
@@ -2682,131 +1825,16 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "m-select-desc",
-   "kind": "label",
-   "x": 245.0,
-   "y": 291.5,
-   "w": 89.0,
-   "h": 23.07,
-   "group": "core",
-   "lines": [
-    {
-     "text": "Likelihood, verified,",
-     "size": 6.3,
-     "weight": 400,
-     "color": "#475569",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.69,
-     "italic": false
-    },
-    {
-     "text": "random, single draw",
-     "size": 6.3,
-     "weight": 400,
-     "color": "#475569",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.69,
-     "italic": false
-    },
-    {
-     "text": "and ablations",
-     "size": 6.3,
-     "weight": 400,
-     "color": "#475569",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.69,
-     "italic": false
-    }
-   ],
-   "layout": "none",
-   "halign": "left",
-   "valign": "center",
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "m-exchange",
-   "kind": "band",
-   "x": 351.0,
-   "y": 264.0,
-   "w": 99.0,
-   "h": 56.0,
-   "group": "core",
-   "fill": "#FFFFFF",
-   "stroke": "#B4E2DB",
-   "sw": 0.6,
-   "rx": 4,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "m-exchange-head",
-   "kind": "card",
-   "x": 356.0,
-   "y": 269.0,
-   "w": 89.0,
-   "h": 18,
-   "group": "core",
-   "sw": 0.6,
-   "rx": 4,
-   "icon": {
-    "name": "arrow-left-right",
-    "size": 9.4,
-    "color": "#0F766E",
-    "badge": "#DDF2EE",
-    "badge_size": 14,
-    "badge_stroke": null,
-    "badge_round": false
-   },
-   "lines": [
-    {
-     "text": "Review",
-     "size": 7.4,
-     "weight": 600,
-     "color": "#0F172A",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 8.88,
-     "italic": false
-    },
-    {
-     "text": "Exchange",
-     "size": 7.4,
-     "weight": 600,
-     "color": "#0F172A",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 8.88,
-     "italic": false
-    }
-   ],
-   "layout": "left",
-   "halign": "left",
-   "valign": "center",
-   "gap": 4.5,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "m-exchange-desc",
+   "id": "m-choose-desc",
    "kind": "label",
    "x": 356.0,
-   "y": 291.5,
+   "y": 206.5,
    "w": 89.0,
    "h": 23.07,
    "group": "core",
    "lines": [
     {
-     "text": "Exports blind items;",
+     "text": "Keeps the best attempt:",
      "size": 6.3,
      "weight": 400,
      "color": "#475569",
@@ -2816,7 +1844,7 @@
      "italic": false
     },
     {
-     "text": "imports ratings, labels",
+     "text": "meter, raw\u012b, then a rhyme",
      "size": 6.3,
      "weight": 400,
      "color": "#475569",
@@ -2826,7 +1854,7 @@
      "italic": false
     },
     {
-     "text": "and adjudications",
+     "text": "word not used before",
      "size": 6.3,
      "weight": 400,
      "color": "#475569",
@@ -2844,7 +1872,7 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "a-gen-0",
+   "id": "a-write-0",
    "kind": "arrow",
    "x": 0,
    "y": 0,
@@ -2859,18 +1887,18 @@
    "pts": [
     [
      117.5,
-     292.0
+     207.0
     ],
     [
      127.8,
-     292.0
+     207.0
     ]
    ],
    "head_end": true,
    "text_color": "#FFFFFF"
   },
   {
-   "id": "a-gen-1",
+   "id": "a-write-1",
    "kind": "arrow",
    "x": 0,
    "y": 0,
@@ -2885,18 +1913,18 @@
    "pts": [
     [
      228.5,
-     292.0
+     207.0
     ],
     [
      238.8,
-     292.0
+     207.0
     ]
    ],
    "head_end": true,
    "text_color": "#FFFFFF"
   },
   {
-   "id": "a-gen-2",
+   "id": "a-write-2",
    "kind": "arrow",
    "x": 0,
    "y": 0,
@@ -2911,24 +1939,88 @@
    "pts": [
     [
      339.5,
-     292.0
+     207.0
     ],
     [
      349.8,
-     292.0
+     207.0
     ]
    ],
    "head_end": true,
    "text_color": "#FFFFFF"
   },
   {
-   "id": "m-qualify",
+   "id": "a-loop",
+   "kind": "arrow",
+   "x": 0,
+   "y": 0,
+   "group": "core",
+   "title": "Another attempt at the same bayt, or the next bayt",
+   "stroke": "#0D9488",
+   "sw": 0.85,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "pts": [
+    [
+     400.5,
+     178.4
+    ],
+    [
+     400.5,
+     173.0
+    ],
+    [
+     178.5,
+     173.0
+    ],
+    [
+     178.5,
+     177.8
+    ]
+   ],
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "l-loop",
+   "kind": "label",
+   "x": 183.6350830078125,
+   "y": 164.6,
+   "w": 211.729833984375,
+   "h": 7.69,
+   "group": "core",
+   "lines": [
+    {
+     "text": "next attempt, up to the tries asked (four by default), then the next bayt",
+     "size": 6.3,
+     "weight": 500,
+     "color": "#334155",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.69,
+     "italic": false
+    }
+   ],
+   "layout": "none",
+   "halign": "center",
+   "valign": "center",
+   "gap": 3.0,
+   "bg_halo": true,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "m-profile",
    "kind": "band",
    "x": 18.0,
-   "y": 335.0,
+   "y": 250.0,
    "w": 99.0,
    "h": 56.0,
    "group": "core",
+   "title": "configs/verification/personal-two-meter.yaml",
    "fill": "#FFFFFF",
    "stroke": "#B5E3CB",
    "sw": 0.6,
@@ -2942,17 +2034,17 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "m-qualify-head",
+   "id": "m-profile-head",
    "kind": "card",
    "x": 23.0,
-   "y": 340.0,
+   "y": 255.0,
    "w": 89.0,
    "h": 18,
    "group": "core",
    "sw": 0.6,
    "rx": 4,
    "icon": {
-    "name": "badge-check",
+    "name": "file-text",
     "size": 9.4,
     "color": "#047857",
     "badge": "#DCF2E6",
@@ -2962,7 +2054,7 @@
    },
    "lines": [
     {
-     "text": "Verifier",
+     "text": "Personal",
      "size": 7.4,
      "weight": 600,
      "color": "#0F172A",
@@ -2972,7 +2064,7 @@
      "italic": false
     },
     {
-     "text": "Qualification",
+     "text": "Profile",
      "size": 7.4,
      "weight": 600,
      "color": "#0F172A",
@@ -2990,16 +2082,16 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "m-qualify-desc",
+   "id": "m-profile-desc",
    "kind": "label",
    "x": 23.0,
-   "y": 362.5,
+   "y": 277.5,
    "w": 89.0,
    "h": 23.07,
    "group": "core",
    "lines": [
     {
-     "text": "Expert-labelled displays",
+     "text": "A bayt passes when one",
      "size": 6.3,
      "weight": 400,
      "color": "#475569",
@@ -3009,7 +2101,7 @@
      "italic": false
     },
     {
-     "text": "gate each meter and check",
+     "text": "reading true to its marks",
      "size": 6.3,
      "weight": 400,
      "color": "#475569",
@@ -3019,7 +2111,7 @@
      "italic": false
     },
     {
-     "text": "before the verifier is used",
+     "text": "scans (D-0036)",
      "size": 6.3,
      "weight": 400,
      "color": "#475569",
@@ -3037,14 +2129,14 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "m-verify",
+   "id": "m-read",
    "kind": "band",
    "x": 129.0,
-   "y": 335.0,
+   "y": 250.0,
    "w": 99.0,
    "h": 56.0,
    "group": "core",
-   "title": "A check passes or fails only when every plausible reading agrees",
+   "title": "D-0040, D-0043",
    "fill": "#FFFFFF",
    "stroke": "#B5E3CB",
    "sw": 0.6,
@@ -3058,10 +2150,10 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "m-verify-head",
+   "id": "m-read-head",
    "kind": "card",
    "x": 134.0,
-   "y": 340.0,
+   "y": 255.0,
    "w": 89.0,
    "h": 18,
    "group": "core",
@@ -3078,7 +2170,7 @@
    },
    "lines": [
     {
-     "text": "Formal",
+     "text": "Word",
      "size": 7.4,
      "weight": 600,
      "color": "#0F172A",
@@ -3088,7 +2180,7 @@
      "italic": false
     },
     {
-     "text": "Verifier",
+     "text": "Readings",
      "size": 7.4,
      "weight": 600,
      "color": "#0F172A",
@@ -3106,16 +2198,16 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "m-verify-desc",
+   "id": "m-read-desc",
    "kind": "label",
    "x": 134.0,
-   "y": 362.5,
+   "y": 277.5,
    "w": 89.0,
    "h": 23.07,
    "group": "core",
    "lines": [
     {
-     "text": "Format, CAMeL readings,",
+     "text": "CAMeL Tools' analyses,",
      "size": 6.3,
      "weight": 400,
      "color": "#475569",
@@ -3125,7 +2217,7 @@
      "italic": false
     },
     {
-     "text": "meter and raw\u012b; abstains",
+     "text": "CATT's tashk\u012bl, function",
      "size": 6.3,
      "weight": 400,
      "color": "#475569",
@@ -3135,7 +2227,7 @@
      "italic": false
     },
     {
-     "text": "when readings disagree",
+     "text": "words as verse reads them",
      "size": 6.3,
      "weight": 400,
      "color": "#475569",
@@ -3153,10 +2245,10 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "m-rank",
+   "id": "m-prosody",
    "kind": "band",
    "x": 240.0,
-   "y": 335.0,
+   "y": 250.0,
    "w": 99.0,
    "h": 56.0,
    "group": "core",
@@ -3173,17 +2265,17 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "m-rank-head",
+   "id": "m-prosody-head",
    "kind": "card",
    "x": 245.0,
-   "y": 340.0,
+   "y": 255.0,
    "w": 89.0,
    "h": 18,
    "group": "core",
    "sw": 0.6,
    "rx": 4,
    "icon": {
-    "name": "list-ordered",
+    "name": "scroll-text",
     "size": 9.4,
     "color": "#047857",
     "badge": "#DCF2E6",
@@ -3193,7 +2285,7 @@
    },
    "lines": [
     {
-     "text": "Subject Ranker",
+     "text": "Prosodic",
      "size": 7.4,
      "weight": 600,
      "color": "#0F172A",
@@ -3203,7 +2295,7 @@
      "italic": false
     },
     {
-     "text": "& Copy Gate",
+     "text": "Writing",
      "size": 7.4,
      "weight": 600,
      "color": "#0F172A",
@@ -3221,16 +2313,16 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "m-rank-desc",
+   "id": "m-prosody-desc",
    "kind": "label",
    "x": 245.0,
-   "y": 362.5,
+   "y": 277.5,
    "w": 89.0,
    "h": 23.07,
    "group": "core",
    "lines": [
     {
-     "text": "E5 cosine ranks eligible",
+     "text": "Each reading as it is",
      "size": 6.3,
      "weight": 400,
      "color": "#475569",
@@ -3240,7 +2332,7 @@
      "italic": false
     },
     {
-     "text": "candidates; blocks copies",
+     "text": "scanned: \u1e63ila, tanw\u012bn,",
      "size": 6.3,
      "weight": 400,
      "color": "#475569",
@@ -3250,7 +2342,7 @@
      "italic": false
     },
     {
-     "text": "of training poems",
+     "text": "wa\u1e63l, the article's l\u0101m",
      "size": 6.3,
      "weight": 400,
      "color": "#475569",
@@ -3268,122 +2360,165 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "m-score",
-   "kind": "band",
-   "x": 351.0,
-   "y": 335.0,
-   "w": 99.0,
-   "h": 56.0,
-   "group": "core",
-   "fill": "#FFFFFF",
-   "stroke": "#B4E2DB",
-   "sw": 0.6,
-   "rx": 4,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "m-score-head",
+   "id": "m-verdict-0",
    "kind": "card",
-   "x": 356.0,
-   "y": 340.0,
-   "w": 89.0,
-   "h": 18,
+   "x": 351.0,
+   "y": 250.0,
+   "w": 99.0,
+   "h": 26.0,
    "group": "core",
+   "title": "Each half against the feet, \u02bfar\u016b\u1e0d and \u1e0darb of \u0627\u0644\u0637\u0648\u064a\u0644 and \u0627\u0644\u0643\u0627\u0645\u0644",
+   "fill": "#F2FAF5",
+   "stroke": "#8DD3B0",
    "sw": 0.6,
    "rx": 4,
    "icon": {
-    "name": "chart-column",
-    "size": 9.4,
-    "color": "#0F766E",
-    "badge": "#DDF2EE",
-    "badge_size": 14,
+    "name": "badge-check",
+    "size": 8.2,
+    "color": "#047857",
+    "badge": "#DCF2E6",
+    "badge_size": 12,
     "badge_stroke": null,
     "badge_round": false
    },
    "lines": [
     {
-     "text": "Scoring, Report",
-     "size": 7.4,
+     "text": "Meter Scan",
+     "size": 7.0,
      "weight": 600,
      "color": "#0F172A",
      "tracking": 0.0,
      "upper": false,
-     "lh": 8.88,
+     "lh": 8.4,
      "italic": false
     },
     {
-     "text": "& Release",
-     "size": 7.4,
-     "weight": 600,
-     "color": "#0F172A",
+     "text": "\u02bfar\u016b\u1e0d of \u0627\u0644\u0637\u0648\u064a\u0644 and \u0627\u0644\u0643\u0627\u0645\u0644",
+     "size": 6.2,
+     "weight": 400,
+     "color": "#475569",
      "tracking": 0.0,
      "upper": false,
-     "lh": 8.88,
+     "lh": 7.56,
      "italic": false
     }
    ],
    "layout": "left",
    "halign": "left",
    "valign": "center",
+   "pad": 3,
+   "padx": 5,
    "gap": 4.5,
    "head_end": true,
    "text_color": "#FFFFFF"
   },
   {
-   "id": "m-score-desc",
-   "kind": "label",
-   "x": 356.0,
-   "y": 362.5,
-   "w": 89.0,
-   "h": 23.07,
+   "id": "a-check-v0",
+   "kind": "arrow",
+   "x": 0,
+   "y": 0,
    "group": "core",
-   "lines": [
-    {
-     "text": "Joint outcome, bootstrap,",
-     "size": 6.3,
-     "weight": 400,
-     "color": "#475569",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.69,
-     "italic": false
-    },
-    {
-     "text": "decision rows C1\u2013C6;",
-     "size": 6.3,
-     "weight": 400,
-     "color": "#475569",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.69,
-     "italic": false
-    },
-    {
-     "text": "releases cleared text only",
-     "size": 6.3,
-     "weight": 400,
-     "color": "#475569",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.69,
-     "italic": false
-    }
-   ],
-   "layout": "none",
-   "halign": "left",
+   "stroke": "#0D9488",
+   "sw": 0.85,
+   "layout": "top",
+   "halign": "center",
    "valign": "center",
+   "pad": 4.0,
    "gap": 3.0,
+   "pts": [
+    [
+     339.5,
+     263.0
+    ],
+    [
+     349.8,
+     263.0
+    ]
+   ],
    "head_end": true,
    "text_color": "#FFFFFF"
   },
   {
-   "id": "a-eval-0",
+   "id": "m-verdict-1",
+   "kind": "card",
+   "x": 351.0,
+   "y": 280.0,
+   "w": 99.0,
+   "h": 26.0,
+   "group": "core",
+   "title": "Each bayt's raw\u012b; the poem passes when every bayt rhymes on the requested letter",
+   "fill": "#F2FAF5",
+   "stroke": "#8DD3B0",
+   "sw": 0.6,
+   "rx": 4,
+   "icon": {
+    "name": "badge-check",
+    "size": 8.2,
+    "color": "#047857",
+    "badge": "#DCF2E6",
+    "badge_size": 12,
+    "badge_stroke": null,
+    "badge_round": false
+   },
+   "lines": [
+    {
+     "text": "Raw\u012b Rules",
+     "size": 7.0,
+     "weight": 600,
+     "color": "#0F172A",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 8.4,
+     "italic": false
+    },
+    {
+     "text": "RW01\u2013RW10, 8 letters",
+     "size": 6.2,
+     "weight": 400,
+     "color": "#475569",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.56,
+     "italic": false
+    }
+   ],
+   "layout": "left",
+   "halign": "left",
+   "valign": "center",
+   "pad": 3,
+   "padx": 5,
+   "gap": 4.5,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "a-check-v1",
+   "kind": "arrow",
+   "x": 0,
+   "y": 0,
+   "group": "core",
+   "stroke": "#0D9488",
+   "sw": 0.85,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "pts": [
+    [
+     339.5,
+     293.0
+    ],
+    [
+     349.8,
+     293.0
+    ]
+   ],
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "a-check-0",
    "kind": "arrow",
    "x": 0,
    "y": 0,
@@ -3398,18 +2533,18 @@
    "pts": [
     [
      117.5,
-     363.0
+     278.0
     ],
     [
      127.8,
-     363.0
+     278.0
     ]
    ],
    "head_end": true,
    "text_color": "#FFFFFF"
   },
   {
-   "id": "a-eval-1",
+   "id": "a-check-1",
    "kind": "arrow",
    "x": 0,
    "y": 0,
@@ -3424,18 +2559,482 @@
    "pts": [
     [
      228.5,
-     363.0
+     278.0
     ],
     [
      238.8,
-     363.0
+     278.0
     ]
    ],
    "head_end": true,
    "text_color": "#FFFFFF"
   },
   {
-   "id": "a-checkpoint",
+   "id": "m-real",
+   "kind": "band",
+   "x": 18.0,
+   "y": 321.0,
+   "w": 99.0,
+   "h": 56.0,
+   "group": "core",
+   "title": "docs/measurements/2026-12-23-wikisource-verifier.md",
+   "fill": "#FFFFFF",
+   "stroke": "#C3D5EC",
+   "sw": 0.6,
+   "rx": 4,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "m-real-head",
+   "kind": "card",
+   "x": 23.0,
+   "y": 326.0,
+   "w": 89.0,
+   "h": 18,
+   "group": "core",
+   "sw": 0.6,
+   "rx": 4,
+   "icon": {
+    "name": "badge-check",
+    "size": 9.4,
+    "color": "#24518A",
+    "badge": "#E1EAF6",
+    "badge_size": 14,
+    "badge_stroke": null,
+    "badge_round": false
+   },
+   "lines": [
+    {
+     "text": "Real-Verse",
+     "size": 7.4,
+     "weight": 600,
+     "color": "#0F172A",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 8.88,
+     "italic": false
+    },
+    {
+     "text": "Tests",
+     "size": 7.4,
+     "weight": 600,
+     "color": "#0F172A",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 8.88,
+     "italic": false
+    }
+   ],
+   "layout": "left",
+   "halign": "left",
+   "valign": "center",
+   "gap": 4.5,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "m-real-desc",
+   "kind": "label",
+   "x": 23.0,
+   "y": 348.5,
+   "w": 89.0,
+   "h": 23.07,
+   "group": "core",
+   "lines": [
+    {
+     "text": "The checker on 451",
+     "size": 6.3,
+     "weight": 400,
+     "color": "#475569",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.69,
+     "italic": false
+    },
+    {
+     "text": "Wikisource poems by 16",
+     "size": 6.3,
+     "weight": 400,
+     "color": "#475569",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.69,
+     "italic": false
+    },
+    {
+     "text": "poets and 5 of Shawqi's",
+     "size": 6.3,
+     "weight": 400,
+     "color": "#475569",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.69,
+     "italic": false
+    }
+   ],
+   "layout": "none",
+   "halign": "left",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "m-trials",
+   "kind": "band",
+   "x": 129.0,
+   "y": 321.0,
+   "w": 99.0,
+   "h": 56.0,
+   "group": "core",
+   "title": "tools/measurements/fanar_trials.py",
+   "fill": "#FFFFFF",
+   "stroke": "#C3D5EC",
+   "sw": 0.6,
+   "rx": 4,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "m-trials-head",
+   "kind": "card",
+   "x": 134.0,
+   "y": 326.0,
+   "w": 89.0,
+   "h": 18,
+   "group": "core",
+   "sw": 0.6,
+   "rx": 4,
+   "icon": {
+    "name": "chart-column",
+    "size": 9.4,
+    "color": "#24518A",
+    "badge": "#E1EAF6",
+    "badge_size": 14,
+    "badge_stroke": null,
+    "badge_round": false
+   },
+   "lines": [
+    {
+     "text": "Studio",
+     "size": 7.4,
+     "weight": 600,
+     "color": "#0F172A",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 8.88,
+     "italic": false
+    },
+    {
+     "text": "Trials",
+     "size": 7.4,
+     "weight": 600,
+     "color": "#0F172A",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 8.88,
+     "italic": false
+    }
+   ],
+   "layout": "left",
+   "halign": "left",
+   "valign": "center",
+   "gap": 4.5,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "m-trials-desc",
+   "kind": "label",
+   "x": 134.0,
+   "y": 348.5,
+   "w": 89.0,
+   "h": 23.07,
+   "group": "core",
+   "lines": [
+    {
+     "text": "32 requests, 96 bayts,",
+     "size": 6.3,
+     "weight": 400,
+     "color": "#475569",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.69,
+     "italic": false
+    },
+    {
+     "text": "fixed seeds, the studio's",
+     "size": 6.3,
+     "weight": 400,
+     "color": "#475569",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.69,
+     "italic": false
+    },
+    {
+     "text": "own plan and chooser",
+     "size": 6.3,
+     "weight": 400,
+     "color": "#475569",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.69,
+     "italic": false
+    }
+   ],
+   "layout": "none",
+   "halign": "left",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "m-assess",
+   "kind": "band",
+   "x": 240.0,
+   "y": 321.0,
+   "w": 99.0,
+   "h": 56.0,
+   "group": "core",
+   "title": "assess_fanar.py and copy_check.py",
+   "fill": "#FFFFFF",
+   "stroke": "#C3D5EC",
+   "sw": 0.6,
+   "rx": 4,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "m-assess-head",
+   "kind": "card",
+   "x": 245.0,
+   "y": 326.0,
+   "w": 89.0,
+   "h": 18,
+   "group": "core",
+   "sw": 0.6,
+   "rx": 4,
+   "icon": {
+    "name": "git-compare-arrows",
+    "size": 9.4,
+    "color": "#24518A",
+    "badge": "#E1EAF6",
+    "badge_size": 14,
+    "badge_stroke": null,
+    "badge_round": false
+   },
+   "lines": [
+    {
+     "text": "Assessment",
+     "size": 7.4,
+     "weight": 600,
+     "color": "#0F172A",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 8.88,
+     "italic": false
+    },
+    {
+     "text": "& Copy Search",
+     "size": 7.4,
+     "weight": 600,
+     "color": "#0F172A",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 8.88,
+     "italic": false
+    }
+   ],
+   "layout": "left",
+   "halign": "left",
+   "valign": "center",
+   "gap": 4.5,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "m-assess-desc",
+   "kind": "label",
+   "x": 245.0,
+   "y": 348.5,
+   "w": 89.0,
+   "h": 23.07,
+   "group": "core",
+   "lines": [
+    {
+     "text": "Each bayt checked as the",
+     "size": 6.3,
+     "weight": 400,
+     "color": "#475569",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.69,
+     "italic": false
+    },
+    {
+     "text": "studio checks it; halves",
+     "size": 6.3,
+     "weight": 400,
+     "color": "#475569",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.69,
+     "italic": false
+    },
+    {
+     "text": "searched in 24,210 bayts",
+     "size": 6.3,
+     "weight": 400,
+     "color": "#475569",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.69,
+     "italic": false
+    }
+   ],
+   "layout": "none",
+   "halign": "left",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "m-review",
+   "kind": "band",
+   "x": 351.0,
+   "y": 321.0,
+   "w": 99.0,
+   "h": 56.0,
+   "group": "core",
+   "title": "tools/handoffs/fanar_review_page.py and compare_friend_marks.py",
+   "fill": "#FFFFFF",
+   "stroke": "#E8B56E",
+   "sw": 0.6,
+   "rx": 4,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "m-review-head",
+   "kind": "card",
+   "x": 356.0,
+   "y": 326.0,
+   "w": 89.0,
+   "h": 18,
+   "group": "core",
+   "sw": 0.6,
+   "rx": 4,
+   "icon": {
+    "name": "arrow-left-right",
+    "size": 9.4,
+    "color": "#975A0E",
+    "badge": "#FBEBD3",
+    "badge_size": 14,
+    "badge_stroke": null,
+    "badge_round": false
+   },
+   "lines": [
+    {
+     "text": "Review",
+     "size": 7.4,
+     "weight": 600,
+     "color": "#0F172A",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 8.88,
+     "italic": false
+    },
+    {
+     "text": "Pages",
+     "size": 7.4,
+     "weight": 600,
+     "color": "#0F172A",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 8.88,
+     "italic": false
+    }
+   ],
+   "layout": "left",
+   "halign": "left",
+   "valign": "center",
+   "gap": 4.5,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "m-review-desc",
+   "kind": "label",
+   "x": 356.0,
+   "y": 348.5,
+   "w": 89.0,
+   "h": 23.07,
+   "group": "core",
+   "lines": [
+    {
+     "text": "One page per round: meter,",
+     "size": 6.3,
+     "weight": 400,
+     "color": "#475569",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.69,
+     "italic": false
+    },
+    {
+     "text": "raw\u012b and the checker's",
+     "size": 6.3,
+     "weight": 400,
+     "color": "#475569",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.69,
+     "italic": false
+    },
+    {
+     "text": "reading; marks compared",
+     "size": 6.3,
+     "weight": 400,
+     "color": "#475569",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.69,
+     "italic": false
+    }
+   ],
+   "layout": "none",
+   "halign": "left",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "a-measure-0",
    "kind": "arrow",
    "x": 0,
    "y": 0,
@@ -3449,22 +3048,74 @@
    "gap": 3.0,
    "pts": [
     [
-     107.0,
-     249.6
+     228.5,
+     349.0
     ],
     [
-     107.0,
-     262.8
+     238.8,
+     349.0
     ]
    ],
    "head_end": true,
    "text_color": "#FFFFFF"
   },
   {
-   "id": "l-checkpoint-n",
+   "id": "a-measure-1",
+   "kind": "arrow",
+   "x": 0,
+   "y": 0,
+   "group": "core",
+   "stroke": "#0D9488",
+   "sw": 0.85,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "pts": [
+    [
+     339.5,
+     349.0
+    ],
+    [
+     349.8,
+     349.0
+    ]
+   ],
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "a-attempt",
+   "kind": "arrow",
+   "x": 0,
+   "y": 0,
+   "group": "core",
+   "stroke": "#0D9488",
+   "sw": 0.85,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "pts": [
+    [
+     178.5,
+     235.6
+    ],
+    [
+     178.5,
+     248.8
+    ]
+   ],
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "l-attempt-n",
    "kind": "badge",
-   "x": 111.5,
-   "y": 251.365,
+   "x": 183.0,
+   "y": 237.365,
    "w": 8.4,
    "h": 8.4,
    "group": "core",
@@ -3481,16 +3132,16 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "l-checkpoint",
+   "id": "l-attempt",
    "kind": "label",
-   "x": 122.30000000000001,
-   "y": 251.6,
-   "w": 61.76904296875,
+   "x": 193.8,
+   "y": 237.6,
+   "w": 40.8408203125,
    "h": 7.93,
    "group": "core",
    "lines": [
     {
-     "text": "adapted checkpoint",
+     "text": "each attempt",
      "size": 6.5,
      "weight": 500,
      "color": "#334155",
@@ -3508,7 +3159,7 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "a-candidates",
+   "id": "a-verdicts",
    "kind": "arrow",
    "x": 0,
    "y": 0,
@@ -3522,22 +3173,22 @@
    "gap": 3.0,
    "pts": [
     [
-     178.5,
-     320.6
+     400.5,
+     249.4
     ],
     [
-     178.5,
-     333.8
+     400.5,
+     236.2
     ]
    ],
    "head_end": true,
    "text_color": "#FFFFFF"
   },
   {
-   "id": "l-candidates-n",
+   "id": "l-verdicts-n",
    "kind": "badge",
-   "x": 183.0,
-   "y": 322.365,
+   "x": 327.522021484375,
+   "y": 237.365,
    "w": 8.4,
    "h": 8.4,
    "group": "core",
@@ -3554,16 +3205,16 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "l-candidates",
+   "id": "l-verdicts",
    "kind": "label",
-   "x": 193.8,
-   "y": 322.6,
-   "w": 50.105224609375,
+   "x": 338.32202148437494,
+   "y": 237.6,
+   "w": 57.677978515625,
    "h": 7.93,
    "group": "core",
    "lines": [
     {
-     "text": "every candidate",
+     "text": "pass \u00b7 fail \u00b7 abstain",
      "size": 6.5,
      "weight": 500,
      "color": "#334155",
@@ -3581,125 +3232,20 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "a-eligibility",
-   "kind": "arrow",
-   "x": 0,
-   "y": 0,
-   "group": "core",
-   "stroke": "#0D9488",
-   "sw": 0.85,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "pts": [
-    [
-     289.5,
-     334.4
-    ],
-    [
-     289.5,
-     321.2
-    ]
-   ],
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "l-eligibility",
-   "kind": "label",
-   "x": 294.0,
-   "y": 322.6,
-   "w": 47.547119140625,
-   "h": 7.93,
-   "group": "core",
-   "lines": [
-    {
-     "text": "eligible + score",
-     "size": 6.5,
-     "weight": 500,
-     "color": "#334155",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.93,
-     "italic": false
-    }
-   ],
-   "layout": "none",
-   "halign": "left",
-   "valign": "center",
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "a-ratings",
-   "kind": "arrow",
-   "x": 0,
-   "y": 0,
-   "group": "core",
-   "stroke": "#0D9488",
-   "sw": 0.85,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "pts": [
-    [
-     400.5,
-     320.6
-    ],
-    [
-     400.5,
-     333.8
-    ]
-   ],
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "l-ratings",
-   "kind": "label",
-   "x": 405.0,
-   "y": 322.6,
-   "w": 43.7099609375,
-   "h": 7.93,
-   "group": "core",
-   "lines": [
-    {
-     "text": "sealed ratings",
-     "size": 6.5,
-     "weight": 500,
-     "color": "#334155",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.93,
-     "italic": false
-    }
-   ],
-   "layout": "none",
-   "halign": "left",
-   "valign": "center",
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "artifact-layer",
+   "id": "records",
    "kind": "card",
    "x": 18.0,
-   "y": 403.0,
+   "y": 389.0,
    "w": 432.0,
    "h": 14.0,
    "group": "core",
+   "title": "Problems, decisions, history and hand-offs are checked Markdown files",
    "fill": "#F3F7FC",
    "stroke": "#C3D5EC",
    "sw": 0.6,
    "rx": 3.2,
    "icon": {
-    "name": "archive",
+    "name": "package-check",
     "size": 7,
     "color": "#24518A",
     "badge": "#E1EAF6",
@@ -3709,7 +3255,7 @@
    },
    "lines": [
     {
-     "text": "Artifact layer  \u00b7  modules read inputs by digest and publish atomically, each package with its manifest",
+     "text": "Checks & records  \u00b7  tools/check.py runs the tests and every guard before each commit and in CI; every number is dated",
      "size": 6.6,
      "weight": 600,
      "color": "#24518A",
@@ -3729,10 +3275,449 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "sec-people-key",
+   "id": "sec-study-key",
    "kind": "band",
    "x": 541.0,
    "y": 127.745,
+   "w": 3.2,
+   "h": 3.2,
+   "group": "study",
+   "fill": "#475569",
+   "sw": 0.6,
+   "rx": 0.8,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "sec-study",
+   "kind": "label",
+   "x": 546.8000000000001,
+   "y": 125.5,
+   "w": 101.2424765625,
+   "h": 7.69,
+   "group": "study",
+   "lines": [
+    {
+     "text": "Kept for a formal study",
+     "size": 6.3,
+     "weight": 700,
+     "color": "#475569",
+     "tracking": 0.085,
+     "upper": true,
+     "lh": 7.69,
+     "italic": false
+    }
+   ],
+   "layout": "none",
+   "halign": "left",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "study",
+   "kind": "band",
+   "x": 541.0,
+   "y": 138.0,
+   "w": 149.0,
+   "h": 168.0,
+   "group": "study",
+   "title": "Built, tested and not used by the studio (D-0034)",
+   "fill": "#F8FAFC",
+   "stroke": "#CBD5E1",
+   "sw": 0.7,
+   "rx": 4.5,
+   "dash": [
+    2.6,
+    1.8
+   ],
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "study-head",
+   "kind": "card",
+   "x": 547.0,
+   "y": 144.0,
+   "w": 137.0,
+   "h": 18,
+   "group": "study",
+   "sw": 0.6,
+   "rx": 4,
+   "icon": {
+    "name": "graduation-cap",
+    "size": 10.5,
+    "color": "#475569",
+    "badge": "#F1F5F9",
+    "badge_size": 16,
+    "badge_stroke": null,
+    "badge_round": false
+   },
+   "lines": [
+    {
+     "text": "Built, not used by the studio",
+     "size": 7.4,
+     "weight": 600,
+     "color": "#0F172A",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 8.88,
+     "italic": false
+    },
+    {
+     "text": "the formal study's reference (D-0034)",
+     "size": 6.3,
+     "weight": 400,
+     "color": "#475569",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.69,
+     "italic": false
+    }
+   ],
+   "layout": "left",
+   "halign": "left",
+   "valign": "center",
+   "gap": 5,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "study-rule",
+   "kind": "band",
+   "x": 547.0,
+   "y": 166.0,
+   "w": 137.0,
+   "h": 0.5,
+   "group": "study",
+   "fill": "#CBD5E1",
+   "sw": 0.6,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "study-b0",
+   "kind": "dot",
+   "x": 549.1500000000001,
+   "y": 175.04999999999998,
+   "w": 2.1,
+   "h": 2.1,
+   "group": "study",
+   "fill": "#64748B",
+   "rx": 1.05,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "study-0",
+   "kind": "label",
+   "x": 554.5,
+   "y": 172.0,
+   "w": 109.2447265625,
+   "h": 15.599999999999998,
+   "group": "study",
+   "lines": [
+    {
+     "text": "arabic-poetry CLI",
+     "size": 6.7,
+     "weight": 600,
+     "color": "#334155",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 8.04,
+     "italic": false
+    },
+    {
+     "text": "data, verify, select, generate, train, \u2026",
+     "size": 6.2,
+     "weight": 400,
+     "color": "#475569",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.56,
+     "italic": false
+    }
+   ],
+   "layout": "none",
+   "halign": "left",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "study-b1",
+   "kind": "dot",
+   "x": 549.1500000000001,
+   "y": 199.54999999999998,
+   "w": 2.1,
+   "h": 2.1,
+   "group": "study",
+   "fill": "#64748B",
+   "rx": 1.05,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "study-1",
+   "kind": "label",
+   "x": 554.5,
+   "y": 196.5,
+   "w": 116.65869140625,
+   "h": 15.599999999999998,
+   "group": "study",
+   "lines": [
+    {
+     "text": "Strict verifier profile",
+     "size": 6.7,
+     "weight": 600,
+     "color": "#334155",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 8.04,
+     "italic": false
+    },
+    {
+     "text": "passes only when every reading agrees",
+     "size": 6.2,
+     "weight": 400,
+     "color": "#475569",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.56,
+     "italic": false
+    }
+   ],
+   "layout": "none",
+   "halign": "left",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "study-b2",
+   "kind": "dot",
+   "x": 549.1500000000001,
+   "y": 224.04999999999998,
+   "w": 2.1,
+   "h": 2.1,
+   "group": "study",
+   "fill": "#64748B",
+   "rx": 1.05,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "study-2",
+   "kind": "label",
+   "x": 554.5,
+   "y": 221.0,
+   "w": 93.8052734375,
+   "h": 15.599999999999998,
+   "group": "study",
+   "lines": [
+    {
+     "text": "Qwen3 Base with LoRA",
+     "size": 6.7,
+     "weight": 600,
+     "color": "#334155",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 8.04,
+     "italic": false
+    },
+    {
+     "text": "the study's generators (D-0013)",
+     "size": 6.2,
+     "weight": 400,
+     "color": "#475569",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.56,
+     "italic": false
+    }
+   ],
+   "layout": "none",
+   "halign": "left",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "study-b3",
+   "kind": "dot",
+   "x": 549.1500000000001,
+   "y": 248.54999999999998,
+   "w": 2.1,
+   "h": 2.1,
+   "group": "study",
+   "fill": "#64748B",
+   "rx": 1.05,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "study-3",
+   "kind": "label",
+   "x": 554.5,
+   "y": 245.5,
+   "w": 106.8591796875,
+   "h": 15.599999999999998,
+   "group": "study",
+   "lines": [
+    {
+     "text": "Sealed pools & artifact store",
+     "size": 6.7,
+     "weight": 600,
+     "color": "#334155",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 8.04,
+     "italic": false
+    },
+    {
+     "text": "inputs by digest, manifested outputs",
+     "size": 6.2,
+     "weight": 400,
+     "color": "#475569",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.56,
+     "italic": false
+    }
+   ],
+   "layout": "none",
+   "halign": "left",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "study-b4",
+   "kind": "dot",
+   "x": 549.1500000000001,
+   "y": 273.05,
+   "w": 2.1,
+   "h": 2.1,
+   "group": "study",
+   "fill": "#64748B",
+   "rx": 1.05,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "study-4",
+   "kind": "label",
+   "x": 554.5,
+   "y": 270.0,
+   "w": 103.31416015625,
+   "h": 15.599999999999998,
+   "group": "study",
+   "lines": [
+    {
+     "text": "Kaggle T4\u00d72 notebooks",
+     "size": 6.7,
+     "weight": 600,
+     "color": "#334155",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 8.04,
+     "italic": false
+    },
+    {
+     "text": "device test and vocalization survey",
+     "size": 6.2,
+     "weight": 400,
+     "color": "#475569",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.56,
+     "italic": false
+    }
+   ],
+   "layout": "none",
+   "halign": "left",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "study-note",
+   "kind": "label",
+   "x": 550.0,
+   "y": 292.5,
+   "w": 131.0,
+   "h": 7.32,
+   "group": "study",
+   "lines": [
+    {
+     "text": "Its design: docs/design; its figure: Git history.",
+     "size": 6.0,
+     "weight": 400,
+     "color": "#64748B",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.32,
+     "italic": false
+    }
+   ],
+   "layout": "none",
+   "halign": "left",
+   "valign": "center",
+   "gap": 3.0,
+   "head_end": true,
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "sec-people-key",
+   "kind": "band",
+   "x": 541.0,
+   "y": 314.245,
    "w": 3.2,
    "h": 3.2,
    "group": "people",
@@ -3751,7 +3736,7 @@
    "id": "sec-people",
    "kind": "label",
    "x": 546.8000000000001,
-   "y": 125.5,
+   "y": 312.0,
    "w": 75.01072851562499,
    "h": 7.69,
    "group": "people",
@@ -3778,11 +3763,11 @@
    "id": "people",
    "kind": "band",
    "x": 541.0,
-   "y": 138.0,
+   "y": 321.0,
    "w": 149.0,
-   "h": 182.0,
+   "h": 82.0,
    "group": "people",
-   "title": "Independent expert roles",
+   "title": "No formal panels in the personal project (D-0034)",
    "fill": "#FFF8EE",
    "stroke": "#E8B56E",
    "sw": 0.7,
@@ -3796,49 +3781,59 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "people-head",
+   "id": "person-0",
    "kind": "card",
    "x": 547.0,
-   "y": 144.0,
+   "y": 327.0,
    "w": 137.0,
-   "h": 18,
+   "h": 26,
    "group": "people",
    "sw": 0.6,
    "rx": 4,
    "icon": {
-    "name": "users-round",
-    "size": 10.5,
+    "name": "user-round",
+    "size": 9.8,
     "color": "#975A0E",
     "badge": "#FBEBD3",
-    "badge_size": 16,
+    "badge_size": 15,
     "badge_stroke": null,
-    "badge_round": false
+    "badge_round": true
    },
    "lines": [
     {
-     "text": "Expert reviewers",
-     "size": 7.4,
+     "text": "Yahia",
+     "size": 7.0,
      "weight": 600,
      "color": "#0F172A",
      "tracking": 0.0,
      "upper": false,
-     "lh": 8.88,
+     "lh": 8.4,
      "italic": false
     },
     {
-     "text": "independent, blind to model and arm",
-     "size": 6.3,
+     "text": "uses the studio, keeps the real",
+     "size": 6.2,
      "weight": 400,
      "color": "#475569",
      "tracking": 0.0,
      "upper": false,
-     "lh": 7.69,
+     "lh": 7.56,
+     "italic": false
+    },
+    {
+     "text": "verse, relays pages and marks",
+     "size": 6.2,
+     "weight": 400,
+     "color": "#475569",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.56,
      "italic": false
     }
    ],
    "layout": "left",
    "halign": "left",
-   "valign": "center",
+   "valign": "top",
    "gap": 5,
    "head_end": true,
    "text_color": "#FFFFFF"
@@ -3847,7 +3842,7 @@
    "id": "people-rule",
    "kind": "band",
    "x": 547.0,
-   "y": 166.0,
+   "y": 355.5,
    "w": 137.0,
    "h": 0.5,
    "group": "people",
@@ -3862,44 +3857,47 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "role-b0",
-   "kind": "dot",
-   "x": 549.1500000000001,
-   "y": 175.04999999999998,
-   "w": 2.1,
-   "h": 2.1,
+   "id": "person-1",
+   "kind": "card",
+   "x": 547.0,
+   "y": 358.0,
+   "w": 137.0,
+   "h": 26,
    "group": "people",
-   "fill": "#C27417",
-   "rx": 1.05,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "role-0",
-   "kind": "label",
-   "x": 554.5,
-   "y": 172.0,
-   "w": 98.3341796875,
-   "h": 15.599999999999998,
-   "group": "people",
+   "sw": 0.6,
+   "rx": 4,
+   "icon": {
+    "name": "user-round",
+    "size": 9.8,
+    "color": "#975A0E",
+    "badge": "#FBEBD3",
+    "badge_size": 15,
+    "badge_stroke": null,
+    "badge_round": true
+   },
    "lines": [
     {
-     "text": "Prosodist",
-     "size": 6.7,
+     "text": "A friend who knows \u02bfar\u016b\u1e0d",
+     "size": 7.0,
      "weight": 600,
      "color": "#0F172A",
      "tracking": 0.0,
      "upper": false,
-     "lh": 8.04,
+     "lh": 8.4,
      "italic": false
     },
     {
-     "text": "signs off the meter and raw\u012b rules",
+     "text": "marks each bayt's meter and raw\u012b,",
+     "size": 6.2,
+     "weight": 400,
+     "color": "#475569",
+     "tracking": 0.0,
+     "upper": false,
+     "lh": 7.56,
+     "italic": false
+    },
+    {
+     "text": "an informal check",
      "size": 6.2,
      "weight": 400,
      "color": "#475569",
@@ -3909,230 +3907,10 @@
      "italic": false
     }
    ],
-   "layout": "none",
+   "layout": "left",
    "halign": "left",
-   "valign": "center",
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "role-b1",
-   "kind": "dot",
-   "x": 549.1500000000001,
-   "y": 201.04999999999998,
-   "w": 2.1,
-   "h": 2.1,
-   "group": "people",
-   "fill": "#C27417",
-   "rx": 1.05,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "role-1",
-   "kind": "label",
-   "x": 554.5,
-   "y": 198.0,
-   "w": 96.03037109375,
-   "h": 15.599999999999998,
-   "group": "people",
-   "lines": [
-    {
-     "text": "Prosody readers",
-     "size": 6.7,
-     "weight": 600,
-     "color": "#0F172A",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 8.04,
-     "italic": false
-    },
-    {
-     "text": "two blind formal labels per poem",
-     "size": 6.2,
-     "weight": 400,
-     "color": "#475569",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.56,
-     "italic": false
-    }
-   ],
-   "layout": "none",
-   "halign": "left",
-   "valign": "center",
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "role-b2",
-   "kind": "dot",
-   "x": 549.1500000000001,
-   "y": 227.04999999999998,
-   "w": 2.1,
-   "h": 2.1,
-   "group": "people",
-   "fill": "#C27417",
-   "rx": 1.05,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "role-2",
-   "kind": "label",
-   "x": 554.5,
-   "y": 224.0,
-   "w": 90.90205078125,
-   "h": 15.599999999999998,
-   "group": "people",
-   "lines": [
-    {
-     "text": "Adjudicator",
-     "size": 6.7,
-     "weight": 600,
-     "color": "#0F172A",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 8.04,
-     "italic": false
-    },
-    {
-     "text": "resolves reader disagreements",
-     "size": 6.2,
-     "weight": 400,
-     "color": "#475569",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.56,
-     "italic": false
-    }
-   ],
-   "layout": "none",
-   "halign": "left",
-   "valign": "center",
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "role-b3",
-   "kind": "dot",
-   "x": 549.1500000000001,
-   "y": 253.04999999999998,
-   "w": 2.1,
-   "h": 2.1,
-   "group": "people",
-   "fill": "#C27417",
-   "rx": 1.05,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "role-3",
-   "kind": "label",
-   "x": 554.5,
-   "y": 250.0,
-   "w": 89.72744140625001,
-   "h": 15.599999999999998,
-   "group": "people",
-   "lines": [
-    {
-     "text": "Literary raters",
-     "size": 6.7,
-     "weight": 600,
-     "color": "#0F172A",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 8.04,
-     "italic": false
-    },
-    {
-     "text": "subject and quality scores, 1\u20135",
-     "size": 6.2,
-     "weight": 400,
-     "color": "#475569",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.56,
-     "italic": false
-    }
-   ],
-   "layout": "none",
-   "halign": "left",
-   "valign": "center",
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "role-b4",
-   "kind": "dot",
-   "x": 549.1500000000001,
-   "y": 279.05,
-   "w": 2.1,
-   "h": 2.1,
-   "group": "people",
-   "fill": "#C27417",
-   "rx": 1.05,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "role-4",
-   "kind": "label",
-   "x": 554.5,
-   "y": 276.0,
-   "w": 100.78935546875,
-   "h": 15.599999999999998,
-   "group": "people",
-   "lines": [
-    {
-     "text": "Prompt custodian",
-     "size": 6.7,
-     "weight": 600,
-     "color": "#0F172A",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 8.04,
-     "italic": false
-    },
-    {
-     "text": "writes and holds the final requests",
-     "size": 6.2,
-     "weight": 400,
-     "color": "#475569",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.56,
-     "italic": false
-    }
-   ],
-   "layout": "none",
-   "halign": "left",
-   "valign": "center",
-   "gap": 3.0,
+   "valign": "top",
+   "gap": 5,
    "head_end": true,
    "text_color": "#FFFFFF"
   },
@@ -4140,13 +3918,13 @@
    "id": "people-note",
    "kind": "label",
    "x": 550.0,
-   "y": 306.5,
-   "w": 122.8125,
+   "y": 389.5,
+   "w": 131.0,
    "h": 7.32,
    "group": "people",
    "lines": [
     {
-     "text": "Rule authors never read qualification items.",
+     "text": "Personal project: no formal panels (D-0034).",
      "size": 6.0,
      "weight": 400,
      "color": "#64748B",
@@ -4164,21 +3942,21 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "packets",
+   "id": "pages",
    "kind": "card",
    "x": 471.0,
-   "y": 272.0,
+   "y": 329.0,
    "w": 58.0,
    "h": 40.0,
    "group": "people",
-   "title": "Blind review packets: served poems out, ratings and labels back",
+   "title": "A page made for the friend goes out; his marks come back as JSON",
    "fill": "#FBEBD3",
    "stroke": "#C27417",
    "sw": 0.8,
    "rx": 20,
    "lines": [
     {
-     "text": "Blind",
+     "text": "Review",
      "size": 7.2,
      "weight": 600,
      "color": "#975A0E",
@@ -4188,7 +3966,7 @@
      "italic": false
     },
     {
-     "text": "packets",
+     "text": "pages",
      "size": 6.3,
      "weight": 500,
      "color": "#975A0E",
@@ -4198,7 +3976,7 @@
      "italic": false
     },
     {
-     "text": "export \u00b7 import",
+     "text": "HTML \u00b7 JSON",
      "size": 6.0,
      "weight": 400,
      "color": "#64748B",
@@ -4216,7 +3994,7 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "a-items-1",
+   "id": "a-pages-1",
    "kind": "arrow",
    "x": 0,
    "y": 0,
@@ -4235,18 +4013,18 @@
    "pts": [
     [
      450.5,
-     286.0
+     343.0
     ],
     [
      469.8,
-     286.0
+     343.0
     ]
    ],
    "head_end": true,
    "text_color": "#FFFFFF"
   },
   {
-   "id": "a-items-2",
+   "id": "a-pages-2",
    "kind": "arrow",
    "x": 0,
    "y": 0,
@@ -4265,18 +4043,18 @@
    "pts": [
     [
      529.5,
-     286.0
+     343.0
     ],
     [
      539.8,
-     286.0
+     343.0
     ]
    ],
    "head_end": true,
    "text_color": "#FFFFFF"
   },
   {
-   "id": "a-ratings-1",
+   "id": "a-marks-1",
    "kind": "arrow",
    "x": 0,
    "y": 0,
@@ -4295,18 +4073,18 @@
    "pts": [
     [
      540.5,
-     298.0
+     355.0
     ],
     [
      530.2,
-     298.0
+     355.0
     ]
    ],
    "head_end": true,
    "text_color": "#FFFFFF"
   },
   {
-   "id": "a-ratings-2",
+   "id": "a-marks-2",
    "kind": "arrow",
    "x": 0,
    "y": 0,
@@ -4325,68 +4103,21 @@
    "pts": [
     [
      470.5,
-     298.0
+     355.0
     ],
     [
      451.2,
-     298.0
+     355.0
     ]
    ],
    "head_end": true,
    "text_color": "#FFFFFF"
   },
   {
-   "id": "l-items-n",
+   "id": "l-pages-n",
    "kind": "badge",
-   "x": 478.1732421875,
-   "y": 261.14500000000004,
-   "w": 8.4,
-   "h": 8.4,
-   "group": "people",
-   "title": "Flow 5",
-   "fill": "#C27417",
-   "rx": 4.2,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "num": "5",
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "l-items",
-   "kind": "label",
-   "x": 488.9732421875,
-   "y": 261.5,
-   "w": 32.853515625,
-   "h": 7.69,
-   "group": "people",
-   "lines": [
-    {
-     "text": "blind items",
-     "size": 6.3,
-     "weight": 500,
-     "color": "#334155",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.69,
-     "italic": false
-    }
-   ],
-   "layout": "none",
-   "halign": "left",
-   "valign": "center",
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "l-ratings-in-n",
-   "kind": "badge",
-   "x": 472.67919921875,
-   "y": 314.045,
+   "x": 477.5503173828125,
+   "y": 318.14500000000004,
    "w": 8.4,
    "h": 8.4,
    "group": "people",
@@ -4403,16 +4134,16 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "l-ratings-in",
+   "id": "l-pages",
    "kind": "label",
-   "x": 483.47919921874995,
-   "y": 314.4,
-   "w": 43.841601562499996,
+   "x": 488.3503173828125,
+   "y": 318.5,
+   "w": 34.099365234375,
    "h": 7.69,
    "group": "people",
    "lines": [
     {
-     "text": "ratings \u00b7 labels",
+     "text": "each round",
      "size": 6.3,
      "weight": 500,
      "color": "#334155",
@@ -4430,40 +4161,41 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "sec-outputs-key",
-   "kind": "band",
-   "x": 471.0,
-   "y": 328.245,
-   "w": 3.2,
-   "h": 3.2,
-   "group": "outputs",
-   "fill": "#24518A",
-   "sw": 0.6,
-   "rx": 0.8,
+   "id": "l-marks-n",
+   "kind": "badge",
+   "x": 480.1127685546875,
+   "y": 371.045,
+   "w": 8.4,
+   "h": 8.4,
+   "group": "people",
+   "title": "Flow 7",
+   "fill": "#C27417",
+   "rx": 4.2,
    "layout": "top",
    "halign": "center",
    "valign": "center",
    "pad": 4.0,
    "gap": 3.0,
    "head_end": true,
+   "num": "7",
    "text_color": "#FFFFFF"
   },
   {
-   "id": "sec-outputs",
+   "id": "l-marks",
    "kind": "label",
-   "x": 476.8,
-   "y": 326.0,
-   "w": 34.442542968750004,
+   "x": 490.91276855468743,
+   "y": 371.4,
+   "w": 28.974462890625,
    "h": 7.69,
-   "group": "outputs",
+   "group": "people",
    "lines": [
     {
-     "text": "Outputs",
+     "text": "his marks",
      "size": 6.3,
-     "weight": 700,
-     "color": "#24518A",
-     "tracking": 0.085,
-     "upper": true,
+     "weight": 500,
+     "color": "#334155",
+     "tracking": 0.0,
+     "upper": false,
      "lh": 7.69,
      "italic": false
     }
@@ -4476,258 +4208,12 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "outputs",
-   "kind": "band",
-   "x": 471.0,
-   "y": 335.0,
-   "w": 219.0,
-   "h": 82.0,
-   "group": "outputs",
-   "title": "Results that leave the platform",
-   "fill": "#FFFFFF",
-   "stroke": "#9DBBE0",
-   "sw": 0.7,
-   "rx": 4.5,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "out-0",
-   "kind": "card",
-   "x": 477.0,
-   "y": 341.0,
-   "w": 207.0,
-   "h": 17,
-   "group": "outputs",
-   "sw": 0.6,
-   "rx": 4,
-   "icon": {
-    "name": "file-text",
-    "size": 10,
-    "color": "#24518A",
-    "badge": "#E1EAF6",
-    "badge_size": 15,
-    "badge_stroke": null,
-    "badge_round": false
-   },
-   "lines": [
-    {
-     "text": "Study report",
-     "size": 7.4,
-     "weight": 600,
-     "color": "#0F172A",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 8.88,
-     "italic": false
-    },
-    {
-     "text": "decision rows, OC table, rater agreement",
-     "size": 6.3,
-     "weight": 400,
-     "color": "#475569",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.69,
-     "italic": false
-    }
-   ],
-   "layout": "left",
-   "halign": "left",
-   "valign": "center",
-   "gap": 5,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "out-rule-0",
-   "kind": "band",
-   "x": 477.0,
-   "y": 362.5,
-   "w": 207.0,
-   "h": 0.5,
-   "group": "outputs",
-   "fill": "#C3D5EC",
-   "sw": 0.6,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "out-1",
-   "kind": "card",
-   "x": 477.0,
-   "y": 367.0,
-   "w": 207.0,
-   "h": 17,
-   "group": "outputs",
-   "sw": 0.6,
-   "rx": 4,
-   "icon": {
-    "name": "package-check",
-    "size": 10,
-    "color": "#24518A",
-    "badge": "#E1EAF6",
-    "badge_size": 15,
-    "badge_stroke": null,
-    "badge_round": false
-   },
-   "lines": [
-    {
-     "text": "Release bundle",
-     "size": 7.4,
-     "weight": 600,
-     "color": "#0F172A",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 8.88,
-     "italic": false
-    },
-    {
-     "text": "code, configs, manifests, permitted adapters",
-     "size": 6.3,
-     "weight": 400,
-     "color": "#475569",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.69,
-     "italic": false
-    }
-   ],
-   "layout": "left",
-   "halign": "left",
-   "valign": "center",
-   "gap": 5,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "out-rule-1",
-   "kind": "band",
-   "x": 477.0,
-   "y": 388.5,
-   "w": 207.0,
-   "h": 0.5,
-   "group": "outputs",
-   "fill": "#C3D5EC",
-   "sw": 0.6,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "out-2",
-   "kind": "card",
-   "x": 477.0,
-   "y": 393.0,
-   "w": 207.0,
-   "h": 17,
-   "group": "outputs",
-   "sw": 0.6,
-   "rx": 4,
-   "icon": {
-    "name": "globe",
-    "size": 10,
-    "color": "#24518A",
-    "badge": "#E1EAF6",
-    "badge_size": 15,
-    "badge_stroke": null,
-    "badge_round": false
-   },
-   "lines": [
-    {
-     "text": "Controlled demo",
-     "size": 7.4,
-     "weight": 600,
-     "color": "#0F172A",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 8.88,
-     "italic": false
-    },
-    {
-     "text": "HTTP API; cleared poems only",
-     "size": 6.3,
-     "weight": 400,
-     "color": "#475569",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.69,
-     "italic": false
-    }
-   ],
-   "layout": "left",
-   "halign": "left",
-   "valign": "center",
-   "gap": 5,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "a-results",
-   "kind": "arrow",
-   "x": 0,
-   "y": 0,
-   "group": "outputs",
-   "stroke": "#0D9488",
-   "sw": 0.9,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "pts": [
-    [
-     450.5,
-     363.0
-    ],
-    [
-     469.8,
-     363.0
-    ]
-   ],
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "l-results-n",
-   "kind": "badge",
-   "x": 459.55,
-   "y": 351.40000000000003,
-   "w": 8.4,
-   "h": 8.4,
-   "group": "outputs",
-   "title": "Flow 7",
-   "fill": "#0D9488",
-   "rx": 4.2,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "num": "7",
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "a-store",
+   "id": "a-real",
    "kind": "arrow",
    "x": 0,
    "y": 0,
    "group": "store",
+   "title": "Real verse is read where it lives, on Yahia's computer",
    "stroke": "#3A6AA8",
    "sw": 0.9,
    "layout": "top",
@@ -4737,23 +4223,22 @@
    "gap": 3.0,
    "pts": [
     [
-     178.5,
-     418.2
+     67.5,
+     426.4
     ],
     [
-     178.5,
-     439.8
+     67.5,
+     412.2
     ]
    ],
    "head_end": true,
-   "head_start": true,
    "text_color": "#FFFFFF"
   },
   {
-   "id": "l-store-n",
+   "id": "l-real-n",
    "kind": "badge",
-   "x": 183.5,
-   "y": 427.365,
+   "x": 72.5,
+   "y": 412.765,
    "w": 8.4,
    "h": 8.4,
    "group": "store",
@@ -4770,16 +4255,16 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "l-store",
+   "id": "l-real",
    "kind": "label",
-   "x": 194.3,
-   "y": 427.6,
-   "w": 105.977294921875,
+   "x": 83.30000000000001,
+   "y": 413.0,
+   "w": 91.352294921875,
    "h": 7.93,
    "group": "store",
    "lines": [
     {
-     "text": "read by digest \u00b7 publish atomically",
+     "text": "real verse, read where it lives",
      "size": 6.5,
      "weight": 500,
      "color": "#334155",
@@ -4800,11 +4285,11 @@
    "id": "store",
    "kind": "band",
    "x": 10.0,
-   "y": 441.0,
+   "y": 427.0,
    "w": 281.0,
    "h": 74.0,
    "group": "store",
-   "title": "Artifact store: immutable files with manifests",
+   "title": "Classical poems, public domain, kept out of Git; only counts are committed",
    "fill": "#F3F7FC",
    "stroke": "#9DBBE0",
    "sw": 0.7,
@@ -4821,7 +4306,7 @@
    "id": "store-head",
    "kind": "card",
    "x": 16.0,
-   "y": 452.0,
+   "y": 438.0,
    "w": 84,
    "h": 15,
    "group": "store",
@@ -4838,7 +4323,7 @@
    },
    "lines": [
     {
-     "text": "Artifact store",
+     "text": "Real verse",
      "size": 7.4,
      "weight": 600,
      "color": "#0F172A",
@@ -4859,13 +4344,13 @@
    "id": "store-desc",
    "kind": "label",
    "x": 16.0,
-   "y": 473.0,
-   "w": 66.63603515625,
-   "h": 30.76,
+   "y": 459.0,
+   "w": 64.928759765625,
+   "h": 23.07,
    "group": "store",
    "lines": [
     {
-     "text": "immutable files with",
+     "text": "on Yahia's computer,",
      "size": 6.3,
      "weight": 400,
      "color": "#475569",
@@ -4875,7 +4360,7 @@
      "italic": false
     },
     {
-     "text": "SHA-256 manifests:",
+     "text": "out of Git: only",
      "size": 6.3,
      "weight": 400,
      "color": "#475569",
@@ -4885,17 +4370,7 @@
      "italic": false
     },
     {
-     "text": "JSON, JSONL, SQLite,",
-     "size": 6.3,
-     "weight": 400,
-     "color": "#475569",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.69,
-     "italic": false
-    },
-    {
-     "text": "model weights",
+     "text": "counts are committed",
      "size": 6.3,
      "weight": 400,
      "color": "#475569",
@@ -4916,7 +4391,7 @@
    "id": "rec-key-0",
    "kind": "band",
    "x": 107.0,
-   "y": 455.35,
+   "y": 441.35,
    "w": 3.0,
    "h": 3.0,
    "group": "store",
@@ -4935,13 +4410,13 @@
    "id": "rec-0",
    "kind": "label",
    "x": 112.4,
-   "y": 453.0,
-   "w": 76.802783203125,
+   "y": 439.0,
+   "w": 83.6,
    "h": 7.69,
    "group": "store",
    "lines": [
     {
-     "text": "sources & corpus records",
+     "text": "Wikisource, 23 Dec",
      "size": 6.3,
      "weight": 400,
      "color": "#334155",
@@ -4961,8 +4436,8 @@
   {
    "id": "rec-key-1",
    "kind": "band",
-   "x": 196.0,
-   "y": 455.35,
+   "x": 202.0,
+   "y": 441.35,
    "w": 3.0,
    "h": 3.0,
    "group": "store",
@@ -4980,14 +4455,14 @@
   {
    "id": "rec-1",
    "kind": "label",
-   "x": 201.4,
-   "y": 453.0,
-   "w": 46.828564453125,
+   "x": 207.4,
+   "y": 439.0,
+   "w": 77.6,
    "h": 7.69,
    "group": "store",
    "lines": [
     {
-     "text": "clusters & splits",
+     "text": "prime bank: first bayts",
      "size": 6.3,
      "weight": 400,
      "color": "#334155",
@@ -5008,7 +4483,7 @@
    "id": "rec-key-2",
    "kind": "band",
    "x": 107.0,
-   "y": 465.75,
+   "y": 454.35,
    "w": 3.0,
    "h": 3.0,
    "group": "store",
@@ -5027,13 +4502,13 @@
    "id": "rec-2",
    "kind": "label",
    "x": 112.4,
-   "y": 463.4,
-   "w": 74.8740234375,
+   "y": 452.0,
+   "w": 83.6,
    "h": 7.69,
    "group": "store",
    "lines": [
     {
-     "text": "request sets & schedules",
+     "text": "1,005 poems, 24,210 bayts",
      "size": 6.3,
      "weight": 400,
      "color": "#334155",
@@ -5053,8 +4528,8 @@
   {
    "id": "rec-key-3",
    "kind": "band",
-   "x": 196.0,
-   "y": 465.75,
+   "x": 202.0,
+   "y": 454.35,
    "w": 3.0,
    "h": 3.0,
    "group": "store",
@@ -5072,14 +4547,14 @@
   {
    "id": "rec-3",
    "kind": "label",
-   "x": 201.4,
-   "y": 463.4,
-   "w": 59.243994140625,
+   "x": 207.4,
+   "y": 452.0,
+   "w": 77.6,
    "h": 7.69,
    "group": "store",
    "lines": [
     {
-     "text": "sealed pools & slots",
+     "text": "copy guard: every half",
      "size": 6.3,
      "weight": 400,
      "color": "#334155",
@@ -5100,7 +4575,7 @@
    "id": "rec-key-4",
    "kind": "band",
    "x": 107.0,
-   "y": 476.15000000000003,
+   "y": 467.35,
    "w": 3.0,
    "h": 3.0,
    "group": "store",
@@ -5119,13 +4594,13 @@
    "id": "rec-4",
    "kind": "label",
    "x": 112.4,
-   "y": 473.8,
-   "w": 56.401611328125,
+   "y": 465.0,
+   "w": 83.6,
    "h": 7.69,
    "group": "store",
    "lines": [
     {
-     "text": "verification reports",
+     "text": "classical, public domain",
      "size": 6.3,
      "weight": 400,
      "color": "#334155",
@@ -5145,8 +4620,8 @@
   {
    "id": "rec-key-5",
    "kind": "band",
-   "x": 196.0,
-   "y": 476.15000000000003,
+   "x": 202.0,
+   "y": 467.35,
    "w": 3.0,
    "h": 3.0,
    "group": "store",
@@ -5164,14 +4639,14 @@
   {
    "id": "rec-5",
    "kind": "label",
-   "x": 201.4,
-   "y": 473.8,
-   "w": 59.35166015625,
+   "x": 207.4,
+   "y": 465.0,
+   "w": 77.6,
    "h": 7.69,
    "group": "store",
    "lines": [
     {
-     "text": "selections & timings",
+     "text": "meter test: 451 poems",
      "size": 6.3,
      "weight": 400,
      "color": "#334155",
@@ -5192,7 +4667,7 @@
    "id": "rec-key-6",
    "kind": "band",
    "x": 107.0,
-   "y": 486.55,
+   "y": 480.35,
    "w": 3.0,
    "h": 3.0,
    "group": "store",
@@ -5211,13 +4686,13 @@
    "id": "rec-6",
    "kind": "label",
    "x": 112.4,
-   "y": 484.2,
-   "w": 56.4169921875,
+   "y": 478.0,
+   "w": 83.6,
    "h": 7.69,
    "group": "store",
    "lines": [
     {
-     "text": "checkpoints & logs",
+     "text": "Shawqi: 5 poems",
      "size": 6.3,
      "weight": 400,
      "color": "#334155",
@@ -5237,8 +4712,8 @@
   {
    "id": "rec-key-7",
    "kind": "band",
-   "x": 196.0,
-   "y": 486.55,
+   "x": 202.0,
+   "y": 480.35,
    "w": 3.0,
    "h": 3.0,
    "group": "store",
@@ -5256,106 +4731,14 @@
   {
    "id": "rec-7",
    "kind": "label",
-   "x": 201.4,
-   "y": 484.2,
-   "w": 67.586572265625,
+   "x": 207.4,
+   "y": 478.0,
+   "w": 77.6,
    "h": 7.69,
    "group": "store",
    "lines": [
     {
-     "text": "ratings & adjudications",
-     "size": 6.3,
-     "weight": 400,
-     "color": "#334155",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.69,
-     "italic": false
-    }
-   ],
-   "layout": "none",
-   "halign": "left",
-   "valign": "center",
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "rec-key-8",
-   "kind": "band",
-   "x": 107.0,
-   "y": 496.95000000000005,
-   "w": 3.0,
-   "h": 3.0,
-   "group": "store",
-   "fill": "#9DBBE0",
-   "sw": 0.6,
-   "rx": 0.6,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "rec-8",
-   "kind": "label",
-   "x": 112.4,
-   "y": 494.6,
-   "w": 69.081591796875,
-   "h": 7.69,
-   "group": "store",
-   "lines": [
-    {
-     "text": "scores & decision rows",
-     "size": 6.3,
-     "weight": 400,
-     "color": "#334155",
-     "tracking": 0.0,
-     "upper": false,
-     "lh": 7.69,
-     "italic": false
-    }
-   ],
-   "layout": "none",
-   "halign": "left",
-   "valign": "center",
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "rec-key-9",
-   "kind": "band",
-   "x": 196.0,
-   "y": 496.95000000000005,
-   "w": 3.0,
-   "h": 3.0,
-   "group": "store",
-   "fill": "#9DBBE0",
-   "sw": 0.6,
-   "rx": 0.6,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "rec-9",
-   "kind": "label",
-   "x": 201.4,
-   "y": 494.6,
-   "w": 63.3814453125,
-   "h": 7.69,
-   "group": "store",
-   "lines": [
-    {
-     "text": "clearances & indexes",
+     "text": "raw\u012b test: 688 poems",
      "size": 6.3,
      "weight": 400,
      "color": "#334155",
@@ -5376,7 +4759,7 @@
    "id": "rec-divider",
    "kind": "band",
    "x": 100.5,
-   "y": 448.0,
+   "y": 434.0,
    "w": 0.5,
    "h": 60.0,
    "group": "store",
@@ -5391,14 +4774,14 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "pool-inset",
+   "id": "bayt-inset",
    "kind": "band",
    "x": 303.0,
-   "y": 435.0,
+   "y": 421.0,
    "w": 226.0,
    "h": 80.0,
-   "group": "same-pool",
-   "title": "Selection arms are compared on the same sealed pool",
+   "group": "one-bayt",
+   "title": "How the chooser kept one bayt in the committed run of 24 December 2026",
    "fill": "#F3FAF8",
    "stroke": "#86CFC4",
    "sw": 0.6,
@@ -5412,16 +4795,16 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "pool-title",
+   "id": "bayt-title",
    "kind": "label",
    "x": 310.0,
-   "y": 440.5,
-   "w": 124.07400390625001,
+   "y": 426.5,
+   "w": 96.0704375,
    "h": 7.2,
-   "group": "same-pool",
+   "group": "one-bayt",
    "lines": [
     {
-     "text": "One sealed pool, two selectors",
+     "text": "One bayt, four attempts",
      "size": 5.9,
      "weight": 700,
      "color": "#0F766E",
@@ -5439,16 +4822,16 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "pool-request",
+   "id": "bayt-request",
    "kind": "label",
    "x": 310.0,
-   "y": 449.0,
-   "w": 169.6306171875,
+   "y": 435.0,
+   "w": 165.540421875,
    "h": 7.32,
-   "group": "same-pool",
+   "group": "one-bayt",
    "lines": [
     {
-     "text": "Request: meter \u0627\u0644\u0637\u0648\u064a\u0644 \u00b7 raw\u012b \u0628 \u00b7 two bayts \u00b7 K = 4 candidates",
+     "text": "Request 07, draw 2: \u0627\u0644\u0643\u0627\u0645\u0644 \u00b7 raw\u012b \u0639 \u00b7 four bayts; its first bayt",
      "size": 6.0,
      "weight": 400,
      "color": "#475569",
@@ -5466,20 +4849,20 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "slot-0",
+   "id": "try-0",
    "kind": "card",
    "x": 310.0,
-   "y": 459.5,
+   "y": 445.5,
    "w": 49.0,
    "h": 19,
-   "group": "same-pool",
-   "fill": "#F2FAF5",
-   "stroke": "#8DD3B0",
+   "group": "one-bayt",
+   "fill": "#FFF8EE",
+   "stroke": "#E8B56E",
    "sw": 0.6,
    "rx": 3,
    "lines": [
     {
-     "text": "slot 0",
+     "text": "attempt 1",
      "size": 6.4,
      "weight": 600,
      "color": "#0F172A",
@@ -5489,10 +4872,10 @@
      "italic": false
     },
     {
-     "text": "eligible",
+     "text": "passes, a copy",
      "size": 5.9,
      "weight": 500,
-     "color": "#047857",
+     "color": "#975A0E",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.2,
@@ -5507,20 +4890,20 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "slot-1",
+   "id": "try-1",
    "kind": "card",
    "x": 364.0,
-   "y": 459.5,
+   "y": 445.5,
    "w": 49.0,
    "h": 19,
-   "group": "same-pool",
+   "group": "one-bayt",
    "fill": "#FFF5F3",
    "stroke": "#EDA59B",
    "sw": 0.6,
    "rx": 3,
    "lines": [
     {
-     "text": "slot 1",
+     "text": "attempt 2",
      "size": 6.4,
      "weight": 600,
      "color": "#0F172A",
@@ -5548,20 +4931,20 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "slot-2",
+   "id": "try-2",
    "kind": "card",
    "x": 418.0,
-   "y": 459.5,
+   "y": 445.5,
    "w": 49.0,
    "h": 19,
-   "group": "same-pool",
-   "fill": "#FFF8EE",
-   "stroke": "#E8B56E",
+   "group": "one-bayt",
+   "fill": "#FFF5F3",
+   "stroke": "#EDA59B",
    "sw": 0.6,
    "rx": 3,
    "lines": [
     {
-     "text": "slot 2",
+     "text": "attempt 3",
      "size": 6.4,
      "weight": 600,
      "color": "#0F172A",
@@ -5571,10 +4954,10 @@
      "italic": false
     },
     {
-     "text": "uncertain",
+     "text": "fails meter",
      "size": 5.9,
      "weight": 500,
-     "color": "#975A0E",
+     "color": "#A8281E",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.2,
@@ -5589,20 +4972,20 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "slot-3",
+   "id": "try-3",
    "kind": "card",
    "x": 472.0,
-   "y": 459.5,
+   "y": 445.5,
    "w": 49.0,
    "h": 19,
-   "group": "same-pool",
+   "group": "one-bayt",
    "fill": "#F2FAF5",
    "stroke": "#8DD3B0",
    "sw": 0.6,
    "rx": 3,
    "lines": [
     {
-     "text": "slot 3",
+     "text": "attempt 4",
      "size": 6.4,
      "weight": 600,
      "color": "#0F172A",
@@ -5612,7 +4995,7 @@
      "italic": false
     },
     {
-     "text": "eligible",
+     "text": "passes both",
      "size": 5.9,
      "weight": 500,
      "color": "#047857",
@@ -5630,15 +5013,35 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "pick-v",
+   "id": "pick-k",
+   "kind": "badge",
+   "x": 515.9,
+   "y": 443.4,
+   "w": 7.2,
+   "h": 7.2,
+   "group": "one-bayt",
+   "title": "Flow K",
+   "fill": "#059669",
+   "rx": 3.6,
+   "layout": "top",
+   "halign": "center",
+   "valign": "center",
+   "pad": 4.0,
+   "gap": 3.0,
+   "head_end": true,
+   "num": "K",
+   "text_color": "#FFFFFF"
+  },
+  {
+   "id": "pick-c",
    "kind": "badge",
    "x": 353.9,
-   "y": 457.4,
+   "y": 443.4,
    "w": 7.2,
    "h": 7.2,
-   "group": "same-pool",
-   "title": "Flow V",
-   "fill": "#059669",
+   "group": "one-bayt",
+   "title": "Flow C",
+   "fill": "#C27417",
    "rx": 3.6,
    "layout": "top",
    "halign": "center",
@@ -5646,38 +5049,18 @@
    "pad": 4.0,
    "gap": 3.0,
    "head_end": true,
-   "num": "V",
+   "num": "C",
    "text_color": "#FFFFFF"
   },
   {
-   "id": "pick-l",
-   "kind": "badge",
-   "x": 407.9,
-   "y": 457.4,
-   "w": 7.2,
-   "h": 7.2,
-   "group": "same-pool",
-   "title": "Flow L",
-   "fill": "#1E3A5F",
-   "rx": 3.6,
-   "layout": "top",
-   "halign": "center",
-   "valign": "center",
-   "pad": 4.0,
-   "gap": 3.0,
-   "head_end": true,
-   "num": "L",
-   "text_color": "#FFFFFF"
-  },
-  {
-   "id": "line-v-n",
+   "id": "line-k-n",
    "kind": "badge",
    "x": 310.0,
-   "y": 483.2,
+   "y": 469.2,
    "w": 7.2,
    "h": 7.2,
-   "group": "same-pool",
-   "title": "Flow V",
+   "group": "one-bayt",
+   "title": "Flow K",
    "fill": "#059669",
    "rx": 3.6,
    "layout": "top",
@@ -5686,20 +5069,20 @@
    "pad": 4.0,
    "gap": 3.0,
    "head_end": true,
-   "num": "V",
+   "num": "K",
    "text_color": "#FFFFFF"
   },
   {
-   "id": "line-v",
+   "id": "line-k",
    "kind": "label",
    "x": 320.0,
-   "y": 483.0,
-   "w": 176.328125,
+   "y": 469.0,
+   "w": 202.0,
    "h": 7.44,
-   "group": "same-pool",
+   "group": "one-bayt",
    "lines": [
     {
-     "text": "Verified arm serves slot 0: best subject score among eligible",
+     "text": "Kept: passes in the poem's family on a new rhyme word; tries stop",
      "size": 6.1,
      "weight": 500,
      "color": "#047857",
@@ -5717,15 +5100,15 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "line-l-n",
+   "id": "line-c-n",
    "kind": "badge",
    "x": 310.0,
-   "y": 492.59999999999997,
+   "y": 478.59999999999997,
    "w": 7.2,
    "h": 7.2,
-   "group": "same-pool",
-   "title": "Flow L",
-   "fill": "#1E3A5F",
+   "group": "one-bayt",
+   "title": "Flow C",
+   "fill": "#C27417",
    "rx": 3.6,
    "layout": "top",
    "halign": "center",
@@ -5733,23 +5116,23 @@
    "pad": 4.0,
    "gap": 3.0,
    "head_end": true,
-   "num": "L",
+   "num": "C",
    "text_color": "#FFFFFF"
   },
   {
-   "id": "line-l",
+   "id": "line-c",
    "kind": "label",
    "x": 320.0,
-   "y": 492.4,
-   "w": 167.62490234375,
+   "y": 478.4,
+   "w": 202.0,
    "h": 7.44,
-   "group": "same-pool",
+   "group": "one-bayt",
    "lines": [
     {
-     "text": "Likelihood arm serves slot 1: highest mean log-probability",
+     "text": "Its \u02bfajuz repeats real verse, so it ranks last (P-0060)",
      "size": 6.1,
      "weight": 500,
-     "color": "#1E3A5F",
+     "color": "#975A0E",
      "tracking": 0.0,
      "upper": false,
      "lh": 7.44,
@@ -5764,16 +5147,16 @@
    "text_color": "#FFFFFF"
   },
   {
-   "id": "pool-foot",
+   "id": "bayt-foot",
    "kind": "label",
    "x": 310.0,
-   "y": 502.79999999999995,
-   "w": 207.004150390625,
+   "y": 488.79999999999995,
+   "w": 212.0,
    "h": 7.2,
-   "group": "same-pool",
+   "group": "one-bayt",
    "lines": [
     {
-     "text": "Both served poems go to the same blind panel and are paired per request.",
+     "text": "The checker's verdicts as the chooser saw them, in the run of 24 Dec.",
      "size": 5.9,
      "weight": 400,
      "color": "#64748B",
@@ -5794,7 +5177,7 @@
    "id": "legend",
    "kind": "band",
    "x": 541.0,
-   "y": 435.0,
+   "y": 421.0,
    "w": 149.0,
    "h": 80.0,
    "group": "legend",
@@ -5825,11 +5208,11 @@
    "pts": [
     [
      548.0,
-     451.09999999999997
+     437.09999999999997
     ],
     [
      564.0,
-     451.09999999999997
+     437.09999999999997
     ]
    ],
    "head_end": true,
@@ -5839,13 +5222,13 @@
    "id": "lg-t0",
    "kind": "label",
    "x": 568.0,
-   "y": 447.2,
-   "w": 40.505859375,
+   "y": 433.2,
+   "w": 59.8505859375,
    "h": 7.56,
    "group": "legend",
    "lines": [
     {
-     "text": "CLI command",
+     "text": "Request and answer",
      "size": 6.2,
      "weight": 400,
      "color": "#334155",
@@ -5878,11 +5261,11 @@
    "pts": [
     [
      548.0,
-     460.7
+     446.7
     ],
     [
      564.0,
-     460.7
+     446.7
     ]
    ],
    "head_end": true,
@@ -5892,7 +5275,7 @@
    "id": "lg-t1",
    "kind": "label",
    "x": 568.0,
-   "y": 456.8,
+   "y": 442.8,
    "w": 36.59755859375,
    "h": 7.56,
    "group": "legend",
@@ -5931,11 +5314,11 @@
    "pts": [
     [
      548.0,
-     470.29999999999995
+     456.29999999999995
     ],
     [
      564.0,
-     470.29999999999995
+     456.29999999999995
     ]
    ],
    "head_end": true,
@@ -5945,13 +5328,13 @@
    "id": "lg-t2",
    "kind": "label",
    "x": 568.0,
-   "y": 466.4,
-   "w": 50.759472656250004,
+   "y": 452.4,
+   "w": 72.62294921875001,
    "h": 7.56,
    "group": "legend",
    "lines": [
     {
-     "text": "Module data flow",
+     "text": "Data flow in the package",
      "size": 6.2,
      "weight": 400,
      "color": "#334155",
@@ -5988,11 +5371,11 @@
    "pts": [
     [
      548.0,
-     479.9
+     465.9
     ],
     [
      564.0,
-     479.9
+     465.9
     ]
    ],
    "head_end": true,
@@ -6002,13 +5385,13 @@
    "id": "lg-t3",
    "kind": "label",
    "x": 568.0,
-   "y": 476.0,
-   "w": 66.64091796875,
+   "y": 462.0,
+   "w": 50.48095703125,
    "h": 7.56,
    "group": "legend",
    "lines": [
     {
-     "text": "Blind packet exchange",
+     "text": "Pages and marks",
      "size": 6.2,
      "weight": 400,
      "color": "#334155",
@@ -6041,28 +5424,27 @@
    "pts": [
     [
      548.0,
-     489.49999999999994
+     475.49999999999994
     ],
     [
      564.0,
-     489.49999999999994
+     475.49999999999994
     ]
    ],
    "head_end": true,
-   "head_start": true,
    "text_color": "#FFFFFF"
   },
   {
    "id": "lg-t4",
    "kind": "label",
    "x": 568.0,
-   "y": 485.59999999999997,
-   "w": 63.38046875,
+   "y": 471.59999999999997,
+   "w": 71.9962890625,
    "h": 7.56,
    "group": "legend",
    "lines": [
     {
-     "text": "Artifact read / publish",
+     "text": "Real verse, read in place",
      "size": 6.2,
      "weight": 400,
      "color": "#334155",
@@ -6083,7 +5465,7 @@
    "id": "lg-badge",
    "kind": "badge",
    "x": 552.3,
-   "y": 495.4,
+   "y": 481.4,
    "w": 7.4,
    "h": 7.4,
    "group": "legend",
@@ -6103,7 +5485,7 @@
    "id": "lg-t5",
    "kind": "label",
    "x": 568.0,
-   "y": 495.2,
+   "y": 481.2,
    "w": 60.77392578125,
    "h": 7.56,
    "group": "legend",
@@ -6130,13 +5512,13 @@
    "id": "footnote",
    "kind": "label",
    "x": 10,
-   "y": 521.5,
-   "w": 625.110890625,
+   "y": 507.5,
+   "w": 502.3125,
    "h": 7.32,
    "group": "footnote",
    "lines": [
     {
-     "text": "Formal checks cover two meters, \u0627\u0644\u0637\u0648\u064a\u0644 and \u0627\u0644\u0643\u0627\u0645\u0644, eight raw\u012b letters and poems of 2 or 4 bayts. The verifier runs only in scopes that passed expert qualification, and the demo shows a poem only after originality clearance.",
+     "text": "As of 24 December 2026. A pass is strong evidence and a fail weak, and on the chooser's bayts the checker still passes some readings no reader would choose (P-0066, open).",
      "size": 6.0,
      "weight": 400,
      "color": "#64748B",

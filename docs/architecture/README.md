@@ -1,6 +1,6 @@
 # Khalīl: Architecture Figure
 
-The expanded system architecture of Khalīl, the Arabic poetry research platform described in `docs/ARABIC_POETRY_IMPROVED_DESIGN.md` and detailed in `docs/design/`.
+The system architecture of Khalīl, the Arabic poetry research platform, as it runs today (24 December 2026, D-0046): the studio, QCRI's Fanar-2-Diwan, the verifier under the personal profile, the chooser, and how the results are measured and marked. The formal study's design is in `docs/ARABIC_POETRY_IMPROVED_DESIGN.md` and `docs/design/`, and its figure is in Git history (see below).
 
 ## Which file to use
 
@@ -11,7 +11,7 @@ The expanded system architecture of Khalīl, the Arabic poetry research platform
 | Slides | `..._expanded_slide` (same figure without the title header) |
 | Editing | `svg/*.svg` (live text) or `source/` (regenerates everything) |
 
-Sizes at 100 %: with header 247 x 189 mm, slide version 247 x 176 mm. Both fit an A4 landscape page. Text stays between 5.9 and 7.4 pt in print, with a 12 pt title.
+Sizes at 100 %: with header 247 x 184 mm, slide version 247 x 171 mm. Both fit an A4 landscape page. Text stays between 5.9 and 7.4 pt in print, with a 12 pt title.
 
 - `svg/*.svg`: editable, live text in Inter and IBM Plex Sans Arabic (subset fonts embedded for browsers). For Inkscape or Illustrator, install both fonts first.
 - `svg/*_outlined.svg`: text converted to outlines, so it looks identical in Word, PowerPoint or any viewer, Arabic included, but the text is no longer editable.
@@ -20,28 +20,36 @@ Sizes at 100 %: with header 247 x 189 mm, slide version 247 x 176 mm. Both fit a
 
 ## How to read the figure
 
-The research core is one Python package, `arabic_poetry`, driven by the `arabic-poetry` command-line tool. Every command passes the preflight guard first, and every module reads its inputs by digest and publishes immutable, manifested packages to the artifact store.
+Everything inside the teal frame is the `arabic_poetry` Python package. It runs without a GPU and was tested on two CPU cores.
 
-1. **Commands.** The researcher runs CLI commands with YAML configs and the protocol file. The preflight guard checks schemas, digests, permissions and the protocol state before any work. A refused command writes nothing.
-2. **Pinned inputs.** Model snapshots (Qwen3 Base generators, the multilingual-e5-small ranker), CAMeL Tools data and permitted corpora enter through the Source & Model Registry. Each is pinned by revision and SHA-256, with its permitted uses.
-3. **Adapted checkpoint.** Corpus Preparation and Clusters & Split turn the registered sources into permitted, clustered training data. LoRA Adaptation trains on the train split and hands its checkpoint to Candidate Generation.
-4. **Every candidate.** Candidate Generation writes K seeded candidates per request into the Sealed Candidate Pool. The Formal Verifier checks every candidate, the Subject Ranker scores the eligible ones, and the Selection Arms read that same sealed pool.
-5. **Blind items.** The Review Exchange exports served poems as blind packets. Reviewers never see the model or the arm, and prosody readers never see the requested meter or rawī.
-6. **Ratings and labels.** Prosody readers, the adjudicator and literary raters return their judgments through the same exchange. The sealed ratings feed Scoring.
-7. **Results.** Scoring, Report & Release computes joint outcomes, bootstrap intervals and decision rows C1 to C6, and releases only cleared text: the study report, the release bundle and the controlled demo.
-8. **Artifact store.** Modules read inputs by digest and publish atomically: source records, splits, request sets, sealed pools, verification reports, selections, checkpoints, ratings, scores and clearance records.
+1. **Request.** Yahia fills in the studio page (`127.0.0.1:8765`): meter, rawī, topic, 2 to 8 bayts, a seed and 1 to 8 tries. The studio server checks the request before any work and writes one poem at a time (D-0039).
+2. **Pinned inputs.** Fanar-2-Diwan, CATT's diacritizer and CAMeL Tools, each at a pinned version, downloaded and never shipped (D-0028). The studio loads them once, when it starts.
+3. **Each attempt.** The prime bank gives a real first bayt in the requested meter and rawī, picked by the seed. The model reads it first, and it is not part of the poem (D-0044). The bank is built on the computer that runs the studio (`tools/corpus/build_prime_bank.py`, H-013); without one, poems start without a real bayt. Fanar-2-Diwan writes each bayt with the request's tags forced after every half line (D-0037, D-0038, D-0042). The copy guard flags a half that repeats a known half of real verse, or a half of the prime's own poem within two letters (P-0060). Every attempt goes to the verifier.
+4. **Verdicts.** The verifier reads each word (CAMeL Tools' analyses, CATT's tashkīl, function words as verse reads them), writes each reading as it is scanned, and checks it against the ʿarūḍ of الطويل and الكامل and the rawī rules RW01–RW10. Under the personal profile a bayt passes when one reading true to its marks scans (D-0036). Each check passes, fails or abstains. The chooser keeps the best attempt (D-0041): the meter in the poem's family, then the rawī, then a rhyme word not used before, then the model's likelihood. A copy ranks below every other attempt. The loop above the first row writes the next attempt, up to the tries asked (four by default), then the next bayt.
+5. **Answer.** The page shows the poem with tashkīl, each bayt's verdicts and feet, how many attempts it took, and the real bayt the poem started from.
+6. **Pages.** The trials run the studio's own plan and chooser on 32 requests (96 bayts) with fixed seeds. Every bayt is checked as the studio checks it, and every half is searched for in the 24,210 Wikisource bayts. Each round becomes a review page for Yahia's friend.
+7. **Marks.** The friend marks each bayt's meter and rawī, and since the third page whether the checker's reading is right. His marks come back as JSON and are compared with the checker's verdicts. This is an informal check (D-0034).
+8. **Real verse.** Arabic Wikisource poems (1,005 poems, 24,210 bayts, public domain, fetched on 23 December) and five of Ahmed Shawqi's poems stay on Yahia's computer, out of Git. Only counts are committed. They give the prime bank, the copy guard's known halves, and the meter and rawī test sets (451 and 688 poems).
 
-The study protocol strip shows the order of the study phases. Each phase is frozen, with its digests, before its data is opened, and the final requests stay with the prompt custodian until the final test is frozen. Verifier Qualification gates the Formal Verifier: it runs only in meter and check scopes that passed expert qualification.
+The bottom strip of the frame: `tools/check.py` runs the tests and every guard before each commit and in CI, and every number in `docs/measurements/` carries its date. The dashed panel lists what a formal study would use that is built but not used by the studio (D-0034).
 
-The inset shows why every arm reads the same pool. With one request (الطويل, rawī ب, two bayts) and K = 4 candidates, the likelihood arm serves the candidate with the highest mean log-probability, here one that fails the meter. The verified arm serves the eligible candidate with the best subject score. Both served poems go to the same blind panel and are compared per request.
+The inset shows how the chooser kept one bayt in the committed run of 24 December (`docs/measurements/2026-12-24-fanar-review-3-poems.jsonl`, request 07, draw 2: الكامل, rawī ع, four bayts, its first bayt). Attempt 1 passed both checks, but its ʿajuz repeats real verse, so it ranks last. Attempts 2 and 3 fail the meter. Attempt 4 passes both checks in the poem's family on a new rhyme word, so it is kept and the tries stop. These are the checker's verdicts as the chooser saw them. On the chooser's bayts the checker still passes some readings no reader would choose (P-0066, open).
 
 ## What the figure leaves out
 
-- Only the key flows are drawn. Every module also reads from and writes to the artifact store.
-- The copy gate runs in the full profile only. The feasibility pilot ranks eligible candidates without it.
-- The 1.7B fallback model and the three feasibility remedies are not drawn separately. They reuse Candidate Generation with another checkpoint, K or prompt.
-- Historical notebook replay appears only as the `baseline` command.
-- The demo's job queue and clearance worker sit behind "Controlled demo" in Outputs.
+- Only the key flows are drawn. The tools under `tools/` also call the package directly: the trials, the assessment, the copy search and the comparison of the friend's marks.
+- The poem as a whole is checked again after its last bayt, and its tashkīl comes from the reading that scans, else from CATT. The figure shows this only as the answer's contents.
+- The first ʿajuz is resampled until it can end on the rawī (D-0038), and words with no usable reading get mark-led readings. Both are details of the writer and the readings.
+- The Kaggle notebook that writes the readiness requests' poems with Fanar-2-Diwan (`notebooks/kaggle_fanar_poems.ipynb`) is not drawn. It runs the same writer on Kaggle or on a CPU.
+- Problems, decisions, history and hand-offs appear only as "records" in the bottom strip.
+
+## The formal study's figure
+
+The figure drawn on 21–22 December showed the formal study's design: Qwen3 Base with LoRA, one sealed candidate pool per request, the selection arms and the blind expert panels. It was replaced on 24 December (D-0046). Every file of it is in Git as of commit `afc837c`, for example:
+
+```
+git show afc837c:docs/architecture/png/arabic-poetry_architecture_expanded_600dpi.png > study-figure.png
+```
 
 ## Before delivering a figure
 
@@ -50,7 +58,7 @@ Defects in this figure were once found after a version had been shown, not befor
 1. Render all outputs (`python render.py all`) and open the 600 dpi PNG and the PDF at 100% print size, not scaled to the window.
 2. Nothing overlaps, and no text is clipped or touches a box edge. Arrows start and end on the boxes they connect.
 3. The Arabic is shaped and joined correctly and reads right to left, in the PNG, the PDF and the outlined SVG alike.
-4. Labels match the design documents: module names, phase names, the inset's example (الطويل, rawī ب, two bayts, K = 4).
+4. Labels match what they name: the code, the configs and the decisions they cite. The inset matches its committed run (request 07, draw 2), and every count matches its measurement file.
 5. The smallest text is at least 5.9 pt at print size, and the figure fits an A4 landscape page.
 6. `python tools/check.py` passes, which includes the icon loader (P-0006).
 

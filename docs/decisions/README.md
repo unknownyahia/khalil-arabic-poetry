@@ -51,5 +51,6 @@ A decision is never edited away. To change one, write a new record and set the o
 | [D-0043](D-0043-function-word-readings.md) | Read function words as verse reads them, in the personal profile | accepted |
 | [D-0044](D-0044-real-first-bayt.md) | Start each studio poem from a real bayt in its meter and rawī, and prefer new rhyme words | accepted |
 | [D-0045](D-0045-more-catt-readings.md) | Keep CATT's one reading of each bare half; do not add its second choices or expand its unmarked letters | accepted |
+| [D-0046](D-0046-figure-shows-what-runs.md) | The architecture figure shows the system that runs today; the study's figure stays in Git history | accepted |
 
 Decisions recorded before this folder existed live in the research plan and the improved design: the study's arms, gates, freeze points and statistics. Those documents give their reasons, and this folder does not repeat them.
