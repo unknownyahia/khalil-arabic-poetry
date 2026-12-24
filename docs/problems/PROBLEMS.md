@@ -1090,3 +1090,19 @@ Correction, 23 December 2026, 07:20: the first fix had a Windows fallback that k
 **Push through.** `prosody._sila`. On the odd bayts of the Wikisource poems as their editors marked them, with CAMeL Tools alone (`docs/measurements/2026-12-24-mim-al-jam-sila-p0062.json`): ṭawīl passes 770 → 782 of 1,357 and fails 350 → 339; kāmil 250 → 256 of 413 and fails 91 → 85; the 40 passes in the wrong meter or in poems labelled neither are the same ones. Bare text: every count the same.
 
 **Never again.** `tests/verification/test_prosody.py` (`test_mim_al_jam_written_with_its_damma_has_its_sila`, run by `check:unit-tests`) replays Imruʾ al-Qays's bayt as marked: it fails without the fix and passes with it. The test also checks that a bare word's reading from a provider is unchanged.
+
+## P-0063: A question Yahia had answered was opened again as a new hand-off
+
+- Status: fixed
+- Found: 24 December 2026, by Claude, at 04:14, listing the open hand-offs for the morning summary
+- Area: the hand-off register (`docs/handoffs/README.md`, rule 13)
+
+**Identify.** H-012 asked Yahia to choose between waiting for GitHub's free minutes, making the repository public, or fixing the payment. H-007 had asked the same, and he had chosen on 23 Dec 20:49 to wait. H-012 was opened after midnight and listed for the morning summary; it was caught before the summary was sent.
+
+**Diagnose.** H-012 was written from the CI failure (P-0059) without reading the done entries, and the register only told agents to list open entries, which made the done ones easy to pass over.
+
+**Design.** Drop H-012 with the reason, and say in the register that a request is opened only after reading the done and dropped entries too. No check can tell two questions apart by their wording, so the guard is the written rule.
+
+**Push through.** H-012 is dropped, pointing to H-007's answer; the register's opening paragraph has the rule.
+
+**Never again.** `docs/handoffs/README.md`, whose opening paragraph says to read the done and dropped entries before opening a request (P-0063).

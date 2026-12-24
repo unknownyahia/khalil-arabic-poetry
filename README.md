@@ -25,7 +25,7 @@ The same 32 requests and seeds (96 bayts), each bayt checked as the studio check
 | Temperature 0.55 (D-0042) | 23 | 46 | 27 | 52 | 41 | 3 | 733 s |
 | Temperature 0.55, up to four attempts per bayt (D-0041) | 57 | 9 | 30 | 62 | 27 | 7 | 2,214 s |
 | The same, each poem started from a real bayt, new rhyme words preferred (D-0044) | 87 | 2 | 7 | 77 | 14 | 5 | 1,124 s |
-| The studio as it is: each draw's real bayt from its bank, copies of real verse passed over (P-0060) | 92 | 1 | 3 | 86 | 5 | 5 | 972 s |
+| The studio as committed: each draw's real bayt from its bank, copies of real verse passed over (P-0060) | 92 | 1 | 3 | 86 | 6 | 4 | 1,005 s |
 
 No bayt of these runs passes the meter it was not asked for. With the studio's own primes, one ʿajuz repeated real verse: after the first bayt of a famous two-bayt poem, the model wrote that poem's second ʿajuz. The studio now passes over such attempts, and with that check no half repeats a half of the 24,210 Wikisource bayts, exactly or within two letters (`docs/measurements/2026-12-24-fanar-trials-4.md`, P-0060).
 
