@@ -321,7 +321,33 @@ def no_ignored_sources():
     return not hidden, "none hidden" if not hidden else f"ignored by .gitignore: {hidden[:8]}"
 
 
-@check("unit-tests", guards=["P-0022", "P-0023", "P-0025", "P-0026", "P-0027", "P-0028", "P-0029", "P-0031", "P-0032", "P-0033", "P-0034", "P-0024", "P-0036", "P-0038", "P-0039", "P-0040", "P-0041", "P-0042", "P-0043", "P-0044", "P-0045", "P-0046", "P-0047", "P-0048", "P-0049", "P-0050", "P-0051", "P-0052", "P-0053", "P-0054", "P-0055", "P-0056", "P-0057", "P-0058", "P-0059", "P-0060", "P-0061", "P-0062", "P-0064", "P-0065", "P-0067", "P-0068", "P-0069", "P-0070", "P-0071"])
+KEYS = re.compile(r"(?:sk-|\bk-)?ant-[a-z]{3,6}\d*-[A-Za-z0-9_-]{24,}|gh[pousr]_[A-Za-z0-9]{30,}|\bhf_[A-Za-z0-9]{30,}")
+
+
+def key_lines(text: str) -> list[int]:
+    """The lines that hold something shaped like an Anthropic, GitHub or Hugging Face key, by number only: the key
+    itself is never repeated."""
+    return [n for n, line in enumerate(text.splitlines(), 1) if KEYS.search(line)]
+
+
+@check("no-keys", guards=["P-0073"])
+def no_keys():
+    """No file of the repository holds a key: a key in Git history cannot be taken back, only revoked."""
+    try:
+        names = subprocess.run(["git", "ls-files", "-co", "--exclude-standard", "-z"], cwd=REPO, capture_output=True,
+                               timeout=60, check=True).stdout.decode("utf-8").split("\0")
+    except (OSError, subprocess.SubprocessError) as e:
+        return None, f"skipped: git is not available ({type(e).__name__})"
+    found, read = [], 0
+    for name in filter(None, names):
+        path = REPO / name
+        if path.is_file() and path.stat().st_size < 20_000_000:
+            read += 1
+            found += [f"{name}:{n}" for n in key_lines(path.read_text(encoding="utf-8", errors="ignore"))]
+    return not found, f"{read} files, no key" if not found else f"something shaped like a key in {found[:8]}: remove it and revoke the key"
+
+
+@check("unit-tests", guards=["P-0022", "P-0023", "P-0025", "P-0026", "P-0027", "P-0028", "P-0029", "P-0031", "P-0032", "P-0033", "P-0034", "P-0024", "P-0036", "P-0038", "P-0039", "P-0040", "P-0041", "P-0042", "P-0043", "P-0044", "P-0045", "P-0046", "P-0047", "P-0048", "P-0049", "P-0050", "P-0051", "P-0052", "P-0053", "P-0054", "P-0055", "P-0056", "P-0057", "P-0058", "P-0059", "P-0060", "P-0061", "P-0062", "P-0064", "P-0065", "P-0067", "P-0068", "P-0069", "P-0070", "P-0071", "P-0072", "P-0073"])
 def unit_tests():
     """The package's tests (python -m pytest): contracts, generation, evaluation, states and CLI."""
     try:

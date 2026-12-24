@@ -22,3 +22,11 @@ def test_an_entry_without_its_index_row_is_refused():
     assert C.index_errors(without, entries(without)) == ["P-0063 is not in the index"]
     wrong = text.replace(row, row.replace("| fixed |", "| open |"))
     assert C.index_errors(wrong, entries(wrong)) == ["P-0063: the index says open, the entry fixed"]
+
+
+def test_a_key_in_a_file_is_found_and_only_its_line_number_is_said():
+    """P-0073: a key pasted into a chat must never reach a file. The shapes are built here, so this file holds none."""
+    body = "A1b2" * 9
+    for shape in ("-".join(["sk", "ant", "api03", body]), "-".join(["k", "ant", "usr", body]), "ghp" + "_" + body, "hf" + "_" + body):
+        assert C.key_lines(f"first line\nexport KEY=\"{shape}\"\n") == [2]
+    assert C.key_lines("sk-ant-… is how a key starts; ANTHROPIC_API_KEY names it; a constant-ant-line-of-words") == []

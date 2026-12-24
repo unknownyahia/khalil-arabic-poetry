@@ -43,6 +43,8 @@ def errors(text: str, root: Path = REPO) -> list[str]:
             out.append(f"{hid} names a task but hands over nothing: no file, no commands and no question")
         if not re.search(r"^1\. ", entry, flags=re.M):
             out.append(f"{hid} has no numbered steps")
+        if re.search(r"export\s+\w*KEY|\$env:\w*KEY|`export`", entry):
+            out.append(f"{hid} puts a key on the screen: let the script ask for it and hide it (P-0073)")
     return out
 
 

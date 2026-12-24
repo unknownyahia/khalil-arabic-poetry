@@ -91,6 +91,8 @@ Status:
 | P-0069 | The ask script told Yahia to install the package into whatever Python ran it, when the environment it needed was in the folder, inactive | guarded | Yahia's run of the rewrite requests |
 | P-0070 | Claude's chat steps used «your-key» as the key's placeholder, and the command was run with it as written | guarded | The run: the API refused the key |
 | P-0071 | The verifier misreads five constructions in fully marked verse, and fails correct bayts on them | guarded | Claude, reading why rewritten bayts failed |
+| P-0072 | A guard broken on purpose, then restored, went on running broken from Python's cache | guarded | The pre-commit hook, refusing a commit |
+| P-0073 | An API key reached the chat inside copied terminal output | guarded | Claude, in the pasted output |
 
 ## P-0001: A digest in the design package was typed by hand, not computed
 
@@ -1254,3 +1256,35 @@ With the four fixed, all 56 first-round and all 15 second-round versions pass th
 **Push through.** `src/arabic_poetry/verification/prosody.py` (faults 1 to 3) and `readings.py` (fault 4); the notebooks that embed the package rebuilt. On the Wikisource verse (`docs/measurements/2026-12-24-verifier-marked-constructions.md`), ṭawīl bayts passing ṭawīl rise from 772 to 855 of 1,195 as the studio reads bare text, and from 788 to 915 fully marked; kāmil from 275 to 284 and 287 to 297 of 401; no ṭawīl or kāmil poem's bayt starts passing in the other meter. The fourth page does not change: it was built before, and its bayts pass with the fixed verifier too.
 
 **Never again.** `tests/verification/test_p0071_marked_constructions.py` (run by `check:unit-tests`): the seven bayts as Claude marked them and each construction's prosodic writing, with the rules these faults sat in where they do apply; the old code fails them.
+
+## P-0072: A guard broken on purpose, then restored, went on running broken from Python's cache
+
+- Status: guarded
+- Found: 24 December 2026, by the pre-commit hook, at 13:36, refusing the commit of D-0050's tools
+- Area: how a guard is seen to fail (CLAUDE.md, rule 5); here `tools/measurements/compare_ab_marks.py`, which scores the friend's marks
+
+**Identify.** To see five guards bite, Claude broke each in the working tree, ran its test and restored the file. The rule "at most one more broken bayt" had been changed to nine and back. The source was right again, but its test then failed as if the break were still there, and the hook refused the commit.
+
+**Diagnose.** Python decides whether its compiled copy is current by the source's time in whole seconds and its size. The restore came within the second in which the broken file had been compiled (both 13:36:17), and `+ 1` and `+ 9` are the same size, so Python went on running the break. Had no test covered that rule, tonight's marks would have been scored by it.
+
+**Design.** Breaking code in the working tree is the cause, not the cache alone: a stopped run would leave a break behind in the source as well. So a guard is broken only in a temporary copy of the repository, with Python's cache off, and the tool also runs the tests intact first, since a test that fails anyway proves nothing.
+
+**Push through.** `tools/break_test.py`; every cached file in the repository deleted; rule 5 names the tool. The five guards of D-0050's tools were seen to fail by hand before; two of them were run again with it.
+
+**Never again.** `tests/test_break_test.py` (run by `check:unit-tests`): the trap replayed as it happened, and the tool held to leaving the working tree unchanged, with a guard that bites and a test that guards nothing told apart.
+
+## P-0073: An API key reached the chat inside copied terminal output
+
+- Status: guarded
+- Found: 24 December 2026, by Claude, at 13:42, in the pasted output of H-018's run
+- Area: every hand-off that needs his key: the steps in chat and in `docs/handoffs/README.md`, and `tools/llm/ask_claude.py`
+
+**Identify.** The terminal's output was copied into the chat to show the run. The `export` line with his real key was on the screen and came along. The key was not used or stored by Claude, and is in no file of the repository (`check:no-keys`). Claude said at once to delete it and make a new one, without repeating it.
+
+**Diagnose.** Claude's steps put the key on the screen: an `export` line holds it in plain sight, and in the terminal's history. Asking him for the output of a run, or him offering it, then carries the key along. P-0070 had already shown that a key in a copyable block goes wrong, and its fix kept the block. The pasted key had also lost its first letter, which nothing would have said before a request.
+
+**Design.** The key is never on the screen. The script asks for it with a hidden prompt, once for all the files of a command, and does not use a key already set in the terminal, which may be a deleted one. A key without its beginning is refused before any request, without showing it, and an error message that quotes the key is printed without it. No open hand-off may tell him to set a key on the command line.
+
+**Push through.** `tools/llm/ask_claude.py` (`get_key`), run in a terminal session here with a made-up key: nothing echoed. Not run on a Mac by Claude. H-018's steps rewritten; the script copied to his folder.
+
+**Never again.** `tests/llm/test_claude_trial.py` and `tests/test_handoffs.py` (run by `check:unit-tests`) replay the leak: one hidden prompt, the key in no output and no answers file, a cut key refused, and steps with an `export` line refused. `check:no-keys` refuses a commit that holds anything shaped like a key.

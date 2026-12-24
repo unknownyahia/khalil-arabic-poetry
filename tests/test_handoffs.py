@@ -40,6 +40,15 @@ def test_a_request_that_only_names_the_task_is_refused(ask):
     assert any("hands over nothing" in e for e in register.errors(entry))
 
 
+def test_a_request_that_puts_a_key_on_the_screen_is_refused():
+    """P-0073, replayed: the steps of H-015 and H-018, whose export line stood on the screen with the key in it and came
+    along when the terminal's output was copied into the chat."""
+    entry = "## H-001: Run it\n\n- Status: open\n\n1. Set the key.\n\n```bash\n{}\n```\n"
+    for line in ('export ANTHROPIC_API_KEY="..."', '$env:ANTHROPIC_API_KEY="..."', "run the `export` line with the real key"):
+        assert any("puts a key on the screen" in e for e in register.errors(entry.format(line)))
+    assert register.errors(entry.format("python ask_claude.py x-requests.jsonl")) == []
+
+
 def test_the_same_requests_pass_once_they_hand_over_the_thing(tmp_path):
     (tmp_path / "packet.html").write_text("<p>rules</p>", encoding="utf-8")
     with_file = "## H-001: Review\n\n- Status: open\n- Files: `packet.html`\n\n1. Send the PDF.\n"

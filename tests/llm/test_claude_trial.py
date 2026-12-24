@@ -112,12 +112,13 @@ def test_ask_stops_before_the_cap_and_on_a_refused_request(tmp_path, capsys):
 def test_without_the_sdk_or_the_key_nothing_is_sent(tmp_path, capsys, monkeypatch):
     prepared(tmp_path)
     monkeypatch.setitem(sys.modules, "anthropic", None)                      # not installed
-    assert ask_claude.main([str(tmp_path / "requests.jsonl"), str(tmp_path / "r.jsonl")]) == 2
+    assert ask_claude.main([str(tmp_path / "requests.jsonl")]) == 2
     assert "pip install anthropic==" in capsys.readouterr().out
     monkeypatch.setitem(sys.modules, "anthropic", SimpleNamespace(Anthropic=None))
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
-    assert ask_claude.main([str(tmp_path / "requests.jsonl"), str(tmp_path / "r.jsonl")]) == 2
-    assert "set ANTHROPIC_API_KEY in this terminal first" in capsys.readouterr().out
+    assert ask_claude.main([str(tmp_path / "requests.jsonl")]) == 2
+    assert "there is no key. Run this in a terminal: it asks for the key and hides it" in capsys.readouterr().out
+    assert not (tmp_path / "responses.jsonl").exists()
 
 
 def test_without_the_sdk_beside_an_inactive_venv_it_says_to_turn_the_venv_on(tmp_path, capsys, monkeypatch):
@@ -129,20 +130,21 @@ def test_without_the_sdk_beside_an_inactive_venv_it_says_to_turn_the_venv_on(tmp
     monkeypatch.setitem(sys.modules, "anthropic", None)
     assert ask_claude.main(["requests.jsonl", "responses.jsonl"]) == 2
     out = capsys.readouterr().out
-    assert "source .venv/bin/activate" in out and "set the key again" in out and "pip install" not in out
+    assert "source .venv/bin/activate" in out and "run the same command" in out and "pip install" not in out
     assert not (tmp_path / "responses.jsonl").exists()
 
 
 def test_a_placeholder_key_is_refused_before_any_request_and_a_refused_key_says_what_to_do(tmp_path, capsys, monkeypatch):
     """P-0070, replayed as it happened: the export line run with the chat's placeholder «your-key»; the API answered
-    401. Now the script names the placeholder before sending anything, and a 401 says what to put where."""
+    401. A placeholder is refused before sending anything, and a 401 says what to do."""
     prepared(tmp_path)
     monkeypatch.setitem(sys.modules, "anthropic", SimpleNamespace(Anthropic=lambda **kw: Fake([])))
     for placeholder in ("your-key", "paste your real key here"):
         monkeypatch.setenv("ANTHROPIC_API_KEY", placeholder)
-        assert ask_claude.main([str(tmp_path / "requests.jsonl"), str(tmp_path / "r.jsonl")]) == 2
-        assert "holds a placeholder, not a key" in capsys.readouterr().out
-    assert not (tmp_path / "r.jsonl").exists()
+        assert ask_claude.main([str(tmp_path / "requests.jsonl")]) == 2
+        out = capsys.readouterr().out
+        assert "ANTHROPIC_API_KEY is not a whole API key" in out and "Nothing was sent" in out and placeholder not in out
+    assert not (tmp_path / "responses.jsonl").exists()
 
     class Refused(Exception):
         status_code = 401
@@ -150,9 +152,61 @@ def test_a_placeholder_key_is_refused_before_any_request_and_a_refused_key_says_
     class Client:
         messages = SimpleNamespace(create=lambda **kw: (_ for _ in ()).throw(Refused("401 Invalid bearer token")))
 
-    assert ask_claude.main([str(tmp_path / "requests.jsonl"), str(tmp_path / "r.jsonl")], client=Client()) == 1
+    assert ask_claude.main([str(tmp_path / "requests.jsonl")], client=Client()) == 1
     out = capsys.readouterr().out
-    assert "Refused (401)" in out and "the API refused the key: put your real key between the quotes" in out
+    assert "Refused (401)" in out and "Run the same command again and paste the right key when it asks" in out
+
+
+def in_a_terminal(monkeypatch, pasted: str) -> list:
+    """A terminal where Yahia pastes this at the hidden prompt; returns the prompts shown."""
+    prompts = []
+    monkeypatch.setattr(sys, "stdin", SimpleNamespace(isatty=lambda: True))
+    monkeypatch.setattr(ask_claude.getpass, "getpass", lambda text: prompts.append(text) or pasted)
+    return prompts
+
+
+KEY = "-".join(["sk", "ant", "test", "0" * 40])                  # built here, so that no file holds the shape of a key
+
+
+def test_a_terminal_asks_for_the_key_once_hides_it_and_never_prints_it(tmp_path, capsys, monkeypatch):
+    """P-0073, replayed: the key stood on the screen in an export line, and came along when the terminal's output was
+    copied into the chat. Now one hidden prompt serves every file of the command, an old key still set in the terminal
+    is not used, and even an error that quotes the key is printed without it."""
+    prepared(tmp_path)
+    first = (tmp_path / "requests.jsonl").read_text(encoding="utf-8")
+    for name in ("a-requests.jsonl", "b-requests.jsonl"):
+        (tmp_path / name).write_text(first, encoding="utf-8")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", KEY + "-old")
+    prompts, made = in_a_terminal(monkeypatch, KEY + "\n"), []
+
+    def client(**kw):
+        made.append(kw["api_key"])
+        return Fake(["end_turn"] * 2)
+    monkeypatch.setitem(sys.modules, "anthropic", SimpleNamespace(Anthropic=client))
+    assert ask_claude.main([str(tmp_path / "a-requests.jsonl"), str(tmp_path / "b-requests.jsonl")]) == 0
+    out = capsys.readouterr().out
+    assert len(prompts) == 1 and "nothing will show" in prompts[0] and made == [KEY, KEY] and KEY not in out
+    for name in ("a-responses.jsonl", "b-responses.jsonl"):
+        text = (tmp_path / name).read_text(encoding="utf-8")
+        assert len(text.splitlines()) == 2 and KEY not in text
+    assert ask_claude.main([str(tmp_path / "a-requests.jsonl")]) == 0 and len(prompts) == 1      # nothing left: no key asked
+
+    class Quoting(Fake):
+        def create(self, **kw):
+            raise type("APIConnectionError", (Exception,), {})(f"header x-api-key: {KEY}")
+    monkeypatch.setitem(sys.modules, "anthropic", SimpleNamespace(Anthropic=lambda **kw: Quoting([])))
+    assert ask_claude.main([str(tmp_path / "requests.jsonl")]) == 1
+    out = capsys.readouterr().out
+    assert "[your key]" in out and KEY not in out
+
+
+def test_a_key_pasted_without_its_first_letter_is_refused_before_any_request(tmp_path, capsys, monkeypatch):
+    prepared(tmp_path)
+    monkeypatch.setitem(sys.modules, "anthropic", SimpleNamespace(Anthropic=None))
+    in_a_terminal(monkeypatch, KEY[1:])
+    assert ask_claude.main([str(tmp_path / "requests.jsonl")]) == 2
+    out = capsys.readouterr().out
+    assert "its beginning is missing" in out and KEY[1:] not in out and not (tmp_path / "responses.jsonl").exists()
 
 
 class Fixed:
