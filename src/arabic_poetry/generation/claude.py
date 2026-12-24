@@ -11,10 +11,11 @@ by the client alone; it is in no message, answer or exception this module makes.
 from __future__ import annotations
 
 import json
+import re
 import time
 from collections import OrderedDict
 
-METERS = {"taweel": "الطويل", "kamil": "الكامل"}
+METERS = {"taweel": "الطويل", "kamil": "الكامل"}         # asked for by name alone, as their trials were (D-0050, D-0051)
 POEMS = 5
 
 TEXT = """You are a master poet and prosodist of classical Arabic: ʿarūḍ, grammar and rhetoric. {opening}
@@ -55,14 +56,35 @@ SCHEMA = {
     "additionalProperties": False}
 
 
+def meter(meter_id: str) -> tuple:
+    """(its name, its line): how a request names a meter. The line, for every meter but the two whose trials did without it,
+    is the feet, the variations and the endings that the verifier's rules take, written out from those rules (D-0055)."""
+    if meter_id in METERS:
+        return METERS[meter_id], None
+    from ..verification import meter as M
+    rules = M.load_all().rules
+    m, feet = rules["meters"][meter_id], rules["feet"]
+    # the name readers know: فعَلْ of «فعو (فعَلْ)»; the study's file writes one foot the other way round
+    name = lambda f: "فعولن" if f == "faulun_h" else (re.search(r"\((.+)\)", feet[f]["arabic"]) or [None, feet[f]["arabic"]])[1]
+    either = lambda ids: " or ".join(dict.fromkeys(map(name, ids)))
+    also = dict.fromkeys(f"{name(f[0])} may be {either(f[1:])}" for f in m["hashw"] if len(f) > 1)
+    ends = "; ".join(f"{either(m['arud'][x['arud']]['feet'])} ⁂ {either(m['darb'][x['darb']]['feet'])}" for x in m["families"].values())
+    return m["arabic"], (f"The line of {m['arabic']}, as the checker has it: {' '.join(name(f[0]) for f in m['hashw'])} and then the ending, in each half. "
+                         + (f"Within the line {', and '.join(also)}. " if also else "")
+                         + f"Endings (ṣadr ⁂ ʿajuz), one pair for the whole poem: {ends}. The checker takes no other variation, however well "
+                         "attested. The first bayt may end its ṣadr as its ʿajuz ends (taṣrīʿ).")
+
+
 def head(meter_id: str, rawi: str, subject: str, bayt_count: int) -> str:
-    return f"Request: meter {METERS[meter_id]}, rawī {rawi}, subject «{subject}», {bayt_count} bayts."
+    return f"Request: meter {meter(meter_id)[0]}, rawī {rawi}, subject «{subject}», {bayt_count} bayts."
 
 
 def request_text(meter_id: str, rawi: str, subject: str, bayt_count: int, seen: list | tuple = (), draft: str | None = None) -> str:
     """seen: the images this subject has already had, which the five are to stay away from. draft: a poem to rewrite, for
     the trials that gave one (D-0050)."""
     parts = [head(meter_id, rawi, subject, bayt_count)]
+    if meter(meter_id)[1]:
+        parts.append(meter(meter_id)[1])
     if draft is not None:
         parts.append(f"The draft, by a model that was not told the subject:\n{draft}")
     if seen:
