@@ -98,12 +98,15 @@
     renderModels(one, model);
     var untried = !!model && !model.measured, alone = $("writer-field").hidden;
     $("untried").hidden = !untried || alone;
+    var unpriced = !!model && !model.priced;                                // said before it is asked: a price nobody knows here can be a high one
+    $("unpriced").hidden = !unpriced || alone;
+    $("unpriced").textContent = "لا يعرف خليلٌ سعر هذا النموذج، فانظره عند " + iso(one.service) + " قبل أن تطلب.";
     $("meter-field").disabled = $("rawi-field").disabled = fixed;           // a saved poem keeps the request it was written for
     $("write-label").textContent = fanar ? "اكتب القصيدة" : fixed ? "اعرض خمس قصائد" : "اكتب خمس قصائد";
     $("note").textContent = fanar ? "يكتبها نموذج فنار ديوان، ويزن خليلٌ كلَّ بيت"
       : !model ? "يزن خليلٌ كلَّ بيت"
       : (fixed ? "كتبها " : "يكتبها ") + iso(model.name) + " بتشكيلها، ويزن خليلٌ كلَّ بيت"
-        + (untried && alone ? ". " + $("untried").textContent : "");
+        + (alone ? (untried ? ". " + $("untried").textContent : "") + (unpriced ? " " + $("unpriced").textContent : "") : "");
     if (fixed) {
       var list = $("saved"), top = list.scrollTop; clear(list);
       if (!state.saved) pickSaved(o.asks.saved[0]);
@@ -127,14 +130,19 @@
       var op = el("option", null, iso(m.name) + (m.measured ? "، جُرِّب في خليل" : "") + (m.until === "soon" ? "، يُسحب قريبًا" : m.until ? "، حتى " + day(m.until) : ""));
       op.value = m.id; op.selected = m === now;
       if (!all) { menu.appendChild(op); return; }
-      var maker = m.id.split("/")[0];
-      if (!groups[maker]) { groups[maker] = el("optgroup"); groups[maker].label = maker; menu.appendChild(groups[maker]); }
+      var maker = m.id.replace(/^~/, "").split("/")[0];                     // ~maker/name-latest: OpenRouter's name for the newest of a line
+      if (!groups[maker]) { groups[maker] = el("optgroup"); groups[maker].label = maker; }
       groups[maker].appendChild(op);
     });
+    Object.keys(groups).sort().forEach(function (maker) { menu.appendChild(groups[maker]); });
     $("whose-list").textContent = w.now ? "من قائمة " + iso(w.service) + " اليوم، جديدها وقديمها."
       : "تعذّر جلب قائمة " + iso(w.service) + "، فهذه نماذج عرفها خليلٌ من قبل، وقد يكون بعضها سُحب.";
   }
-  $("model").addEventListener("change", function (e) { state.picked[state.writer.id] = e.target.value; renderForm(); $("model").focus(); });
+  $("model").addEventListener("change", function (e) {
+    state.picked[state.writer.id] = e.target.value;
+    if ($("state").className === "state error") $("state").hidden = true;   // «pick a model first», or what another model met
+    renderForm(); $("model").focus();
+  });
   function renderCount() {
     var l = limits();
     state.count = Math.max(l[0], Math.min(l[1], state.count));
@@ -216,6 +224,7 @@
     network: "تعذّر الوصول إلى خدمة S، أو طال جوابها. تأكد من الإنترنت ثم حاول من جديد.",
     off: "لا يجيب S على هذا الجهاز. شغّله ثم حاول من جديد.",
     model: "ليس عند S نموذجٌ باسم M لهذا المفتاح، وقد يكون سُحب. اختر غيره، وإن كان على جهازك فنزّله أولًا.",
+    way: "يُسأل M عند S بصيغةٍ أخرى لا يتكلّمها خليل. اختر غيره، أو اطلبه من OpenRouter.",
     memory: "لا تكفي ذاكرة هذا الجهاز لتشغيل M. جرّب نموذجًا أصغر.",
     refused: "لم يكتب M على هذا الموضوع. جرّب موضوعًا آخر.",
     cut: "انقطع جواب M قبل تمامه. اطلب أبياتًا أقل، أو حاول من جديد.",

@@ -176,7 +176,8 @@ def test_a_key_that_its_service_refuses_is_said_at_the_start(started, lists, cap
     assert "Anthropic does not take this API key" in said and "--forget-key" in said and "platform.claude.com" in said
 
 
-@pytest.mark.parametrize("why,said", [("network", "did not answer"), ("limit", "is busy"), ("credit", "no credit"), ("service", "gave no list"), ("model", "gave no list")])
+@pytest.mark.parametrize("why,said", [("network", "did not answer"), ("limit", "is busy"), ("credit", "no credit"), ("service", "gave no list"), ("model", "gave no list"),
+                                      ("way", "gave no list")])
 def test_without_the_list_the_page_offers_the_models_the_project_knew(started, lists, capsys, why, said):
     lists.has.update(openai=why, openrouter=why)
     assert S.main(["--model", "gpt"]) == 0

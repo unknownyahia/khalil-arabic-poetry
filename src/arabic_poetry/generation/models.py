@@ -45,6 +45,7 @@ class Service:
     key_env: str | None = None
     key_starts: str = ""
     keys_at: str | None = None
+    check: str | None = None
     limit: str = "max_tokens"
     effort: str | None = None
     max_tokens: int = 24000
@@ -140,8 +141,9 @@ def model(id: str, s: Service, cfg: dict, said: doors.Listed | None = None) -> M
 
 
 def version(id: str) -> tuple:
-    """The numbers in a name, for a service that does not say when a model came: gemini-4-neon before gemini-3.8-flash."""
-    return tuple(int(n) for n in re.findall(r"\d+", bare(id))[:2])
+    """The numbers in a name, for a service that does not say when a model came: gemini-4-neon before gemini-3.8-flash. A name without one,
+    such as gemini-flash-latest, is of today."""
+    return tuple(int(n) for n in re.findall(r"\d+", bare(id))[:2]) or (float("inf"),)
 
 
 def gone(x: doors.Listed) -> bool:
@@ -188,4 +190,4 @@ def open_door(s: Service, key: str | None, retries: int = 2):
         return doors.Ollama(s.url, s.timeout)
     if s.door == "gemini":
         return doors.Gemini(s.url, key, s.timeout)
-    return doors.ChatCompletions(s.url, key, s.timeout, s.limit, s.effort)
+    return doors.ChatCompletions(s.url, key, s.timeout, s.limit, s.effort, s.check)

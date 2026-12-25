@@ -1,7 +1,8 @@
 """D-0058, D-0060: any model writes in the studio, and which there are is the service's to say. No key and no model: a small server here
 answers as each service does. Ollama's answers and errors are the ones it really gave on this project's computer (0.40.25 with qwen3:4b,
-24 December 2026); OpenAI's, Google's, OpenRouter's and the other servers' are as their documentation and their users quote them. These hold
-that a request is said in each service's own form, that a refused field is bent and nothing else is, and where a key may go."""
+24 December 2026). So are OpenRouter's list, and how it, OpenAI and Google refuse a wrong key (25 December 2026, P-0098). The rest of theirs, and
+the other servers', is as their documentation and their users quote it. These hold that a request is said in each service's own form, that a
+refused field is bent and nothing else is, and where a key may go."""
 import datetime as dt
 import json
 import socket
@@ -167,12 +168,19 @@ GOOGLE_HAS = [{"models": [{"name": "models/gemini-2.5-pro", "displayName": "Gemi
               {"models": [{"name": "models/gemini-4-hydrogen", "displayName": "Gemini 4 Hydrogen", "supportedGenerationMethods": ["generateContent"]},
                           {"name": "models/gemma-3-27b-it", "supportedGenerationMethods": ["generateContent"]},
                           {"name": "models/gemini-3.8-flash", "displayName": "Gemini 3.8 Flash", "supportedGenerationMethods": ["generateContent"]}]}]
-# as openrouter.ai/docs shows it: dollars for one token, as text, and -1 for a router that has no price of its own
-ROUTER_HAS = {"data": [
-    {"id": "openrouter/auto", "name": "Auto Router", "created": 1699401600, "pricing": {"prompt": "-1", "completion": "-1"}, "architecture": {"output_modalities": ["text"]}},
-    {"id": "qwen/qwen3-max", "name": "Qwen: Qwen3 Max", "created": 1758662808, "pricing": {"prompt": "0.0000012", "completion": "0.000006"}, "expiration_date": None},
-    {"id": "liquid/lfm-2.5:free", "name": "Liquid: LFM (free)", "created": 1790000000, "pricing": {"prompt": "0", "completion": "0"}, "expiration_date": LATER},
-    {"id": "some/painter", "created": 1790000001, "architecture": {"output_modalities": ["text", "image"]}}, {"id": "old/one", "created": 1600000000, "expiration_date": PAST}]}
+# ten rows that openrouter.ai itself gave: dollars for one token, as text, and -1 for a router that has no price of its own
+ROUTER_HAS = json.loads((Path(__file__).parent / "openrouter-list.json").read_text(encoding="utf-8"))
+# the names on the companies' own pages of their models, read on 25 December 2026 (the copy of Google's was of 2 November), and one of OpenRouter's list
+OPENAI_NAMES = {True: """chat-latest gpt-6.3-astra gpt-6.2-astra gpt-6-astra gpt-6.2-sol gpt-6.1-sol gpt-6-sol gpt-6.1-terra gpt-6-luna gpt-5.6-sol gpt-5.6-terra gpt-5.6-luna gpt-5.5
+                         gpt-5.4 gpt-5.4-mini gpt-5.2 gpt-5.2-chat-latest gpt-4.1 gpt-4o o3 o4-mini""",
+                False: """gpt-5.5-pro gpt-5.4-pro gpt-5.2-pro-2025-12-11 o1-pro o3-pro gpt-5.6-cyber gpt-6.2-cyber gpt-6.1-terra-healthcare gpt-5.3-codex gpt-rosalind-research gpt-audio-1.5
+                          gpt-image-2.6-flare gpt-live-1.2 gpt-live-transcribe gpt-realtime-2.1-mini gpt-realtime-translate gpt-realtime-whisper gpt-transcribe
+                          omni-moderation-latest text-embedding-3-small whisper-1"""}
+GOOGLE_NAMES = {True: """gemini-4-argon gemini-4-hydrogen gemini-helium gemini-3.8-flash gemini-3.6-flash gemini-3.5-flash-lite gemini-3.1-pro-preview gemini-3-flash-preview gemini-2.5-pro
+                         gemini-flash-latest""",
+                False: """gemini-nano-banana-3 gemini-nano-banana-2.1 gemini-3.1-flash-image gemini-3.5-transcribe gemini-3.5-transcribe-live gemini-3.8-live-extended-thinking
+                          gemini-3.8-flash-lite-tts gemini-omni-1.1-flash gemini-2.5-flash-native-audio-preview-12-2025 gemini-embedding-2 gemini-robotics-er-2-preview
+                          gemini-2.5-computer-use-preview-10-2025 deep-research-preview-04-2026 lyria-3.5"""}
 
 
 def claude_has(*rows):
@@ -182,7 +190,7 @@ def claude_has(*rows):
 
 
 def test_each_service_says_which_models_it_has_and_only_those_that_write_are_shown(service):
-    url, asked = service(OPENAI_HAS, *GOOGLE_HAS, ROUTER_HAS, {"models": [{"name": "qwen3:4b"}, {"name": "nomic-embed-text:latest"}, {"name": "gemma3:12b"}]},
+    url, asked = service(OPENAI_HAS, *GOOGLE_HAS, {"models": [{"name": "qwen3:4b"}, {"name": "nomic-embed-text:latest"}, {"name": "gemma3:12b"}]},
                          {"object": "list", "data": [{"id": "Qwen/Qwen3-8B"}]}, {"object": "list", "data": None})
 
     def has(name, path, key=None):
@@ -193,14 +201,51 @@ def test_each_service_says_which_models_it_has_and_only_those_that_write_are_sho
     assert asked[0]["path"] == "/v1/models" and asked[0]["headers"]["authorization"] == "Bearer " + KEY
     assert [(m.id, m.name) for m in has("gemini", "/v1beta", KEY)] == [("gemini-4-hydrogen", "Gemini 4 Hydrogen"), ("gemini-3.8-flash", "Gemini 3.8 Flash"), ("gemini-2.5-pro", "Gemini 2.5 Pro")]
     assert [a["path"] for a in asked[1:3]] == ["/v1beta/models?pageSize=1000", "/v1beta/models?pageSize=1000&pageToken=more%2F1"] and asked[1]["headers"]["x-goog-api-key"] == KEY
-    assert [(m.id, m.name, m.price, m.price_day, m.until) for m in has("openrouter", "/api/v1", KEY)] == [
-        ("liquid/lfm-2.5:free", "Liquid: LFM (free)", (0.0, 0.0), None, LATER), ("qwen/qwen3-max", "Qwen: Qwen3 Max", (1.2, 6.0), None, None), ("openrouter/auto", "Auto Router", None, None, None)]
     assert [m.id for m in has("ollama", "")] == ["qwen3:4b", "gemma3:12b"]                             # what was changed last comes first
     assert [m.id for m in has("http://localhost:8000/v1", "/v1")] == ["Qwen/Qwen3-8B"] and has("lmstudio", "/v1") == []
     door = D.Anthropic(claude_has(("claude-opus-9", "Claude Opus 9", (2027, 3, 1), "active"), ("claude-opus-5-6", "Claude Opus 5.6", (2026, 11, 1), "active"),
                                   ("claude-sonnet-4-5-20250929", "Claude Sonnet 4.5", (2025, 9, 29), "deprecated")))
     assert [(m.id, m.name, m.until, m.measured) for m in N.written(N.find("claude", CFG).service, door.models(5), CFG)] == [
         ("claude-opus-9", "Claude Opus 9", None, False), ("claude-opus-5-6", "Claude Opus 5.6", None, True), ("claude-sonnet-4-5-20250929", "Claude Sonnet 4.5", "soon", False)]
+
+
+def test_openrouters_own_list_holds_only_what_can_be_asked_now(service, monkeypatch):
+    """P-0098: 94 of the 489 models on the real list answer in batches alone, hours later, for half the price, and stood among the rest."""
+    s, right = N.find("openrouter", CFG).service, {"data": {"label": "a key's name", "limit": None, "limit_remaining": None}}
+    url, asked = service(right, ROUTER_HAS, right, ROUTER_HAS, ROUTER_HAS)
+    has = lambda key, day: (monkeypatch.setattr(N, "dt", NS(date=NS(today=lambda: dt.date(*day)))),  # noqa: E731
+                            N.written(s, N.open_door(replace(s, url=url + "/api/v1"), key).models(5), CFG))[1]
+    first = has(KEY, (2026, 12, 25))
+    assert [(m.id, m.price, m.until) for m in first] == [
+        ("anthropic/claude-opus-5.6", (4, 20), None), ("openai/gpt-6.2-sol-pro", (2, 10), None), ("google/gemini-3.7-flash", (0.75, 3.75), "2027-01-28"), ("openrouter/fusion", None, None),
+        ("~anthropic/claude-opus-latest", (4, 20), None), ("google/gemma-4-31b-it:free", (0, 0), None)]
+    assert first[0].name == "Anthropic: Claude Opus 5.6" and not first[0].measured and N.first(s, first) is None
+    assert "google/gemini-3.7-flash" not in [m.id for m in has(KEY, (2027, 1, 29))]                       # its last day has passed
+    assert [m.id for m in has(None, (2026, 12, 25))] == [m.id for m in first]
+    assert [a["path"] for a in asked] == ["/api/v1/key", "/api/v1/models"] * 2 + ["/api/v1/models"]
+
+
+def test_a_wrong_key_is_found_where_the_list_is_open_to_everyone(service):
+    """P-0098: OpenRouter gives its list whatever the key, so the key was first refused by the first poem."""
+    url, asked = service((401, {"error": {"message": "User not found.", "code": 401}}), ROUTER_HAS)
+    s = N.find("openrouter", CFG).service
+    with pytest.raises(D.WriterError) as e:
+        N.open_door(replace(s, url=url + "/api/v1"), KEY).models(5)
+    assert e.value.kind == "key" and len(asked) == 1 and KEY not in "".join(traceback.format_exception(e.value))
+
+
+@pytest.mark.parametrize("name,names", [("gpt", OPENAI_NAMES), ("gemini", GOOGLE_NAMES)])
+def test_the_companies_own_names_are_told_apart(name, names):
+    s = N.find(name, CFG).service
+    listed = [D.Listed(i, since=0.0) for ids in names.values() for i in ids.split()]
+    assert {m.id for m in N.written(s, listed, CFG)} == set(names[True].split())
+
+
+def test_a_name_without_a_number_is_of_today():
+    """Google says no day, and names its newest without a number: gemini-helium came after gemini-4-hydrogen."""
+    s = N.find("gemini", CFG).service
+    has = N.written(s, [D.Listed(i) for i in ("gemini-3.8-flash", "gemini-helium", "gemini-4-neon", "gemini-2.5-pro")], CFG)
+    assert [m.id for m in has] == ["gemini-helium", "gemini-4-neon", "gemini-3.8-flash", "gemini-2.5-pro"] and N.first(s, has) == "gemini-helium"
 
 
 def test_the_page_starts_with_a_model_that_is_there():
@@ -371,7 +416,10 @@ KINDS = [
     ("gpt-6.2-sol", error(401, "Incorrect API key provided: " + KEY, code="invalid_api_key"), "key", 1),
     ("gemini-4-neon", (400, [{"error": {"code": 400, "message": "API key not valid. Please pass a valid API key.", "status": "INVALID_ARGUMENT"}}]), "key", 1),
     ("gpt-6.2-sol", error(429, "You exceeded your current quota, please check your plan and billing details.", code="insufficient_quota"), "credit", 1),
+    ("openrouter/x/y", (401, {"error": {"message": "User not found.", "code": 401}}), "key", 1),
     ("openrouter/x/y", (402, {"error": {"code": 402, "message": "Insufficient credits"}}), "credit", 1),
+    ("openai/gpt-5.5-pro", error(404, "This model is only supported in v1/responses and not in v1/chat/completions."), "way", 1),
+    ("openai/gpt-9-codex", error(404, "This is not a chat model and thus not supported in the v1/chat/completions endpoint. Did you mean to use v1/completions?"), "way", 1),
     ("gemini-4-neon", (429, {"error": {"code": 429, "message": "You exceeded your current quota", "status": "RESOURCE_EXHAUSTED"}}), "limit", 3),
     ("gpt-6.2-sol", error(404, "The model `gpt-6.2-sol` does not exist or you do not have access to it.", code="model_not_found"), "model", 1),
     ("o4-mini", error(400, "The model `o4-mini` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations"), "model", 1),

@@ -117,6 +117,7 @@ Status:
 | P-0095 | The copy for the public would have shown what Yahia had typed in a chat | guarded | Claude, reading the records once more before the first push |
 | P-0096 | Files that the tools write took each platform's line endings again, and nothing here could see it | guarded | Claude, on the first run on GitHub's Windows machine in two days |
 | P-0097 | The studio's $10 limit was one for each model, and three side by side could spend $30 | guarded | Claude, reading the writer to give one poet many models |
+| P-0098 | The page offered models that answer hours later, because their list was read only as its documentation shows it | guarded | Claude, reading OpenRouter's real list before the public push |
 
 ## P-0001: A digest in the design package was typed by hand, not computed
 
@@ -1698,3 +1699,19 @@ With the four fixed, all 56 first-round and all 15 second-round versions pass th
 **Push through.** `Session` in `generation/poet.py`, made when the studio starts and handed to every poet. In the replay the three models together now stop before $10.
 
 **Never again.** `tests/studio/test_any_model.py` lets three paid models write until each is stopped, and counts what they spent together (P-0097). It was seen failing with a count for each.
+
+## P-0098: The page offered models that answer hours later, because their list was read only as its documentation shows it
+
+- Status: guarded
+- Found: 25 December 2026, 11:08, by Claude, reading OpenRouter's real list a few minutes before the public push (the time is the list's own file)
+- Area: `src/arabic_poetry/generation/doors.py`
+
+**Identify.** Of the 489 models on OpenRouter's real list, 94 are batch models: they answer within a day, for half the price, at another address than the one the studio asks, so a person who picked one on its page would have got no poems. Three more came to light beside it. OpenRouter gives its list whatever the key, so a wrong key passed the start, which D-0060 says it cannot. OpenAI lists models that it takes in another form than the studio's, its pro ones among them, and the page would have said that they do not exist. And Google's image models have a name of their own, «nano-banana», which no filter knew, so that they stood among the poets.
+
+**Diagnose.** The doors' answers in the tests were written from the documentation, by the one who wrote the doors, so they held what he had read and nothing else. D-0058 and D-0060 both say that these services take a key. For a poem they do. OpenRouter's list does not, nor does a refusal, nor do the companies' pages of their models, and that had not been tried. P-0094 had taught the same lesson the day before, that the service within reach is to be tried before the rest is written, and it was kept in the estimate for that work and in no rule.
+
+**Design.** What a service says of a model decides whether it is shown: the ways it can be asked, where the list has them. Where the list says nothing, the words of the companies' own names do. A key is looked at where only a right one opens. And the tests hold what the services themselves gave.
+
+**Push through.** `ChatCompletions.models` leaves out what is not asked through chat completions, and asks OpenRouter's page of the key first (`check` in `configs/external/models.yaml`). A model that is asked in another form has a kind of its own, `way`, and its own words on the page. The filters for OpenAI and Google were set on the names that their pages list. On the page, the real list gives 372 models by 59 makers and none in batches.
+
+**Never again.** `tests/studio/test_any_model.py` holds ten rows of the real list (`tests/studio/openrouter-list.json`), the companies' real names in two heaps, those that write and those that do not, and how OpenRouter, OpenAI and Google really refuse a key (P-0098). Each was seen failing without its fix. Rule 4 of `CLAUDE.md` now says it for every service: what can be met without a key is met before the door is called done.

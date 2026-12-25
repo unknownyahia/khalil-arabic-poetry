@@ -31,7 +31,7 @@ TURNS = 9                                                              # request
 
 
 class WriterError(Exception):
-    """Why there are no poems. kind: key | credit | limit | network | off | model | memory | refused | cut | answer | cap | service."""
+    """Why there are no poems. kind: key | credit | limit | network | off | model | way | memory | refused | cut | answer | cap | service."""
 
     def __init__(self, kind: str, detail: str = ""):
         super().__init__(detail or kind)
@@ -200,6 +200,9 @@ def rows(data: dict, under: str, name: str) -> list[dict]:
 
 
 def kind_of(e: Refused) -> str:
+    """way: the model is there, and is asked in another form of its service's, as some of OpenAI's are (P-0098)."""
+    if "v1/responses" in e.text or "not a chat model" in e.text:
+        return "way"
     if e.status == 401 or any(w in e.text for w in ("api key not valid", "invalid api key", "invalid auth key", "api_key_invalid")):
         return "key"
     if e.status == 402 or "insufficient_quota" in e.text:
@@ -285,13 +288,14 @@ class Http:
 
 
 class ChatCompletions(Http):
-    """POST <url>/chat/completions. limit: the name this service gives the token limit; effort: how long a thinking model may think."""
+    """POST <url>/chat/completions. limit: the name this service gives the token limit; effort: how long a thinking model may think; check: a
+    page that opens to a right key alone, for a service that shows its list to everyone."""
 
     FORMS = ("json_schema", "json_object", None)
 
-    def __init__(self, url: str, key: str | None, timeout: float, limit: str = "max_tokens", effort: str | None = None):
+    def __init__(self, url: str, key: str | None, timeout: float, limit: str = "max_tokens", effort: str | None = None, check: str | None = None):
         super().__init__(url, {"Authorization": f"Bearer {key}"} if key else None, timeout)
-        self.limit, self.effort, self.system, self.renamed = limit, effort, True, False
+        self.limit, self.effort, self.check, self.system, self.renamed = limit, effort, check, True, False
 
     def drop(self, said: str) -> bool:
         if not self.renamed and self.limit in said:
@@ -327,16 +331,23 @@ class ChatCompletions(Http):
                      float(cost) if isinstance(cost, (int, float)) and not isinstance(cost, bool) else None)
 
     def models(self, timeout: float) -> list[Listed]:
-        """GET <url>/models. Every service of this form gives `id`; OpenAI adds the day a model ends, and OpenRouter its price and its name."""
+        """GET <url>/models. Every service of this form gives `id`; OpenAI adds the day a model ends, and OpenRouter its price, its name and the ways
+        it is asked: one that only answers in batches, hours later, is left out (P-0098)."""
         def price(p: dict) -> tuple | None:                                # dollars for one token, as text; -1 for a router without a price
             try:
                 each = float(p["prompt"]) * 1e6, float(p["completion"]) * 1e6
             except (KeyError, TypeError, ValueError):
                 return None
             return None if min(each) < 0 else (round(each[0], 4), round(each[1], 4))
+
+        def asked(m: dict) -> bool:
+            ways = m.get("endpoints")
+            return not isinstance(ways, list) or any(str(w).endswith("/chat/completions") for w in ways)
+        if self.check and self.auth:
+            self.get(self.check, timeout)
         return [Listed(m["id"], m.get("name") or "", float(m.get("created") or 0), price(m.get("pricing") or {}), m.get("shutdown_date") or m.get("expiration_date"))
                 for m in rows(self.get("/models", timeout), "data", "id")
-                if set((m.get("architecture") or {}).get("output_modalities") or ["text"]) == {"text"}]
+                if set((m.get("architecture") or {}).get("output_modalities") or ["text"]) == {"text"} and asked(m)]
 
 
 class Gemini(Http):

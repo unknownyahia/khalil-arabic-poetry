@@ -23,13 +23,15 @@ request:
   timeout_seconds_list: 15        # a service's list of its models
 
 # poet: what people call the service's own models, and the word for them after --model. own: how the names of those models begin. other: words
-# in the names of models that do not write text. first: what the page starts with while the service still has it, else the newest on its list.
-# door: how the service is spoken to (generation/doors.py). key_env: read only where there is no terminal to ask in.
+# in the names of models that do not write text, or that OpenAI takes in another form alone (P-0098): OpenRouter asks those for you, and says
+# their price. first: what the page starts with while the service still has it, else the newest on its list. door: how the service is spoken to
+# (generation/doors.py). check: a page that only a right key opens, where the list is open to everyone. key_env: read only where there is no
+# terminal to ask in.
 services:
   anthropic:  {name: Anthropic, poet: Claude, own: "claude-", first: claude-opus-5-6, door: anthropic, key_env: ANTHROPIC_API_KEY, key_starts: sk-ant-, effort: true, keys_at: "https://platform.claude.com/settings/keys"}
-  openai:     {name: OpenAI, poet: GPT, own: "gpt-|chatgpt-|o[1-9]", other: "audio|codex|computer|embed|image|instruct|live|moderation|realtime|research|search|transcri|translat|tts", first: gpt-6.2-sol, door: openai, url: "https://api.openai.com/v1", key_env: OPENAI_API_KEY, key_starts: sk-, effort: true, limit: max_completion_tokens, keys_at: "https://platform.openai.com/api-keys"}
-  google:     {name: Google, poet: Gemini, own: "gemini-", other: "audio|computer|embed|image|live|robotics|tts", first: gemini-4-hydrogen, door: gemini, url: "https://generativelanguage.googleapis.com/v1beta", key_env: GEMINI_API_KEY, keys_at: "https://aistudio.google.com/apikey"}
-  openrouter: {name: OpenRouter, door: openai, url: "https://openrouter.ai/api/v1", key_env: OPENROUTER_API_KEY, key_starts: sk-or-, keys_at: "https://openrouter.ai/keys"}
+  openai:     {name: OpenAI, poet: GPT, own: "gpt-|chatgpt-|chat-latest|o[1-9]", other: "audio|codex|computer|cyber|embed|healthcare|image|instruct|live|moderation|-pro\\b|realtime|research|rosalind|search|transcri|translat|tts", first: gpt-6.2-sol, door: openai, url: "https://api.openai.com/v1", key_env: OPENAI_API_KEY, key_starts: sk-, effort: true, limit: max_completion_tokens, keys_at: "https://platform.openai.com/api-keys"}
+  google:     {name: Google, poet: Gemini, own: "gemini-", other: "audio|banana|computer|embed|image|live|omni|robotics|transcri|tts", first: gemini-4-hydrogen, door: gemini, url: "https://generativelanguage.googleapis.com/v1beta", key_env: GEMINI_API_KEY, keys_at: "https://aistudio.google.com/apikey"}
+  openrouter: {name: OpenRouter, door: openai, url: "https://openrouter.ai/api/v1", key_env: OPENROUTER_API_KEY, key_starts: sk-or-, check: /key, keys_at: "https://openrouter.ai/keys"}
   ollama:     {name: Ollama, other: embed, door: ollama, url: "http://localhost:11434", local: true}
   lmstudio:   {name: LM Studio, other: embed, door: openai, url: "http://localhost:1234/v1", local: true}
 

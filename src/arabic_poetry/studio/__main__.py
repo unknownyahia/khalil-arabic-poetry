@@ -50,8 +50,9 @@ def port_taken(host: str, port: int) -> bool:
         return port != 0 and s.connect_ex((host if host != "0.0.0.0" else "127.0.0.1", port)) == 0
 
 
-LISTLESS = {"network": "did not answer", "off": "is not running on this computer", "limit": "is busy", "credit": "says that the account has no credit",
-            "model": "gave no list of its models", "service": "gave no list of its models"}
+def listless(why: str) -> str:
+    return {"network": "did not answer", "off": "is not running on this computer", "limit": "is busy", "credit": "says that the account has no credit"} \
+        .get(why, "gave no list of its models")
 
 
 def catalogue(s, key: str | None, cfg: dict) -> tuple[list | None, str]:
@@ -86,10 +87,10 @@ def poet(named, key: str | None, session: Session, cfg: dict) -> Poet | None:
         return Poet(named.id, named.name, has, door, session, first)
     known = models.known(s, cfg)
     if listed is None and known:
-        print(f"note: {s.name} {LISTLESS[why]}, so the page offers the {len(known)} models that this project knew on {cfg['prices']['read_on']}")
+        print(f"note: {s.name} {listless(why)}, so the page offers the {len(known)} models that this project knew on {cfg['prices']['read_on']}")
         return Poet(named.id, named.name, known, door, session, models.first(s, known), now=False)
     say = "has no model that writes" + (" yet. Get one first: ollama pull <name>" if s.id == "ollama" else "") if listed is not None else \
-        f"{LISTLESS[why]}. " + ("Start it, and run the same command again" if why == "off" else "Try again, or name one of its models")
+        f"{listless(why)}. " + ("Start it, and run the same command again" if why == "off" else "Try again, or name one of its models")
     print(f"refused: {s.name} {say}", file=sys.stderr)
     return None
 
@@ -128,7 +129,7 @@ def names(cfg: dict) -> str:
             continue
         listed, why = catalogue(named.service, None, cfg)
         has = [m.id for m in models.written(named.service, listed or [], cfg)]
-        here.append(f"  {id:<12} {', '.join(has) or s['name'] + ' ' + (LISTLESS[why] if why else 'has no model yet')}")
+        here.append(f"  {id:<12} {', '.join(has) or s['name'] + ' ' + (listless(why) if why else 'has no model yet')}")
     return "\n".join([*lines, *here, f"  {FANAR:<12} Fanar-2-Diwan, two meters (tools/studio/requirements-studio.txt)",
                       "Or one model alone, new or old, by its service's own name for it:",
                       f"  {cfg['measured']['id']}, openai/<name>, google/<name>, openrouter/<name>, ollama/<name>",
