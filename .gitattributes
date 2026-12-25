@@ -1,3 +1,6 @@
 # Keep every file byte-exact between macOS and Windows. The design manifest, the test fixtures
 # and the Shawqi corpus (CRLF line endings) are checked by SHA-256, so Git must never convert line endings.
 * -text
+# The notebooks are written by tools/notebooks/build_*.py, with the whole package packed inside (D-0017). GitHub is not to count them as the
+# project's language, or to open them in a diff.
+notebooks/*.ipynb linguist-generated
