@@ -1,5 +1,7 @@
 # Khalīl · خليل
 
+[![checks](https://github.com/unknownyahia/khalil-arabic-poetry/actions/workflows/checks.yml/badge.svg)](https://github.com/unknownyahia/khalil-arabic-poetry/actions/workflows/checks.yml)
+
 Khalīl writes classical Arabic verse on a subject you type, and weighs every bayt. The poet is any model you choose: Claude, GPT, Gemini, any that OpenRouter carries, or a free one on your own computer. A rule-based verifier written for this project scans each bayt against the grammar of ʿarūḍ, foot by foot, whoever wrote it, and says when it cannot decide. It weighs verse of your own as well, in any of the sixteen classical meters.
 
 ![A tour of the studio: a model is chosen, a subject typed, and five poems come back, each bayt weighed. One is opened and cut into its feet; a word is changed and the verifier names it; a famous line is pasted and its meter named; and what has been measured](docs/images/studio-tour.gif)
