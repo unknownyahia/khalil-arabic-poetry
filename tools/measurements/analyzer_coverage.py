@@ -80,7 +80,7 @@ def main():
         "counts": dict(counts), "seconds": round(time.perf_counter() - t0, 1),
         "words to blame (bare word, halves, the editors' commonest reading)":
             [[w, n, readings[w].most_common(1)[0][0]] for w, n in blame.most_common(top)]},
-        ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(counts, ensure_ascii=False))
 
 

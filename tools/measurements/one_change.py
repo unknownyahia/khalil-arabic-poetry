@@ -134,11 +134,11 @@ def main():
     poems = [json.loads(x) for x in Path(src).read_text(encoding="utf-8").splitlines()]
     poems = [p for p in poems if p["marked_share"] >= 0.3 and len(p["bayts"]) >= 4]              # as verify_wikisource.py
     by_poem = json.loads(Path(labels).read_text(encoding="utf-8"))["labels by poem"]
-    lines = open(option["--lines"], "w", encoding="utf-8") if "--lines" in option else None
+    lines = open(option["--lines"], "w", encoding="utf-8", newline="\n") if "--lines" in option else None
     report = search([p for k, p in enumerate(poems) if k % n == i], by_poem, provider, profile, M.load(), "--bare" in option, lines)
     report = {"source": Path(src).name, "shard": f"{i}/{n}", "read": "bare" if "--bare" in option else "as marked",
               "readings": "camel+catt" if "--catt" in option else "camel", **report, "seconds": round(time.perf_counter() - t0, 1)}
-    Path(out).write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    Path(out).write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(out, report["halves"], report["seconds"])
 
 

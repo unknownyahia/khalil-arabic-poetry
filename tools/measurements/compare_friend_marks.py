@@ -83,7 +83,7 @@ def main():
            "notes": given["notes"], "note_halves": note_halves(given["notes"], poems), "rows": rows}
     if asked:
         out["reading"] = {f"reading {r} / meter {h}": n for (r, h), n in sorted(table["reading"].items())}
-    OUT_JSON.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    OUT_JSON.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 
     def grid(k, humans, verdicts=("pass", "fail", "uncertain")):
         lines = ["| Friend \\ verifier | " + " | ".join(verdicts) + " |", "| --- |" + " --- |" * len(verdicts)]
@@ -105,7 +105,7 @@ def main():
         rawi_right_pass=r[("right", "pass")], rawi_wrong_pass=r[("wrong", "pass")],
         rawi_right_fail=r[("right", "fail")], rawi_wrong_fail=r[("wrong", "fail")]) + (readings_md(table["reading"])
                                                                                        if asked else ""),
-        encoding="utf-8")
+        encoding="utf-8", newline="\n")
     print(OUT_JSON, OUT_MD)
 
 

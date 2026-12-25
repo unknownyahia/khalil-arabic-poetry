@@ -99,7 +99,7 @@ def main():
         settings = fanar.Settings.from_dict({k: v for k, v in VARIANTS[name].items() if k != "prime"})
         tries = VARIANTS[name].get("bayt_tries", 1)
         t0, n = time.time(), 0
-        with open(OUT / f"{name}.jsonl", "w", encoding="utf-8") as f:
+        with open(OUT / f"{name}.jsonl", "w", encoding="utf-8", newline="\n") as f:
             for index, row in enumerate(ROWS):
                 rid, rq = row["request_id"], row["request"]
                 tags = {"meter": f"[{T['meters'][rq['meter_id']]}]", "era": f"[{T['era']}]",

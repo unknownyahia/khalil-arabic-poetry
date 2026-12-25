@@ -318,6 +318,44 @@ def design_copies():
     return not differ, "identical" if not differ else f"differ from docs/design: {differ}"
 
 
+def left_to_the_platform(source: str) -> list[tuple[int, str]]:
+    """(line, what is missing) for every text file that this code opens without naming its encoding, or writes without naming its line
+    ending. Python then takes the platform's: cp1252 and \\r\\n on Windows, UTF-8 and \\n elsewhere."""
+    import ast
+    found = []
+    for node in ast.walk(ast.parse(source)):
+        if not isinstance(node, ast.Call):
+            continue
+        name = getattr(node.func, "attr", getattr(node.func, "id", ""))
+        given, args = {k.arg: k.value for k in node.keywords}, node.args
+        if name in ("read_text", "write_text"):
+            mode, encoded = name[0], "encoding" in given or len(args) > (name == "write_text")
+        elif name in ("open", "fdopen", "NamedTemporaryFile"):
+            method = isinstance(node.func, ast.Attribute) and getattr(node.func.value, "id", "") not in ("io", "os")
+            at = 0 if method else 1                                                     # Path.open(mode) and open(path, mode)
+            mode = getattr(given.get("mode", args[at] if len(args) > at else None), "value", None if method or len(args) > at else "r")
+            encoded = "encoding" in given
+            if not isinstance(mode, str) or "b" in mode or set(mode) - set("rwaxt+"):   # bytes, or something else that opens
+                continue
+        else:
+            continue
+        found += [(node.lineno, "encoding")] * (not encoded) + [(node.lineno, "newline")] * (bool(set(mode) & set("wax+")) and "newline" not in given)
+    return found
+
+
+@check("text-files", guards=["P-0019", "P-0096"])
+def text_files():
+    """Every text file that the project's code opens names its encoding, and its line ending where it writes, so that a file is the same
+    bytes on every platform. What a test writes is thrown away, so there only the encoding is looked at."""
+    missing, files = [], 0
+    for top in ("src", "tools", "docs/architecture/source", "tests"):
+        for p in sorted((REPO / top).rglob("*.py")):
+            files += 1
+            missing += [f"{p.relative_to(REPO).as_posix()}:{line} names no {what}" for line, what in left_to_the_platform(p.read_text(encoding="utf-8"))
+                        if top != "tests" or what == "encoding"]
+    return not missing, f"{files} files of code" + (f"; {missing}" if missing else "")
+
+
 @check("no-ignored-sources", guards=["P-0030"])
 def no_ignored_sources():
     """Nothing the platform reads is hidden by .gitignore: every file under the source folders is tracked or
@@ -363,6 +401,13 @@ def no_keys():
     return not found, f"{read} files, no key" if not found else f"something shaped like a key in {found[:8]}: remove it and revoke the key"
 
 
+def what_failed(out: str) -> str:
+    """The name of every test that failed, then the end of pytest's output. On GitHub pytest prints each message whole, and the last one
+    alone can fill any cut from the end, so that no test is named (P-0096)."""
+    names = re.findall(r"^(?:FAILED|ERROR) (.+?)(?: - |$)", out, flags=re.M)
+    return "".join(f"{n}\n" for n in names) + out[-1500:]
+
+
 @check("unit-tests", guards=["P-0022", "P-0023", "P-0025", "P-0026", "P-0027", "P-0028", "P-0029", "P-0031", "P-0032", "P-0033", "P-0034", "P-0024", "P-0036", "P-0038", "P-0039", "P-0040", "P-0041", "P-0042", "P-0043", "P-0044", "P-0045", "P-0046", "P-0047", "P-0048", "P-0049", "P-0050", "P-0051", "P-0052", "P-0053", "P-0054", "P-0055", "P-0056", "P-0057", "P-0058", "P-0059", "P-0060", "P-0061", "P-0062", "P-0064", "P-0065", "P-0066", "P-0067", "P-0068", "P-0069", "P-0070", "P-0071", "P-0072", "P-0073", "P-0074", "P-0075", "P-0076", "P-0077", "P-0078", "P-0079", "P-0080", "P-0081", "P-0082", "P-0083", "P-0084", "P-0085", "P-0086", "P-0087", "P-0088", "P-0089", "P-0090", "P-0091", "P-0092", "P-0093", "P-0094", "P-0095"])
 def unit_tests():
     """The package's tests (python -m pytest): contracts, generation, evaluation, states and CLI."""
@@ -372,7 +417,7 @@ def unit_tests():
         return None, "skipped: pytest is not installed (pip install -r tools/requirements-checks.txt)"
     code, out = run("-m", "pytest", "-p", "no:cacheprovider")
     last = [ln for ln in out.splitlines() if ln.strip()][-1] if out else "no output"
-    return code == 0, last if code == 0 else out[-1500:]
+    return code == 0, last if code == 0 else what_failed(out)
 
 
 @check("times-not-in-future", guards=["P-0024"])

@@ -87,7 +87,7 @@ def main():
     out = {"poems": ARGS[0].split("/")[-1], "draws": DRAWS, "bayts_that_scan": len(rows),
            "first_is_not_closest": sum(r["first"]["reading"] != r["closest"]["reading"] for r in rows),
            "summary": summary, "rows": rows}
-    Path(ARGS[1]).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    Path(ARGS[1]).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps({k: out[k] for k in ("bayts_that_scan", "first_is_not_closest", "summary")}, ensure_ascii=False))
 
 

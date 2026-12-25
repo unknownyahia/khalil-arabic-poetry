@@ -53,7 +53,7 @@ def main(argv=None):
         out["reports"][Path(path).name] = got = agreement(json.loads(Path(path).read_text(encoding="utf-8")),
                                                           lambda lines: p.process_poem([tuple(b) for b in lines]))
         print(Path(path).name, {k: v for k, v in got.items() if k != "the others"})
-    Path(argv[0]).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    Path(argv[0]).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

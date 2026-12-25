@@ -55,7 +55,7 @@ def sample(parquet: str, out: str, argv) -> None:
     for m, bayts in found.items():
         rows += [{"meter": m, "halves": h} for h in rng.sample(bayts, min(n, len(bayts)))]
         print(m, len(bayts), "bayts, taken", min(n, len(bayts)))
-    Path(out).write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8")
+    Path(out).write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8", newline="\n")
 
 
 def weigh(source: str, out: str, argv) -> None:
@@ -85,7 +85,7 @@ def weigh(source: str, out: str, argv) -> None:
             near = I.nearest(*halves, provider, profile)                                   # but for a word in a half
             row["nearest"] = I.base(near.entry) if near else None
         rows.append(row)
-    Path(out).write_text(json.dumps({"bare": bare, "provider": provider.profile, "source": Path(source).name, "seconds": round(time.time() - t0, 1), "rows": rows}) + "\n", encoding="utf-8")
+    Path(out).write_text(json.dumps({"bare": bare, "provider": provider.profile, "source": Path(source).name, "seconds": round(time.time() - t0, 1), "rows": rows}) + "\n", encoding="utf-8", newline="\n")
     print(len(rows), "bayts", round(time.time() - t0, 1), "s")
 
 
@@ -133,7 +133,7 @@ def main(argv=None) -> None:
     print("all", dict(total), f"| of the {named} with a reading, {total['named right'] / named:.1%} named right")
     kept = option(argv, "json", "")
     if kept:
-        Path(kept).write_text(json.dumps({"bare": runs[0]["bare"], "provider": runs[0]["provider"], "all": dict(total), "meters": out}, indent=1) + "\n", encoding="utf-8")
+        Path(kept).write_text(json.dumps({"bare": runs[0]["bare"], "provider": runs[0]["provider"], "all": dict(total), "meters": out}, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

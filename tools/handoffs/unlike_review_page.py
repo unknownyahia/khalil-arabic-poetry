@@ -122,7 +122,7 @@ def main(argv=None):
                       int(opt.get("rewrite-draw", 1)), int(opt.get("unlike-draw", 0)))
     key["inputs"] = {x.name: hashlib.sha256(x.read_bytes()).hexdigest() for x in paths}
     Path(pos[2]).write_text(page, encoding="utf-8", newline="\n")
-    Path(pos[3]).write_text(json.dumps(key, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    Path(pos[3]).write_text(json.dumps(key, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(pos[2], len(key["pairs"]), "pairs,", len(key["bayts"]), "bayts")
 
 

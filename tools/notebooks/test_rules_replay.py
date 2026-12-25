@@ -74,7 +74,7 @@ elapsed = time.monotonic() - t0
 
 def alive(pid):                      # a killed process may linger as a zombie until it is reaped
     try:
-        with open(f"/proc/{pid}/stat") as f:
+        with open(f"/proc/{pid}/stat", encoding="utf-8") as f:
             return f.read().split(")")[-1].split()[0] != "Z"
     except FileNotFoundError:
         return False

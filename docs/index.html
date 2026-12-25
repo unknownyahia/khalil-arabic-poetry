@@ -63,10 +63,10 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 @media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.half{gap:5px}.foot{padding-inline:2px}.foot .ar{font-size:clamp(15px,4.4vw,18px)}.foot small:not(.ar){font-size:13px}}
 @media(max-width:700px){#subjects{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}#subjects button{flex:0 0 200px;scroll-snap-align:start}}
-@media(max-width:560px){.halves{grid-template-columns:minmax(0,1fr)}.top nav a:nth-child(n+3){display:none}#subjects .ar{font-size:17px}}
+@media(max-width:560px){.halves{grid-template-columns:minmax(0,1fr)}.top nav a:nth-child(n+2):not(.code){display:none}#subjects .ar{font-size:17px}}
 </style>
 <header class="field">
-  <div class="wrap top"><span class="mark ar" lang="ar">خليل</span><nav aria-label="On this page"><a href="#break">Break a bayt</a><a href="#meters">Sixteen meters</a><!-- python --><a href="#own">Weigh your own</a><!-- /python --><a href="#measured">Measured</a><a href="#built">How it is built</a></nav></div>
+  <div class="wrap top"><span class="mark ar" lang="ar">خليل</span><nav aria-label="On this page, and the code"><a href="#break">Break a bayt</a><a href="#meters">Sixteen meters</a><!-- python --><a href="#own">Weigh your own</a><!-- /python --><a href="#measured">Measured</a><a href="#built">How it is built</a><a class="code" href="https://github.com/unknownyahia/khalil-arabic-poetry">Code</a></nav></div>
   <div class="wrap stage">
     <div class="say">
       <h1>Khalīl writes classical Arabic verse and weighs every line</h1>
@@ -250,6 +250,7 @@ footer .mark{font-size:54px;color:#fff;justify-self:start}footer p+p{margin-top:
 <footer><div class="wrap"><span class="mark ar" lang="ar">خليل</span><div>
   <p>Khalīl is a personal project by Yahia Zagad, built with Claude. It is named after al-Khalīl ibn Aḥmad, who worked out the meters of Arabic verse in the eighth century.</p>
   <p>The poems and their English are by Claude Opus 5.6 (Anthropic). The feet and verdicts on this page are the verifier's own.</p>
+  <p>The code, the tests and every decision are <a href="https://github.com/unknownyahia/khalil-arabic-poetry">on GitHub</a>, under the MIT licence.</p>
 </div></div></footer>
 
 <script>

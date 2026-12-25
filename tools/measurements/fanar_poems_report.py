@@ -46,7 +46,7 @@ def main():
         for (s, a), b in zip(p["lines"], d["bayts"]):
             lines.append(f"| {SIGN[b['meter']]} | {SIGN[b['rawi']]} | {s or '—'} | {a or '—'} |")
         lines.append("")
-    OUT.write_text("\n".join(lines), encoding="utf-8")
+    OUT.write_text("\n".join(lines), encoding="utf-8", newline="\n")
     print(OUT, len(poems), "poems")
 
 

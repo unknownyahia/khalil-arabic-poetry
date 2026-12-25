@@ -47,7 +47,7 @@ def main():
     out = {"counts": dict(sorted(counts.items())), "repeats": found}
     text = json.dumps(out, ensure_ascii=False, indent=1)
     if len(sys.argv) > 3:
-        Path(sys.argv[3]).write_text(text + "\n", encoding="utf-8")
+        Path(sys.argv[3]).write_text(text + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(out["counts"], ensure_ascii=False))
 
 

@@ -113,7 +113,7 @@ def prepare(poems_path: Path, out: Path, draws: int, model_key: str) -> dict:
                 continue
             items.append({"id": key(p, k), "attempts_sent": [j for j, _ in sent],
                           "user": user_prompt(p, k, [pair for _, pair in sent])})
-    out.write_text("\n".join(json.dumps(x, ensure_ascii=False) for x in [settings, *items]) + "\n", encoding="utf-8")
+    out.write_text("\n".join(json.dumps(x, ensure_ascii=False) for x in [settings, *items]) + "\n", encoding="utf-8", newline="\n")
     return {"requests": len(items), "attempts": sum(len(x["attempts_sent"]) for x in items)}
 
 
@@ -271,7 +271,7 @@ def main(argv=None):
         out = json.loads(Path(pos[1]).read_text(encoding="utf-8"))
         responses = [json.loads(x) for x in Path(pos[2]).read_text(encoding="utf-8").splitlines() if x.strip()]
         Path(pos[3]).write_text(report(out, [r for r in responses if r.get("final", True)], Path(pos[1]).name),
-                                encoding="utf-8")
+                                encoding="utf-8", newline="\n")
         return
     if pos[0] == "prepare":
         print(json.dumps(prepare(Path(pos[1]), Path(pos[2]), int(opt.get("draws", 2)), opt.get("model", "primary"))))
@@ -291,7 +291,7 @@ def main(argv=None):
                                      catt_cfg["name"])
         out = assess(requests, last_answers(Path(pos[2])), poems, marks, provider,
                      R.profile_from(cfg, provider.profile), M.load())
-        Path(pos[4]).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        Path(pos[4]).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
         print(json.dumps({k: v for k, v in out.items() if k != "rows"}, ensure_ascii=False, indent=1))
         return
     raise SystemExit(__doc__)

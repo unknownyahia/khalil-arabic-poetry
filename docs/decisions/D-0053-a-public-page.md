@@ -58,3 +58,5 @@ scan names the word where it breaks (`arabic_poetry.verification.scansion`).
 
 The public repository can serve the page itself: GitHub Pages, from the branch `main` and the folder `/docs`. The empty file `docs/.nojekyll`
 tells it to serve the folder as it is. Without it GitHub first runs every text file here through a site builder that this page does not need.
+
+Yahia switched it on at 10:03: the page is at https://unknownyahia.github.io/khalil-arabic-poetry/, and it links to the code, as the last point above asks.

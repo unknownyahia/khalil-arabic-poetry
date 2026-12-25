@@ -25,7 +25,7 @@ ok = True
 with tempfile.TemporaryDirectory() as tmp:
     copy = Path(tmp) / "design.md"
     for label, stale in cases:
-        copy.write_text(text if stale is None else text.replace(GOOD, stale), encoding="utf-8")
+        copy.write_text(text if stale is None else text.replace(GOOD, stale), encoding="utf-8", newline="\n")
         r = subprocess.run([sys.executable, str(Path(__file__).with_name("validate_design.py"))],
                            env={**os.environ, "KHALIL_DES": str(copy)}, capture_output=True, text=True)
         failed = r.returncode != 0 and "improved design: `requested_lines_blank_eos" in r.stdout

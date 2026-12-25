@@ -52,7 +52,7 @@ def main():
             p = best[1]
             chosen[row["request_id"]] = {"pageid": p["pageid"], "poet": p["poet"], "bayt": 1,
                                          "prime": [[R.strip_marks(x) for x in p["bayts"][0]]]}
-    out.write_text(json.dumps(chosen, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    out.write_text(json.dumps(chosen, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     for rid, c in chosen.items():
         print(rid, c["pageid"], c["poet"])
     print(len(chosen), "of", len(requests), "requests have a prime")

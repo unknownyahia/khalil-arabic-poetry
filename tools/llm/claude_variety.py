@@ -67,7 +67,7 @@ def prepare(poems_path: Path, out: Path, draws: int, model_key: str = "primary",
     items = [{"id": E.poem_id(p), "user": prompt(p, alone, images.get(p["request_id"][-2:], []) if p["draw"] else [])}
              for p in map(json.loads, raw.decode("utf-8").splitlines())
              if p["draw"] < draws and p["lines"] and all(s and a for s, a in p["lines"])]
-    out.write_text("\n".join(json.dumps(x, ensure_ascii=False) for x in [settings, *items]) + "\n", encoding="utf-8")
+    out.write_text("\n".join(json.dumps(x, ensure_ascii=False) for x in [settings, *items]) + "\n", encoding="utf-8", newline="\n")
     return {"requests": len(items)}
 
 
@@ -238,14 +238,14 @@ def main(argv=None):
         out = assess(read(pos[1]), T.last_answers(Path(pos[2])), poems, json.loads(Path(pos[5]).read_text(encoding="utf-8")),
                      E.provider_and_studio(bank), lambda s: print(s, flush=True))
         out["bank"] = {"file": bank.name, "sha256": hashlib.sha256(bank.read_bytes()).hexdigest()}
-        Path(pos[6]).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        Path(pos[6]).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
         print(json.dumps({k: v for k, v in out.items() if k != "rows"}, ensure_ascii=False, indent=1))
     elif pos[0] == "report":
         out = json.loads(Path(pos[1]).read_text(encoding="utf-8"))
         text = report(out, [r for r in read(pos[2]) if r.get("final", True)], Path(pos[1]).name)
         if "images" in opt:
             text += images(out, json.loads(Path(opt["images"]).read_text(encoding="utf-8")), Path(pos[1]).name)
-        Path(pos[3]).write_text(text, encoding="utf-8")
+        Path(pos[3]).write_text(text, encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

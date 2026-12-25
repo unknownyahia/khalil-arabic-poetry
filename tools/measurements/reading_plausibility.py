@@ -90,7 +90,7 @@ def main():
            "hypothesis": "the readings the friend calls wrong have a larger surprise than those he calls right; a "
                          "threshold for the chooser is chosen on the second page's hand-read labels, not his answers",
            "counts": dict(sorted(totals.items())), "rows": rows}
-    Path(ARGS[1]).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    Path(ARGS[1]).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps({k: out[k] for k in ("bayts", "counts")}, ensure_ascii=False))
 
 

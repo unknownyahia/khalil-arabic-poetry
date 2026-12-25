@@ -78,7 +78,7 @@ def main():
             row["same_poems_as_" + PAIRS[0].split("=")[0]] = sum(base.get((p["request_id"], p["draw"])) == p["lines"]
                                                                  for p in poems)
         rows.append(row)
-    OUT_JSON.write_text(json.dumps({"rows": rows}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    OUT_JSON.write_text(json.dumps({"rows": rows}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     g = lambda d, k: d.get(k, 0)                                                       # noqa: E731
     lines = ["# " + TITLE, "",
              "The eight readiness requests, four draws each (32 poems, 96 bayts), with the final run's seeds, on this "
@@ -113,7 +113,7 @@ def main():
         t = r["text"]
         lines.append(f"| {r['run']} | {t['words']} | {t['distinct_words']} | {t['words_reused_within_a_poem']} | "
                      f"{t['bayts_ending_on_a_word_already_ending_a_bayt']} |")
-    OUT_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    OUT_MD.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     print(OUT_JSON, OUT_MD)
 
 

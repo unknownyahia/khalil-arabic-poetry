@@ -131,7 +131,7 @@ def main():
               "labels by poem": by_poem, "labels from": [x.name for x in LABELS] or "even bayts",
               "wrong-meter passes (page id, bayt number, readings, meter)": wrong,
               "seconds": round(time.perf_counter() - t0, 1)}
-    out.write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    out.write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(out, report["seconds"])
 
 

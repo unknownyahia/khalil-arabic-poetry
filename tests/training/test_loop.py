@@ -84,7 +84,7 @@ def _train(tmp, lora_seed, stop_after=None, resume=None):
     summary = L.run(model, data, list(synth(4, seed=9).values()), SETTINGS, pad_id=1, device="cpu", dtype="float32",
                     ckpt_dir=tmp / "checkpoints", inputs=INPUTS, manifest_base=manifest_base(), metrics_path=metrics,
                     resume_from=resume, stop_after=stop_after)
-    rows = [json.loads(x) for x in metrics.read_text().splitlines()]
+    rows = [json.loads(x) for x in metrics.read_text(encoding="utf-8").splitlines()]
     return model, summary, rows
 
 

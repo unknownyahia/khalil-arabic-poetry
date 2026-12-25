@@ -173,7 +173,7 @@ class Fetcher:
         state = self.load(poets)
         stopped = None
         pid_file = self.out / "fetch.pid"
-        pid_file.write_text(f"{os.getpid()}\n", encoding="utf-8")        # stop a run by this PID (P-0038)
+        pid_file.write_text(f"{os.getpid()}\n", encoding="utf-8", newline="\n")        # stop a run by this PID (P-0038)
         try:
             self.list_categories(state)
             self.fetch_pages(state)

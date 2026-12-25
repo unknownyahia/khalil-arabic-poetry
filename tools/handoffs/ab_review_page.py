@@ -170,7 +170,7 @@ def main(argv=None):
     page, key = build(poems, trial, plain, rewrite, draw, catt, hashlib.sha256(raw).hexdigest())
     key["inputs"] = {x.name: hashlib.sha256(x.read_bytes()).hexdigest() for x in paths}
     Path(pos[4]).write_text(page, encoding="utf-8", newline="\n")
-    Path(pos[5]).write_text(json.dumps(key, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    Path(pos[5]).write_text(json.dumps(key, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     shown = {}
     for b in key["bayts"].values():
         shown[b["source"]] = shown.get(b["source"], 0) + 1

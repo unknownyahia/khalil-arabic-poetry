@@ -137,7 +137,7 @@ def main():
                 "poem and every Wikisource half, exact or within two letters",
         "bank": {"source": bank.get("source"), "built": bank.get("built")}, "settings": studio.settings.__dict__,
         "counts": dict(counts), "seconds": round(time.time() - t0, 1), "poems": rows}, ensure_ascii=False, indent=1),
-        encoding="utf-8")
+        encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

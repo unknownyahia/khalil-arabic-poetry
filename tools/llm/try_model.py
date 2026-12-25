@@ -96,7 +96,7 @@ def main(argv=None) -> int:
                   f"{t['rawi']['pass']} on the rawī, {t['seconds']:.0f} s, {'price not known' if r['usd'] is None else '$' + format(r['usd'], '.2f')}", flush=True)
         if args.out:                                                         # after each, so a run that is stopped keeps what it has
             args.out.write_text(json.dumps({"model": s.poets[m.id].about(), "date": date.today().isoformat(), "bayts_asked": args.bayts,
-                                            "totals": totals(rows), "rows": rows}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+                                            "totals": totals(rows), "rows": rows}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     t = totals(rows)
     print(f"in all: {t['whole']} of {t['poems']} poems whole, {t['meter']['pass']} of {t['bayts']} bayts in the meter ({t['meter']['uncertain']} not marked enough to tell), "
           f"{t['rawi']['pass']} on the rawī")

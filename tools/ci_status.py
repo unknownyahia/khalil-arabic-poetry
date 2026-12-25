@@ -2,7 +2,7 @@
 started, because the GitHub account's Actions spending limit was reached, and pushes went on for eight hours with
 no one reading the result. Run this after every push.
 
-    python tools/ci_status.py <commit> [--wait=<seconds>]
+    python tools/ci_status.py <commit> [--wait=<seconds>] [--repo=<owner>/<name>]
 
 Waits up to --wait seconds (default 120) for the commit's check runs to finish, polling every 15 seconds, and stops
 there (rule 14). Prints each check run's conclusion and, for a failure, its annotation. Exit status 0 only when every
@@ -47,10 +47,11 @@ def summarize(runs: list[dict], annotations: dict[int, list[dict]]) -> tuple[int
 def main(argv: list[str]) -> int:
     commit = argv[0]
     wait = next((int(a.split("=", 1)[1]) for a in argv[1:] if a.startswith("--wait=")), 120)
+    repo = next((a.split("=", 1)[1] for a in argv[1:] if a.startswith("--repo=")), REPO)       # the public copy has checks of its own (D-0057)
     deadline = time.time() + wait
     while True:
-        runs = gh(f"repos/{REPO}/commits/{commit}/check-runs")["check_runs"]
-        notes = {r["id"]: gh(f"repos/{REPO}/check-runs/{r['id']}/annotations")
+        runs = gh(f"repos/{repo}/commits/{commit}/check-runs")["check_runs"]
+        notes = {r["id"]: gh(f"repos/{repo}/check-runs/{r['id']}/annotations")
                  for r in runs if r["status"] == "completed" and r["conclusion"] != "success"}
         status, lines = summarize(runs, notes)
         if status != 2 or time.time() >= deadline:

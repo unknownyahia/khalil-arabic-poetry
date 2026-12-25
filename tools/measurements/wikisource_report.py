@@ -73,8 +73,8 @@ def main():
             f"{first['kamil bayts measured']}, neither {first['neither bayts measured']}. "
             + ("Every version was measured on the same poems with the same labels." if same else
                "**The versions were not measured on the same poems.**"))
-    OUT_JSON.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    OUT_MD.write_text(head + "\n\n" + "\n".join(lines) + "\n", encoding="utf-8")
+    OUT_JSON.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    OUT_MD.write_text(head + "\n\n" + "\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     print(OUT_MD.read_text(encoding="utf-8"))
 
 

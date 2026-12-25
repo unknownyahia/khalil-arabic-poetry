@@ -115,6 +115,7 @@ Status:
 | P-0093 | «قاريء», «وَالَمَنزِلُ» and «تُحدِثُه» had no reading that a reader would give them | guarded | Claude, reading where labelled bayts break |
 | P-0094 | The studio asked Ollama for a model by its own name for it, and every test passed | guarded | Claude, on the first real request to another model |
 | P-0095 | The copy for the public would have shown what Yahia had typed in a chat | guarded | Claude, reading the records once more before the first push |
+| P-0096 | Files that the tools write took each platform's line endings again, and nothing here could see it | guarded | Claude, on the first run on GitHub's Windows machine in two days |
 
 ## P-0001: A digest in the design package was typed by hand, not computed
 
@@ -421,6 +422,8 @@ Status:
 **Push through.** Reads and writes in `tools/` now name their encoding and newlines, and the figure's fonts load lazily. The figure's layout files are byte-identical to before. All checks pass locally with no Inter font present. The CI result is in the history.
 
 **Never again.** `.github/workflows/checks.yml` runs every check on Windows and Linux from a fresh checkout, on every push. `CLAUDE.md` rule 4 now covers the platform as well as versions, and a new rule asks for the class of a mistake to be guarded, not just the instance.
+
+**Recurrence, 25 December 2026.** The run on Windows had stopped, and 56 more such places came in unseen (P-0096). `check:text-files` now finds them on any platform.
 
 ## P-0020: Claude asked for a Kaggle run without handing over the notebook, and the wrong file was imported
 
@@ -1662,3 +1665,19 @@ With the four fixed, all 56 first-round and all 15 second-round versions pass th
 **Push through.** The copy was made again with a plain sentence for each, and its search finds none in any version of any file or message. The reading gave 13 more places to say another way, among them two parts of his friend's notes.
 
 **Never again.** `tools/private/make_public_copy.py` refuses a copy with such a line and names the file (P-0095). Its test was seen failing without that kind.
+
+## P-0096: Files that the tools write took each platform's line endings again, and nothing here could see it
+
+- Status: guarded
+- Found: 25 December 2026, 09:57, by the first run on GitHub's Windows machine since 23 December (P-0059): 3 of 1,066 tests failed
+- Area: `tools/`, `docs/architecture/source/render.py`, `tools/check.py`
+
+**Identify.** On Windows three files that a tool writes, and that a test compares with the committed one byte for byte, came out with `\r\n`: two reports on Fanar's poems and one file of requests. The files in the repository are right, since all of them were written on Linux. The log did not name the tests: the check showed the last 1,500 characters of pytest's output, and one test's message filled them.
+
+**Diagnose.** It is P-0019 again. Its fix named the line ending where a test had failed, and left 4 places that no test looked at. Its guard was the run on Windows, which stopped on 23 December (P-0059). The new check, run on the old commits, counts 4 such places at the last one that Windows had seen, and 60 on the morning it ran again. A guard that needs another machine is no guard while that machine is off.
+
+**Design.** The mistake can be read in the code, on any platform: a call that writes a text file and names no `newline`, or opens one and names no `encoding`. A check reads every call in `src/`, `tools/` and the figure's source, and the tests' calls for the encoding. Before the fix the tests were also run here with text files written as Windows writes them: three failed, as many as on GitHub, and among them the one its log shows.
+
+**Push through.** All 60 places name `\n`, and the places without an encoding name UTF-8. A failed run now names every test before it shows the end of the output.
+
+**Never again.** `check:text-files` refuses the next one on any platform, before a commit. `tests/test_text_files.py` replays the line that failed and P-0019's own mistake, and a report whose last message is longer than what is shown (P-0096).

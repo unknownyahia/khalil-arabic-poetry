@@ -51,7 +51,7 @@ def test_pipeline(tiny, tmp_path):
                      tmp_path / "out", "run-20261223T090000Z-abcdef12", "d" * 64, deadline_ms=10_000_000,
                      generate_kwargs={"prefix_allowed_tokens_fn": script})
     assert summary["pools"] == 2 and summary["schedule_rows"] == 10
-    sel = {arm: [json.loads(x) for x in (tmp_path / "out" / "selections" / f"{arm}.jsonl").read_text().splitlines()]
+    sel = {arm: [json.loads(x) for x in (tmp_path / "out" / "selections" / f"{arm}.jsonl").read_text(encoding="utf-8").splitlines()]
            for arm in arms}
     by_req = {r["request_id"]: r for r in sel["verified"]}
     assert by_req["pilot-taweel"]["outcome"] == "served" and by_req["pilot-taweel"]["selected_slot"] == 0
@@ -62,12 +62,12 @@ def test_pipeline(tiny, tmp_path):
     ablation = {r["request_id"]: r for r in sel["ablation_no_meter"]}
     assert (ablation["pilot-kamil"]["outcome"], ablation["pilot-kamil"]["selected_slot"]) == ("served", 0)
     assert all(r["served"] for arm in ("single_draw", "random", "likelihood") for r in sel[arm])
-    for line in (tmp_path / "out" / "assessments.jsonl").read_text().splitlines():
+    for line in (tmp_path / "out" / "assessments.jsonl").read_text(encoding="utf-8").splitlines():
         records.validate(json.loads(line), "candidate-assessment")
-    for line in (tmp_path / "out" / "schedule.jsonl").read_text().splitlines():
+    for line in (tmp_path / "out" / "schedule.jsonl").read_text(encoding="utf-8").splitlines():
         records.validate(json.loads(line), "schedule-row")
     reports = list((tmp_path / "out" / "reports").glob("*.json"))
-    assert len(reports) == 4 and all(json.loads(p.read_text())["decision_rule"] == "unanimous_plausible_readings_v1"
+    assert len(reports) == 4 and all(json.loads(p.read_text(encoding="utf-8"))["decision_rule"] == "unanimous_plausible_readings_v1"
                                      for p in reports)
 
 

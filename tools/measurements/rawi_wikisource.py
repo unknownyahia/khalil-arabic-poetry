@@ -45,7 +45,7 @@ def main():
                 counts["  of those, graded as the poem's rawī"] += letter == major
     text = json.dumps(dict(counts), ensure_ascii=False, indent=1)
     if len(sys.argv) > 2:
-        Path(sys.argv[2]).write_text(text + "\n", encoding="utf-8")
+        Path(sys.argv[2]).write_text(text + "\n", encoding="utf-8", newline="\n")
     print(text)
 
 

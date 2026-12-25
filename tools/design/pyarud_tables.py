@@ -33,7 +33,7 @@ def main():
                      "ajuz": [sorted(set(x)) for x in meter.get_allowed_feet_patterns(1)[:-1]], "ends": sorted(ends)}
     rows = ",\n".join(f'  "{m}": {json.dumps(t, separators=(",", ":"))}' for m, t in out.items())
     Path(sys.argv[1]).write_text('{"source": "pyarud 2.0.0, MIT, Copyright (c) 2022 Maged Saeed, (c) 2025 Chouaieb Nemri",\n'
-                                 ' "meters": {\n' + rows + "\n}}\n", encoding="utf-8")
+                                 ' "meters": {\n' + rows + "\n}}\n", encoding="utf-8", newline="\n")
     print(len(out), "meters")
 
 

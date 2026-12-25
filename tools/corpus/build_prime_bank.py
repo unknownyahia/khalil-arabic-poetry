@@ -65,7 +65,7 @@ def main():
     out.write_text(json.dumps({"format": primes.FORMAT, "source": src.name, "built": dt.date.today().isoformat(),
                                "rule": "first bayt passes the meter and the rawī as marked, personal profile",
                                "known_halves": sorted(known), "meters": bank}, ensure_ascii=False, indent=1) + "\n",
-                   encoding="utf-8")
+                   encoding="utf-8", newline="\n")
     print(out)
     print(json.dumps(dict(sorted(counts.items())), ensure_ascii=False, indent=1))
 

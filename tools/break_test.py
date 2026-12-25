@@ -52,7 +52,7 @@ def main(argv=None, repo: Path = REPO) -> int:
         if not passes(copy, tests, python):
             print("the tests fail before anything is broken")
             return 1
-        (copy / name).write_text(text.replace(old, new), encoding="utf-8")
+        (copy / name).write_text(text.replace(old, new), encoding="utf-8", newline="\n")
         if passes(copy, tests, python):
             print(f"the tests still pass with {name} broken: they do not guard this code")
             return 1

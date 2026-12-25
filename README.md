@@ -4,7 +4,7 @@ Khalīl writes classical Arabic verse on a subject you type, and weighs every ba
 
 ![A tour of the studio: a model is chosen, a subject typed, and five poems come back, each bayt weighed. One is opened and cut into its feet; a word is changed and the verifier names it; a famous line is pasted and its meter named; and what has been measured](docs/images/studio-tour.gif)
 
-**Look first.** [`docs/index.html`](docs/index.html) is the project's public page (D-0053): forty of these poems with their English, each cut into its feet, a line whose meter breaks when you change one word, two lines in each of the sixteen meters, one that readers know and one by Claude, and what has been measured. A visitor can weigh verse of their own there too: the same verifier runs in their browser (D-0056). It is one page and three data files, so any static host serves it; on your own computer, `python -m http.server --directory docs`.
+**Look first.** [The project's page](https://unknownyahia.github.io/khalil-arabic-poetry/) (D-0053) has forty of these poems with their English, each cut into its feet, a line whose meter breaks when you change one word, two lines in each of the sixteen meters, one that readers know and one by Claude, and what has been measured. A visitor can weigh verse of their own there too: the same verifier runs in their browser (D-0056). It is `docs/index.html` and its data files, so any static host serves it; on your own computer, `python -m http.server --directory docs`.
 
 **See it in a minute.** No key, no model and nothing to download but PyYAML: the demo weighs poems that Claude Opus 5.6 wrote for this project's trials.
 

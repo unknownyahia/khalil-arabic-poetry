@@ -111,7 +111,7 @@ def test_seeds_are_persisted_first_and_rerun_identically(tiny, tmp_path):
     _pool(tmp_path / "a", model, tokenizer, k=2)
     _pool(tmp_path / "b", model, tokenizer, k=2)
     a, b = _rows(tmp_path / "a"), _rows(tmp_path / "b")
-    assert [r["slot_seed"] for r in a] == json.loads((tmp_path / "a" / "pool" / "seeds.json").read_text())["seeds"]
+    assert [r["slot_seed"] for r in a] == json.loads((tmp_path / "a" / "pool" / "seeds.json").read_text(encoding="utf-8"))["seeds"]
     assert [r["token_ids"]["sha256"] for r in a] == [r["token_ids"]["sha256"] for r in b]       # same seeds, same draws
     assert a[0]["token_ids"]["sha256"] != a[1]["token_ids"]["sha256"]
 

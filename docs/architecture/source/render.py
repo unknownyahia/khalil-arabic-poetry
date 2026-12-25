@@ -124,7 +124,7 @@ def preview(only=None):
         for w in d.warnings:
             print(f"[{name}] WARN {w}")
         svg = render_svg(d, font_css=subset_font_css(d))
-        (pv / f"{name}.svg").write_text(svg)
+        (pv / f"{name}.svg").write_text(svg, encoding="utf-8", newline="\n")
         pairs.append((svg, d.W, d.H, pv / f"{name}.png"))
     shoot(pairs, dpi=220)
     print("previews:", [str(p[3]) for p in pairs])
@@ -141,7 +141,7 @@ def all_outputs():
         (OUT / "png").mkdir(exist_ok=True)
         (OUT / "source" / "layout").mkdir(exist_ok=True, parents=True)
         svg_path = OUT / "svg" / f"{name}.svg"
-        svg_path.write_text(svg)
+        svg_path.write_text(svg, encoding="utf-8", newline="\n")
         pdf_path = OUT / "pdf" / f"{name}.pdf"
         png_path = OUT / "png" / f"{name}_600dpi.png"
         shoot([(svg, d.W, d.H, pdf_path)], pdf=True)
@@ -150,7 +150,7 @@ def all_outputs():
         set_png_dpi(png_path, 600)
         outl = OUT / "svg" / f"{name}_outlined.svg"
         subprocess.run(["pdftocairo", "-svg", str(pdf_path), str(outl)], check=True)
-        (OUT / "source" / "layout" / f"{name}.layout.json").write_text(d.to_json())
+        (OUT / "source" / "layout" / f"{name}.layout.json").write_text(d.to_json(), encoding="utf-8", newline="\n")
         files += [svg_path, outl, pdf_path, png_path]
     for f in files:
         print(f"{f.relative_to(OUT)}  {f.stat().st_size / 1024:.0f} KB")

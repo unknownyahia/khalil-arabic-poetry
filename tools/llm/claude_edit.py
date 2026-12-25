@@ -101,7 +101,7 @@ def prepare(poems_path: Path, out: Path, draws: int, model_key: str = "primary")
         p = json.loads(line)
         if p["draw"] < draws and p["lines"] and all(s and a for s, a in p["lines"]):
             items.append({"id": poem_id(p), "user": first_prompt(p)})
-    out.write_text("\n".join(json.dumps(x, ensure_ascii=False) for x in [settings, *items]) + "\n", encoding="utf-8")
+    out.write_text("\n".join(json.dumps(x, ensure_ascii=False) for x in [settings, *items]) + "\n", encoding="utf-8", newline="\n")
     return {"requests": len(items)}
 
 
@@ -295,7 +295,7 @@ def main(argv=None):
         out = json.loads(Path(pos[1]).read_text(encoding="utf-8"))
         responses = [json.loads(x) for x in Path(pos[2]).read_text(encoding="utf-8").splitlines() if x.strip()]
         Path(pos[3]).write_text(report(out, [r for r in responses if r.get("final", True)], Path(pos[1]).name),
-                                encoding="utf-8")
+                                encoding="utf-8", newline="\n")
         return
     if pos[0] == "prepare":
         print(json.dumps(prepare(Path(pos[1]), Path(pos[2]), int(opt.get("draws", 2)), opt.get("model", "primary"))))
@@ -308,9 +308,9 @@ def main(argv=None):
         bank = Path(pos[4])
         out, more = assess(requests, T.last_answers(Path(pos[2])), poems, provider_and_studio(bank))
         out["bank"] = {"file": bank.name, "sha256": hashlib.sha256(bank.read_bytes()).hexdigest()}
-        Path(pos[5]).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        Path(pos[5]).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
         if more:
-            with requests_path.open("a", encoding="utf-8") as f:
+            with requests_path.open("a", encoding="utf-8", newline="\n") as f:
                 f.write("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in more))
         print(json.dumps({k: out[k] for k in ("poems", "usd", "counts", "second_round_requests_added")},
                          ensure_ascii=False, indent=1))

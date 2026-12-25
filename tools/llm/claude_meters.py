@@ -45,7 +45,7 @@ def prepare(out: Path, model_key: str = "primary") -> dict:
     settings = T.settings_line(model_key, C.SYSTEM, C.SCHEMA, PROMPT_VERSION,
                                {"task": "five unlike poems in each of the other classical meters (D-0055)"}, request="variety_request")
     items = [{"id": m, "user": C.request_text(m, rawi, subject, BAYTS)} for m, (subject, rawi) in ASKED.items()]
-    out.write_text("\n".join(json.dumps(x, ensure_ascii=False) for x in [settings, *items]) + "\n", encoding="utf-8")
+    out.write_text("\n".join(json.dumps(x, ensure_ascii=False) for x in [settings, *items]) + "\n", encoding="utf-8", newline="\n")
     return {"requests": len(items)}
 
 
@@ -134,9 +134,9 @@ def main(argv=None) -> int:
         return 0
     rows = lambda p: [json.loads(x) for x in Path(p).read_text(encoding="utf-8").splitlines()]
     out = assess(rows(argv[1]), {a["id"]: a for a in rows(argv[2])})
-    Path(argv[3]).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    Path(argv[3]).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     if len(argv) > 4:
-        Path(argv[4]).write_text(report(out, Path(argv[3]).name), encoding="utf-8")
+        Path(argv[4]).write_text(report(out, Path(argv[3]).name), encoding="utf-8", newline="\n")
     print({k: out[k] for k in ("counts", "usd")})
     return 0
 

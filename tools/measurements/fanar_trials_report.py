@@ -69,7 +69,7 @@ def render(runs: dict) -> str:
 def main():
     if sys.argv[1] == "--rebuild":
         runs = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
-        Path(sys.argv[3]).write_text(render(runs), encoding="utf-8")
+        Path(sys.argv[3]).write_text(render(runs), encoding="utf-8", newline="\n")
         print(sys.argv[3])
         return
     out_json, out_md = Path(sys.argv[1]), Path(sys.argv[2])
@@ -79,8 +79,8 @@ def main():
         runs[name] = {"what": NOTES.get(name, ""), "poems": r["poems"], "rule": r["rule"], "counts": r["counts"],
                       "shawqi_halves_compared": r["shawqi_halves_compared"],
                       "bayt meter by requested meter": r["bayt meter by requested meter"]}
-    out_json.write_text(json.dumps(runs, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    out_md.write_text(render(runs), encoding="utf-8")
+    out_json.write_text(json.dumps(runs, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    out_md.write_text(render(runs), encoding="utf-8", newline="\n")
     print(out_json, out_md, list(runs))
 
 

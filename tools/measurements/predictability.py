@@ -175,7 +175,7 @@ def main(argv=None):
     out["two poems for one request"] = sameness(rewrite)
     out["opening words of Claude's 16 poems"] = dict(Counter(
         bare(r["bayts"][0]["pair"][0]).split()[0] for r in rewrite["rows"]).most_common())
-    Path(argv[3]).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    Path(argv[3]).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(out, ensure_ascii=False, indent=1))
 
 

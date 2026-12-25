@@ -94,7 +94,7 @@ def main():
         poems.append({"pageid": page["pageid"], "revid": page["revid"], "poet": page["poet"], "title": page["title"],
                       "marked_share": marked_share(bayts), "bayts": bayts})
         counts["bayts"] += len(bayts)
-    out.write_text("".join(json.dumps(p, ensure_ascii=False) + "\n" for p in poems), encoding="utf-8")
+    out.write_text("".join(json.dumps(p, ensure_ascii=False) + "\n" for p in poems), encoding="utf-8", newline="\n")
     counts["poems"] = len(poems)
     print(json.dumps(dict(sorted(counts.items())), ensure_ascii=False, indent=1))
 

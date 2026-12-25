@@ -129,7 +129,7 @@ def run(responses_path: Path, settings: dict, items: list, done: set, spent: flo
     answered, todo = 0, sum(1 for item in items if item["id"] not in done)
     print(f"{todo} of {len(items)} requests to ask {settings['model']}, ${spent:.2f} spent so far; one line per answer"
           " follows (P-0068)", flush=True)
-    with responses_path.open("a", encoding="utf-8") as out:
+    with responses_path.open("a", encoding="utf-8", newline="\n") as out:
         for item in items:
             if item["id"] in done:
                 continue

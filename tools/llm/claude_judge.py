@@ -66,7 +66,7 @@ def prepare(key: dict, rewrite: dict, out: Path, runs: int, source: dict) -> dic
                 items.append({"id": f"{req}.{order}.{n}",
                               "user": f"Requested subject: «{rq['subject']}». Meter: {T.METERS[rq['meter_id']]}. Rhyme letter: "
                                       f"{rq['rawi']}.\n\n{shown}"})
-    out.write_text("\n".join(json.dumps(x, ensure_ascii=False) for x in [settings, *items]) + "\n", encoding="utf-8")
+    out.write_text("\n".join(json.dumps(x, ensure_ascii=False) for x in [settings, *items]) + "\n", encoding="utf-8", newline="\n")
     return {"requests": len(items)}
 
 
@@ -115,7 +115,7 @@ def main(argv=None):
         if requests[0]["source"]["sha256"] != sha(pos[3]):
             raise SystemExit("the requests were made from another key")
         out = assess(requests, T.last_answers(Path(pos[2])), load(pos[3]))
-        Path(pos[4]).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        Path(pos[4]).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
         print(json.dumps({k: v for k, v in out.items() if k != "pairs"}, ensure_ascii=False, indent=1))
 
 

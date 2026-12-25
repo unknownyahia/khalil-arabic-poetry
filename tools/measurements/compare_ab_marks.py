@@ -163,8 +163,8 @@ def main(argv=None):
     opt = dict(a[2:].split("=", 1) for a in argv if a.startswith("--") and "=" in a)
     load = lambda q: json.loads(Path(q).read_text(encoding="utf-8"))
     out = score(load(pos[0]), load(pos[1]), load(pos[2]), load(opt["judge"]) if "judge" in opt else None)
-    Path(pos[3]).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    Path(pos[4]).write_text(page(out, Path(pos[3]).name), encoding="utf-8")
+    Path(pos[3]).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    Path(pos[4]).write_text(page(out, Path(pos[3]).name), encoding="utf-8", newline="\n")
     print(json.dumps(out["decisions"], ensure_ascii=False, indent=1))
 
 
