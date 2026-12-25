@@ -9,6 +9,8 @@ Khalīl writes classical Arabic verse on a subject you type, and weighs every ba
 **See it in a minute.** No key, no model and nothing to download but PyYAML: the demo weighs poems that Claude Opus 5.6 wrote for this project's trials.
 
 ```
+git clone https://github.com/unknownyahia/khalil-arabic-poetry
+cd khalil-arabic-poetry
 pip install PyYAML
 PYTHONPATH=src python -m arabic_poetry.studio --demo --open
 ```
@@ -112,7 +114,7 @@ To run every test: `pip install -r tools/requirements-checks.txt`, then `python 
 
 Khalīl is a personal project by **Yahia Zagad** (D-0034). He brought the research plan and the design it began with, set the scope and the principles (`docs/PRINCIPLES.md`), made the decisions marked as his, and ran the trials with his own key. A friend of his who knows ʿarūḍ marks the results informally.
 
-**Claude**, Anthropic's AI assistant, wrote the code, the tests, the records and the poems, working on his instructions. Its mistakes are in `docs/problems/PROBLEMS.md` like anyone else's. Commits are authored as Yahia and committed by the agent that made them, so `git log --format=fuller` shows both (D-0018).
+**Claude**, Anthropic's AI assistant, wrote the code, the tests, the records and the poems, working on his instructions. Its mistakes are in `docs/problems/PROBLEMS.md` like anyone else's. The commits carry Yahia's name, so Claude's part is told here (D-0059).
 
 The records point to a few things that are kept private: H-numbers are requests to Yahia, commit hashes are those of the working repository, and his friend's notes are left out (D-0057).
 

@@ -50,3 +50,9 @@ checks run in both: in the copy, what needs a private file is skipped and says s
 
 - Someone else joins the work.
 - Something private turns up that the search did not know: it is added to the search, and the copy is made and pushed again.
+
+## Amended 25 December 2026
+
+Yahia made the repository, `unknownyahia/khalil-arabic-poetry`, and the copy goes there. Before its first push two things were added to what
+the copy changes: the commits carry his name alone (D-0059), and where a record quotes what he typed in a chat, the copy says it in plain
+words (P-0095).

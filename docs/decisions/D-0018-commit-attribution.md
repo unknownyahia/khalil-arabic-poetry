@@ -4,6 +4,7 @@
 - Date: 22 December 2026
 - Decided by: Claude, when making the first commit; recorded for Yahia's review
 - Recorded: 23 December 2026, retroactively (P-0015)
+- Amended: 25 December 2026. This is how the working repository does it; the public copy's commits carry Yahia's name alone (D-0059)
 
 ## Context
 

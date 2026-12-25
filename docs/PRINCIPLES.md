@@ -46,7 +46,7 @@ Yahia set these principles on 23 December 2026 for every part of Khalīl: the re
 
 > "We need radical transparency."
 
-- Mistakes are logged with who found them. Retroactive records say so. Unknowns are written as unknown. The README says who did what. Commits show both the author and the agent (D-0018). The notebook reports what it removed and why. Every skipped check prints its reason.
+- Mistakes are logged with who found them. Retroactive records say so. Unknowns are written as unknown. The README says who did what. In the working repository commits show both the author and the agent (D-0018); in the public copy they carry Yahia's name, and the README tells Claude's part (D-0059). The notebook reports what it removed and why. Every skipped check prints its reason.
 - Checked in part by `check:problem-log` (every entry complete) and by the reviews.
 
 ## 7. Learn from what already exists

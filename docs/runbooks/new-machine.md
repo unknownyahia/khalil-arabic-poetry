@@ -1,5 +1,7 @@
 # Setting up the working repository on a new machine
 
+This is for the private repository that the work goes on in. The public one needs none of it: `git clone https://github.com/unknownyahia/khalil-arabic-poetry`, then the README.
+
 1. Clone with your GitHub username in the URL. On a shared computer, Git can otherwise offer someone else's stored login and answer "Repository not found" (P-0007):
 
    ```

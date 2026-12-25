@@ -114,6 +114,7 @@ Status:
 | P-0092 | A bayt divided one word off fit no meter, and nothing said why | guarded | Claude, reading where labelled bayts break |
 | P-0093 | «قاريء», «وَالَمَنزِلُ» and «تُحدِثُه» had no reading that a reader would give them | guarded | Claude, reading where labelled bayts break |
 | P-0094 | The studio asked Ollama for a model by its own name for it, and every test passed | guarded | Claude, on the first real request to another model |
+| P-0095 | The copy for the public would have shown what Yahia had typed in a chat | guarded | Claude, reading the records once more before the first push |
 
 ## P-0001: A digest in the design package was typed by hand, not computed
 
@@ -1645,3 +1646,19 @@ With the four fixed, all 56 first-round and all 15 second-round versions pass th
 **Push through.** The door gets the service's name. The same request was then answered by Qwen3 4B.
 
 **Never again.** `tests/studio/test_any_model.py` names a model in seven ways and reads the request (P-0094). It was seen failing with the old line.
+
+## P-0095: The copy for the public would have shown what Yahia had typed in a chat
+
+- Status: guarded
+- Found: 25 December 2026, 09:40, by Claude, reading the records once more before the first push (the time is the list's file). Nothing was public yet
+- Area: `docs/decisions/`, the tool that makes the public copy (D-0057)
+
+**Identify.** 21 decision records quoted the chat message in which Yahia had decided something, word for word as he had typed it, and so did one commit message. The copy made the evening before had passed its search with "nothing private found".
+
+**Diagnose.** The search looked for what somebody had already thought of as private: names, addresses, numbers, keys, other projects, his friend's notes. What Yahia typed was on nobody's list, because in the working repository such a quotation is evidence of who decided (rule 1), and it belongs there. "Nothing private found" meant no more than "none of these kinds".
+
+**Design.** The working repository keeps the quotations. The copy says each one in plain words, in every version of the file, and the search knows one more kind: a line that says who decided and holds a quotation, or a quotation after "he wrote". A search finds only what it was told to look for, so before the first push the 322 different sentences that speak of him or his friend, in any version of any written file, were read as well.
+
+**Push through.** The copy was made again with a plain sentence for each, and its search finds none in any version of any file or message. The reading gave 13 more places to say another way, among them two parts of his friend's notes.
+
+**Never again.** `tools/private/make_public_copy.py` refuses a copy with such a line and names the file (P-0095). Its test was seen failing without that kind.
