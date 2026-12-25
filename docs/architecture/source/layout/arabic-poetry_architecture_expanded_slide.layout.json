@@ -188,15 +188,15 @@
    "w": 63.0,
    "h": 13.0,
    "group": "interface",
-   "title": "One of the models the studio was started with (D-0058)",
+   "title": "One of the poets the studio was started with, and any of the models its service has that day (D-0058, D-0060)",
    "fill": "#FFFFFF",
    "stroke": "#D6D3CA",
    "sw": 0.6,
    "rx": 4,
    "lines": [
     {
-     "text": "Claude Opus 5.6",
-     "size": 6.2,
+     "text": "Claude",
+     "size": 6.8,
      "weight": 500,
      "color": "#16202A",
      "tracking": 0.0,
@@ -3344,7 +3344,7 @@
    "w": 149.0,
    "h": 187.0,
    "group": "models",
-   "title": "configs/external/models.yaml: the services, and the models the studio knows by name",
+   "title": "configs/external/models.yaml knows the services; each says itself which models it has (D-0060)",
    "fill": "#FFFFFF",
    "stroke": "#0E5E63",
    "sw": 0.8,
@@ -3379,7 +3379,7 @@
    },
    "lines": [
     {
-     "text": "One model, or several",
+     "text": "Every model it has today",
      "size": 7.4,
      "weight": 600,
      "color": "#16202A",
@@ -3390,7 +3390,7 @@
      "family": "sans"
     },
     {
-     "text": "side by side; the same request for each",
+     "text": "new or old, from its service's own list",
      "size": 6.3,
      "weight": 400,
      "color": "#5B6670",
@@ -6619,7 +6619,7 @@
    "group": "footnote",
    "lines": [
     {
-     "text": "As of 24 December 2026. A pass is strong evidence. A fail on real verse is weaker: the verifier misreads or cannot read about one bayt in nine. The poems' quality is one reader's word so far.",
+     "text": "As of 25 December 2026. A pass is strong evidence. A fail on real verse is weaker: the verifier misreads or cannot read about one bayt in nine. The poems' quality is one reader's word so far.",
      "size": 6.0,
      "weight": 400,
      "color": "#5B6670",

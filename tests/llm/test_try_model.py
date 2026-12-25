@@ -27,7 +27,7 @@ class Door:
 
 
 def run(monkeypatch, door, *argv):
-    monkeypatch.setattr(models, "open_door", lambda m, key: door)
+    monkeypatch.setattr(models, "open_door", lambda s, key: door)
     return T.main(["ollama/qwen3:4b", *map(str, argv)])
 
 
@@ -52,7 +52,13 @@ def test_a_run_stops_at_what_the_next_request_would_meet_again(monkeypatch, tmp_
     door = Door(doors.WriterError("cut", "length"), doors.WriterError("off", "nothing answers there"))
     assert run(monkeypatch, door, "--requests", 4, "--out", tmp_path / "mine.json") == 1 and door.asked == 2
     assert "taweel: no poems (cut: length)" in capsys.readouterr().out
-    assert T.main(["nobody"]) == 2 and "no model this studio knows" in capsys.readouterr().err
+    assert T.main(["nobody"]) == 2 and "nobody this studio knows" in capsys.readouterr().err
+
+
+def test_a_trial_is_of_one_model(capsys):
+    """D-0060: a count that is true of one model says nothing of the next one its company brings out."""
+    assert T.main(["claude"]) == 2 and "Claude is many. Name one as anthropic/<name>" in capsys.readouterr().err
+    assert T.main(["http://localhost:8000/v1"]) == 2 and "Name one as http://localhost:8000/v1#<name>" in capsys.readouterr().err
 
 
 def test_the_subjects_are_the_trials_own():

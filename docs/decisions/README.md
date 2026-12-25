@@ -65,5 +65,6 @@ A decision is never edited away. To change one, write a new record and set the o
 | [D-0057](D-0057-a-public-copy.md) | What goes public is a copy with the same commits, made by one command without the files and words that are private; publishing it is Yahia's to say | accepted |
 | [D-0058](D-0058-any-model-writes.md) | Any model can write in the studio, through one of four doors, with a key of the person's own or free on their computer; the verifier judges them all alike | accepted |
 | [D-0059](D-0059-the-public-commits-carry-one-name.md) | The public copy's commits carry Yahia's name alone, in the names and in the messages; the README says what Claude did | accepted |
+| [D-0060](D-0060-a-poet-by-name-its-models-from-its-service.md) | A person names Claude, GPT or Gemini, and picks one of the models that its service lists that day, new or old; exact versions stay only in measurements | accepted |
 
 Decisions recorded before this folder existed live in the research plan and the improved design: the study's arms, gates, freeze points and statistics. Those documents give their reasons, and this folder does not repeat them.

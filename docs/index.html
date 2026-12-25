@@ -230,10 +230,10 @@ figure img{display:block;width:100%;min-width:860px;height:auto}figcaption{margi
   <div class="wrap">
     <h2>How it is built</h2>
     <div class="parts">
-      <div><h3>The poet</h3><p>Any model you choose: Claude, GPT, Gemini, or a free one on your own computer. One request brings five poems, each on an image of its own and with every vowel marked. The poems here are by Claude Opus 5.6, the one that the trials were made with.</p></div>
+      <div><h3>The poet</h3><p>You choose: Claude, GPT, Gemini, or a free model on your own computer, and any version its company offers that day, new or old. One request brings five poems, each on an image of its own and with every vowel marked. The poems here are by Claude Opus 5.6, the one that the trials were made with.</p></div>
       <div><h3>The verifier</h3><p>Plain Python and a table of rules for each meter. It writes a line as it is heard, turns it into beats and tries every form the meter allows. It answers pass, fail or cannot decide.</p></div>
       <div><h3>The reader</h3><p>A friend marks pairs of poems without knowing who wrote which. What his marks will decide is written down, and in code, before he answers.</p></div>
-      <div><h3>The record</h3><p>Every mistake is written up, and closed only by a test that was seen to fail without its fix. There are more than 90 so far, and almost 60 recorded decisions.</p></div>
+      <div><h3>The record</h3><p>Every mistake is written up, and closed only by a test that was seen to fail without its fix. There are more than 90 so far, and some 60 recorded decisions.</p></div>
     </div>
     <figure>
       <div tabindex="0" role="region" aria-label="Architecture figure, scrolls sideways on a small screen"><img src="architecture/svg/arabic-poetry_architecture_expanded.svg" width="700" height="545" alt="Architecture of Khalīl. A person chooses a model and types a subject, a meter, a rhyme letter and a length on the studio page. The studio server asks the model, through one of four doors: Claude, GPT, Gemini, any other behind OpenRouter or a server, or a free one on the same computer. It answers with five poems. Each bayt goes through the verifier, and the page gets the poems back with their verdicts and feet. Review pages go to a friend, whose marks come back as measurements."></div>

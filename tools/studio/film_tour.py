@@ -1,8 +1,9 @@
-"""The GIF at the top of the README: a tour of the studio, filmed from its own page (D-0058).
+"""The GIF at the top of the README: a tour of the studio, filmed from its own page (D-0058, D-0060).
 
     python tools/studio/film_tour.py [out.gif] [--stills=<folder>]
 
-It starts the studio with several models to choose from, hands each its committed answer in place of asking it, goes through the page in Chrome as a
+It starts the studio with several poets to choose from. Nobody is asked: each poet's models are the ones the project knows by name, in place of its
+service's list, and its answer is the committed one. It goes through the page in Chrome as a
 person would, and keeps what it sees, frame by frame, with the time each is held. Only the caption under the page, the pointer and the title,
 numbers and closing cards are drawn here; the English of the verse and every number come from the files the page and the reports use. The minutes a
 model takes to write are cut, and the caption says so.
@@ -37,8 +38,8 @@ from arabic_poetry.verification import readings  # noqa: E402
 MEASURED = REPO / "docs" / "measurements"
 FONTS = REPO / "docs" / "architecture" / "source"
 W, PAGE, BAND = 1000, 528, 92                                             # the film's width, the page's part of it and the caption's
-CLAUDE, SMALL = "claude-opus-5-6", "ollama/qwen3:4b"
-SHOWN = (CLAUDE, "gpt-6.2-sol", "gemini-4-hydrogen", SMALL)               # the models the studio is started with
+CLAUDE, SMALL = "claude", "ollama"
+SHOWN = (CLAUDE, "gpt", "gemini", SMALL)                                  # the poets the studio is started with
 REQUEST = "01.1"                                                          # of the committed run of D-0051; its English is on the public page
 SCENES = 8
 
@@ -48,33 +49,36 @@ def load(name: str):
 
 
 # --- the studio, with the committed answers ------------------------------------------------------------------------------------------
-class Kept(poet.Writer):
-    """A model whose answer is the one it gave before, with what it took then, once the film lets it through."""
+class Kept(poet.Poet):
+    """A poet whose answer is the one it gave before, with what it took then, once the film lets it through."""
 
-    def __init__(self, model, session: dict, poems: list, tokens: tuple, seconds: float):
-        super().__init__(model, self, session)
+    def __init__(self, named, has: list, session: poet.Session, poems: list, tokens: tuple, seconds: float):
+        super().__init__(named.id, named.name, has, lambda m: self, session, models.first(named.service, has))
         self.poems, self.tokens, self.seconds, self.through = poems, tokens, seconds, threading.Event()
 
-    def ask(self, *asked) -> doors.Reply:
+    def ask(self, model: str, *asked) -> doors.Reply:
         assert self.through.wait(30)
         text = json.dumps({"poems": [{"image": p["image"], "likelihood": 0.05, "bayts": [{"sadr": s, "ajuz": a} for s, a in p["lines"]]}
                                      for p in self.poems]}, ensure_ascii=False)
-        return doors.Reply(text, "end", "stop", *self.tokens, self.model.model)
+        return doors.Reply(text, "end", "stop", *self.tokens, model)
 
-    def write(self, **request) -> dict:
-        return {**super().write(**request), "seconds": self.seconds}
+    def write(self, m, **request) -> dict:
+        return {**super().write(m, **request), "seconds": self.seconds}
 
 
 def start() -> tuple:
-    """(the studio's address, its writers, the request, the small model's answer)."""
+    """(the studio's address, its poets, the request, the small model's answer)."""
     cfg = models.load(REPO / models.CONFIG)
     profile, every = (yaml.safe_load((REPO / "configs" / "verification" / f).read_text(encoding="utf-8")) for f in ("personal-two-meter.yaml", "any-meter.yaml"))
-    row = next(r for r in load("2026-12-24-claude-alone-3.json")["rows"] if r["id"] == REQUEST)
-    small = next(r for r in load("2026-12-24-any-model-qwen3-4b.json")["rows"] if r["request"]["meter_id"] == row["request"]["meter_id"])
+    row, tried = next(r for r in load("2026-12-24-claude-alone-3.json")["rows"] if r["id"] == REQUEST), load("2026-12-24-any-model-qwen3-4b.json")
+    small = next(r for r in tried["rows"] if r["request"]["meter_id"] == row["request"]["meter_id"])
     said = next(r for r in map(json.loads, (MEASURED / "2026-12-24-claude-alone-3-responses.jsonl").read_text(encoding="utf-8").splitlines()) if r["id"] == REQUEST)
     answers = {CLAUDE: (row["poems"], (said["usage"]["input_tokens"], said["usage"]["output_tokens"]), said["seconds"]),
                SMALL: (small["poems"], small["tokens"], small["seconds"])}
-    writers = {name: Kept(models.find(name, cfg), cfg["session"], *answers.get(name, ([], (0, 0), 0.0))) for name in SHOWN}
+    session, writers = poet.Session(cfg["session"]), {}
+    for named in (models.find(name, cfg) for name in SHOWN):
+        has = [models.model(tried["model"]["name"], named.service, cfg)] if named.id == SMALL else models.known(named.service, cfg)
+        writers[named.id] = Kept(named, has, session, *answers.get(named.id, ([], (0, 0), 0.0)))
     studio = app.Studio(None, profile, None, readings.MarksOnly(), poets=writers.values(), any_cfg=every)
     server = app.serve(studio, port=0, preload=False)
     server.RequestHandlerClass.log_message = lambda *a: None
@@ -317,8 +321,16 @@ def tour(film: Film, writers: dict, request: dict, small: dict) -> None:
     film.view(660, "#request", 14)
     film.caption("Choose the poet", "Claude, GPT, Gemini, any model on OpenRouter, or a free one on your own computer")
     film.enter(1700, "poet")
-    for i, wait in ((1, 750), (2, 750), (3, 1100), (0, 900)):
+    for i, wait in ((1, 750), (2, 750), (3, 1100), (0, 700)):
         film.click(names.nth(i), wait)
+    film.caption("… and any of its models", "The list is its company's own, as it is that day: the new ones, and the old ones it still has", False)
+    film.go(p.locator("#model"))
+    has = [o.get_attribute("value") for o in p.locator("#model option").all()]
+    for model in (*has[1:], has[0]):
+        p.locator("#model").select_option(model)
+        p.evaluate("document.activeElement.blur()")
+        film.hold(620 if model != has[0] else 1300)
+    film.still("model")
 
     # 2. the request
     film.caption("Ask in your own words", f"A subject («{english['en'].lower()}»), one of the sixteen meters, a rhyme letter, a length")

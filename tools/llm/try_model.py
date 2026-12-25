@@ -1,13 +1,13 @@
 """How well does another model keep the meters? (D-0058) It is asked for poems as the studio asks, and the verifier counts.
 
     python tools/llm/try_model.py ollama/qwen3:4b                      # four meters, five poems of two bayts in each
-    python tools/llm/try_model.py gpt-6.2-sol --requests 23 --out mine.json
+    python tools/llm/try_model.py openrouter/<name> --requests 23 --out mine.json
 
-The names are those of `python -m arabic_poetry.studio --models`, and a key is asked for as the studio asks for it. The subjects are the
-project's own trials', the same for every model: al-ṭawīl, al-kāmil, then the other meters and short forms (D-0055). Claude Opus
-5.6 is the yardstick: 265 of its 265 poems passed whole. A poem passes whole when every bayt keeps the meter and the rawī as its
-marks are written, on a new rhyme word, and is no copy of a real verse the studio knows. A run that was stopped goes on from its
---out file: what the model has answered is not asked again.
+A trial is of one model, by its service's own name for it, since what it finds is true of that one alone (D-0060). A key is asked for as the
+studio asks for it. The subjects are the project's own trials', the same for every model: al-ṭawīl, al-kāmil, then the other meters
+and short forms (D-0055). Claude Opus 5.6 is the yardstick: 265 of its 265 poems passed whole. A poem passes whole when every bayt
+keeps the meter and the rawī as its marks are written, on a new rhyme word, and is no copy of a real verse the studio knows. A run
+that was stopped goes on from its --out file: what the model has answered is not asked again.
 """
 from __future__ import annotations
 
@@ -22,8 +22,9 @@ sys.path[:0] = [str(REPO / "src"), str(Path(__file__).resolve().parent)]
 
 from claude_meters import ASKED, studio  # noqa: E402
 
-from arabic_poetry.generation import models, poet  # noqa: E402
+from arabic_poetry.generation import models  # noqa: E402
 from arabic_poetry.generation.doors import WriterError  # noqa: E402
+from arabic_poetry.generation.poet import Poet, Session  # noqa: E402
 from arabic_poetry.studio import keys  # noqa: E402
 
 REQUESTS = [{"meter_id": m, "rawi": rawi, "subject": subject} for m, (subject, rawi) in
@@ -50,12 +51,12 @@ def totals(rows: list) -> dict:
             "seconds": round(sum(r.get("seconds", 0) for r in rows), 1)}
 
 
-def kept(out: Path | None, model: str, bayts: int) -> list | None:
+def kept(out: Path | None, model: dict, bayts: int) -> list | None:
     """What this file already has from an earlier run; None when it holds another trial, which is not written over."""
     if not out or not out.is_file():
         return []
-    old = json.loads(out.read_text(encoding="utf-8"))
-    return [r for r in old["rows"] if "poems" in r] if (old["model"]["id"], old["bayts_asked"]) == (model, bayts) else None
+    old, one = json.loads(out.read_text(encoding="utf-8")), lambda m: (m.get("model"), m["service"])
+    return [r for r in old["rows"] if "poems" in r] if (one(old["model"]), old["bayts_asked"]) == (one(model), bayts) else None
 
 
 def main(argv=None) -> int:
@@ -67,24 +68,31 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     cfg = models.load(REPO / models.CONFIG)
     try:
-        m = models.find(args.model, cfg)
+        named = models.find(args.model, cfg)
     except models.Unknown as e:
         print(f"refused: {e}", file=sys.stderr)
         return 2
-    rows = kept(args.out, m.id, args.bayts)
+    s = named.service
+    if named.only is None:
+        print(f"refused: a trial is of one model, and {named.name} is many. Name one as {s.id if s.id in cfg['services'] else args.model + '#'}"
+              f"{'/' if s.id in cfg['services'] else ''}<name>, by {s.name}'s own name for it; the studio's page lists them", file=sys.stderr)
+        return 2
+    m = models.model(named.only, s, cfg)
+    poet = Poet(named.id, m.name, [m], lambda m: models.open_door(s, key), Session(cfg["session"]), m.id)
+    rows = kept(args.out, poet.credit(m), args.bayts)
     if rows is None:
         print(f"refused: {args.out} holds a trial of another model or length. Give --out another name", file=sys.stderr)
         return 2
-    if models.missing(m):
-        print(f"refused: {m.name} needs the {models.missing(m)} package: pip install -r tools/studio/requirements-claude.txt", file=sys.stderr)
+    if models.missing(s):
+        print(f"refused: {m.name} needs the {models.missing(s)} package: pip install -r tools/studio/requirements-claude.txt", file=sys.stderr)
         return 2
-    ok, key = keys.get_key(keys.keychain(), m, cfg["services"])
+    ok, key = keys.get_key(keys.keychain(), s, cfg["services"])
     if not ok:
         return 2
-    s, done = studio(), {r["request"]["meter_id"] for r in rows}
-    s.poets = {m.id: poet.Writer(m, models.open_door(m, key), cfg["session"])}
+    weigher, done = studio(), {r["request"]["meter_id"] for r in rows}
+    weigher.poets = {poet.id: poet}
     for q in [q for q in REQUESTS[:args.requests] if q["meter_id"] not in done]:
-        rows.append(row(s, {**q, "bayt_count": args.bayts}))
+        rows.append(row(weigher, {**q, "bayt_count": args.bayts}))
         r = rows[-1]
         if "error" in r:
             print(f"{q['meter_id']}: no poems ({r['error']}: {r['detail']})", flush=True)
@@ -95,7 +103,7 @@ def main(argv=None) -> int:
             print(f"{q['meter_id']}: {t['whole']} of {t['poems']} poems whole, {t['meter']['pass']} of {t['bayts']} bayts in the meter, "
                   f"{t['rawi']['pass']} on the rawī, {t['seconds']:.0f} s, {'price not known' if r['usd'] is None else '$' + format(r['usd'], '.2f')}", flush=True)
         if args.out:                                                         # after each, so a run that is stopped keeps what it has
-            args.out.write_text(json.dumps({"model": s.poets[m.id].about(), "date": date.today().isoformat(), "bayts_asked": args.bayts,
+            args.out.write_text(json.dumps({"model": poet.credit(m), "date": date.today().isoformat(), "bayts_asked": args.bayts,
                                             "totals": totals(rows), "rows": rows}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     t = totals(rows)
     print(f"in all: {t['whole']} of {t['poems']} poems whole, {t['meter']['pass']} of {t['bayts']} bayts in the meter ({t['meter']['uncertain']} not marked enough to tell), "

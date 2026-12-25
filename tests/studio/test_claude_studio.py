@@ -26,7 +26,8 @@ from arabic_poetry.verification import readings as R
 REPO = Path(__file__).resolve().parents[2]
 PROFILE = yaml.safe_load((REPO / "configs" / "verification" / "personal-two-meter.yaml").read_text(encoding="utf-8"))
 CFG = models.load(REPO / models.CONFIG)
-OPUS = models.find("claude-opus-5-6", CFG)
+CLAUDE = models.find("claude", CFG).service
+OPUS = models.model("claude-opus-5-6", CLAUDE, CFG)
 CAP = CFG["session"]["spend_cap_usd"]
 MEASURED = REPO / "docs" / "measurements"
 KEY = "sk-ant-made-up-for-this-test-0000"
@@ -61,7 +62,8 @@ def message(text, stop="end_turn", tokens=(1300, 7000)):
 
 def studio(*replies):
     client = Client(*replies)
-    return A.Studio(None, PROFILE, None, R.MarksOnly(), poets=[C.Writer(OPUS, D.Anthropic(client, OPUS.effort), CFG["session"])]), client
+    door = lambda m: D.Anthropic(client, m.service.effort)  # noqa: E731
+    return A.Studio(None, PROFILE, None, R.MarksOnly(), poets=[C.Poet("claude", "Claude", [OPUS], door, C.Session(CFG["session"]), OPUS.id)]), client
 
 
 ASK = {"meter_id": "taweel", "rawi": "ر", "subject": "حنين الغريب إلى بيته", "bayt_count": 2}
@@ -73,7 +75,8 @@ def test_the_light_studio_passes_every_poem_the_trials_passed():
     for name in ("variety", "alone"):
         for row in saved(name)["rows"]:
             q = row["request"]
-            light.poets[OPUS.id].write = lambda **kw: {"poems": C.parse(answers(name)[row["id"]]["text"]), "model": "m", "usd": 0.0, "tokens": [0, 0], "seconds": 1.0}
+            light.poets["claude"].write = lambda m, **kw: {"poems": C.parse(answers(name)[row["id"]]["text"]), "model": "m", "usd": 0.0, "session_usd": 0.0,
+                                                           "tokens": [0, 0], "seconds": 1.0}
             out = light.write_five({k: q[k] for k in ("meter_id", "rawi", "subject", "bayt_count")})
             assert [p["passes"] for p in out["poems"]] == [True] * 5, row["id"]
             for p, trial in zip(out["poems"], row["poems"]):
@@ -148,12 +151,29 @@ def test_an_older_model_that_has_no_effort_setting_is_asked_without_it():
     assert len(s.write_five(ASK)["poems"]) == 5 and "effort" in client.asked[0]["output_config"] and "effort" not in client.asked[1]["output_config"]
 
 
+def test_a_model_that_writes_less_and_takes_no_schema_is_asked_within_what_it_can():
+    """D-0060: a person may pick an old model. It is told in words what the schema would have held it to, and remembers what it refused."""
+    text = answers("alone")["02.0"]["text"]
+    s, client = studio(APIStatusError(400, "max_tokens: 24000 > 8192, which is the maximum allowed number of output tokens for claude-3-5-sonnet-20241022"),
+                       APIStatusError(400, "output_config.format: this model does not support structured outputs"), APIStatusError(400, "effort is not supported"),
+                       message("```json\n" + text + "\n```"), message(text))
+    assert len(s.write_five(ASK)["poems"]) == 5 and [a["max_tokens"] for a in client.asked] == [24000, 8192, 8192, 8192]
+    first, last = client.asked[0], client.asked[3]
+    assert "output_config" not in last and last["system"].startswith(first["system"]) and '"sadr": "…"' in last["system"] and last["messages"] == first["messages"]
+    s.write_five(ASK)
+    assert len(client.asked) == 5 and client.asked[4] == last
+    s, client = studio(*[APIStatusError(400, "something else is wrong")] * 9)
+    with pytest.raises(D.WriterError) as e:
+        s.write_five(ASK)
+    assert e.value.kind == "service" and len(client.asked) == 2                                 # once more without the schema, and no more
+
+
 def test_an_answer_that_misses_its_form_is_asked_for_once_more_and_the_cap_stops_a_session():
     good = answers("alone")["02.0"]["text"]
     s, client = studio(message("", "schema_enforcement_failed"), message(good))
     out = s.write_five(ASK)
     assert len(client.asked) == 2 and out["usd"] == round(2 * (1300 * 4 + 7000 * 20) / 1e6, 4)
-    s.poets[OPUS.id].spent = CAP - 0.3                                                       # the next could take it past $10
+    s.poets["claude"].session.spent = CAP - 0.3                                              # the next could take it past $10
     with pytest.raises(D.WriterError) as e:
         s.write_five(ASK)
     assert e.value.kind == "cap" and len(client.asked) == 2
@@ -192,12 +212,14 @@ def call(url, body=None, **headers):
 def test_the_server_with_claude_alone(server):
     url, _ = server(message(answers("alone")["02.0"]["text"]), APIStatusError(401))
     status, options = call(url + "/api/options")
-    assert options["writers"] == [{"id": "claude-opus-5-6", "kind": "model", "name": "Claude Opus 5.6", "service": "Anthropic", "local": False,
-                                   "measured": True, "priced": True}]
+    opus = {"name": "Claude Opus 5.6", "measured": True, "priced": True, "price_day": "2026-12-24", "until": None}
+    assert options["writers"] == [{"id": "claude", "kind": "model", "name": "Claude", "service": "Anthropic", "local": False, "first": "claude-opus-5-6", "now": True,
+                                   "models": [{"id": "claude-opus-5-6", **opus}]}]
     assert options["asks"]["bayts"] == [2, 6] and options["asks"]["saved"] is None
     assert "topics" not in options and call(url + "/api/health")[1]["ready"] is True
     status, out = call(url + "/api/poems", ASK)
-    assert status == 200 and len(out["poems"]) == 5 and out["writer"] == options["writers"][0]
+    assert status == 200 and len(out["poems"]) == 5
+    assert out["writer"] == {"id": "claude", "kind": "model", "model": "claude-opus-5-6", "service": "Anthropic", "local": False, **opus}
     assert call(url + "/api/poems", ASK) == (502, {"error": "writer", "kind": "key", "detail": "APIStatusError 401"})
     assert call(url + "/api/poem", {"meter_id": "taweel"}) == (404, {"error": "no_writer", "detail": "this studio was started without Fanar"})
     assert call(url + "/api/poems", {**ASK, "bayt_count": 9})[0] == 422
@@ -211,7 +233,7 @@ def test_the_demo_answers_its_own_subjects_and_moves_on_to_new_poems(server, mon
     url, _ = server(poet=saved_poems(CFG))
     options = call(url + "/api/options")[1]
     offered = options["asks"]["saved"]
-    assert [(w["kind"], w["name"]) for w in options["writers"]] == [("saved", "Claude Opus 5.6")]
+    assert [(w["kind"], w["name"], len(w["models"])) for w in options["writers"]] == [("saved", "Claude Opus 5.6", 1)]
     assert len(offered) == 29 and offered[1] == ASK and len({q["meter_id"] for q in offered}) == 23        # every meter among them
     short = next(q for q in offered if q["meter_id"] == "muqtadab")
     five = call(url + "/api/poems", short)[1]["poems"]
@@ -223,19 +245,22 @@ def test_the_demo_answers_its_own_subjects_and_moves_on_to_new_poems(server, mon
 
 
 class Slow:
-    """A model's place, writing until `gate` opens."""
-    id, spent = OPUS.id, 0.1
+    """A poet's place, writing until `gate` opens."""
+    id = "claude"
 
     def __init__(self, reply):
         self.gate, self.reply = threading.Event(), reply
 
-    def write(self, **request):
+    def pick(self, model):
+        return OPUS
+
+    def write(self, model, **request):
         assert self.gate.wait(20)
         if isinstance(self.reply, Exception):
             raise self.reply
-        return {"poems": C.parse(self.reply), "model": "claude-opus-5-6", "usd": 0.1, "tokens": [1300, 7000], "seconds": 90.0}
+        return {"poems": C.parse(self.reply), "model": "claude-opus-5-6", "usd": 0.1, "session_usd": 0.1, "tokens": [1300, 7000], "seconds": 90.0}
 
-    def about(self):
+    def credit(self, model):
         return {"id": self.id}
 
 

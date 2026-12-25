@@ -3,13 +3,13 @@
 `Studio` writes poems for a request and checks them. `serve()` puts it behind a standard-library HTTP server:
 
 - `GET /` and its static files: the poem-studio page, ported from the approved design;
-- `GET /api/options`: who writes here (the models the studio was started with, Fanar among them or not), and the meters, rawī
-  letters, topics and lengths a request may use;
+- `GET /api/options`: who writes here (the poets the studio was started with, Fanar among them or not, each with the models its service
+  has, D-0060), and the meters, rawī letters, topics and lengths a request may use;
 - `GET /api/health`: whether the studio is ready to write;
-- `POST /api/poems`: `{"meter_id", "rawi", "subject", "bayt_count", "seen"?, "writer"?}` to five poems on the subject by one of the
-  studio's models, the first unless `writer` names another (D-0052, D-0058), those that pass every check first. Each has its image,
-  its verdicts and its bayts in the model's own marks, which bind the check (D-0027). `seen` lists the images already shown for the
-  subject, which the five avoid (D-0051);
+- `POST /api/poems`: `{"meter_id", "rawi", "subject", "bayt_count", "seen"?, "writer"?, "model"?}` to five poems on the subject by one of
+  the studio's poets, the first unless `writer` names another, and by the model it starts with unless `model` names another of its own
+  (D-0052, D-0058, D-0060), those that pass every check first. Each has its image, its verdicts and its bayts in the model's own marks,
+  which bind the check (D-0027). `seen` lists the images already shown for the subject, which the five avoid (D-0051);
 - `POST /api/weigh`: `{"text"}`, verse a person pasted, to the meter it is in and each bayt cut into its feet (D-0054). Every
   classical meter is tried; a bayt that fits none, or not the others' meter, names the word that keeps it from the nearest;
 - `POST /api/poem`: `{"meter_id", "rawi", "topic", "bayt_count", "seed"?, "tries"?}` to a poem and its verdicts.
@@ -78,8 +78,8 @@ def ending(half: str) -> str:
 class Studio:
     """writer: a callable that loads Fanar on first use and returns (model, tokenizer, report), with cfg its settings;
     both None for a studio without it. provider: the reading provider (CAMeL Tools for Fanar's bare text; the written
-    marks alone are enough for a model that marks its own; a fixed table in tests). poets: the models that write here, each a
-    generation.poet Writer or Saved, the first the one that is asked unless a request names another.
+    marks alone are enough for a model that marks its own; a fixed table in tests). poets: who writes here, each a
+    generation.poet Poet or Saved, the first the one that is asked unless a request names another.
     any_cfg: the profile verse that people wrote is weighed under (D-0054), or None for a studio that does not. reader: what
     reads that verse, where it is not the provider."""
 
@@ -140,8 +140,8 @@ class Studio:
                            "saved": first.requests() if first.kind == "saved" else None}
         if self.fanar:
             t = self.cfg["tags"]
-            out["writers"].append({"id": "fanar", "kind": "fanar", "name": "فنار ديوان", "service": "Fanar-2-Diwan", "local": True, "measured": True,
-                                   "priced": True})
+            out["writers"].append({"id": "fanar", "kind": "fanar", "name": "فنار ديوان", "service": "Fanar-2-Diwan", "local": True, "first": "fanar", "now": True,
+                                   "models": [{"id": "fanar", "name": "فنار ديوان", "measured": True, "priced": True, "price_day": None, "until": None}]})
             out.update(topics=self.cfg["vocabulary"]["topics"], bayts=list(BAYTS), era=t["era"], poet=t["poet"],
                        model={"repo": self.cfg["model"]["hf_repo"], "revision": self.cfg["model"]["revision"],
                               "license": self.cfg["model"]["license"]})
@@ -173,7 +173,7 @@ class Studio:
         return text
 
     def validate_subject(self, req: dict) -> dict:
-        """A request for five poems, by whichever model."""
+        """A request for five poems, whoever writes them."""
         out = {**self.form(req, POEM_BAYTS, C.offered()), "subject": self.one_line(req.get("subject"), SUBJECT, "subject")}
         seen = req.get("seen") or []
         if not isinstance(seen, list) or len(seen) > SEEN:
@@ -271,12 +271,15 @@ class Studio:
         named = req.get("writer") if isinstance(req, dict) else None
         poet = next(iter(self.poets.values())) if named is None else self.poets.get(named) if isinstance(named, str) else None
         if poet is None:
-            raise Invalid("writer is one of the studio's models (GET /api/options)")
+            raise Invalid("writer is one of the studio's poets (GET /api/options)")
+        model = poet.pick(req.get("model") if isinstance(req, dict) else None)
+        if model is None:
+            raise Invalid("model is one of the models that this poet's service has (GET /api/options)")
         req = self.validate_subject(req)
         if not self._busy.acquire(blocking=False):
             raise BusyError()
         try:
-            answer, t0, poems = poet.write(**req), time.time(), []
+            answer, t0, poems = poet.write(model, **req), time.time(), []
             for p in answer["poems"]:
                 lines, choose = p["lines"], self.chooser(req["meter_id"], req["rawi"])
                 said = [choose(i, pair, 0.0, lines[:i]) for i, pair in enumerate(lines)]
@@ -289,8 +292,8 @@ class Studio:
                 poems.append({"image": p["image"], "poem": checked,
                               "passes": len(lines) == req["bayt_count"] and all(c["done"] for c in said)})
             poems.sort(key=lambda p: not p["passes"])
-            return {"writer": poet.about(), "request": {k: v for k, v in req.items() if k != "seen"}, "poems": poems,
-                    "model": answer["model"], "usd": answer["usd"], "tokens": answer["tokens"], "session_usd": round(sum(p.spent for p in self.poets.values()), 4),
+            return {"writer": poet.credit(model), "request": {k: v for k, v in req.items() if k != "seen"}, "poems": poems,
+                    "model": answer["model"], "usd": answer["usd"], "tokens": answer["tokens"], "session_usd": answer["session_usd"],
                     "seconds": {"write": answer["seconds"], "check": round(time.time() - t0, 2)}}
         finally:
             self._busy.release()

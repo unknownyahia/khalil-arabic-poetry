@@ -1,10 +1,14 @@
-"""Starting the studio (D-0052, D-0058): a key is asked for once, never shown, and kept only where the person says; the demo and a studio
-with a model that marks its own verse need no torch and no analyzer, and each way to start says what is missing."""
+"""Starting the studio (D-0052, D-0058, D-0060): a key is asked for once, never shown, and kept only where the person says; the demo and a
+studio with a model that marks its own verse need no torch and no analyzer; each service says which models it has that day; and each way
+to start says what is missing."""
+import datetime as dt
 import socket
 import sys
+from types import SimpleNamespace as NS
 
 import pytest
 
+from arabic_poetry.generation import doors as D
 from arabic_poetry.generation import models
 from arabic_poetry.studio import __main__ as S
 from arabic_poetry.studio import app as A
@@ -12,7 +16,7 @@ from arabic_poetry.studio import keys as K
 
 KEY = "sk-ant-made-up-for-this-test-0000"
 CFG = models.load()
-OPUS = models.find("claude-opus-5-6", CFG)
+CLAUDE = models.find("claude", CFG).service
 
 
 class Store:
@@ -45,7 +49,7 @@ def terminal(monkeypatch):
 
 
 def get(store):
-    return K.get_key(store, OPUS, CFG["services"])
+    return K.get_key(store, CLAUDE, CFG["services"])
 
 
 @pytest.mark.parametrize("answer,kept", [("", None), ("n", None), ("y", KEY), ("YES", KEY)])
@@ -108,48 +112,111 @@ def test_the_demo_starts_without_a_key_or_a_model(started, monkeypatch):
 
 def test_claude_is_the_default_and_says_what_is_missing(started, monkeypatch, capsys):
     real = models.missing
-    monkeypatch.setattr(models, "missing", lambda m: "anthropic")                                  # not installed
+    monkeypatch.setattr(models, "missing", lambda s: "anthropic")                                  # not installed
     monkeypatch.setattr(K, "get_key", lambda *a: pytest.fail("asked for a key first"))
     assert S.main([]) == 2 and "requirements-claude.txt" in capsys.readouterr().err and not started
-    monkeypatch.setattr(models, "missing", lambda m: None)
-    made = {}
+    monkeypatch.setattr(models, "missing", lambda s: None)
+    made, day = {}, dt.datetime(2026, 11, 1, tzinfo=dt.timezone.utc)
 
     class Anthropic:
         def __init__(self, **kw):
             made.update(kw)
+            has = [NS(id="claude-opus-9", display_name="Claude Opus 9", created_at=day.replace(year=2027), lifecycle="active"),
+                   NS(id="claude-opus-5-6", display_name="Claude Opus 5.6", created_at=day, lifecycle="active")]
+            self.models = NS(list=lambda **kw: has)
     monkeypatch.setitem(sys.modules, "anthropic", type("m", (), {"Anthropic": Anthropic}))
     monkeypatch.setattr(K, "get_key", lambda *a: (True, KEY))
     assert S.main([]) == 0 and made == {"api_key": KEY, "timeout": 300, "max_retries": 2}
-    assert list(started["studio"].poets) == ["claude-opus-5-6"] and started["studio"].fanar is None
+    claude = started["studio"].poets["claude"]
+    assert list(started["studio"].poets) == ["claude"] and started["studio"].fanar is None
+    assert list(claude.models) == ["claude-opus-9", "claude-opus-5-6"] and claude.first == "claude-opus-5-6" and claude.now
+    assert "Claude: 2 models on Anthropic's own list today; the page starts with Claude Opus 5.6" in capsys.readouterr().out
     monkeypatch.setattr(K, "get_key", lambda *a: (False, None))
     assert S.main([]) == 2                                                                         # no key, no studio
-    assert real(models.find("ollama/qwen3:4b", CFG)) is real(models.find("gpt-6.2-sol", CFG)) is None  # these need no package at all
+    assert real(models.find("ollama", CFG).service) is real(models.find("gpt", CFG).service) is None  # these need no package at all
 
 
-def test_any_models_side_by_side_with_one_key_for_a_service(started, monkeypatch, capsys):
-    """D-0058."""
-    asked = []
-    monkeypatch.setattr(K, "get_key", lambda store, m, services: (True, asked.append(m.service)))
+@pytest.fixture
+def lists(monkeypatch):
+    """lists[service] is what that service's own list has, or the kind of what goes wrong; .keys the services a key was asked for."""
+    has, keyed = {}, []
+
+    def door(s, key, retries=2):
+        def said(timeout):
+            assert timeout == CFG["request"]["timeout_seconds_list"]
+            if isinstance(has.get(s.id), str):
+                raise D.WriterError(has[s.id])
+            return [x if isinstance(x, D.Listed) else D.Listed(x) for x in has.get(s.id, [])]
+        return NS(models=said)
+    monkeypatch.setattr(models, "open_door", door)
+    monkeypatch.setattr(models, "missing", lambda s: None)
+    monkeypatch.setattr(K, "get_key", lambda store, s, services: (True, keyed.append(s.id)))
+    return NS(has=has, keys=keyed)
+
+
+def test_any_poets_side_by_side_with_one_key_for_a_service(started, lists):
+    """D-0058, D-0060."""
     here = "http://localhost:8000/v1#my-model"
-    assert S.main(["--model", "gpt-6.2-sol", "--model", "openai/gpt-7", "--model", "ollama/qwen3:4b", "--model", here, "--model", "gpt-6.2-sol"]) == 0
-    assert list(started["studio"].poets) == ["gpt-6.2-sol", "openai/gpt-7", "ollama/qwen3:4b", here] and asked == ["openai", "ollama", "localhost:8000"]
+    lists.has.update(openai=["gpt-7", "gpt-6.2-sol", "gpt-image-3"], ollama=["qwen3:4b", "gemma3:12b"], google=["gemini-4-hydrogen"])
+    asked = ["gpt", "openai/gpt-7", "ollama", here, "Gemini", "GPT", "openai"]
+    assert S.main([x for name in asked for x in ("--model", name)]) == 0
+    poets = started["studio"].poets
+    assert {k: (p.name, list(p.models), p.first) for k, p in poets.items()} == {
+        "gpt": ("GPT", ["gpt-7", "gpt-6.2-sol"], "gpt-6.2-sol"), "openai/gpt-7": ("gpt-7", ["gpt-7"], "gpt-7"), "ollama": ("Ollama", ["qwen3:4b", "gemma3:12b"], "qwen3:4b"),
+        here: ("my-model", ["my-model"], "my-model"), "gemini": ("Gemini", ["gemini-4-hydrogen"], "gemini-4-hydrogen")}
+    assert lists.keys == ["openai", "ollama", "localhost:8000", "google"] and len({id(p.session) for p in poets.values()}) == 1
     started.clear()
-    assert S.main(["--model", "gpt"]) == 2 and not started
+    assert S.main(["--model", "nobody"]) == 2 and not started
+
+
+def test_a_key_that_its_service_refuses_is_said_at_the_start(started, lists, capsys):
+    lists.has.update(anthropic="key")
+    assert S.main([]) == 2 and not started
     said = capsys.readouterr().err
-    assert "«gpt» is no model this studio knows" in said and "claude-opus-5-6" in said and "openrouter" in said
+    assert "Anthropic does not take this API key" in said and "--forget-key" in said and "platform.claude.com" in said
 
 
-def test_the_models_are_listed_without_a_key(monkeypatch, capsys):
+@pytest.mark.parametrize("why,said", [("network", "did not answer"), ("limit", "is busy"), ("credit", "no credit"), ("service", "gave no list"), ("model", "gave no list")])
+def test_without_the_list_the_page_offers_the_models_the_project_knew(started, lists, capsys, why, said):
+    lists.has.update(openai=why, openrouter=why)
+    assert S.main(["--model", "gpt"]) == 0
+    gpt = started["studio"].poets["gpt"]
+    assert not gpt.now and gpt.first == "gpt-6.2-sol" and all(m.startswith("gpt-") and gpt.models[m].price for m in gpt.models) and len(gpt.models) == 4
+    out = capsys.readouterr().out
+    assert said in out and "4 models that this project knew on 2026-12-24" in out
+    assert S.main(["--model", "openrouter"]) == 2 and "name one of its models" in capsys.readouterr().err                # nothing is known of everybody's
+
+
+def test_one_model_is_asked_for_by_its_name_whatever_the_list_says(started, lists, capsys):
+    ended = D.Listed("gpt-4.5", until="2026-07-14")
+    lists.has.update(openai=["gpt-7", ended, D.Listed("ft:gpt-4.1:me")], ollama=["qwen3:latest"], google="network")
+    for name, model, note in (("gpt-4.5", "gpt-4.5", "«gpt-4.5» ended on 2026-07-14"), ("gpt-4", "gpt-4", "has no «gpt-4» today"), ("openai/ft:gpt-4.1:me", "ft:gpt-4.1:me", None),
+                              ("ollama/qwen3", "qwen3", None), ("gemini-1.5-pro", "gemini-1.5-pro", None)):
+        assert S.main(["--model", name]) == 0 and list(started["studio"].poets[name].models) == [model]
+        out = capsys.readouterr().out
+        assert (note in out and "asked for by that name all the same" in out) if note else "note:" not in out
+
+
+@pytest.mark.parametrize("has,said", [("off", "Ollama is not running on this computer. Start it"), ([], "Ollama has no model that writes yet"),
+                                      (["nomic-embed-text:latest"], "ollama pull <name>")])
+def test_a_computer_without_a_model_says_what_to_do(started, lists, capsys, has, said):
+    lists.has.update(ollama=has)
+    assert S.main(["--model", "ollama"]) == 2 and not started and said in capsys.readouterr().err
+
+
+def test_whom_a_person_can_name_is_listed_without_a_key(monkeypatch, capsys, lists):
     monkeypatch.setattr(K, "get_key", lambda *a: pytest.fail("asked for a key"))
-    monkeypatch.setattr(S.doors, "ollama_has", lambda url: ["qwen3:4b"])
-    monkeypatch.setattr(S.doors, "server_has", lambda url: None)
+    lists.has.update(ollama=["qwen3:4b", "nomic-embed-text"], lmstudio="off", anthropic="key", openai="key", google="key", openrouter="key")
     assert S.main(["--models"]) == 0
     out = capsys.readouterr().out
-    assert all(name in out for name in CFG["models"]) and "ollama/qwen3:4b" in out and "LM Studio is not running" in out and "openrouter/<model>" in out
+    assert all(f"\n  {name} " in out for name in ("claude", "gpt", "gemini", "openrouter", "ollama", "lmstudio", "fanar")) and "Claude, from Anthropic" in out
+    assert "  ollama       qwen3:4b\n" in out and "LM Studio is not running on this computer" in out and "openrouter/<name>" in out
+    versions = [n for n in CFG["prices"]["usd_per_mtok"] if n in out]
+    assert versions == ["claude-opus-5-6"]                                                         # the measured one; no other version is written here
 
 
 def test_a_port_in_use_is_said_before_a_key_is_asked_for(monkeypatch, capsys):
-    monkeypatch.setattr(S, "writers", lambda names, cfg: pytest.fail("asked for a key first"))
+    monkeypatch.setattr(S, "poets", lambda asked, cfg: pytest.fail("asked for a key first"))
     with socket.socket() as other:
         other.bind(("127.0.0.1", 0))
         other.listen()

@@ -127,7 +127,7 @@ def build_expanded(header: bool = True) -> Diagram:
                       ("All 16 meters", S["ink2"], S["score"],
                        "Poems of 2 to 6 bayts in every classical meter and seven short forms (D-0055), and of 2 to 8 with Fanar in "
                        "الطويل or الكامل, on the rawī letters ب د ر س ع ل م ن. Verse a person pastes is weighed in every meter too (D-0054)."),
-                      ("As of 24 Dec 2026", S["teal"], S["teal_tint"], "The system as committed on 24 December 2026")],
+                      ("As of 25 Dec 2026", S["teal"], S["teal_tint"], "The system as committed on 25 December 2026")],
                      W) if header else 10.0
 
     # ------------------------------------------------------------------ grid
@@ -177,8 +177,8 @@ def build_expanded(header: bool = True) -> Diagram:
     gapc = (FX1 - FX0 - 18 - sum(widths)) / (len(widths) - 1)
     x = FX0 + 9
     k.heading("lab-poet", x, yl, "Poet", size=5.9, group=g)
-    d.card("poet", x, yc, widths[0], hc, [Line("Claude Opus 5.6", Style(6.2, 500, S["ink"], lh=7.4))], fill=S["surface"], stroke=S["field"], sw=0.6,
-           rx=4, pad=0, padx=4, halign="left", group=g, title="One of the models the studio was started with (D-0058)")
+    d.card("poet", x, yc, widths[0], hc, [Line("Claude", Style(6.8, 500, S["ink"], lh=7.4))], fill=S["surface"], stroke=S["field"], sw=0.6,
+           rx=4, pad=0, padx=4, halign="left", group=g, title="One of the poets the studio was started with, and any of the models its service has that day (D-0058, D-0060)")
     d.glyph("poet-list", x + widths[0] - 8.0, yc + (hc - 5.0) / 2, Icon("chevron-down", 5.0, S["teal"]), group=g)
     x += widths[0] + gapc
     k.heading("lab-subject", x, yl, "Subject", size=5.9, group=g)
@@ -351,9 +351,9 @@ def build_expanded(header: bool = True) -> Diagram:
            align="right", group=g, title="--model, once, or several times to choose on the page (D-0058)")
     CY0, CY1 = y1a, yL1b
     d.band("models", RX0, CY0, RX1 - RX0, CY1 - CY0, fill=S["surface"], stroke=S["teal"], sw=0.8, rx=9, group=g,
-           title="configs/external/models.yaml: the services, and the models the studio knows by name")
+           title="configs/external/models.yaml knows the services; each says itself which models it has (D-0060)")
     d.card("models-head", RX0 + 7, CY0 + 7, RX1 - RX0 - 14, 18,
-           [name("One model, or several"), desc("side by side; the same request for each", size=6.3)],
+           [name("Every model it has today"), desc("new or old, from its service's own list", size=6.3)],
            icon=tile("pen-line", size=16, glyph=10.4), layout="left", halign="left", fill=None, stroke=None, pad=0,
            gap=5, group=g)
     rows = [("With a key of your own", "key-round",
@@ -513,7 +513,7 @@ def build_expanded(header: bool = True) -> Diagram:
     # ------------------------------------------------------------------ footnote
     fy = yDB1 + 6.5
     d.label("footnote", 10, fy,
-            [desc("As of 24 December 2026. A pass is strong evidence. A fail on real verse is weaker: the verifier misreads or "
+            [desc("As of 25 December 2026. A pass is strong evidence. A fail on real verse is weaker: the verifier misreads or "
                   "cannot read about one bayt in nine. The poems' quality is one reader's word so far.", size=6.0)],
             group="footnote")
     d.H = fy + 7.4 + 8.0

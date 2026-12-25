@@ -116,6 +116,7 @@ Status:
 | P-0094 | The studio asked Ollama for a model by its own name for it, and every test passed | guarded | Claude, on the first real request to another model |
 | P-0095 | The copy for the public would have shown what Yahia had typed in a chat | guarded | Claude, reading the records once more before the first push |
 | P-0096 | Files that the tools write took each platform's line endings again, and nothing here could see it | guarded | Claude, on the first run on GitHub's Windows machine in two days |
+| P-0097 | The studio's $10 limit was one for each model, and three side by side could spend $30 | guarded | Claude, reading the writer to give one poet many models |
 
 ## P-0001: A digest in the design package was typed by hand, not computed
 
@@ -1681,3 +1682,19 @@ With the four fixed, all 56 first-round and all 15 second-round versions pass th
 **Push through.** All 60 places name `\n`, and the places without an encoding name UTF-8. A failed run now names every test before it shows the end of the output.
 
 **Never again.** `check:text-files` refuses the next one on any platform, before a commit. `tests/test_text_files.py` replays the line that failed and P-0019's own mistake, and a report whose last message is longer than what is shown (P-0096).
+
+## P-0097: The studio's $10 limit was one for each model, and three side by side could spend $30
+
+- Status: guarded
+- Found: 25 December 2026, 10:40, by Claude, reading the writer to give one poet many models (the time is the replay's file)
+- Area: `src/arabic_poetry/generation/poet.py`
+
+**Identify.** The README, the runbook and D-0058 say that a session stops before it can spend more than $10. With three paid models, each stopped at $10 of its own: a replay with costly answers spent $32.06 in one session. The limit on models without a price, 30 requests, was counted in the same way. With one model, which is how Yahia has run it, both held.
+
+**Diagnose.** `Writer` was written for one model (D-0052) and kept the count of what it had spent. D-0058 made several writers and gave each the same settings, and so each a limit of its own. The page added their sums up and showed them right, and no test had two models that cost money.
+
+**Design.** What belongs to a session is one thing, made once and shared: the money spent and the requests without a price. A writer holds no count of its own.
+
+**Push through.** `Session` in `generation/poet.py`, made when the studio starts and handed to every poet. In the replay the three models together now stop before $10.
+
+**Never again.** `tests/studio/test_any_model.py` lets three paid models write until each is stopped, and counts what they spent together (P-0097). It was seen failing with a count for each.

@@ -4,6 +4,9 @@ import json
 import re
 from pathlib import Path
 
+import pytest
+import yaml
+
 REPO = Path(__file__).resolve().parents[1]
 MEASURED = REPO / "docs" / "measurements"
 
@@ -12,9 +15,13 @@ def rows(name: str) -> list:
     return json.loads((MEASURED / name).read_text(encoding="utf-8"))["rows"]
 
 
+def read_whole(name: str) -> str:
+    return (REPO / name).read_text(encoding="utf-8")
+
+
 def read(name: str) -> str:
     """A page's text in one line, so that a count may break across two."""
-    return re.sub(r"\s+", " ", (REPO / name).read_text(encoding="utf-8"))
+    return re.sub(r"\s+", " ", read_whole(name))
 
 
 def test_claudes_count_is_the_trials():
@@ -25,6 +32,19 @@ def test_claudes_count_is_the_trials():
         assert f"{whole} of its {len(poems)} poems pass whole" in read(page), page
     assert f"{whole} of its {len(poems)} poems passed whole" in read("tools/llm/try_model.py")
     assert f"{whole} poems of {len(poems)}" in read("docs/architecture/README.md")
+
+
+VERSION = re.compile(r"(?<![-\w])(?:claude[- ])?(?:(?:claude|gpt|gemini|opus|sonnet|haiku|fable|mythos)[- ])\d[\w.-]*", flags=re.I)
+
+
+@pytest.mark.parametrize("page", ["README.md", "CLAUDE.md", "docs/index.html", "docs/runbooks/models.md", "docs/architecture/README.md", "docs/architecture/source/views.py",
+                                  "src/arabic_poetry/studio/__main__.py", "src/arabic_poetry/studio/static/index.html", "src/arabic_poetry/studio/static/studio.js",
+                                  "tools/llm/try_model.py", "tools/studio/film_tour.py"])
+def test_where_a_person_chooses_only_the_measured_model_has_a_version(page):
+    """D-0060: a company's next model makes every other name written here wrong, and the service's own list never is."""
+    tried = yaml.safe_load(read_whole("configs/external/models.yaml"))["measured"]["id"]
+    named = {re.sub(r"[ .]", "-", v.strip(".-").lower()) for v in VERSION.findall(read_whole(page))}
+    assert all(tried.endswith(v) for v in named), named
 
 
 def test_the_free_models_count_is_its_runs():

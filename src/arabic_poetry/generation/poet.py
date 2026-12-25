@@ -1,10 +1,10 @@
-"""The poet, whatever model it is (D-0050 to D-0058): five unlike poems on a subject, in any classical meter, in one answer, each
+"""The poet, whatever model it is (D-0050 to D-0060): five unlike poems on a subject, in any classical meter, in one answer, each
 with full tashkīl.
 
 The system text, the schema and the request here are the ones tested with Claude Opus 5.6: tools/llm/claude_variety.py writes its
-trials' requests from them, and the studio sends the same to every model. `Writer` asks one model through its door
-(`doors.py`), prices each answer and stops before a request that could take the session past the cap. `Saved` gives the
-answers of an earlier run, for a studio without a key.
+trials' requests from them, and the studio sends the same to every model. A `Poet` is a name on the page with the models that its
+service has. `Writer` asks one of them through its door (`doors.py`), prices each answer and stops before a request that could
+take the `Session` past its cap. `Saved` gives the answers of an earlier run, for a studio without a key.
 
 Nothing here judges a poem: the model's marks go to the verifier, which reads them as written (D-0027).
 """
@@ -157,54 +157,55 @@ def parse(text: str) -> list[dict]:
     return poems
 
 
+class Session:
+    """What a studio may spend and ask before it is started again, over all its models together (P-0097). limits: the file's `session`."""
+
+    def __init__(self, limits: dict):
+        self.cap, self.unpriced = limits["spend_cap_usd"], limits["requests_without_a_price"]
+        self.spent, self.asked = 0.0, 0                                               # US dollars, and requests to models without a price
+
+
 class Writer:
-    """One model behind its door. model: `models.Model`, its names, price and room; door: anything with ask(), `doors.py`; session: how
-    much may be spent before the studio is started again, and how many requests where the price is not known."""
+    """One model behind its door. model: `models.Model`, its name, price and service; door: anything with ask(), `doors.py`."""
 
-    kind = "model"
-
-    def __init__(self, model, door, session: dict):
-        self.model, self.door, self.cap, self.unpriced = model, door, session["spend_cap_usd"], session["requests_without_a_price"]
-        self.id, self.spent, self.asked = model.id, 0.0, 0
-
-    def about(self) -> dict:
-        m = self.model
-        return {"id": m.id, "kind": self.kind, "name": m.name, "service": m.service_name, "local": m.local, "measured": m.measured,
-                "priced": m.price is not None or m.local}
+    def __init__(self, model, door, session: Session):
+        self.model, self.door, self.session = model, door, session
 
     def room(self, bayt_count: int) -> int:
         """The most tokens an answer may take: what the service was given in the trials, or, on the person's own computer, what five
         poems of this length need, since a longer answer there is minutes and memory."""
-        return self.model.max_tokens if not self.model.local else POEMS * (100 + 400 * bayt_count)
+        return self.model.service.max_tokens if not self.model.service.local else POEMS * (100 + 400 * bayt_count)
 
     def worst_case(self, user: str) -> float:
         """The most one request can cost: its text at about two characters a token, and every output token used."""
         chars = len(SYSTEM) + len(user) + len(json.dumps(SCHEMA))
-        return self.model.cost(chars // 2 + 1, self.model.max_tokens)
+        return self.model.cost(chars // 2 + 1, self.model.service.max_tokens)
 
     def before(self, user: str) -> None:
         """Stops a session that has spent, or asked, as much as it may."""
-        if self.model.local:
+        s = self.session
+        if self.model.service.local:
             return
         if self.model.price is None:
-            if self.asked >= self.unpriced or self.spent >= self.cap:
-                raise WriterError("cap", f"{self.asked} requests to a model whose price is not known, ${self.spent:.2f} by its service's count")
-        elif self.spent + self.worst_case(user) > self.cap:
-            raise WriterError("cap", f"${self.spent:.2f} of ${self.cap}")
+            if s.asked >= s.unpriced or s.spent >= s.cap:
+                raise WriterError("cap", f"{s.asked} requests to models whose price is not known, ${s.spent:.2f} spent")
+            s.asked += 1
+        elif s.spent + self.worst_case(user) > s.cap:
+            raise WriterError("cap", f"${s.spent:.2f} of ${s.cap}")
 
     def write(self, meter_id: str, rawi: str, subject: str, bayt_count: int, seen: list | tuple = ()) -> dict:
-        """{"poems", "model", "usd", "tokens", "seconds"}; WriterError when there are none. usd is None where nobody has said the price."""
+        """{"poems", "model", "usd", "session_usd", "tokens", "seconds"}; WriterError when there are none. usd is None where nobody has said the
+        price."""
         user, t0, usd, tokens = request_text(meter_id, rawi, subject, bayt_count, seen), time.time(), 0.0, [0, 0]
         schema, example = form(bayt_count)
-        if not self.model.local:
+        if not self.model.service.local:
             schema = SCHEMA                                                           # the tested one
         for again in (True, False):
             self.before(user)
-            self.asked += 1
-            r = self.door.ask(self.model.model, SYSTEM, user, schema, example, self.room(bayt_count))
+            r = self.door.ask(self.model.id, SYSTEM, user, schema, example, self.room(bayt_count))
             price = r.usd if r.usd is not None else self.model.cost(r.tokens_in, r.tokens_out)
             usd = None if price is None or usd is None else usd + price
-            self.spent += price or 0.0
+            self.session.spent += price or 0.0
             tokens = [tokens[0] + r.tokens_in, tokens[1] + r.tokens_out]
             if r.stop in ("refused", "cut"):
                 raise WriterError(r.stop, r.said)
@@ -215,13 +216,43 @@ class Writer:
                 except ValueError as e:
                     why = str(e)
             if poems:
-                return {"poems": poems, "model": r.model or self.model.model, "usd": None if usd is None else round(usd, 4),
-                        "tokens": tokens, "seconds": round(time.time() - t0, 1)}
+                return {"poems": poems, "model": r.model or self.model.id, "usd": None if usd is None else round(usd, 4),
+                        "session_usd": round(self.session.spent, 4), "tokens": tokens, "seconds": round(time.time() - t0, 1)}
             if not again:                                                             # asked once more, as in the trials
                 raise WriterError("answer", f"no poems twice ({why})")
 
 
-class Saved:
+class Poet:
+    """A name on the studio's page and the models behind it (D-0060), each with a door of its own, since a door remembers what its model refused.
+    door: what opens one; first: the id of the model asked unless the person picks another, None where a pick is needed; now: whether the
+    models are the service's own list of today, or names the project knows because the list could not be had."""
+
+    kind = "model"
+
+    def __init__(self, id: str, name: str, models: list, door, session: Session, first: str | None = None, now: bool = True):
+        self.id, self.name, self.models, self.door, self.session = id, name, {m.id: m for m in models}, door, session
+        self.first, self.now, self.writers = first, now, {}
+
+    def about(self) -> dict:
+        s = next(iter(self.models.values())).service
+        return {"id": self.id, "kind": self.kind, "name": self.name, "service": s.name, "local": s.local, "first": self.first, "now": self.now,
+                "models": [m.about() for m in self.models.values()]}
+
+    def pick(self, model: str | None):
+        """The model a request names, or the first; None where it names none of these, or none where a pick is needed."""
+        return self.models.get(model or self.first) if isinstance(model, (str, type(None))) else None
+
+    def credit(self, m) -> dict:
+        """Who wrote an answer, for the page and for what it keeps of it."""
+        return {"id": self.id, "kind": self.kind, "model": m.id, "service": m.service.name, "local": m.service.local, **{k: v for k, v in m.about().items() if k != "id"}}
+
+    def write(self, m, **request) -> dict:
+        if m.id not in self.writers:
+            self.writers[m.id] = Writer(m, self.door(m), self.session)
+        return self.writers[m.id].write(**request)
+
+
+class Saved(Poet):
     """The poems of earlier runs in place of a model (the studio's --demo): each request gets the next saved answer on its
     subject, and after the last one the first again. rows: [{"request": {...}, "poems": [{"image", "likelihood", "lines"}]}]; model: the
     `models.Model` that wrote them."""
@@ -229,19 +260,18 @@ class Saved:
     kind = "saved"
 
     def __init__(self, rows: list, model):
-        self.by_subject, self.model, self.id, self.spent, self._next = OrderedDict(), model, model.id, 0.0, {}
+        super().__init__(model.id, model.name, [model], None, None, model.id)
+        self.by_subject, self._next = OrderedDict(), {}
         for r in rows:
             self.by_subject.setdefault(r["request"]["subject"], (r["request"], []))[1].append(r["poems"])
-
-    about = Writer.about
 
     def requests(self) -> list:
         return [{k: q[k] for k in ("subject", "meter_id", "rawi", "bayt_count")} for q, _ in self.by_subject.values()]
 
-    def write(self, meter_id: str, rawi: str, subject: str, bayt_count: int, seen: list | tuple = ()) -> dict:
+    def write(self, m, meter_id: str, rawi: str, subject: str, bayt_count: int, seen: list | tuple = ()) -> dict:
         q, answers = self.by_subject.get(subject, (None, []))
         if not answers or (q["meter_id"], q["rawi"], q["bayt_count"]) != (meter_id, rawi, bayt_count):
             raise WriterError("answer", "no saved poems for this request")
         n = self._next.get(subject, 0)
         self._next[subject] = n + 1
-        return {"poems": answers[n % len(answers)], "model": self.model.id, "usd": 0.0, "tokens": [0, 0], "seconds": 0.0}
+        return {"poems": answers[n % len(answers)], "model": m.id, "usd": 0.0, "session_usd": 0.0, "tokens": [0, 0], "seconds": 0.0}

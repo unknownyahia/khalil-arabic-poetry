@@ -1,14 +1,17 @@
-"""D-0058: any model writes in the studio. No key and no model: a small server here answers as each service does. Ollama's answers and
-errors are the ones it really gave on this project's computer (0.40.25 with qwen3:4b, 24 December 2026); OpenAI's, Google's,
-OpenRouter's and the other servers' are as their documentation and their users quote them. These hold that a request is said in each
-service's own form, that a refused field is bent and nothing else is, and where a key may go."""
+"""D-0058, D-0060: any model writes in the studio, and which there are is the service's to say. No key and no model: a small server here
+answers as each service does. Ollama's answers and errors are the ones it really gave on this project's computer (0.40.25 with qwen3:4b,
+24 December 2026); OpenAI's, Google's, OpenRouter's and the other servers' are as their documentation and their users quote them. These hold
+that a request is said in each service's own form, that a refused field is bent and nothing else is, and where a key may go."""
+import datetime as dt
 import json
 import socket
 import threading
 import time
 import traceback
+from dataclasses import replace
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from types import SimpleNamespace as NS
 
 import pytest
 import yaml
@@ -82,42 +85,140 @@ def service(monkeypatch):
         srv.server_close()
 
 
-def writer(name, url, key=None, **changes):
+def one(name):
+    """The model that `--model name` names alone."""
+    named = N.find(name, CFG)
+    return N.model(named.only, named.service, CFG)
+
+
+def writer(name, url, key=None, session=None, **changes):
     """The writer that `--model name` starts, its service at `url`."""
-    m = N.find(name, CFG)
-    door = N.open_door(type(m)(**{**m.__dict__, "url": url, **changes}), key)
-    return P.Writer(m, door, CFG["session"])
+    m = one(name)
+    return P.Writer(m, N.open_door(replace(m.service, url=url, **changes), key), session or P.Session(CFG["session"]))
+
+
+def poet(name, url, key=None, session=None, listed=()):
+    """The poet that `--model name` starts, its service at `url` with `listed` on its list."""
+    named = N.find(name, CFG)
+    has = [one(name)] if named.only else N.written(named.service, list(listed), CFG)
+    return P.Poet(named.id, has[0].name if named.only else named.name, has, lambda m: N.open_door(replace(m.service, url=url), key),
+                  session or P.Session(CFG["session"]), has[0].id if named.only else N.first(named.service, has))
 
 
 # --- which model ------------------------------------------------------------------------------------------------------------------
-def test_every_way_to_name_a_model():
-    opus = N.find("claude-opus-5-6", CFG)
-    assert CFG["default"] == opus.id and (opus.model, opus.name, opus.price, opus.max_tokens, opus.timeout, opus.effort) == \
-        ("claude-opus-5-6", "Claude Opus 5.6", (4, 20), 24000, 300, "medium")
-    assert [n for n in CFG["models"] if N.find(n, CFG).measured] == ["claude-opus-5-6"]          # nothing is claimed for the others
-    assert all(N.find(n, CFG).price and N.find(n, CFG).service in CFG["services"] for n in CFG["models"])
-    routed = N.find("openrouter/qwen/qwen3-max", CFG)
-    assert (routed.model, routed.service_name, routed.price, routed.local, routed.measured) == ("qwen/qwen3-max", "OpenRouter", None, False, False)
-    assert N.find("openai/gpt-6.2-sol", CFG) == N.find("gpt-6.2-sol", CFG)                       # its price is known by either name
-    here = N.find("ollama/qwen3:4b", CFG)
-    assert (here.model, here.local, here.cost(9, 9), here.timeout) == ("qwen3:4b", True, 0.0, 3600)
-    own = N.find("http://localhost:8000/v1#Qwen/Qwen3-8B", CFG)
-    assert (own.model, own.url, own.service_name, own.local) == ("Qwen/Qwen3-8B", "http://localhost:8000/v1", "localhost:8000", True)
-    assert not N.find("https://llm.example.org/v1/#m", CFG).local
+def test_a_poet_is_named_as_people_name_it_and_one_model_by_its_own_name():
+    """D-0060: names of versions come and go, so none has to be known here."""
+    said = {t: (n.id, n.name, n.service.name, n.only) for t in ("claude", "GPT", "Gemini", "anthropic", "openrouter", "ollama", "http://localhost:8000/v1", "claude-opus-4-1",
+                                                               "gpt-9-anything", "o3", "gemini-2.5-pro", "openai/ft:gpt-4.1:me", "openrouter/qwen/qwen3-max")
+            for n in [N.find(t, CFG)]}
+    assert said == {
+        "claude": ("claude", "Claude", "Anthropic", None), "GPT": ("gpt", "GPT", "OpenAI", None), "Gemini": ("gemini", "Gemini", "Google", None),
+        "anthropic": ("claude", "Claude", "Anthropic", None), "openrouter": ("openrouter", "OpenRouter", "OpenRouter", None), "ollama": ("ollama", "Ollama", "Ollama", None),
+        "http://localhost:8000/v1": ("http://localhost:8000/v1", "localhost:8000", "localhost:8000", None),
+        "claude-opus-4-1": ("claude-opus-4-1", "Claude", "Anthropic", "claude-opus-4-1"), "gpt-9-anything": ("gpt-9-anything", "GPT", "OpenAI", "gpt-9-anything"),
+        "o3": ("o3", "GPT", "OpenAI", "o3"), "gemini-2.5-pro": ("gemini-2.5-pro", "Gemini", "Google", "gemini-2.5-pro"),
+        "openai/ft:gpt-4.1:me": ("openai/ft:gpt-4.1:me", "GPT", "OpenAI", "ft:gpt-4.1:me"),
+        "openrouter/qwen/qwen3-max": ("openrouter/qwen/qwen3-max", "OpenRouter", "OpenRouter", "qwen/qwen3-max")}
+    assert N.find(CFG["default"], CFG).name == "Claude"
+
+
+def test_what_is_known_of_a_model_beside_its_name():
+    opus = one("claude-opus-5-6")
+    assert (opus.name, opus.price, opus.price_day, opus.service.max_tokens, opus.service.timeout, opus.service.effort) == ("Claude Opus 5.6", (4, 20), "2026-12-24", 24000, 300, "medium")
+    prices = CFG["prices"]["usd_per_mtok"]
+    assert [n for n in prices if one(n).measured] == ["claude-opus-5-6"] and all(one(n).price == tuple(p) for n, p in prices.items())   # nothing is claimed for the others
+    assert one("openai/gpt-6.2-sol") == one("gpt-6.2-sol") and one("gpt-6.2-sol-2026-11-03").price == (2, 10)          # the same model by its dated name
+    assert one("claude-opus-5-6-20261101").measured and not one("openrouter/claude-opus-5-6").measured                   # another service's is not what was tried
+    assert (one("openrouter/x/y").price, one("claude-opus-4-1").price, one("claude-opus-4-1").price_day) == (None, None, None)
+    here, own = one("ollama/qwen3:4b"), one("http://localhost:8000/v1#Qwen/Qwen3-8B")
+    assert (here.id, here.service.local, here.cost(9, 9), here.service.timeout) == ("qwen3:4b", True, 0.0, 3600)
+    assert (own.id, own.service.url, own.service.name, own.service.local) == ("Qwen/Qwen3-8B", "http://localhost:8000/v1", "localhost:8000", True)
+    assert not N.find("https://llm.example.org/v1/#m", CFG).service.local
 
 
 def test_claudes_prices_are_the_same_where_they_are_written_twice():
     """The trials' config keeps its own (D-0048 to D-0055)."""
     trials = yaml.safe_load((REPO / "configs" / "external" / "claude.yaml").read_text(encoding="utf-8"))
     for m in trials["models"].values():
-        assert N.find(m["id"], CFG).price == (m["input_usd_per_mtok"], m["output_usd_per_mtok"])
+        assert one(m["id"]).price == (m["input_usd_per_mtok"], m["output_usd_per_mtok"])
     assert CFG["session"]["spend_cap_usd"] == trials["spend_cap_usd"] and CFG["request"]["max_tokens"] == trials["variety_request"]["max_tokens"]
+    assert CFG["measured"]["id"] == trials["models"]["primary"]["id"]
 
 
-@pytest.mark.parametrize("name", ["", "gpt", "Claude Opus 5.6", "nobody/model", "ollama/", "http://localhost:8000/v1", "http://#m"])
-def test_a_name_that_says_no_model_is_refused_with_what_can_be_written(name):
+@pytest.mark.parametrize("name", ["", "mistral", "Claude Opus 5.6", "nobody/model", "ollama/", "http://", "http://#m"])
+def test_a_name_that_says_nobody_is_refused_with_what_can_be_written(name):
     with pytest.raises(N.Unknown):
         N.find(name, CFG)
+
+
+# --- what a service has today (D-0060) ------------------------------------------------------------------------------------------------
+DAY = dt.date.today()
+PAST, LATER = (DAY - dt.timedelta(days=1)).isoformat(), (DAY + dt.timedelta(days=40)).isoformat()
+# as developers.openai.com/api/reference shows it, with a withdrawn model still on the list, as its users found
+OPENAI_HAS = {"object": "list", "data": [
+    {"id": "gpt-4.1", "object": "model", "created": 1744316542, "owned_by": "system", "shutdown_date": LATER}, {"id": "gpt-4.1-2025-04-14", "created": 1744315746},
+    {"id": "o4-mini", "created": 1744225351, "shutdown_date": PAST}, {"id": "gpt-6.2-sol", "created": 1790000000, "shutdown_date": None},
+    {"id": "gpt-7-anything", "created": 1799000000}, {"id": "gpt-image-3", "created": 1798000000}, {"id": "gpt-realtime-2", "created": 1798000001},
+    {"id": "text-embedding-3-large", "created": 1705953180}, {"id": "whisper-1", "created": 1677532384}, {"id": "gpt-4o-mini-tts", "created": 1742403959}, {"object": "model"}]}
+# as ai.google.dev/api/models shows it: two pages, and no day for any
+GOOGLE_HAS = [{"models": [{"name": "models/gemini-2.5-pro", "displayName": "Gemini 2.5 Pro", "supportedGenerationMethods": ["generateContent", "countTokens"]},
+                          {"name": "models/gemini-embedding-001", "supportedGenerationMethods": ["embedContent"]},
+                          {"name": "models/gemini-3.8-flash-image", "supportedGenerationMethods": ["generateContent"]}], "nextPageToken": "more/1"},
+              {"models": [{"name": "models/gemini-4-hydrogen", "displayName": "Gemini 4 Hydrogen", "supportedGenerationMethods": ["generateContent"]},
+                          {"name": "models/gemma-3-27b-it", "supportedGenerationMethods": ["generateContent"]},
+                          {"name": "models/gemini-3.8-flash", "displayName": "Gemini 3.8 Flash", "supportedGenerationMethods": ["generateContent"]}]}]
+# as openrouter.ai/docs shows it: dollars for one token, as text, and -1 for a router that has no price of its own
+ROUTER_HAS = {"data": [
+    {"id": "openrouter/auto", "name": "Auto Router", "created": 1699401600, "pricing": {"prompt": "-1", "completion": "-1"}, "architecture": {"output_modalities": ["text"]}},
+    {"id": "qwen/qwen3-max", "name": "Qwen: Qwen3 Max", "created": 1758662808, "pricing": {"prompt": "0.0000012", "completion": "0.000006"}, "expiration_date": None},
+    {"id": "liquid/lfm-2.5:free", "name": "Liquid: LFM (free)", "created": 1790000000, "pricing": {"prompt": "0", "completion": "0"}, "expiration_date": LATER},
+    {"id": "some/painter", "created": 1790000001, "architecture": {"output_modalities": ["text", "image"]}}, {"id": "old/one", "created": 1600000000, "expiration_date": PAST}]}
+
+
+def claude_has(*rows):
+    """As the anthropic package 2.25.0 gives it (types/model_info.py): withdrawn models are not on it, and those on their way out are."""
+    made = [NS(id=i, display_name=n, created_at=dt.datetime(*d, tzinfo=dt.timezone.utc), lifecycle=life) for i, n, d, life in rows]
+    return NS(models=NS(list=lambda **kw: made))
+
+
+def test_each_service_says_which_models_it_has_and_only_those_that_write_are_shown(service):
+    url, asked = service(OPENAI_HAS, *GOOGLE_HAS, ROUTER_HAS, {"models": [{"name": "qwen3:4b"}, {"name": "nomic-embed-text:latest"}, {"name": "gemma3:12b"}]},
+                         {"object": "list", "data": [{"id": "Qwen/Qwen3-8B"}]}, {"object": "list", "data": None})
+
+    def has(name, path, key=None):
+        s = N.find(name, CFG).service
+        return N.written(s, N.open_door(replace(s, url=url + path), key).models(5), CFG)
+    gpt = has("gpt", "/v1", KEY)
+    assert [(m.id, m.until, m.price) for m in gpt] == [("gpt-7-anything", None, None), ("gpt-6.2-sol", None, (2, 10)), ("gpt-4.1", LATER, None)]        # the newest first
+    assert asked[0]["path"] == "/v1/models" and asked[0]["headers"]["authorization"] == "Bearer " + KEY
+    assert [(m.id, m.name) for m in has("gemini", "/v1beta", KEY)] == [("gemini-4-hydrogen", "Gemini 4 Hydrogen"), ("gemini-3.8-flash", "Gemini 3.8 Flash"), ("gemini-2.5-pro", "Gemini 2.5 Pro")]
+    assert [a["path"] for a in asked[1:3]] == ["/v1beta/models?pageSize=1000", "/v1beta/models?pageSize=1000&pageToken=more%2F1"] and asked[1]["headers"]["x-goog-api-key"] == KEY
+    assert [(m.id, m.name, m.price, m.price_day, m.until) for m in has("openrouter", "/api/v1", KEY)] == [
+        ("liquid/lfm-2.5:free", "Liquid: LFM (free)", (0.0, 0.0), None, LATER), ("qwen/qwen3-max", "Qwen: Qwen3 Max", (1.2, 6.0), None, None), ("openrouter/auto", "Auto Router", None, None, None)]
+    assert [m.id for m in has("ollama", "")] == ["qwen3:4b", "gemma3:12b"]                             # what was changed last comes first
+    assert [m.id for m in has("http://localhost:8000/v1", "/v1")] == ["Qwen/Qwen3-8B"] and has("lmstudio", "/v1") == []
+    door = D.Anthropic(claude_has(("claude-opus-9", "Claude Opus 9", (2027, 3, 1), "active"), ("claude-opus-5-6", "Claude Opus 5.6", (2026, 11, 1), "active"),
+                                  ("claude-sonnet-4-5-20250929", "Claude Sonnet 4.5", (2025, 9, 29), "deprecated")))
+    assert [(m.id, m.name, m.until, m.measured) for m in N.written(N.find("claude", CFG).service, door.models(5), CFG)] == [
+        ("claude-opus-9", "Claude Opus 9", None, False), ("claude-opus-5-6", "Claude Opus 5.6", None, True), ("claude-sonnet-4-5-20250929", "Claude Sonnet 4.5", "soon", False)]
+
+
+def test_the_page_starts_with_a_model_that_is_there():
+    """The file names one to start with. When its company withdraws it, the newest takes its place and nothing here has to change."""
+    start = lambda name, *ids: N.first(s := N.find(name, CFG).service, N.written(s, [D.Listed(i, since=len(ids) - n) for n, i in enumerate(ids)], CFG))  # noqa: E731
+    assert start("claude", "claude-opus-9", "claude-opus-5-6", "claude-haiku-5-5") == "claude-opus-5-6" and start("claude", "claude-opus-9", "claude-sonnet-9") == "claude-opus-9"
+    assert start("claude", "claude-opus-9", "claude-opus-5-6-20261101") == "claude-opus-5-6-20261101"
+    assert start("gpt", "gpt-9", "gpt-6.2-sol") == "gpt-6.2-sol" and start("gpt", "gpt-9", "gpt-8") == "gpt-9" and start("gemini", "gemini-5-x") == "gemini-5-x"
+    assert start("ollama", "qwen3:4b", "gemma3:12b") == "qwen3:4b" and start("openrouter", "a/b", "c/d") is None and start("gpt") is None
+
+
+@pytest.mark.parametrize("answer,kind", [((401, {"error": {"message": "Incorrect API key provided"}}), "key"), ((503, {"error": "busy"}), "service"), ({"object": "error"}, "service"),
+                                         ({"data": "none"}, "service"), ((429, {"error": {"message": "Rate limit"}}), "limit")])
+def test_a_service_that_gives_no_list_says_why(service, answer, kind):
+    url, _ = service(answer)
+    with pytest.raises(D.WriterError) as e:
+        D.ChatCompletions(url, KEY, 300).models(5)
+    assert e.value.kind == kind and KEY not in "".join(traceback.format_exception(e.value))
 
 
 # --- each service in its own form ---------------------------------------------------------------------------------------------------
@@ -141,7 +242,7 @@ def test_openai_is_asked_in_its_own_form_and_priced(service):
     assert a["body"] == {"model": "gpt-6.2-sol", "max_completion_tokens": 24000, "reasoning_effort": "medium",
                          "messages": [{"role": "system", "content": P.SYSTEM}, {"role": "user", "content": P.request_text(**ASK)}],
                          "response_format": {"type": "json_schema", "json_schema": {"name": "answer", "strict": True, "schema": P.SCHEMA}}}
-    assert out["usd"] == round((1000 * 2 + 5000 * 10) / 1e6, 4) == round(w.spent, 4) and out["tokens"] == [1000, 5000]
+    assert out["usd"] == round((1000 * 2 + 5000 * 10) / 1e6, 4) == out["session_usd"] and out["tokens"] == [1000, 5000]
     assert len(out["poems"]) == 5 and out["poems"][0]["lines"] == BAYTS and out["model"] == "the-model-that-wrote"
 
 
@@ -169,7 +270,7 @@ def test_a_model_on_this_computer_gets_the_context_it_needs_and_costs_nothing(se
     schema = a["body"]["format"]["properties"]["poems"]                                          # the grammar counts for a small model
     assert (schema["minItems"], schema["maxItems"]) == (5, 5) and schema["items"]["properties"]["bayts"]["minItems"] == 2 and "minItems" not in str(P.SCHEMA)
     assert a["body"]["stream"] is False and a["body"]["options"]["num_predict"] == 4500 and a["body"]["options"]["num_ctx"] >= needed + 4500 > 4096
-    assert '"sadr": "…"' in a["body"]["messages"][0]["content"] and out["usd"] == 0.0 == w.spent and out["tokens"] == [26, 17]
+    assert '"sadr": "…"' in a["body"]["messages"][0]["content"] and out["usd"] == 0.0 == w.session.spent and out["tokens"] == [26, 17]
     with pytest.raises(D.WriterError) as e:
         w.write(**ASK)
     assert e.value.kind == "cut"
@@ -178,12 +279,34 @@ def test_a_model_on_this_computer_gets_the_context_it_needs_and_costs_nothing(se
 def test_openrouters_own_count_of_the_cost_is_taken_and_a_model_without_a_price_stops_after_so_many_requests(service):
     url, asked = service(chat(FIVE, cost=0.0123), chat(FIVE))
     w = writer("openrouter/qwen/qwen3-max", url + "/v1", KEY)
-    assert w.write(**ASK)["usd"] == 0.0123 == w.spent and w.about()["priced"] is False
-    assert w.write(**ASK)["usd"] is None and w.spent == 0.0123                                   # nobody said what this one cost
-    w.asked = CFG["session"]["requests_without_a_price"]
+    assert w.write(**ASK)["usd"] == 0.0123 == w.session.spent and w.model.about()["priced"] is False
+    assert w.write(**ASK)["usd"] is None and w.session.spent == 0.0123                           # nobody said what this one cost
+    w.session.asked = CFG["session"]["requests_without_a_price"]
     with pytest.raises(D.WriterError) as e:
         w.write(**ASK)
     assert e.value.kind == "cap" and len(asked) == 2
+
+
+def test_the_session_has_one_limit_whichever_models_write_in_it(service):
+    """P-0097: each model had a limit of its own, so three side by side could spend three times what the README promised."""
+    big = {"prompt_tokens": 1000, "completion_tokens": 24000}
+    url, asked = service(*[chat(FIVE, **big)] * 60)
+    session, spent = P.Session(CFG["session"]), 0.0
+    writers = [writer(name, url, KEY, session) for name in ("gpt-6.3-astra", "gpt-6.2-sol", "openai/gpt-6.1-terra")]
+    for w in writers:
+        with pytest.raises(D.WriterError) as e:
+            while True:
+                spent += w.write(**ASK)["usd"]
+        assert e.value.kind == "cap"
+    assert CFG["session"]["spend_cap_usd"] - 0.13 < round(spent, 4) == round(session.spent, 4) <= CFG["session"]["spend_cap_usd"]
+    here = writer("ollama/qwen3:4b", service(native(FIVE))[0], session=session)
+    assert len(here.write(**ASK)["poems"]) == 5                                                  # what costs nothing goes on
+    unpriced = [writer(f"openrouter/x/{i}", url, KEY, P.Session({**CFG["session"], "requests_without_a_price": 3})) for i in range(2)]
+    unpriced[1].session = unpriced[0].session
+    for w in (unpriced[0], unpriced[1], unpriced[0]):
+        w.write(**ASK)
+    with pytest.raises(D.WriterError):
+        unpriced[1].write(**ASK)
 
 
 # --- what a service refuses ---------------------------------------------------------------------------------------------------------
@@ -251,6 +374,7 @@ KINDS = [
     ("openrouter/x/y", (402, {"error": {"code": 402, "message": "Insufficient credits"}}), "credit", 1),
     ("gemini-4-neon", (429, {"error": {"code": 429, "message": "You exceeded your current quota", "status": "RESOURCE_EXHAUSTED"}}), "limit", 3),
     ("gpt-6.2-sol", error(404, "The model `gpt-6.2-sol` does not exist or you do not have access to it.", code="model_not_found"), "model", 1),
+    ("o4-mini", error(400, "The model `o4-mini` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations"), "model", 1),
     ("openrouter/x/y", (400, {"error": {"code": 400, "message": "x/y is not a valid model ID"}}), "model", 1),
     ("ollama/nope:1b", (404, {"error": "model 'nope:1b' not found"}), "model", 1),
     ("ollama/big:70b", (500, {"error": "model requires more system memory (42.1 GiB) than is available (6.0 GiB)"}), "memory", 1),
@@ -277,15 +401,15 @@ def test_a_busy_service_is_asked_again(service):
     assert len(writer("gpt-6.2-sol", url, KEY).write(**ASK)["poems"]) == 5 and len(asked) == 3
 
 
-def test_a_server_that_is_not_running_is_said_so_and_one_that_is_says_what_it_has(service):
+def test_a_server_that_is_not_running_is_said_so():
     with socket.socket() as s:                                                                   # a port that nothing listens on once it is closed
         s.bind(("127.0.0.1", 0))
         nobody = f"http://127.0.0.1:{s.getsockname()[1]}"
-    with pytest.raises(D.WriterError) as e:
-        writer("ollama/qwen3:4b", nobody).write(**ASK)
-    assert e.value.kind == "off" and D.ollama_has(nobody) is None and D.server_has(nobody + "/v1") is None
-    url, _ = service({"models": [{"name": "qwen3:4b"}, {"name": "gemma3:12b"}]}, {"object": "list", "data": [{"id": "a"}]})
-    assert D.ollama_has(url) == ["gemma3:12b", "qwen3:4b"] and D.server_has(url + "/v1") == ["a"]
+    w = writer("ollama/qwen3:4b", nobody)
+    for ask in (lambda: w.write(**ASK), lambda: w.door.models(5), lambda: D.ChatCompletions(nobody + "/v1", None, 5).models(5)):
+        with pytest.raises(D.WriterError) as e:
+            ask()
+        assert e.value.kind == "off"
 
 
 def test_one_time_limit_covers_a_service_that_only_sends_blanks(service):
@@ -356,57 +480,72 @@ ANTHROPIC, OPENAI, ROUTER, PLAIN = ("sk-ant-" + "a" * 30, "sk-proj-" + "b" * 30,
 
 
 @pytest.mark.parametrize("name,right,wrong", [
-    ("claude-sonnet-5-6", ANTHROPIC, [OPENAI, ROUTER, PLAIN]), ("gpt-6.2-sol", OPENAI, [ANTHROPIC, ROUTER, PLAIN]),
-    ("openrouter/x/y", ROUTER, [ANTHROPIC, OPENAI, PLAIN]), ("gemini-4-neon", PLAIN, [ANTHROPIC, OPENAI, ROUTER, "AQ.dd", PLAIN + " x"]),
+    ("claude", ANTHROPIC, [OPENAI, ROUTER, PLAIN]), ("gpt", OPENAI, [ANTHROPIC, ROUTER, PLAIN]),
+    ("openrouter", ROUTER, [ANTHROPIC, OPENAI, PLAIN]), ("gemini-4-neon", PLAIN, [ANTHROPIC, OPENAI, ROUTER, "AQ.dd", PLAIN + " x"]),
     ("https://llm.example.org/v1#m", OPENAI, [ANTHROPIC, ROUTER, "my own key"])])
 def test_a_key_goes_to_its_own_service_and_no_other(paste, capsys, name, right, wrong):
     """OpenAI's keys begin with sk-, and so do Anthropic's and OpenRouter's: a key pasted for the wrong service is not sent to it."""
-    m = N.find(name, CFG)
+    s = N.find(name, CFG).service
     for key in wrong:
         paste["key"] = key
-        assert K.get_key(None, m, CFG["services"]) == (False, None)
+        assert K.get_key(None, s, CFG["services"]) == (False, None)
     paste["key"], paste["answer"], store = right, "y", Store()
-    assert K.get_key(store, m, CFG["services"]) == (True, right) and list(store) == [f"{m.service}-api-key"]
+    assert K.get_key(store, s, CFG["services"]) == (True, right) and list(store) == [f"{s.id}-api-key"]
     before = paste["asked"]
-    assert K.get_key(store, m, CFG["services"]) == (True, right) and paste["asked"] == before     # kept: not asked again
+    assert K.get_key(store, s, CFG["services"]) == (True, right) and paste["asked"] == before     # kept: not asked again
     out = capsys.readouterr()
     assert not any(k in out.out + out.err for k in (right, *wrong)) and out.err.count("Nothing was sent") == len(wrong)
 
 
 def test_a_model_here_needs_no_key_and_an_own_server_may_need_none(paste, monkeypatch):
-    assert K.get_key(None, N.find("ollama/qwen3:4b", CFG), CFG["services"]) == (True, None)
-    assert K.get_key(None, N.find("http://localhost:8000/v1#m", CFG), CFG["services"]) == (True, None)
-    assert K.get_key(None, N.find("http://192.168.1.5:8000/v1#m", CFG), CFG["services"]) == (True, None) and paste["asked"] == 0
-    assert K.get_key(None, N.find("https://llm.example.org/v1#m", CFG), CFG["services"]) == (True, None) and paste["asked"] == 1   # Enter alone
+    get = lambda name: K.get_key(None, N.find(name, CFG).service, CFG["services"])  # noqa: E731
+    assert get("ollama") == get("http://localhost:8000/v1#m") == get("http://192.168.1.5:8000/v1") == (True, None) and paste["asked"] == 0
+    assert get("https://llm.example.org/v1#m") == (True, None) and paste["asked"] == 1              # Enter alone
     monkeypatch.setenv(K.OWN_SERVER, "a-key-for-my-server")
-    assert K.get_key(None, N.find("http://localhost:8000/v1#m", CFG), CFG["services"]) == (True, "a-key-for-my-server")
-    assert K.get_key(None, N.find("ollama/qwen3:4b", CFG), CFG["services"]) == (True, None)
+    assert get("http://localhost:8000/v1#m") == (True, "a-key-for-my-server") and get("ollama/qwen3:4b") == (True, None)
 
 
 # --- in the studio ------------------------------------------------------------------------------------------------------------------
-def test_two_models_side_by_side_and_each_answer_says_whose_it_is(service):
+def test_two_poets_side_by_side_any_of_their_models_and_each_answer_says_whose_it_is(service):
     here, asked_here = service(native(FIVE))
-    there, asked_there = service(chat(FIVE), chat(FIVE))
-    s = A.Studio(None, PROFILE, None, R.MarksOnly(), poets=[writer("ollama/qwen3:4b", here), writer("gpt-6.2-sol", there, KEY)])
+    there, asked_there = service(chat(FIVE), chat(FIVE), error(400, "Unsupported parameter: 'reasoning_effort' is not supported with this model."), chat(FIVE), chat(FIVE))
+    session = P.Session(CFG["session"])
+    gpt = poet("gpt", there, KEY, session, [D.Listed("gpt-7", since=3.0), D.Listed("gpt-6.2-sol", since=2.0), D.Listed("gpt-4.1", since=1.0, until=LATER)])
+    s = A.Studio(None, PROFILE, None, R.MarksOnly(), poets=[poet("ollama/qwen3:4b", here, session=session), gpt])
     options = s.options()
-    assert [(w["id"], w["service"], w["local"], w["measured"]) for w in options["writers"]] == \
-        [("ollama/qwen3:4b", "Ollama", True, False), ("gpt-6.2-sol", "OpenAI", False, False)]
+    assert [(w["id"], w["name"], w["service"], w["local"], w["first"], w["now"]) for w in options["writers"]] == \
+        [("ollama/qwen3:4b", "qwen3:4b", "Ollama", True, "qwen3:4b", True), ("gpt", "GPT", "OpenAI", False, "gpt-6.2-sol", True)]
+    assert [(m["id"], m["measured"], m["priced"], m["price_day"], m["until"]) for m in options["writers"][1]["models"]] == \
+        [("gpt-7", False, False, None, None), ("gpt-6.2-sol", False, True, "2026-12-24", None), ("gpt-4.1", False, False, None, LATER)]
     assert len(options["meters"]) == 23 and all(m["writers"] == ["model"] for m in options["meters"])
-    first, second = s.write_five(ASK), s.write_five({**ASK, "writer": "gpt-6.2-sol"})
-    assert first["writer"] == options["writers"][0] and first["usd"] == 0.0 == first["session_usd"] and len(asked_here) == 1
-    assert second["writer"] == options["writers"][1] and second["usd"] == 0.052 == second["session_usd"] and second["tokens"] == [1000, 5000]
-    assert [p["passes"] for p in second["poems"]] == [True] * 5 and "writer" not in second["request"]
-    for name in ("claude-opus-5-6", 5, [], ""):                                                  # not one this studio was started with
-        with pytest.raises(A.Invalid):
-            s.write_five({**ASK, "writer": name})
-    assert len(asked_there) == 1
+    first, second, old = s.write_five(ASK), s.write_five({**ASK, "writer": "gpt"}), s.write_five({**ASK, "writer": "gpt", "model": "gpt-4.1"})
+    assert first["writer"] == {"id": "ollama/qwen3:4b", "kind": "model", "model": "qwen3:4b", "name": "qwen3:4b", "service": "Ollama", "local": True, "measured": False,
+                               "priced": True, "price_day": None, "until": None} and first["usd"] == 0.0 == first["session_usd"] and len(asked_here) == 1
+    assert (second["writer"]["id"], second["writer"]["model"], second["usd"], second["session_usd"], second["tokens"]) == ("gpt", "gpt-6.2-sol", 0.052, 0.052, [1000, 5000])
+    assert (old["writer"]["model"], old["usd"], old["session_usd"]) == ("gpt-4.1", None, 0.052) and [p["passes"] for p in second["poems"]] == [True] * 5
+    assert "writer" not in second["request"] and "model" not in second["request"]
+    s.write_five({**ASK, "writer": "gpt", "model": "gpt-4.1"})
+    s.write_five({**ASK, "writer": "gpt"})
+    assert [(a["body"]["model"], "reasoning_effort" in a["body"]) for a in asked_there] == [       # what one model refused, another is still asked with
+        ("gpt-6.2-sol", True), ("gpt-4.1", True), ("gpt-4.1", True), ("gpt-4.1", False), ("gpt-6.2-sol", True)]
+
+
+@pytest.mark.parametrize("who", [{"writer": "claude"}, {"writer": 5}, {"writer": []}, {"writer": ""}, {"model": "gpt-9"}, {"model": 5}, {"model": []}, {"writer": "openrouter"},
+                                 {"writer": "openrouter", "model": "a/c"}])
+def test_nobody_is_asked_whom_the_studio_was_not_started_with(service, who):
+    url, asked = service()
+    lists = {"gpt": [D.Listed("gpt-6.2-sol")], "openrouter": [D.Listed("a/b"), D.Listed("c/d")]}  # of OpenRouter's a person picks one: none is the first
+    s = A.Studio(None, PROFILE, None, R.MarksOnly(), poets=[poet(name, url, KEY, listed=has) for name, has in lists.items()])
+    with pytest.raises(A.Invalid):
+        s.write_five({**ASK, **who})
+    assert not asked
 
 
 def test_verse_without_marks_is_not_passed_whoever_wrote_it(service):
     """A weaker model may leave its marks out. The studio does not guess them for it (D-0027)."""
     bare = json.dumps({"poems": [{"image": "صورة", "likelihood": 0.05, "bayts": [{"sadr": R.strip_marks(s), "ajuz": R.strip_marks(a)} for s, a in BAYTS]}]}, ensure_ascii=False)
     url, _ = service(native(bare))
-    s = A.Studio(None, PROFILE, None, R.MarksOnly(), poets=[writer("ollama/qwen3:4b", url)])
+    s = A.Studio(None, PROFILE, None, R.MarksOnly(), poets=[poet("ollama/qwen3:4b", url)])
     poem = s.write_five(ASK)["poems"][0]
     assert not poem["passes"] and [b["meter"] for b in poem["poem"]["bayts"]] == ["uncertain"] * 2 and poem["poem"]["bayts"][0]["unread"]
 
@@ -416,4 +555,5 @@ def test_the_page_names_the_model_that_writes_and_claims_nothing_for_it():
     kinds = set(D.WriterError.__doc__.split("kind: ")[1].rstrip(".").split(" | "))
     errors = page.split("var WRITER_ERRORS = {")[1].split("};")[0]
     assert "Claude" not in errors and all(f"{k}: " in errors for k in kinds)                     # each kind has its words
-    assert page.count("Claude Opus 5.6") == 1 and "one.measured" in page                         # only for answers kept from before D-0058
+    assert page.count("Claude Opus 5.6") == 1 and "model.measured" in page                       # only for answers kept from before D-0058
+    assert not any(name in page.replace('"claude-opus-5-6"', "") for name in CFG["prices"]["usd_per_mtok"])          # no version is written in the page (D-0060)

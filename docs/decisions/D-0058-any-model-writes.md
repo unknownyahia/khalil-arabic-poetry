@@ -73,3 +73,9 @@ that takes a key, and this project holds none of theirs. Their doors are built f
 - Someone tries a service that is marked here as not met, and it refuses what the door says.
 - A free model comes near the trials' counts. Then the studio could start with it for someone without a key.
 - A weaker model's bayts fail often by one word: then asking again with the verifier's finding is worth a trial of its own.
+
+## Amended 25 December 2026
+
+- A person names a poet, such as `--model claude`, and its models come from its service's own list (D-0060). `configs/external/models.yaml` no longer holds the
+  models that can be named, only the services and a few prices.
+- The $10 is now one limit for the whole session. It was one for each model (P-0097).

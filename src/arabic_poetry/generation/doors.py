@@ -1,5 +1,5 @@
 """The ways to a model (D-0058). A door sends one request, in the form its service takes, and gives back a `Reply`. It knows nothing of
-verse: what is asked and what an answer means are `poet.py`'s.
+verse: what is asked and what an answer means are `poet.py`'s. It also asks its service which models it has (`models()`, D-0060).
 
 - `Anthropic`: Claude's own API through the anthropic package, with the settings the project's trials used.
 - `ChatCompletions`: the form of OpenAI's chat completions, which OpenRouter, LM Studio, vLLM, llama.cpp and many others speak too.
@@ -51,6 +51,17 @@ class Reply:
     usd: float | None = None
 
 
+@dataclass(frozen=True)
+class Listed:
+    """A model on its service's own list. name: the service's name for it in words, where it has one; since: when it came, in seconds, 0 where the
+    service does not say; price: US dollars for a million tokens, in and out; until: the last day it will be there, or «soon»."""
+    id: str
+    name: str = ""
+    since: float = 0.0
+    price: tuple | None = None
+    until: str | None = None
+
+
 def is_local(url: str) -> bool:
     return (urllib.parse.urlsplit(url).hostname or "") in ("localhost", "127.0.0.1", "::1", "0.0.0.0")
 
@@ -74,26 +85,58 @@ def anthropic_kind(e: Exception) -> str:
 
 
 class Anthropic:
-    """client: anthropic.Anthropic, or anything with messages.create()."""
+    """client: anthropic.Anthropic, or anything with messages.create() and models.list(). An older model may lack the effort setting, write less
+    at a time, or take no schema: each is left out once the service has refused it."""
 
     STOPS = {"end_turn": "end", "max_tokens": "cut", "refusal": "refused", "schema_enforcement_failed": "form"}
 
     def __init__(self, client, effort: str | None = None):
-        self.client, self.effort = client, effort
+        self.client, self.effort, self.schema, self.most = client, effort, True, None
+
+    @staticmethod
+    def wrong(e: Exception) -> WriterError:
+        """Never with the exception's own text: it can quote the request's headers."""
+        return WriterError(anthropic_kind(e), f"{type(e).__name__} {getattr(e, 'status_code', None) or ''}".strip())
+
+    def bend(self, e: Exception, room: int, prompt: int) -> bool:
+        """Changes what the refusal is about; False where that is nothing the door can change."""
+        said = str(e).lower()
+        if getattr(e, "status_code", None) != 400 or anthropic_kind(e) != "service":
+            return False
+        less = fewer(said, room, prompt)
+        if self.effort and "effort" in said:
+            self.effort = None
+        elif less:
+            self.most = less
+        elif self.schema:                                                  # what it names, or, where it names nothing, the likeliest
+            self.schema = False
+        else:
+            return False
+        return True
 
     def ask(self, model: str, system: str, user: str, schema: dict, example: dict, max_tokens: int) -> Reply:
-        output = {"format": {"type": "json_schema", "schema": schema}, **({"effort": self.effort} if self.effort else {})}
-        try:
-            msg = self.client.messages.create(model=model, max_tokens=max_tokens, system=system, messages=[{"role": "user", "content": user}],
-                                              output_config=output)
-        except Exception as e:  # noqa: BLE001 - the package has retried what can be retried
-            if self.effort and getattr(e, "status_code", None) == 400 and "effort" in str(e).lower():
-                self.effort = None                                         # an older model has no such setting
-                return self.ask(model, system, user, schema, example, max_tokens)
-            # never the exception's own text: it can quote the request's headers
-            raise WriterError(anthropic_kind(e), f"{type(e).__name__} {getattr(e, 'status_code', None) or ''}".strip()) from None
+        for _ in range(TURNS):
+            room = min(max_tokens, self.most or max_tokens)
+            output = {**({"format": {"type": "json_schema", "schema": schema}} if self.schema else {}), **({"effort": self.effort} if self.effort else {})}
+            try:
+                msg = self.client.messages.create(model=model, max_tokens=room, system=system if self.schema else system + shown(example),
+                                                  messages=[{"role": "user", "content": user}], **({"output_config": output} if output else {}))
+                break
+            except Exception as e:  # noqa: BLE001 - the package has retried what can be retried
+                if not self.bend(e, room, len(system + user) // 2):
+                    raise self.wrong(e) from None
+        else:
+            raise WriterError("service", "the service refused the request in every form")
         text = "".join(getattr(b, "text", "") for b in msg.content if getattr(b, "type", "") == "text")
         return Reply(text, self.STOPS.get(msg.stop_reason, "other"), str(msg.stop_reason), msg.usage.input_tokens, msg.usage.output_tokens, msg.model)
+
+    def models(self, timeout: float) -> list[Listed]:
+        """The newest first, as the service gives them. A deprecated one still answers those who used it, and is on its way out."""
+        try:
+            return [Listed(m.id, m.display_name, m.created_at.timestamp(), until="soon" if getattr(m, "lifecycle", "") == "deprecated" else None)
+                    for m in self.client.models.list(limit=1000, timeout=timeout)]
+        except Exception as e:  # noqa: BLE001 - as above
+            raise self.wrong(e) from None
 
 
 # --- everything that is asked over plain HTTP ----------------------------------------------------------------------------------------
@@ -146,12 +189,23 @@ def send(url: str, body: dict | None = None, auth: dict | None = None, timeout: 
     return data
 
 
+def rows(data: dict, under: str, name: str) -> list[dict]:
+    """The models of a service's list that have a name; WriterError for an answer that is no list."""
+    found = data.get(under)
+    if found is None and under in data:                                    # an empty list, as some servers write it
+        return []
+    if not isinstance(found, list):
+        raise WriterError("service", "the answer is not a list of models")
+    return [m for m in found if isinstance(m, dict) and isinstance(m.get(name), str) and m[name]]
+
+
 def kind_of(e: Refused) -> str:
     if e.status == 401 or any(w in e.text for w in ("api key not valid", "invalid api key", "invalid auth key", "api_key_invalid")):
         return "key"
     if e.status == 402 or "insufficient_quota" in e.text:
         return "credit"
-    if e.status == 404 or "model" in e.text and any(w in e.text for w in ("not found", "not_found", "does not exist", "not a valid model", "no models loaded")):
+    if e.status == 404 or "model" in e.text and any(w in e.text for w in ("not found", "not_found", "does not exist", "not a valid model", "no models loaded")) \
+            or re.search(r"the model\b.{0,80}\b(?:has been|was|is) (?:deprecated|retired|shut down|discontinued|no longer)", e.text):
         return "model"
     if "memory" in e.text and any(w in e.text for w in ("requires more", "not enough", "insufficient", "out of memory")):
         return "memory"
@@ -202,6 +256,12 @@ class Http:
                     raise WriterError(kind, f"HTTP {e.status}") from None
                 time.sleep(wait)
         raise WriterError("service", "the service refused the request in every form")
+
+    def get(self, path: str, timeout: float) -> dict:
+        try:
+            return send(self.url + path, None, self.auth, timeout)
+        except Refused as e:
+            raise WriterError(kind_of(e), f"HTTP {e.status}") from None
 
     def bend(self, e: Refused, kind: str, room: int, prompt: int) -> bool:
         """Changes what the refusal is about; False where that is nothing the door can change."""
@@ -266,6 +326,18 @@ class ChatCompletions(Http):
         return Reply(text, stop, said, used.get("prompt_tokens") or 0, used.get("completion_tokens") or 0, str(data.get("model") or ""),
                      float(cost) if isinstance(cost, (int, float)) and not isinstance(cost, bool) else None)
 
+    def models(self, timeout: float) -> list[Listed]:
+        """GET <url>/models. Every service of this form gives `id`; OpenAI adds the day a model ends, and OpenRouter its price and its name."""
+        def price(p: dict) -> tuple | None:                                # dollars for one token, as text; -1 for a router without a price
+            try:
+                each = float(p["prompt"]) * 1e6, float(p["completion"]) * 1e6
+            except (KeyError, TypeError, ValueError):
+                return None
+            return None if min(each) < 0 else (round(each[0], 4), round(each[1], 4))
+        return [Listed(m["id"], m.get("name") or "", float(m.get("created") or 0), price(m.get("pricing") or {}), m.get("shutdown_date") or m.get("expiration_date"))
+                for m in rows(self.get("/models", timeout), "data", "id")
+                if set((m.get("architecture") or {}).get("output_modalities") or ["text"]) == {"text"}]
+
 
 class Gemini(Http):
     """POST <url>/models/<model>:generateContent, with the key in a header of its own. Thinking is left as the model has it: medium."""
@@ -290,6 +362,18 @@ class Gemini(Http):
         text = "".join(p.get("text") or "" for p in (first.get("content") or {}).get("parts") or [] if not p.get("thought"))
         return Reply(text, "refused" if blocked else self.STOPS.get(said, "other"), said, used.get("promptTokenCount") or 0,
                      (used.get("candidatesTokenCount") or 0) + (used.get("thoughtsTokenCount") or 0), str(data.get("modelVersion") or ""))
+
+    def models(self, timeout: float) -> list[Listed]:
+        """GET <url>/models, page after page. Google does not say when a model came."""
+        found, page = [], ""
+        for _ in range(TURNS):
+            data = self.get("/models?pageSize=1000" + (f"&pageToken={urllib.parse.quote(page, safe='')}" if page else ""), timeout)
+            found += [Listed(m["name"].removeprefix("models/"), m.get("displayName") or "") for m in rows(data, "models", "name")
+                      if "generateContent" in (m.get("supportedGenerationMethods") or [])]
+            page = data.get("nextPageToken")
+            if not page:
+                break
+        return found
 
 
 class Ollama(Http):
@@ -319,18 +403,6 @@ class Ollama(Http):
         return Reply((data.get("message") or {}).get("content") or "", "cut" if said == "length" else "end", said, data.get("prompt_eval_count") or 0,
                      data.get("eval_count") or 0, str(data.get("model") or ""))
 
-
-def ollama_has(url: str) -> list[str] | None:
-    """The models on this computer's Ollama, or None when it does not answer."""
-    try:
-        return sorted(m["name"] for m in send(url.rstrip("/") + "/api/tags").get("models", []))
-    except (WriterError, Refused, KeyError, TypeError):
-        return None
-
-
-def server_has(url: str) -> list[str] | None:
-    """The models of a server on this computer that speaks OpenAI's form, or None when it does not answer."""
-    try:
-        return sorted(m["id"] for m in send(url.rstrip("/") + "/models").get("data", []))
-    except (WriterError, Refused, KeyError, TypeError):
-        return None
+    def models(self, timeout: float) -> list[Listed]:
+        """GET <url>/api/tags: what is on this computer, the last changed first."""
+        return [Listed(m["name"]) for m in rows(self.get("/api/tags", timeout), "models", "name")]
